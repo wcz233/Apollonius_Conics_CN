@@ -1,0 +1,661 @@
+% =============================================================================
+% book/figures/book2_figs_50_53.tex
+% 第二卷 命题 50--53 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 289--315
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 2.50a：卷 II 命题 50 —— 抛物线定角切线作图（Heiberg I, p. 289）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFiftyA}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 左侧已知锐角与辅助直角三角形 EZH、中点 Θ
+  \begin{scope}[xshift=0cm]
+    \coordinate (Z) at (0, 0);
+    \coordinate (Th) at (1.15, 0);
+    \coordinate (H) at (2.30, 0);
+    \coordinate (E) at (2.30, 1.38);
+    \draw[mainline] (Z) -- (H) -- (E) -- (Z);
+    \draw[thinaux] (Th) -- (E);
+    \draw[thinaux] (2.16, 0) -- (2.16, 0.14) -- (2.30, 0.14);
+    \foreach \p/\pos/\lab in {
+      Z/below left/{$\mathrm{Z}$},
+      Th/below/{$\Theta$},
+      H/below right/{$\mathrm{H}$},
+      E/above/{$\mathrm{E}$}
+    } { \fill[pt] (\p) circle (0.88pt); \node[\pos=1.2pt, lbl] at (\p) {\lab}; }
+  \end{scope}
+
+  % 右侧抛物线 y^2 = 2px，满足 tan(B A Gamma) = EH/HTheta = 1.20，tan(B Delta Gamma) = 0.60
+  \begin{scope}[xshift=5.65cm]
+    % x_G = 1.30, y_G = 1.56 => 2p = 1.56^2 / 1.30 = 1.872
+    \draw[conic, domain=-1.18:1.68, samples=80, smooth, variable=\t]
+      plot ({\t*\t/1.872}, {\t});
+    \coordinate (A) at (0, 0);
+    \coordinate (B) at (1.30, 0);
+    \coordinate (D) at (-1.30, 0);
+    \coordinate (G) at (1.30, 1.56);
+
+    \draw[mainline] (-2.15, 0) -- (1.95, 0);
+    \draw[mainline] (D) -- (G);
+    \draw[thinaux] (A) -- (G);
+    \draw[thinaux] (B) -- (G);
+    \draw[thinaux] (1.16, 0) -- (1.16, 0.14) -- (1.30, 0.14);
+
+    \foreach \p/\pos/\lab in {
+      D/below/{$\Delta$},
+      A/below left/{$\mathrm{A}$},
+      B/below/{$\mathrm{B}$},
+      G/above/{$\Gamma$}
+    } { \fill[pt] (\p) circle (0.88pt); \node[\pos=1.2pt, lbl] at (\p) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.50b：卷 II 命题 50 —— 双曲线定角切线（分析图与综合图，Heiberg I, pp. 291, 293）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFiftyB}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % （一）分析图（Heiberg I, p. 291）：切线 ΓΔ 延长交渐近线 XZ 于 Z
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    \def\a{1.15} \def\b{0.82}
+    \draw[conic, domain=-1.05:1.15, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (X) at (0, 0);
+    \pgfmathsetmacro{\tG}{0.74}
+    \pgfmathsetmacro{\xG}{\a*cosh(\tG)}
+    \pgfmathsetmacro{\yG}{\b*sinh(\tG)}
+    \pgfmathsetmacro{\xD}{\a/cosh(\tG)}
+    \pgfmathsetmacro{\xZ}{\a*exp(\tG)}
+    \pgfmathsetmacro{\yZ}{\b*exp(\tG)}
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (E) at (\xG, 0);
+    \coordinate (D) at (\xD, 0);
+    \coordinate (Z) at (\xZ, \yZ);
+
+    \draw[mainline] (-0.45, 0) -- (2.35, 0);
+    \draw[mainline] (X) -- (Z);
+    \draw[mainline] (D) -- (Z);
+    \draw[thinaux] (X) -- (G);
+    \draw[thinaux] (G) -- (E);
+    \draw[thinaux] ({\xG-0.13}, 0) -- ({\xG-0.13}, 0.13) -- (\xG, 0.13);
+
+    \foreach \p/\pos/\lab in {
+      X/below/{$\mathrm{X}$},
+      D/below/{$\Delta$},
+      E/below/{$\mathrm{E}$},
+      G/right/{$\Gamma$},
+      Z/above right/{$\mathrm{Z}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (1.1, -1.25) {（一）分析与限定图（p.\,291）};
+  \end{scope}
+
+  % （二）综合图（Heiberg I, p. 293）：左侧辅助直角三角形 HMK + 右侧双曲线
+  \begin{scope}[xshift=5.85cm, yshift=0cm]
+    % 双曲线 a=1.15, b=0.82 => tan(alpha)=0.7130, a^2/b^2=1.9668
+    % 取 t=0.92 => cosh=1.4544, sinh=1.0554
+    % tan(HThetaK) = (b/a)*coth(0.92) = 0.9826, tan(HMK) = (b/a)*tanh(0.92) = 0.5174
+    \coordinate (K) at (0, 0);
+    \coordinate (H) at (0, 1.15);
+    \coordinate (Th) at (-1.170, 0);
+    \coordinate (L) at (0, 0.834);
+    \coordinate (M) at (-2.223, 0);
+
+    \draw[mainline] (M) -- (K) -- (H) -- (M);
+    \draw[mainline] (Th) -- (H);
+    \draw[thinaux] (Th) -- (L);
+    \draw[thinaux] (-0.13, 0) -- (-0.13, 0.13) -- (0, 0.13);
+
+    \foreach \p/\pos/\lab in {
+      M/below/{$\mathrm{M}$},
+      Th/below/{$\Theta$},
+      K/below/{$\mathrm{K}$},
+      L/right/{$\Lambda$},
+      H/above/{$\mathrm{H}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+  \end{scope}
+
+  \begin{scope}[xshift=8.05cm, yshift=0cm]
+    \def\a{1.15} \def\b{0.82}
+    \draw[conic, domain=-1.02:1.15, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (X) at (0, 0);
+    \coordinate (B) at (-\a, 0);
+    \coordinate (A) at (\a, 0);
+    \coordinate (Z) at (\a, \b);
+    \pgfmathsetmacro{\tG}{0.92}
+    \pgfmathsetmacro{\xG}{\a*cosh(\tG)}
+    \pgfmathsetmacro{\yG}{\b*sinh(\tG)}
+    \pgfmathsetmacro{\xD}{\a/cosh(\tG)}
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (E) at (\xG, 0);
+    \coordinate (D) at (\xD, 0);
+
+    \draw[mainline] (-1.40, 0) -- (2.20, 0);
+    \draw[mainline] (X) -- (2.15, {2.15*\b/\a});
+    \draw[thinaux] (A) -- (Z);
+    \draw[mainline] (X) -- (G);
+    \draw[mainline] (D) -- ($(D)!1.18!(G)$);
+    \draw[thinaux] (G) -- (E);
+
+    \foreach \p/\pos/\lab in {
+      B/below/{$\mathrm{B}$},
+      X/below/{$\mathrm{X}$},
+      D/below left/{$\Delta$},
+      A/below/{$\mathrm{A}$},
+      E/below right/{$\mathrm{E}$},
+      Z/above left/{$\mathrm{Z}$},
+      G/right/{$\Gamma$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-0.65, -1.25) {（二）综合构造图（p.\,293）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.50c：卷 II 命题 50 —— 椭圆定角切线作图（Heiberg I, p. 294）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFiftyC}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 左侧椭圆（a=1.55, b=0.98，Gamma 在 theta=126 deg）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.55} \def\b{0.98}
+    \draw[conic] (0, 0) ellipse (\a cm and \b cm);
+    \coordinate (X) at (0, 0);
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \pgfmathsetmacro{\xG}{\a*cos(126)}
+    \pgfmathsetmacro{\yG}{\b*sin(126)}
+    \pgfmathsetmacro{\xD}{\a/cos(126)}
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (E) at (\xG, 0);
+    \coordinate (D) at (\xD, 0);
+
+    \draw[mainline] ({\xD-0.30}, 0) -- ({\a+0.25}, 0);
+    \draw[mainline] (D) -- (G);
+    \draw[thinaux] (G) -- (E);
+    \draw[thinaux] (G) -- (X);
+    \draw[thinaux] ({\xG+0.13}, 0) -- ({\xG+0.13}, 0.13) -- (\xG, 0.13);
+
+    \foreach \p/\pos/\lab in {
+      D/below/{$\Delta$},
+      A/below left/{$\mathrm{A}$},
+      E/below/{$\mathrm{E}$},
+      X/below/{$\mathrm{X}$},
+      B/right/{$\mathrm{B}$},
+      G/above/{$\Gamma$}
+    } { \fill[pt] (\p) circle (0.88pt); \node[\pos=1.2pt, lbl] at (\p) {\lab}; }
+  \end{scope}
+
+  % 右侧辅助三角形 ZHK 与高 ZTheta（与 Gamma Delta X 严格相似）
+  \begin{scope}[xshift=4.45cm]
+    \coordinate (Th) at (0, 0);
+    \coordinate (Z) at (0, 0.88);
+    % DeltaE/GammaE = 1.726/0.793 = 2.1765, EX/GammaE = 0.911/0.793 = 1.1488
+    \coordinate (H) at (-1.915, 0);
+    \coordinate (K) at (1.011, 0);
+
+    \draw[mainline] (H) -- (K) -- (Z) -- (H);
+    \draw[thinaux] (Z) -- (Th);
+    \draw[thinaux] (-0.13, 0) -- (-0.13, 0.13) -- (0, 0.13);
+
+    \foreach \p/\pos/\lab in {
+      H/below/{$\mathrm{H}$},
+      Th/below/{$\Theta$},
+      K/below/{$\mathrm{K}$},
+      Z/above/{$\mathrm{Z}$}
+    } { \fill[pt] (\p) circle (0.88pt); \node[\pos=1.2pt, lbl] at (\p) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.51a：卷 II 命题 51 —— 抛物线切线与过切点直径成给定锐角（Heiberg I, p. 299）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFiftyOneA}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 左侧给定锐角 Θ
+  \begin{scope}[xshift=0cm]
+    \coordinate (O) at (0, 0);
+    \draw[mainline] (O) -- (1.65, 0);
+    \draw[mainline] (O) -- (32:1.65);
+    \draw[thinaux] (0.55, 0) arc[start angle=0, end angle=32, radius=0.55];
+    \node[lbl] at (16:0.82) {$\Theta$};
+  \end{scope}
+
+  % 右侧抛物线 y^2 = 1.5625 x，切线与轴倾角 32 deg
+  \begin{scope}[xshift=5.15cm]
+    \draw[conic, domain=-1.08:1.45, samples=80, smooth, variable=\t]
+      plot ({\t*\t/1.5625}, {\t});
+    \coordinate (A) at (0, 0);
+    \coordinate (B) at (1.10, 0);
+    \coordinate (D) at (-1.00, 0);
+    \coordinate (G) at (1.00, 1.25);
+    \coordinate (E) at (-1.35, 1.25);
+
+    \draw[mainline] (-1.80, 0) -- (1.45, 0);
+    \draw[mainline] (E) -- (1.80, 1.25);
+    \draw[mainline] ($(D)!-0.12!(G)$) -- ($(D)!1.28!(G)$);
+
+    \foreach \p/\pos/\lab in {
+      D/below/{$\Delta$},
+      A/below left/{$\mathrm{A}$},
+      B/below/{$\mathrm{B}$},
+      E/above/{$\mathrm{E}$},
+      G/below right/{$\Gamma$}
+    } { \fill[pt] (\p) circle (0.88pt); \node[\pos=1.2pt, lbl] at (\p) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.51b：卷 II 命题 51 —— 双曲线切线与过切点直径成给定锐角（Heiberg I, pp. 301--302）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFiftyOneB}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 上图：双曲线主图（a=1.20, b=0.85, t=0.55 => angle E Gamma Delta = 35.25 deg = Omega）
+  \begin{scope}[xshift=0cm, yshift=3.45cm]
+    \def\a{1.20} \def\b{0.85}
+    \draw[conic, domain=-0.98:1.05, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (E) at (0, 0);
+    \coordinate (B) at (-\a, 0);
+    \coordinate (A) at (\a, 0);
+    \coordinate (T) at (\a, \b);
+    \pgfmathsetmacro{\tG}{0.55}
+    \pgfmathsetmacro{\xG}{\a*cosh(\tG)}
+    \pgfmathsetmacro{\yG}{\b*sinh(\tG)}
+    \pgfmathsetmacro{\xD}{\a/cosh(\tG)}
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (H) at (\xG, 0);
+    \coordinate (D) at (\xD, 0);
+
+    \draw[mainline] (-1.50, 0) -- (2.15, 0);
+    \draw[mainline] (E) -- (1.85, {1.85*\b/\a});
+    \draw[thinaux] (A) -- (T);
+    \draw[mainline] (E) -- (G);
+    \draw[mainline] (D) -- ($(D)!1.40!(G)$);
+    \draw[thinaux] (G) -- (H);
+
+    \foreach \p/\pos/\lab in {
+      B/below/{$\mathrm{B}$},
+      E/below/{$\mathrm{E}$},
+      D/below left/{$\Delta$},
+      A/below/{$\mathrm{A}$},
+      H/below right/{$\mathrm{H}$},
+      T/above left/{$\mathrm{T}$},
+      G/right/{$\Gamma$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+
+    % 右侧给定锐角 Ω = 35.25 deg
+    \begin{scope}[xshift=3.45cm, yshift=-0.10cm]
+      \draw[mainline] (0, 0) -- (1.75, 0);
+      \draw[mainline] (0, 0) -- (35.25:1.75);
+      \draw[thinaux] (0.55, 0) arc[start angle=0, end angle=35.25, radius=0.55];
+      \node[lbl] at (17.5:0.84) {$\Omega$};
+    \end{scope}
+    \node[below, font=\footnotesize] at (2.1, -1.25) {（一）双曲线与给定锐角 $\Omega$（p.\,301）};
+  \end{scope}
+
+  % 下图：辅助比例线段 ΨΥΦX 与优弓形圆 ZKMΘ（精确匹配 a^2/b^2=1.993, Ω=35.25 deg）
+  \begin{scope}[xshift=-1.45cm, yshift=-0.25cm]
+    \coordinate (Psi) at (0, 0);
+    \coordinate (Ups) at (0.65, 0);
+    \coordinate (Phi) at (1.30, 0);
+    \coordinate (Chi) at (2.60, 0);
+    \draw[mainline] (Psi) -- (Chi);
+    \foreach \p/\lab in {Psi/{$\Psi$}, Ups/{$\Upsilon$}, Phi/{$\Phi$}, Chi/{$\mathrm{X}$}} {
+      \draw[mainline] ($(\p)+(0,-0.08)$) -- ($(\p)+(0,0.08)$);
+      \node[above=2pt, lbl] at (\p) {\lab};
+    }
+  \end{scope}
+
+  \begin{scope}[xshift=4.25cm, yshift=-0.20cm]
+    % R=1.45, Ω=35.25 deg => NO=1.184, ZO=0.837, NPi=0.393, xK=1.396
+    \def\R{1.45}
+    \coordinate (N) at (0, 0);
+    \coordinate (O) at (0, -1.184);
+    \coordinate (Z) at (-0.837, -1.184);
+    \coordinate (Th) at (0.837, -1.184);
+    \coordinate (Pi) at (0, -0.393);
+    \coordinate (K) at (1.396, -0.393);
+    \coordinate (L) at (1.396, -1.184);
+    \coordinate (Xi) at (1.396, 0);
+    \coordinate (M) at (1.396, 0.393);
+
+    \draw[conic] (N) circle (\R cm);
+    \draw[mainline] (Z) -- (L);
+    \draw[mainline] (N) -- (O);
+    \draw[mainline] (Pi) -- (K);
+    \draw[mainline] (N) -- (Xi);
+    \draw[mainline] (M) -- (L);
+    \draw[mainline] (Z) -- (K) -- (Th);
+
+    \foreach \p/\pos/\lab in {
+      N/above left/{$\mathrm{N}$},
+      Pi/left/{$\Pi$},
+      O/below/{$\mathrm{O}$},
+      Z/below left/{$\mathrm{Z}$},
+      Th/below/{$\Theta$},
+      L/below right/{$\Lambda$},
+      K/right/{$\mathrm{K}$},
+      Xi/above left/{$\Xi$},
+      M/above right/{$\mathrm{M}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-1.55, -1.75) {（二）综合辅助比例线 $\gseg{\Psi\Upsilon\Phi X}$ 与圆弓形 $\gseg{ZK\Theta}$（p.\,302）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.52a：卷 II 命题 52 —— 椭圆切线与直径夹角不小于折线邻补角（双图，Heiberg I, pp. 307--308）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFiftyTwoA}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  % （一）等号情形：ZE ∥ ΛB（Heiberg I, p. 307）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.60} \def\b{0.96}
+    \draw[conic] (0, 0) ellipse (\a cm and \b cm);
+    \coordinate (E) at (0, 0);
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (G) at (0, \b);
+    \coordinate (D) at (0, -\b);
+    % ZE ∥ BG => Z = (-a/sqrt(2), b/sqrt(2))
+    \coordinate (Z) at ({-\a/1.4142}, {\b/1.4142});
+    \coordinate (H) at ({-\a*1.4142}, 0);
+    \coordinate (L) at ({\a*(1-1.4142)/2}, {\b*(1+1.4142)/2});
+    \coordinate (Th) at ({-\a/2}, {\b/2});
+
+    \draw[mainline] (H) -- (B);
+    \draw[mainline] (G) -- (D);
+    \draw[mainline] (A) -- (G) -- (B);
+    \draw[mainline] (G) -- (L);
+    \draw[mainline] (H) -- (L);
+    \draw[mainline] (Z) -- (E);
+
+    \foreach \p/\pos/\lab in {
+      H/below/{$\mathrm{H}$},
+      A/below left/{$\mathrm{A}$},
+      E/below left/{$\mathrm{E}$},
+      B/right/{$\mathrm{B}$},
+      G/above right/{$\Gamma$},
+      D/below/{$\Delta$},
+      Z/above left/{$\mathrm{Z}$},
+      L/above/{$\Lambda$},
+      Th/below/{$\Theta$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-0.25, -1.42) {（一）$\gseg{ZE}\parallel\gseg{\Lambda B}$ 时取等号（p.\,307）};
+  \end{scope}
+
+  % （二）严格大于情形：EZ 不平行于 ΛB，引垂线 ZK（Heiberg I, p. 308）
+  \begin{scope}[xshift=6.55cm]
+    \def\a{1.55} \def\b{0.94}
+    \draw[conic] (0, 0) ellipse (\a cm and \b cm);
+    \coordinate (E) at (0, 0);
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (G) at (0, \b);
+    \coordinate (D) at (0, -\b);
+    % Z 在 theta = 122 deg
+    \pgfmathsetmacro{\xZ}{\a*cos(122)}
+    \pgfmathsetmacro{\yZ}{\b*sin(122)}
+    \pgfmathsetmacro{\xH}{\a/cos(122)}
+    \coordinate (Z) at (\xZ, \yZ);
+    \coordinate (K) at (\xZ, 0);
+    \coordinate (H) at (\xH, 0);
+    % Lambda = 切线与 BGamma 延长线交点
+    \pgfmathsetmacro{\yL}{\b*(1 - cos(122))/(sin(122) - cos(122))}
+    \pgfmathsetmacro{\xL}{\a*(1 - \yL/\b)}
+    \coordinate (L) at (\xL, \yL);
+    % Theta = ZE 与 AG 交点
+    \pgfmathsetmacro{\tTh}{1/(1 - sin(122)/cos(122))}
+    \coordinate (Th) at ({-\a*\tTh}, {\b*(1-\tTh)});
+
+    \draw[mainline] (H) -- (B);
+    \draw[mainline] (G) -- (D);
+    \draw[mainline] (A) -- (G) -- (B);
+    \draw[mainline] (G) -- (L);
+    \draw[mainline] (H) -- (L);
+    \draw[mainline] (Z) -- (E);
+    \draw[thinaux] (Z) -- (K);
+
+    \foreach \p/\pos/\lab in {
+      H/below/{$\mathrm{H}$},
+      A/below left/{$\mathrm{A}$},
+      K/below/{$\mathrm{K}$},
+      E/below right/{$\mathrm{E}$},
+      B/right/{$\mathrm{B}$},
+      G/above right/{$\Gamma$},
+      D/below/{$\Delta$},
+      Z/above left/{$\mathrm{Z}$},
+      L/above/{$\Lambda$},
+      Th/below/{$\Theta$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-0.35, -1.42) {（二）$\gseg{EZ}\nparallel\gseg{\Lambda B}$ 时严格大于（p.\,308）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.52b：卷 II 命题 52 —— 辅助圆劣弓形 MΥN 与外点 Φ（Heiberg I, p. 309）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFiftyTwoB}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  % 精确参数：a/b = 1.65 => c = 0.463, R = 2.05
+  % 为清晰呈现外点 Φ > Υ 且保留全部严格几何关系，按 exact frac = 0.78 计算：
+  \def\R{2.05}
+  \pgfmathsetmacro{\yT}{\R*0.463}
+  \pgfmathsetmacro{\xM}{\R*sqrt(1 - 0.463*0.463)}
+  \pgfmathsetmacro{\xXi}{0.78*\xM}
+  \pgfmathsetmacro{\yUps}{sqrt(\R*\R - \xXi*\xXi)}
+  \pgfmathsetmacro{\kratio}{(1 - 0.463)/(1 + 0.463)}
+  \pgfmathsetmacro{\yPhi}{\yT + sqrt((\yUps*\yUps - \yT*\yT)*\kratio)}
+
+  \coordinate (P) at (0, 0);
+  \coordinate (O) at (0, \R);
+  \coordinate (Pi) at (0, -\R);
+  \coordinate (T) at (0, \yT);
+  \coordinate (N) at (-\xM, \yT);
+  \coordinate (M) at (\xM, \yT);
+  \coordinate (Xi) at (\xXi, \yT);
+  \coordinate (Ups) at (\xXi, \yUps);
+  \coordinate (Chi) at (\xXi, -\yUps);
+  \coordinate (Sig) at (\xXi, 0);
+  \coordinate (Phi) at (\xXi, \yPhi);
+
+  \draw[conic] (P) circle (\R cm);
+  \draw[mainline] (N) -- (M);
+  \draw[mainline] (O) -- (Pi);
+  \draw[mainline] (Phi) -- (Chi);
+  \draw[thinaux] (P) -- (Sig);
+  \draw[thinaux] (N) -- (O) -- (M);
+  \draw[mainline] (N) -- (Ups) -- (M);
+  \draw[mainline, accentink] (N) -- (Phi) -- (M);
+
+  \foreach \p/\pos/\lab in {
+    P/left/{$\mathrm{P}$},
+    O/above/{$\mathrm{O}$},
+    Pi/below/{$\Pi$},
+    T/below left/{$\mathrm{T}$},
+    N/left/{$\mathrm{N}$},
+    M/right/{$\mathrm{M}$},
+    Xi/below right/{$\Xi$},
+    Sig/right/{$\Sigma$},
+    Chi/below right/{$\mathrm{X}$},
+    Phi/above/{$\Phi$}
+  } { \fill[pt] (\p) circle (0.88pt); \node[\pos=1.2pt, lbl] at (\p) {\lab}; }
+  \fill[pt] (Ups) circle (0.88pt);
+  \node[below left=0.8pt, lbl] at (Ups) {$\Upsilon$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.53a：卷 II 命题 53 —— 椭圆定角切线（等角情形与一般情形，Heiberg I, pp. 313--314）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFiftyThreeA}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  % （一）等角情形：Υ = ∠AΓH（Heiberg I, p. 313）
+  \begin{scope}[xshift=0cm]
+    % 左上方邻补角 X, Υ
+    \begin{scope}[xshift=-2.35cm, yshift=1.42cm]
+      \draw[mainline] (-0.95, 0) -- (0.95, 0);
+      \draw[mainline] (0, 0) -- (58:0.95);
+      \node[lbl] at (-0.30, 0.22) {$\mathrm{X}$};
+      \node[lbl] at (0.35, 0.22) {$\Upsilon$};
+    \end{scope}
+
+    \def\a{1.50} \def\b{0.88}
+    \draw[conic] (0, 0) ellipse (\a cm and \b cm);
+    \coordinate (E) at (0, 0);
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (G) at (0, \b);
+    \coordinate (D) at (0, -\b);
+    \coordinate (K) at ({-\a/1.4142}, {\b/1.4142});
+    \coordinate (Th) at ({-\a*1.4142}, 0);
+    \coordinate (H) at ({\a*(1-1.4142)/2}, {\b*(1+1.4142)/2});
+    \coordinate (Z) at ({-\a/2}, {\b/2});
+
+    \draw[mainline] (Th) -- (B);
+    \draw[mainline] (G) -- (D);
+    \draw[mainline] (A) -- (G) -- (B);
+    \draw[mainline] (G) -- (H);
+    \draw[mainline] (Th) -- (H);
+    \draw[mainline] (K) -- (E);
+
+    \foreach \p/\pos/\lab in {
+      Th/below/{$\Theta$},
+      A/below left/{$\mathrm{A}$},
+      E/below left/{$\mathrm{E}$},
+      B/right/{$\mathrm{B}$},
+      G/above right/{$\Gamma$},
+      D/below/{$\Delta$},
+      K/above left/{$\mathrm{K}$},
+      H/above/{$\mathrm{H}$},
+      Z/below/{$\mathrm{Z}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-0.25, -1.35) {（一）情形一：$\Upsilon=\gang{A\Gamma H}$（p.\,313）};
+  \end{scope}
+
+  % （二）严格大于情形：Υ > ∠AΓH（Heiberg I, p. 314）
+  % 精确参数：a=1.45, b=0.80 (r=3.285), X=118 deg, Y=62 deg, ang_AEK=45.4 deg
+  \begin{scope}[xshift=6.55cm]
+    \begin{scope}[xshift=-2.35cm, yshift=1.42cm]
+      \draw[mainline] (-0.95, 0) -- (0.95, 0);
+      \draw[mainline] (0, 0) -- (62:0.95);
+      \node[lbl] at (-0.30, 0.22) {$\mathrm{X}$};
+      \node[lbl] at (0.35, 0.22) {$\Upsilon$};
+    \end{scope}
+
+    \def\a{1.45} \def\b{0.80}
+    \draw[conic] (0, 0) ellipse (\a cm and \b cm);
+    \coordinate (E) at (0, 0);
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (G) at (0, \b);
+    \coordinate (D) at (0, -\b);
+    % tan(45.4) = 1.0141 => x_K = -0.688, y_K = 0.698, x_Th = -3.056
+    \coordinate (K) at (-0.688, 0.698);
+    \coordinate (L) at (-0.688, 0);
+    \coordinate (Th) at (-3.056, 0);
+    % H = 切线与 BGamma 延长线交点
+    \pgfmathsetmacro{\yH}{\b*(1 - (-0.688/\a))/(0.698/\b - (-0.688/\a))}
+    \pgfmathsetmacro{\xH}{\a*(1 - \yH/\b)}
+    \coordinate (H) at (\xH, \yH);
+    % Z = EK 与 AG 交点
+    \pgfmathsetmacro{\xZ}{-\a/(1 + (0.698/0.688)*(\a/\b))}
+    \pgfmathsetmacro{\yZ}{\b*(1 + \xZ/\a)}
+    \coordinate (Z) at (\xZ, \yZ);
+
+    \draw[mainline] (Th) -- (B);
+    \draw[mainline] (G) -- (D);
+    \draw[mainline] (A) -- (G) -- (B);
+    \draw[mainline] (G) -- (H);
+    \draw[mainline] (Th) -- (H);
+    \draw[mainline] (K) -- (E);
+    \draw[thinaux] (K) -- (L);
+
+    \foreach \p/\pos/\lab in {
+      Th/below/{$\Theta$},
+      A/below left/{$\mathrm{A}$},
+      L/below/{$\Lambda$},
+      E/below right/{$\mathrm{E}$},
+      B/right/{$\mathrm{B}$},
+      G/above right/{$\Gamma$},
+      D/below/{$\Delta$},
+      K/above left/{$\mathrm{K}$},
+      H/above/{$\mathrm{H}$},
+      Z/below/{$\mathrm{Z}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-0.45, -1.35) {（二）情形二：$\Upsilon>\gang{A\Gamma H}$（p.\,314）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.53b：卷 II 命题 53 —— 辅助比例线段 ΩϙA'ϛ 与圆弓形 MNΠ（Heiberg I, pp. 314--315）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFiftyThreeB}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 左侧辅助比例线段 Ω — ϙ — A' — ϛ（满足 ΩA' : A'ϛ = a^2 : b^2 = 3.285 : 1，ϙ 为 Ωϛ 中点）
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    \coordinate (Om) at (0, 0);
+    \coordinate (Kop) at (1.50, 0);
+    \coordinate (Ap) at (2.30, 0);
+    \coordinate (Stg) at (3.00, 0);
+    \draw[mainline] (Om) -- (Stg);
+    \foreach \p/\pos/\lab in {
+      Om/above/{$\Omega$},
+      Kop/below/{$\gkoppa$},
+      Ap/below/{$\mathrm{A}'$},
+      Stg/below/{$\gstigma$}
+    } {
+      \draw[mainline] ($(\p)+(0,-0.09)$) -- ($(\p)+(0,0.09)$);
+      \node[\pos=2.2pt, lbl] at (\p) {\lab};
+    }
+    \node[below, font=\footnotesize] at (1.50, -0.78) {（一）比例线段（p.\,314）};
+  \end{scope}
+
+  % 右侧辅助圆（R=1.65，X=118 deg，中心 Φ=(0,0)）
+  \begin{scope}[xshift=6.35cm, yshift=0cm]
+    \def\R{1.65}
+    \coordinate (Phi) at (0, 0);
+    \coordinate (N) at (0, \R);
+    \coordinate (P) at (0, -\R);
+    \coordinate (O) at (0, 0.775);
+    \coordinate (I) at (0, 1.447);
+    \coordinate (M) at (-1.457, 0.775);
+    \coordinate (Pi) at (1.457, 0.775);
+    \coordinate (Xi) at (0.794, 1.447);
+    \coordinate (Sig) at (0.794, 0.775);
+    \coordinate (Psi) at (0.794, 0);
+    \coordinate (T) at (0.794, -1.447);
+
+    \draw[conic] (Phi) circle (\R cm);
+    \draw[mainline] (N) -- (P);
+    \draw[mainline] (M) -- (Pi);
+    \draw[mainline] (I) -- (Xi);
+    \draw[mainline] (Xi) -- (T);
+    \draw[thinaux] (Phi) -- (Psi);
+    \draw[thinaux] (M) -- (N) -- (Pi);
+    \draw[mainline, accentink] (M) -- (Xi) -- (Pi);
+
+    \foreach \p/\pos/\lab in {
+      N/above/{$\mathrm{N}$},
+      P/below/{$\mathrm{P}$},
+      Phi/left/{$\Phi$},
+      O/below left/{$\mathrm{O}$},
+      I/below left/{$\mathrm{I}$},
+      M/left/{$\mathrm{M}$},
+      Pi/right/{$\Pi$},
+      Xi/above right/{$\Xi$},
+      Sig/below left/{$\Sigma$},
+      Psi/right/{$\Psi$},
+      T/below right/{$\mathrm{T}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0, -2.05) {（二）圆弓形 $\gseg{MN\Pi}$（p.\,315）};
+  \end{scope}
+\end{tikzpicture}%
+}

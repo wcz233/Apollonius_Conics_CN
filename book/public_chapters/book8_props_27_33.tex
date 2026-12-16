@@ -1,0 +1,397 @@
+% =============================================================================
+% book/public_chapters/book8_props_27_33.tex
+% 第八卷（已佚 · 哈雷 1710 重构本）：命题 27--33、哈雷跋语与全卷结构导读
+% 100% 纯公有领域直译（主据 Halley 1710 Liber Octavus Restitutus, pp. 163--171）
+% =============================================================================
+
+\needspace{12\baselineskip}
+\section[特征图形面积与平方和差作图（命题 27--33）]{特征图形面积与边长平方和差作图及全卷跋语（命题 27--33）}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.27
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.27}{作图题：已知双曲线横轴特征图形的边长，求作特征图形等于给定矩形的直径}{Halley 1710, p.\,163}
+\halleypage{163}%
+
+\begin{protasis}
+已知双曲线横轴特征图形的两边（横轴及其直边），求作一条直径的位置，使其特征图形——即该直径与其直边所围成的矩形——等于给定的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$、延长段 $\gseg{\Gamma\Delta}=d+p$，由面积直接贴合到 $\gseg{\Gamma\Delta}$ 上所得宽度 $\gseg{MN}$ 定出的垂足 $\mathrm{M}$ 及相应直径 $\gseg{BK}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwentySeven
+  \caption{卷 VIII 命题 27：双曲线由给定特征图形面积经线性贴合定出垂足 $\mathrm{M}$（Halley p.\,163 点标）}
+  \label{fig:VIII.27}
+\end{figure}
+
+\begin{apollproof}[作毕]
+沿用双曲线前图，由卷 VII 命题 18\apollref{VII.18} 可知，横轴平方 $\gsq{A\Gamma}$ 与直径 $\gseg{BK}$ 的特征图形（即 $\gseg{BK}$ 与其直边所围成的矩形）之比，等于 $\gseg{N\Gamma}:\gseg{MN}$。而前文已证 $\gsq{A\Gamma}=\gseg{N\Gamma}\cdot(d+p)$；消去公共边 $\gseg{N\Gamma}$，就得到
+\[
+\gseg{MN}\cdot(d+p) = \text{给定的特征图形（矩形）}.
+\]
+因此，将此给定矩形贴合到已知线段 $\gseg{\Gamma\Delta}=d+p$ 上，所得宽度就等于所求的 $\gseg{MN}$；因为点 $\mathrm{N}$ 已知，所以垂足 $\mathrm{M}$ 唯一确定。
+
+\textbf{作图}：将给定特征图形贴合到横轴与其直边之和 $\gseg{\Gamma\Delta}$ 上，从点 $\mathrm{N}$ 朝顶点 $\mathrm{A}$ 方向截取 $\gseg{NM}$ 等于所得宽度；只要 $\gseg{NM}>\gseg{NA}$，问题就有解，定出垂足 $\mathrm{M}$ 后依照前法完成其余作图。
+
+\textbf{限定条件（\greek{διορισμός}）}：根据卷 VII 命题 42\apollref{VII.42}，给定的特征图形不得小于横轴的特征图形；双曲线不存在最大特征图形。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.28
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.28}{作图题：已知椭圆主轴特征图形的边长，求作特征图形等于给定矩形的直径}{Halley 1710, p.\,164}
+\halleypage{164}%
+
+\begin{protasis}
+已知椭圆长轴特征图形的两边，求作一条直径，使其与自身直边所围成的特征图形（矩形）等于给定的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆同源线端点 $\mathrm{N},\Xi$，由给定矩形贴合到 $\gseg{\Gamma\delta}=d-p$ 上所得宽度 $\gseg{NM}$ 定出的垂足 $\mathrm{M}$、纵坐标线 $\gseg{M\Lambda}$ 及所求直径 $\gseg{BK}\parallel\gseg{\Gamma\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwentyEight
+  \caption{卷 VIII 命题 28：椭圆由给定特征图形面积经线性贴合定出垂足 $\mathrm{M}$（Halley p.\,164 点标）}
+  \label{fig:VIII.28}
+\end{figure}
+
+\begin{apollproof}[作毕]
+沿用椭圆前图，以完全类似的论证根据卷 VII 命题 18\apollref{VII.18} 可以证明：$\gseg{MN}$ 与“长轴及其直边之差”$\gseg{\Gamma\delta}=d-p$ 所围成的矩形，等于给定的特征图形（即所求直径与其直边所围成的矩形）。将给定矩形贴合到 $\gseg{\Gamma\delta}$ 上，所得宽度就等于所求的 $\gseg{MN}$；由已知点 $\mathrm{N}$ 即可定出垂足 $\mathrm{M}$。
+
+\textbf{作图}：将给定矩形贴合到 $\gseg{\Gamma\delta}=d-p$ 上，从 $\mathrm{N}$ 朝中心 $\Theta$ 方向截取 $\gseg{NM}$ 等于所得宽度；如果 $\mathrm{M}$ 落在长轴 $\gseg{A\Gamma}$ 之间，问题就有解。在 $\mathrm{M}$ 处作垂线 $\gseg{M\Lambda}$ 使 $\gsq{M\Lambda}:\grect{AM}{M\Gamma}=p:d$，连接 $\gseg{\Gamma\Lambda}$ 并过中心作 $\gseg{BK}\parallel\gseg{\Gamma\Lambda}$，就得到所求直径。
+
+\textbf{限定条件}：根据卷 VII 命题 43\apollref{VII.43}，给定的特征图形不得小于长轴的特征图形（否则 $\mathrm{M}$ 落在 $\mathrm{A}$ 外侧、椭圆之外），也不得大于短轴的特征图形（否则 $\mathrm{M}$ 越出 $\Gamma$、落在椭圆之外）。不必反复申明，在长轴另一侧等距位置还存在另一条与 $\gseg{BK}$ 相等的直径同样满足要求。
+
+\textbf{兼求本命题与前命题（命题 27）的直径长度}：借助卷 VII 命题 29 与命题 30\apollref{VII.29}\apollref{VII.30} 可以直接求得直径长度：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item 在\textbf{椭圆}中（卷 VII 命题 30），任一直径的平方与其自身特征图形之和始终等于长轴平方与长轴特征图形之和；因此从已知的“长轴平方与特征图形之和”中减去给定特征图形，就得到所求直径的平方（$d'^2 = d^2 + dp - \text{给定图形}$）。
+  \item 在\textbf{双曲线}中（卷 VII 命题 29），任一直径的平方与其自身特征图形之差始终等于横轴平方与横轴特征图形之差；因此“横轴平方与给定特征图形之和”超出“横轴特征图形”的差，就等于所求直径的平方（$d'^2 = d^2 + \text{给定图形} - dp$）。
+\end{itemize}
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.29
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.29}{作图题：已知横轴大于直边的双曲线，求作特征图形两边平方和等于给定面积的直径}{Halley 1710, pp.\,164--165}
+\halleypage{164--165}%
+
+\begin{protasis}
+已知双曲线横轴特征图形的两边（且横轴大于其直边），求作一条直径，使其平方与自身直边平方之和等于给定的面积。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$、延长段 $\gseg{\Gamma\Delta}=d+p$、轴点 $\mathrm{E}$（$\gseg{\Theta E}=\phi=\tfrac{1}{4}\psi$ 朝向顶点 $\mathrm{A}$）、共轭轴点 $\Pi$（$\gseg{\Theta\Pi}=\gseg{\Theta N}$）、垂线 $\gseg{EX}=\gseg{N\Pi}=\sqrt{\tfrac{1}{2}}\gseg{N\Xi}$，以及以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径交横轴于 $\mathrm{M}$ 的圆弧。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwentyNine
+  \caption{卷 VIII 命题 29：双曲线（$d>p$）已知直径与直边平方和由圆弧定出垂足 $\mathrm{M}$（Halley p.\,165 点标）}
+  \label{fig:VIII.29}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析}：沿用双曲线前图，设 $\gseg{BK}$ 为所求直径。由卷 VII 命题 19\apollref{VII.19} 及 $\gsq{A\Gamma}=\gseg{N\Gamma}\cdot(d+p)$ 可知，
+\[
+(d+p) : \gseg{M\Xi} = (\text{给定平方和}) : (\gsq{MN}+\gsq{M\Xi}).
+\]
+将给定平方和贴合到 $d+p$ 上，记所得宽度为 $\psi$，那么 $\grect{M\Xi}{\psi}=\gsq{MN}+\gsq{M\Xi}$。双曲线横轴可以大于、小于或等于其直边；本命题先讨论\textbf{横轴大于直边}（$d>p$）的情形。由卷 VII 命题 2\apollref{VII.2} 可知 $\gseg{M\Xi}>\gseg{NM}$；又根据《几何原本》卷 II 命题 7\euclidref{II.7}，
+\[
+\gsq{NM}+\gsq{M\Xi} = 2\grect{NM}{M\Xi} + \gsq{N\Xi}.
+\]
+因为 $\gseg{NM}=\gseg{M\Xi}-\gseg{N\Xi}$，所以 $2\grect{NM}{M\Xi}=2\bigl(\gsq{M\Xi}-\grect{N\Xi}{M\Xi}\bigr)$，代入并移项取半就得到
+\[
+\gseg{M\Xi}\cdot\Bigl(\bigl(\tfrac{1}{2}\psi + \gseg{N\Xi}\bigr) - \gseg{M\Xi}\Bigr) = \tfrac{1}{2}\gsq{N\Xi}.
+\]
+右端已知面积 $\tfrac{1}{2}\gsq{N\Xi}$ 亏缺正方形贴合到已知线段 $\tfrac{1}{2}\psi+\gseg{N\Xi}$ 上，因此由附注引理 2\apollref{VIII.Schol} 唯一确定 $\gseg{M\Xi}$ 及垂足 $\mathrm{M}$。
+
+\textbf{综合（作图）}：将给定平方和的四分之一贴合到 $\gseg{\Gamma\Delta}=d+p$ 上，所得宽度记为 $\phi=\tfrac{1}{4}\psi$；从中心 $\Theta$ 朝顶点 $\mathrm{A}$ 截取 $\gseg{\Theta E}=\phi$（于是 $\gseg{\Xi E}=\gseg{\Xi\Theta}+\tfrac{1}{4}\psi$ 恰好等于所贴合线段的一半）；在共轭轴上截取 $\gseg{\Theta\Pi}=\gseg{\Theta\Xi}=\gseg{\Theta N}$，连接 $\gseg{N\Pi}$（其平方等于 $2\gsq{\Xi\Theta}=\tfrac{1}{2}\gsq{N\Xi}$）；在 $\mathrm{E}$ 处作横轴垂线 $\gseg{EX}=\gseg{N\Pi}$；以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径作圆弧交横轴于点 $\mathrm{M}$，在 $\mathrm{M}$ 处作纵坐标线 $\gseg{M\Lambda}$ 并依照前法完成其余作图。
+
+\textbf{限定条件}：除卷 VII 命题 44\apollref{VII.44} 所证“横轴与其直边的平方和小于其余任一直径特征图形两边的平方和”外，没有其他限制；如果给定平方和小于 $d^2+p^2$，那么 $\mathrm{M}$ 落入顶点 $\mathrm{A}$ 内侧（曲线之外）或圆弧不交横轴，问题无解。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.30
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.30}{作图题：已知横轴小于（或等于）直边的双曲线，求作特征图形两边平方和等于给定面积的直径}{Halley 1710, pp.\,165--167}
+\halleypage{165--167}%
+
+\begin{protasis}
+沿用前设，现设双曲线的横轴小于（或等于）其直边，求作一条直径，使其特征图形两边的平方和等于给定的矩形（面积）。
+\end{protasis}
+
+\begin{geomobjects}
+图（a）：$p>(\sqrt{2}+1)d$ 且 $Q_{\min}<Q<d^2+p^2$ 的双解构图（$\gseg{\Theta E}=\tfrac{1}{4}\psi$、$\gseg{EX}=\gseg{N\Pi}=\sqrt{2}\gseg{\Xi\Theta}$，圆弧交横轴于 $\mathrm{A}$ 外侧双垂足 $\mathrm{M},\mu$，定出两直径 $\gseg{BK},\gseg{ZH}$）。图（b）：最小平方和 $Q_{\min}$ 相切情形（$\gseg{\Xi E}=\gseg{EX}$，圆弧切横轴于 $\mathrm{E}=\mathrm{M}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropThirty
+  \caption{卷 VIII 命题 30：双曲线（$d<p$）已知平方和的作图（a）双解情形与（b）最小平方和相切情形（Halley p.\,166 点标）}
+  \label{fig:VIII.30}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析（$d < p$）}：同前题，根据卷 VII 命题 19\apollref{VII.19} 令 $\psi$ 为给定平方和贴合到 $d+p$ 上所得的宽度，有 $\grect{M\Xi}{\psi}=\gsq{MN}+\gsq{M\Xi}$。因为横轴小于直边，所以 $\gseg{M\Xi}<\gseg{MN}=\gseg{M\Xi}+\gseg{N\Xi}$；由《几何原本》卷 II 命题 7\euclidref{II.7}，
+\[
+\grect{M\Xi}{\psi} = 2\gseg{M\Xi}\cdot(\gseg{M\Xi}+\gseg{N\Xi}) + \gsq{N\Xi},
+\]
+消去公共项并取半就得到
+\[
+\gseg{M\Xi}\cdot\Bigl(\bigl(\tfrac{1}{2}\psi - \gseg{N\Xi}\bigr) - \gseg{M\Xi}\Bigr) = \tfrac{1}{2}\gsq{N\Xi}.
+\]
+此已知面积 $\tfrac{1}{2}\gsq{N\Xi}$ 亏缺正方形贴合到已知线段 $\tfrac{1}{2}\psi-\gseg{N\Xi}$ 上，因此由附注引理 2\apollref{VIII.Schol} 可定出 $\gseg{M\Xi}$ 及垂足 $\mathrm{M}$。
+
+\textbf{综合（作图）}：作法与前题完全一致，只是此时点 $\Xi$ 比中心 $\Theta$ 更靠近顶点 $\mathrm{A}$：将给定平方和的四分之一贴合到 $d+p$ 上，所得宽度 $\phi=\tfrac{1}{4}\psi$ 从中心 $\Theta$ 朝顶点 $\mathrm{A}$ 截取为 $\gseg{\Theta E}$；在 $\mathrm{E}$ 处作垂线 $\gseg{EX}=\gseg{N\Pi}=\sqrt{\tfrac{1}{2}}\gseg{N\Xi}$；以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径作圆弧，有解时在顶点 $\mathrm{A}$ 外侧交横轴于垂足 $\mathrm{M}$（或在特定条件下交于双垂足 $\mathrm{M},\mu$）。
+
+\textbf{限定条件（\greek{διορισμός}，根据卷 VII 命题 45--46\apollref{VII.45}\apollref{VII.46}）}：
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+  \item 如果 $\gsq{A\Gamma}\ge\tfrac{1}{2}(p-d)^2$（卷 VII 命题 45），那么横轴与其直边的平方和最小，给定平方和必须大于 $d^2+p^2$（轴两侧各有一解，给定平方和越大，所求直径就越远离横轴）。
+  \item 如果 $\gsq{A\Gamma}<\tfrac{1}{2}(p-d)^2$（卷 VII 命题 46），那么轴每侧存在唯一具有\textbf{最小平方和}的直径（图（b））。此时点 $\mathrm{E}$ 落在顶点 $\mathrm{A}$ 外侧，且圆弧与横轴相切于 $\mathrm{E}=\mathrm{M}$，即 $\gseg{\Xi E}=\gseg{EX}=\sqrt{2}\gseg{\Xi\Theta}$，所以
+  \[
+  \gseg{\Theta E} = (\sqrt{2}+1)\gseg{\Xi\Theta}, \qquad \gseg{\Theta E} : \gseg{\Xi\Theta} = (\sqrt{2}+1) : 1.
+  \]
+  因为按作法 $\gseg{\Theta E}\cdot(d+p)=\tfrac{1}{4}Q_{\min}$ 且 $\gseg{N\Xi}\cdot(d+p)=\text{横轴特征图形}-\gsq{A\Gamma}$，所以最小平方和满足
+  \[
+  Q_{\min} : \bigl(\text{横轴特征图形}-\gsq{A\Gamma}\bigr) = (\sqrt{8}+2) : 1,
+  \]
+  即等于正方形对角线与边长之和的两倍与边长之比。于是：
+  \begin{itemize}[itemsep=1pt, topsep=1pt]
+    \item 如果给定平方和 $Q < Q_{\min}$，圆弧不交横轴，问题无解；
+    \item 如果 $Q = Q_{\min}$，横轴每侧恰好有一解（共两条）；
+    \item 如果 $Q_{\min} < Q < d^2+p^2$，圆弧在 $\mathrm{A}$ 外侧交横轴于 $\mathrm{M},\mu$ 两点，横轴每侧各得两解（共四条）；
+    \item 如果 $Q = d^2+p^2$，$\mu$ 与 $\mathrm{A}$ 重合，除横轴外每侧各有一解（共三条）；
+    \item 如果 $Q > d^2+p^2$，$\mu$ 落入 $\mathrm{A}$ 内侧被舍去，仅 $\mathrm{M}$ 给出横轴每侧各一解；且不存在最大平方和。
+  \end{itemize}
+  \item \textbf{等轴情形（$d = p$）}：如果横轴等于其直边，根据卷 VII 命题 23\apollref{VII.23}，所有直径都等于各自的直边，因此给定平方和的一半就等于所求直径的平方。
+\end{enumerate}
+
+\textbf{推论 1}：由此显然可见，双曲线中凡是具有相同“特征图形两边平方和”$Q$ 的两条直径，它们自身平方之和等于“该给定平方和的一半与横轴平方之和”超出“横轴特征图形”的差（$d_1^2+d_2^2=\tfrac{1}{2}Q+d^2-dp$）。
+
+\textbf{推论 2}：因此，与横轴具有相同平方和的另一条直径，其平方等于 $\tfrac{1}{2}(d^2+p^2)-dp=\tfrac{1}{2}(p-d)^2$；而其直边的平方等于 $\tfrac{1}{2}(d^2+p^2)+dp=\tfrac{1}{2}(p+d)^2$。
+
+\textbf{推论 3}：对非横轴的任一给定直径，这一结论同样成立。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.31
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.31}{作图题：已知椭圆主轴特征图形的边长，求作特征图形两边平方和等于给定面积的直径}{Halley 1710, pp.\,167--169}
+\halleypage{167--169}%
+
+\begin{protasis}
+已知椭圆长轴特征图形的两边，求作一条直径，使其平方与自身直边平方之和等于给定的面积。
+\end{protasis}
+
+\begin{geomobjects}
+图（a）：$d/c>1/\sqrt{\sqrt{2}-1}$ 且 $Q_{\min}<Q<d^2+p^2$ 的双解构图（$\gseg{\Theta E}=\tfrac{1}{4}\psi$ 朝向 $\mathrm{N}$，$\gseg{EX}=\gseg{\Xi\Pi}=\sqrt{2}\gseg{\Theta\Xi}$，圆弧交长轴于 $\mathrm{A}\Theta$ 内双垂足 $\mathrm{M},\mu$）。图（b）：最小平方和相切情形（$\mathrm{M}=\mathrm{E}$，$\gseg{\Theta E}=(\sqrt{2}-1)\gseg{N\Theta}$，并标出椭圆象限弦 $\gseg{AO}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropThirtyOne
+  \caption{卷 VIII 命题 31：椭圆已知特征图形两边平方和的作图（a）双解情形与（b）最小平方和相切情形（Halley pp.\,167--168 点标）}
+  \label{fig:VIII.31}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析}：沿用椭圆前图，设 $\gseg{BK}$ 为所求直径。由卷 VII 命题 19\apollref{VII.19}，$(d-p):\gseg{M\Xi}=Q:(\gsq{MN}+\gsq{M\Xi})$。将给定平方和 $Q$ 贴合到 $\gseg{\Gamma\delta}=d-p$ 上，记所得宽度为 $\psi$，那么 $\grect{M\Xi}{\psi}=\gsq{MN}+\gsq{M\Xi}$。根据《几何原本》卷 II 命题 4\euclidref{II.4}（因 $\gseg{MN}+\gseg{M\Xi}=\gseg{N\Xi}$），
+\[
+\gsq{N\Xi} = (\gsq{MN}+\gsq{M\Xi}) + 2\grect{NM}{M\Xi} = \grect{M\Xi}{\psi} + 2\bigl(\grect{N\Xi}{M\Xi}-\gsq{M\Xi}\bigr).
+\]
+移项并取半，得到
+\[
+\gseg{M\Xi}\cdot\Bigl(\bigl(\gseg{N\Xi}+\tfrac{1}{2}\psi\bigr)-\gseg{M\Xi}\Bigr) = \tfrac{1}{2}\gsq{N\Xi},
+\]
+即已知面积 $\tfrac{1}{2}\gsq{N\Xi}$ 亏缺正方形贴合到已知线段 $\gseg{N\Xi}+\tfrac{1}{2}\psi$ 上；因此由附注引理 2\apollref{VIII.Schol} 确定 $\gseg{M\Xi}$ 及垂足 $\mathrm{M}$。
+
+\textbf{综合（作图）}：将给定平方和 $Q$ 的四分之一贴合到 $d-p$ 上，所得宽度 $\tfrac{1}{4}\psi$ 从中心 $\Theta$ 朝 $\mathrm{N}$ 截取为 $\gseg{\Theta E}$；在 $\mathrm{E}$ 处作垂线 $\gseg{EX}=\gseg{\Xi\Pi}=\sqrt{\tfrac{1}{2}}\gseg{N\Xi}$；以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径作圆弧，有解时交长轴 $\gseg{A\Gamma}$ 于点 $\mathrm{M}$（或在双解情形下交于 $\mathrm{M},\mu$ 两点），再作纵坐标线 $\gseg{M\Lambda}$ 定出直径 $\gseg{BK}$ 的位置与长度。
+
+\textbf{限定条件（根据卷 VII 命题 47--48\apollref{VII.47}\apollref{VII.48}）}：
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+  \item 如果椭圆长轴平方不大于“长轴与其直边之和的平方的一半”，即 $d^2\le\tfrac{1}{2}(d+p)^2$（卷 VII 命题 47），那么给定平方和不得小于长轴的平方和（否则 $\mathrm{M}$ 落出 $\mathrm{A}$ 外），也不得大于短轴的平方和（否则 $\mathrm{M}$ 越出 $\Gamma$ 外）。特别地，当 $d^2=\tfrac{1}{2}(d+p)^2$ 且给定平方和恰好等于长轴平方和时，点 $\mathrm{E}$ 与顶点 $\mathrm{A}$ 重合。
+  \item 如果 $d^2>\tfrac{1}{2}(d+p)^2$（卷 VII 命题 48），那么长轴每侧存在唯一具有\textbf{最小平方和}的直径（图（b））。此时 $\mathrm{M}$ 与 $\mathrm{E}$ 重合，圆弧与长轴相切于 $\mathrm{E}$，即 $\gseg{\Xi E}=\gseg{XE}=\sqrt{2}\gseg{N\Theta}$，所以
+  \[
+  \gseg{\Theta E} = (\sqrt{2}-1)\gseg{N\Theta}, \qquad \gseg{\Theta E} : \gseg{N\Theta} = (\sqrt{2}-1) : 1.
+  \]
+  因为 $\gseg{\Theta E}\cdot(d-p)=\tfrac{1}{4}Q_{\min}$ 且 $\gseg{N\Xi}\cdot(d-p)=d(d+p)=d^2+c^2$（两主轴平方之和），所以最小平方和满足
+  \[
+  Q_{\min} : (d^2+c^2) = (\sqrt{8}-2) : 1,
+  \]
+  即等于正方形对角线超出边长之差的两倍与边长之比。于是：
+  \begin{itemize}[itemsep=1pt, topsep=1pt]
+    \item 如果 $Q < Q_{\min}$，圆弧不交长轴，问题无解；
+    \item 如果 $Q = Q_{\min}$，圆弧与长轴相切于 $\mathrm{E}$，长轴每侧恰好有一解（共两条）；
+    \item 如果 $Q_{\min} < Q < d^2+p^2$，圆弧在椭圆内交长轴于 $\mathrm{M},\mu$ 两点，长轴每侧各得两解（共四条）；
+    \item 如果 $Q = d^2+p^2$，除长轴外每侧各有一解（共三条）；
+    \item 如果 $d^2+p^2 < Q < c^2+(d^2/c)^2$，长轴每侧仅有一解（$\mathrm{M}$ 落在椭圆内）；
+    \item 最大平方和为短轴特征图形两边平方和，它与长轴特征图形两边平方和之比等于长轴与其直边之比（$d:p$）；超过此值时 $\mathrm{M}$ 越出 $\Gamma$，问题再次无解。
+  \end{itemize}
+\end{enumerate}
+
+\textbf{推论 1}：具有相同特征图形两边平方和 $Q$ 的任意两条椭圆直径，它们的平方之和等于“给定平方和的一半与两主轴平方和之和”（$d_1^2+d_2^2=\tfrac{1}{2}Q+d^2+c^2$）。
+
+\textbf{推论 2}：因此，与长轴具有相同平方和的另一条直径，其平方等于 $\tfrac{1}{2}(d+p)^2$；而其直边的平方等于 $\tfrac{1}{2}(d-p)^2$。对非长轴的任一给定直径也是如此。
+
+\textbf{推论 3}：由此显然可见，当存在四条具有相同平方和的椭圆直径时，这四条直径始终落在长轴与等共轭直径之间（即直径大于其直边的区域内）。
+
+\textbf{推论 4}：具有最小平方和的那条直径，其平方与“两主轴平方和的一半”（即等共轭直径的平方；哈雷原注径作象限弦 $\gseg{AO}$ 的平方）之比等于正方形对角线与边长之比，即 $\sqrt{2}:1$；而该直径与其自身直边之比等于 $\sqrt{2}:(2-\sqrt{2})$。\transnote{按代数精算，等共轭直径 $d_0$ 满足 $d_0^2=\tfrac{1}{2}(d^2+c^2)=2\gsq{AO}$（因象限弦 $\gseg{AO}=\sqrt{a^2+b^2}=\tfrac{1}{2}\sqrt{d^2+c^2}$），因此确有 $d_{\min}^2 : d_0^2 = \sqrt{2}:1$；而 $p_{\min}<d_{\min}$，所以 $d_{\min}:p_{\min}=\sqrt{2}:(2-\sqrt{2})$，也就是 $p_{\min}:d_{\min}=(2-\sqrt{2}):\sqrt{2}=(\sqrt{2}-1):1$。哈雷原文在括号内将 $d_0^2$ 径称作 $\gsq{AO}$ 并误倒了 $p_{\min}:d_{\min}$ 的前后项次序，特此校正。}
+
+\textbf{推论 5}：由此可知，在所有椭圆中，具有最小平方和的直径及其直边，与椭圆象限弦 $\gseg{AO}$ 始终保持固定不变的比值。
+
+\textbf{推论 6}：由前述限定条件显然可见，当且仅当椭圆长轴与短轴之比大于 $1:\sqrt{\sqrt{2}-1}$（约 $1:0.6436$）时，才能作出四条具有相同“直径与直边平方和”的直径；否则不能。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.32
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.32}{作图题：已知双曲线横轴与直边，求作平方与其直边平方之差等于给定面积的直径}{Halley 1710, pp.\,169--170}
+\halleypage{169--170}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作一条直径，使其平方与自身直边平方之差等于给定的面积。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$、宽度线段 $\psi$（四分之一给定平方差贴合到 $d+p$ 上所得）及轴点 $\mathrm{E}$（$\gseg{\Theta E}=\psi$ 朝向 $\Xi$）：图（a）$d>p$ 时 $\mathrm{E}$ 落在 $\Theta\Xi$ 内，图（b）$d<p$ 时 $\mathrm{E}$ 越出 $\Xi$；两种情形下都由单一第三比例项 $\gseg{\Xi E}:\gseg{\Xi\Theta}=\gseg{\Theta\Xi}:\gseg{\Xi M}$ 定出垂足 $\mathrm{M}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropThirtyTwo
+  \caption{卷 VIII 命题 32：双曲线已知直径与直边平方差的作图（a）$d>p$ 与（b）$d<p$（Halley pp.\,169--170 点标）}
+  \label{fig:VIII.32}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析}：沿用双曲线前图，设 $\gseg{BK}$ 为所求直径。由卷 VII 命题 20\apollref{VII.20} 及 $\gsq{A\Gamma}=\gseg{N\Gamma}\cdot(d+p)$，
+\[
+(d+p) : \gseg{M\Xi} = (\text{给定平方差}) : |\gsq{M\Xi}-\gsq{NM}|.
+\]
+又因为 $\Theta$ 平分 $\gseg{N\Xi}$，根据《几何原本》卷 II 命题 6\euclidref{II.6}，
+\[
+|\gsq{M\Xi}-\gsq{NM}| = 4\grect{\Theta M}{\Theta\Xi}.
+\]
+将给定平方差的四分之一贴合到 $\gseg{\Gamma\Delta}=d+p$ 上，记所得宽度为 $\psi$（即 $\grect{\Gamma\Delta}{\psi}=\tfrac{1}{4}\text{给定平方差}$），那么 $\grect{M\Xi}{\psi}=\grect{\Theta M}{\Theta\Xi}$，也就是 $\gseg{\Theta\Xi}:\psi=\gseg{M\Xi}:\gseg{\Theta M}$。由比例转换与分比（注意到 $|\gseg{M\Xi}-\gseg{\Theta M}|=\gseg{\Theta\Xi}$）得到
+\[
+|\gseg{\Theta\Xi}-\psi| : \gseg{\Theta\Xi} = \gseg{\Theta\Xi} : \gseg{\Xi M}.
+\]
+因为 $\gseg{\Theta\Xi}$ 与 $\psi$ 都已知，所以 $\gseg{\Xi M}$ 及垂足 $\mathrm{M}$ 唯一确定。
+
+\textbf{综合（作图）}：将给定平方差的四分之一贴合到 $\gseg{\Gamma\Delta}=d+p$ 上得到宽度 $\psi$；从中心 $\Theta$ 朝 $\Xi$ 方向在横轴上截取 $\gseg{\Theta E}=\psi$；再作第三比例线段 $\gseg{\Xi M}$ 满足 $\gseg{\Xi E}:\gseg{\Xi\Theta}=\gseg{\Theta\Xi}:\gseg{\Xi M}$。定出垂足 $\mathrm{M}$ 后，直径 $\gseg{BK}$ 的位置与长度全都依照前法求得。
+
+\textbf{限定条件（\greek{διορισμός}，根据卷 VII 命题 49--50\apollref{VII.49}\apollref{VII.50}）}：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item 如果横轴大于直边（$d>p$，卷 VII 命题 49），横轴平方与直边平方之差最小，因此给定平方差不得小于 $d^2-p^2$，且必须严格小于 $2(d^2-dp)$（即横轴平方超出其特征图形之差的两倍）；
+  \item 如果横轴小于直边（$d<p$，卷 VII 命题 50），横轴直边平方超出横轴平方之差最大，因此给定平方差不得大于 $p^2-d^2$，且必须严格大于 $2(dp-d^2)$（即横轴特征图形超出横轴平方之差的两倍）。
+\end{itemize}
+事实上，当 $\mathrm{E}$ 趋近重合于 $\Xi$ 时，$\gseg{\Xi E}$ 归零而 $\gseg{\Xi M}$ 趋于无穷，这正是上述渐近界限的由来。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.33
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.33}{作图题：已知椭圆主轴与直边，求作平方超出或亏于直边平方给定面积的直径}{Halley 1710, pp.\,170--171}
+\halleypage{170--171}%
+
+\begin{protasis}
+已知椭圆的长轴及其直边，求作其直径，使其平方超出（或亏于）自身直边平方的差等于给定的面积。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆同源线端点 $\mathrm{N},\Xi$、宽度线段 $\psi$（四分之一给定平方差贴合到 $\gseg{\Gamma\delta}=d-p$ 上所得），在中心 $\Theta$ 两侧所截等长线段 $\gseg{\Theta\iota}=\gseg{\Theta\lambda}=\psi$，由第三比例项分别定出双垂足 $\mathrm{M}$（直径大于直边）与 $\mu$（直边大于直径）及相应直径 $\gseg{BK},\gseg{ZH}$；四点 $(\Xi,\Theta;\mathrm{M},\mu)$ 构成调和点列。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropThirtyThree
+  \caption{卷 VIII 命题 33：椭圆已知平方差经对称点 $\iota,\lambda$ 定出调和双垂足 $\mathrm{M},\mu$（Halley p.\,170 点标）}
+  \label{fig:VIII.33}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析}：沿用椭圆前图，由卷 VII 命题 20\apollref{VII.20} 及 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\delta}$（其中 $\gseg{\Gamma\delta}=d-p$），
+\[
+\gseg{\Gamma\delta} : \gseg{M\Xi} = (\text{给定平方差}) : |\gsq{M\Xi}-\gsq{NM}|.
+\]
+因为 $\Theta$ 为 $\gseg{N\Xi}$ 中点，根据《几何原本》卷 II 命题 5\euclidref{II.5}，
+\[
+|\gsq{M\Xi}-\gsq{NM}| = 4\grect{\Theta\Xi}{\Theta M}.
+\]
+将给定平方差的四分之一贴合到 $\gseg{\Gamma\delta}$ 上得到宽度 $\psi$，于是 $\grect{M\Xi}{\psi}=\grect{\Theta\Xi}{\Theta M}$，即 $\psi:\gseg{\Theta\Xi}=\gseg{\Theta M}:\gseg{M\Xi}$。依点落在中心 $\Theta$ 的左侧（$\mathrm{M}$）或右侧（$\mu$）分别应用分比与合比，立即得到
+\[
+(\gseg{\Theta\Xi}-\psi) : \gseg{\Theta\Xi} = \gseg{\Theta\Xi} : \gseg{\Xi M} \qquad (\text{直径大于直边}),
+\]
+\[
+(\gseg{\Theta\Xi}+\psi) : \gseg{\Theta\Xi} = \gseg{\Theta\Xi} : \gseg{\Xi\mu} \qquad (\text{直边大于直径}).
+\]
+因为 $\gseg{\Theta\Xi}$ 与 $\psi$ 都已知，所以 $\gseg{\Xi M},\gseg{\Xi\mu}$ 及垂足 $\mathrm{M},\mu$ 都唯一确定。
+
+\textbf{综合（作图）}：将给定平方差的四分之一贴合到 $\gseg{\Gamma\delta}=d-p$ 上得到宽度 $\psi$；在中心 $\Theta$ 两侧分别截取 $\gseg{\Theta\lambda}=\psi$（朝向 $\Xi$）与 $\gseg{\Theta\iota}=\psi$（朝向 $\mathrm{N}$）；作第三比例线段 $\gseg{\Xi M}$ 满足 $\gseg{\Xi\lambda}:\gseg{\Xi\Theta}=\gseg{\Theta\Xi}:\gseg{\Xi M}$（给出直径大于直边的解），再作第三比例线段 $\gseg{\Xi\mu}$ 满足 $\gseg{\Xi\iota}:\gseg{\Xi\Theta}=\gseg{\Theta\Xi}:\gseg{\Xi\mu}$（给出直边大于直径的解）。定出 $\mathrm{M},\mu$ 后，两类直径的位置与长度全都依照前法求得，不必赘证。
+
+\textbf{限定条件（根据卷 VII 末题，即命题 51\apollref{VII.51}）}：在椭圆所有直径大于直边的直径中，长轴的平方差最大（$d^2-p^2$）；在所有直径小于直边的直径中，短轴的平方差最大，且短轴的平方差大于长轴的平方差，二者之比等于长轴与其直边之比（$d:p$）。\transnote{Halley 原文此句作 \textit{in ratione lateris recti Axis majoris ad Axem ipsum}（长轴直边与长轴之比），实为前后项倒写；由 $(d^2/c)^2-c^2=\tfrac{d^4-d^2p^2}{dp}=\tfrac{d}{p}(d^2-p^2)$，短轴平方差与长轴平方差之比确为 $d:p$（$>1$）。}于是：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item 如果给定平方差小于 $d^2-p^2$，那么 $\mathrm{M},\mu$ 都落在顶点 $\mathrm{A},\Gamma$ 之间，共有四条互异直径满足条件（长轴两侧各两条）；
+  \item 如果给定平方差大于 $d^2-p^2$ 而小于短轴的平方差，那么仅 $\mu$ 落在长轴内，恰好有两条邻近短轴两侧的直径满足条件；
+  \item 如果大于短轴的平方差，那么 $\mathrm{M},\mu$ 都落在长轴之外，问题无解；
+  \item 不存在最小正平方差，因为在等共轭直径处直径与直边相等，差值归零。
+\end{itemize}
+
+\textbf{附性质（调和分割）}：由于 $\gseg{\Xi\lambda}:\gseg{\Xi\Theta}=\gseg{\Xi\Theta}:\gseg{\Xi M}$，应用转比得 $\gseg{\Xi\Theta}:\gseg{\Theta\lambda}=\gseg{\Xi M}:\gseg{M\Theta}$；同理，由 $\gseg{\Xi\iota}:\gseg{\Xi\Theta}=\gseg{\Xi\Theta}:\gseg{\Xi\mu}$ 得 $\gseg{\Xi\Theta}:\gseg{\Theta\iota}=\gseg{\Xi\mu}:\gseg{\mu\Theta}$。因为 $\gseg{\Theta\iota}=\gseg{\Theta\lambda}=\psi$，所以始终有
+\[
+\gseg{\Xi M} : \gseg{M\Theta} = \gseg{\Xi\mu} : \gseg{\mu\Theta}.
+\]
+因此，在所有情形下，线段 $\gseg{\Xi M}$ 都被点 $\Theta,\mu$\textbf{调和分割}；由此，如果已知任一条直径，立即可求得与其具有相同“直径与直边平方差”的对应直径。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 哈雷 1710 年全卷跋语
+% -----------------------------------------------------------------------------
+\subsection*{哈雷 1710 年重构本跋语\apollid{VIII.Epil}}
+\halleypage{171}%
+
+至此，我们处处遵循第七卷各限定条件（\greek{διορισμοί}）的原有次序，致力于求解那些可解界限直接取决于第七卷限定命题的作图问题；我深信，已佚的第八卷所讨论的题材本就如此。如果我们的分析与综合未能完全契合阿波罗尼奥斯本人的原法，我们仍希望至少能做到：凡是用以填补原著空缺的推证，在公正的读者眼中都不至于显得格格不入。诚然，凭借这些原理不费太多心力便可解析的带限定条件的圆锥曲线作图题几乎不可胜数，但在当下，我们唯一的目标是尽可能紧随阿波罗尼奥斯的足迹。如果日后机缘巧合，原作者的完整第八卷得以重见天日，那么就算我们为此耗费的灯油与心血付诸东流，对我而言也不过是微不足道的损失。
+
+\medskip
+\hfill{\kaishu 全书终（\textit{Finis}）}
+
+\begin{modernnote}[全卷总结：卷 VIII（哈雷重构本）与卷 VII 限定条件逐一对应总表]
+\halleytag{137--171}
+哈雷 1710 年对已佚第八卷的 33 条命题重构，展现了阿波罗尼奥斯体系惊人的内在对称性：卷 VII 借“同源点 $\mathrm{N},\Xi$”把每类不变量与极值压缩为轴上单变量线段 $\gseg{M\Xi}$ 的函数，而卷 VIII 则把所有逆作图题逐一还原为单次比例作图或附注四引理（二次方程尺规解法），其与卷 VII 的精确映射总览如下：
+
+\medskip
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{2.3cm}p{4.6cm}p{2.5cm}p{2.9cm}@{}}
+\toprule
+\textbf{卷 VIII 命题} & \textbf{给定几何量（求作直径）} & \textbf{代数次数 / 技法} & \textbf{卷 VII 依据与限定} \\
+\midrule
+VIII.1--4 & 抛物线与有心曲线直径的直边求法（及逆题） & 一次 / 辅助圆法 & VII.5, 29, 30, 32 \\
+VIII.5--6 & 有心曲线已知直径长定其位置与共轭直径 & 线性比例 & VII.6, 7, 12, 13, 29, 30 \\
+VIII.7--8 & 给定共轭直径之比 $d':c'$ & 线性比例 & VII.6, 7, 21--24 \\
+VIII.9--12 & 给定共轭直径之和 / 差 $d'\pm c'$ & 一次 + 捷法 & VII.25--27 \\
+VIII.13--16 & 给定共轭直径积 $d'c'$、平方和差 $d'^2\pm c'^2$ & 线性 / 一次 & VII.10--14, 28 \\
+VIII.17--18 & 给定共轭直径夹角 $\alpha$ & 面积恒等式 & VII.31 \\
+VIII.19--20 & 给定直边 $p'$ & 二次（引理 2/3） & VII.15, 33--35 \\
+VIII.21--22 & 给定直径与直边之比 $d':p'$ & 线性比例 & VII.6, 7 \\
+VIII.23--24 & 给定直径与直边之差 $|d'-p'|$ & 一次 / 二次 & VII.36, 37 \\
+VIII.25--26 & 给定直径与直边之和 $d'+p'$ & 二次 / 一次 & VII.38--41 \\
+VIII.27--28 & 给定特征图形面积 $d'p'$ & 线性贴合 & VII.42, 43 \\
+VIII.29--31 & 给定边长平方和 $d'^2+p'^2$ & 二次（引理 2） & VII.44--48 \\
+VIII.32--33 & 给定边长平方差 $|d'^2-p'^2|$ & 第三比例 / 调和 & VII.49--51 \\
+\bottomrule
+\end{tabular}
+\end{modernnote}

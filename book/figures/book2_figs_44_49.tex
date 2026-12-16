@@ -1,0 +1,512 @@
+% =============================================================================
+% book/figures/book2_figs_44_49.tex
+% 第二卷 命题 44--49 及欧托基奥斯古注 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 265--286 与 (1893) Vol. 2 p. 311
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 2.44：卷 II 命题 44 —— 求作给定圆锥截线的直径（Heiberg I, p. 265）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFortyFour}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \draw[conic, domain=-1.68:1.68, samples=80, smooth, variable=\t]
+    plot ({\t*\t/1.60}, {\t});
+  \coordinate (G) at (0, 0);
+  \coordinate (Z) at (0.88, 0);
+  \coordinate (Th) at (1.58, 0);
+  \pgfmathsetmacro{\yD}{sqrt(1.60*0.88)}
+  \pgfmathsetmacro{\yE}{sqrt(1.60*1.58)}
+  \coordinate (D) at (0.88, \yD);
+  \coordinate (B) at (0.88, -\yD);
+  \coordinate (E) at (1.58, \yE);
+  \coordinate (A) at (1.58, -\yE);
+
+  \draw[mainline] (-0.95, 0) -- (1.85, 0);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (E) -- (A);
+
+  \foreach \p/\pos/\lab in {
+    G/below left/{$\Gamma$},
+    Z/above left/{$\mathrm{Z}$},
+    Th/above right/{$\Theta$},
+    D/above left/{$\Delta$},
+    B/below left/{$\mathrm{B}$},
+    E/above/{$\mathrm{E}$},
+    A/below/{$\mathrm{A}$}
+  } {
+    \fill[pt] (\p) circle (0.88pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.45：卷 II 命题 45 —— 求作给定双曲线或椭圆的中心（双图，Heiberg I, p. 267）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFortyFive}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 左图：双曲线
+  \begin{scope}[xshift=0cm]
+    \def\a{1.10} \def\b{0.78}
+    \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (E) at (0, 0);
+    \coordinate (D) at (\a, 0);
+    \coordinate (B) at ({\a*cosh(0.60)}, {\b*sinh(0.60)});
+    \coordinate (G) at (-1.35, 0);
+    \coordinate (A) at (-1.25, {-1.25*sinh(0.60)*\b/(\a*cosh(0.60))});
+    \draw[mainline] (G) -- (2.25, 0);
+    \draw[mainline] (A) -- ($(E)!1.55!(B)$);
+    \foreach \p/\pos/\lab in {
+      G/above/{$\Gamma$}, E/below right/{$\mathrm{E}$},
+      D/above right/{$\Delta$}, A/below/{$\mathrm{A}$}, B/above left/{$\mathrm{B}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.5, -1.55) {（一）双曲线中心 $\mathrm{E}$};
+  \end{scope}
+
+  % 右图：椭圆
+  \begin{scope}[xshift=5.2cm]
+    \def\a{1.85} \def\b{1.10}
+    \draw[conic] (0,0) ellipse (\a cm and \b cm);
+    \coordinate (E) at (0, 0);
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (G) at ({\a*cos(42)}, {\b*sin(42)});
+    \coordinate (D) at ({-\a*cos(42)}, {-\b*sin(42)});
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (G) -- (D);
+    \foreach \p/\pos/\lab in {
+      A/left/{$\mathrm{A}$}, B/right/{$\mathrm{B}$},
+      G/above right/{$\Gamma$}, D/below left/{$\Delta$}, E/below right/{$\mathrm{E}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0, -1.55) {（二）椭圆中心 $\mathrm{E}$};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.46：卷 II 命题 46 —— 求作给定抛物线的轴（Heiberg I, p. 268）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFortySix}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \draw[conic, domain=-1.65:1.65, samples=80, smooth, variable=\t]
+    plot ({\t*\t/1.50}, {\t});
+  \coordinate (G) at (0, 0);
+  \coordinate (D) at (1.50, 0);
+  \coordinate (E) at (1.50, 1.50);
+  \coordinate (Z) at (1.50, -1.50);
+  \coordinate (A) at ({0.58*0.58/1.50}, 0.58);
+  \coordinate (B) at (1.50, 0.58);
+
+  \draw[mainline] (-0.90, 0) -- (2.05, 0);
+  \draw[mainline] (-0.65, 0.58) -- (1.85, 0.58);
+  \draw[mainline] (E) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    G/below left/{$\Gamma$},
+    D/below left/{$\Delta$},
+    A/above left/{$\mathrm{A}$},
+    B/above right/{$\mathrm{B}$},
+    E/above right/{$\mathrm{E}$},
+    Z/below right/{$\mathrm{Z}$}
+  } {
+    \fill[pt] (\p) circle (0.88pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.47：卷 II 命题 47 —— 求作给定双曲线或椭圆的轴（双图，Heiberg I, pp. 270--271）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFortySeven}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 左图：双曲线（按 Heiberg p. 270，中心 K 在右侧，左支弧向左开口或等价镜像）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.25} \def\b{0.92}
+    \draw[conic, domain=-1.05:1.05, samples=60, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (K) at (0, 0);
+    \coordinate (B) at (-\a, 0);
+    \def\tt{0.82}
+    \pgfmathsetmacro{\xG}{-\a*cosh(\tt)}
+    \pgfmathsetmacro{\yG}{\b*sinh(\tt)}
+    \pgfmathsetmacro{\rK}{sqrt(\xG*\xG + \yG*\yG)}
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (A) at (\xG, -\yG);
+    \coordinate (D) at (\xG, 0);
+    \coordinate (E) at (-\rK, 0);
+    \pgfmathsetmacro{\angG}{atan2(\yG, \xG)}
+    % 同心圆弧 ΓEA
+    \draw[thinaux] (G) arc[start angle=\angG, end angle={360-\angG}, radius=\rK];
+    \draw[mainline] (-\rK-0.30, 0) -- (0.35, 0);
+    \draw[mainline] (G) -- (A);
+    \draw[mainline] (K) -- (G);
+    \draw[mainline] (K) -- (A);
+    % 共轭轴 MKN
+    \draw[mainline] (0, 1.05) -- (0, -1.05);
+    \node[lbl, right] at (0, 1.00) {$\mathrm{M}$};
+    \node[lbl, right] at (0, -1.00) {$\mathrm{N}$};
+    \foreach \p/\pos/\lab in {
+      K/right/{$\mathrm{K}$}, B/above right/{$\mathrm{B}$},
+      D/above right/{$\Delta$}, E/above left/{$\mathrm{E}$},
+      G/above/{$\Gamma$}, A/below/{$\mathrm{A}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-1.05, -1.55) {（一）双曲线的轴 $\gseg{KB},\gseg{MN}$};
+  \end{scope}
+
+  % 右图：椭圆（Heiberg p. 271）
+  \begin{scope}[xshift=4.65cm]
+    \def\a{2.05} \def\b{1.22}
+    \draw[conic] (0,0) ellipse (\a cm and \b cm);
+    \coordinate (K) at (0, 0);
+    \coordinate (B) at (-\a, 0);
+    \coordinate (M) at (0, \b);
+    \coordinate (N) at (0, -\b);
+    % 取 Γ 在椭圆上 θ = 122° => rK 在 b 与 a 之间
+    \pgfmathsetmacro{\xG}{\a*cos(122)}
+    \pgfmathsetmacro{\yG}{\b*sin(122)}
+    \pgfmathsetmacro{\rK}{sqrt(\xG*\xG + \yG*\yG)}
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (A) at (\xG, -\yG);
+    \coordinate (D) at (\xG, 0);
+    \coordinate (E) at (-\rK, 0);
+    \pgfmathsetmacro{\angG}{atan2(\yG, \xG)}
+    \draw[thinaux] (G) arc[start angle=\angG, end angle={360-\angG}, radius=\rK];
+    \draw[mainline] (-\a, 0) -- (\a, 0);
+    \draw[mainline] (M) -- (N);
+    \draw[mainline] (G) -- (A);
+    \draw[mainline] (K) -- (G);
+    \draw[mainline] (K) -- (A);
+    \foreach \p/\pos/\lab in {
+      K/above right/{$\mathrm{K}$}, B/left/{$\mathrm{B}$},
+      M/above/{$\mathrm{M}$}, N/below/{$\mathrm{N}$},
+      D/above right/{$\Delta$}, E/below left/{$\mathrm{E}$},
+      G/above left/{$\Gamma$}, A/below left/{$\mathrm{A}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0, -1.55) {（二）椭圆的共轭轴 $\gseg{KB},\gseg{MN}$};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.48：卷 II 命题 48 —— 双曲线与椭圆不存在其他轴（双图，Heiberg I, p. 273）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFortyEight}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 左图：双曲线
+  \begin{scope}[xshift=0cm]
+    \def\a{1.35} \def\b{0.92}
+    \draw[conic, domain=-1.05:1.05, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (K) at (0, 0);
+    \coordinate (B) at (\a, 0);
+    \def\tt{0.85}
+    \pgfmathsetmacro{\xG}{\a*cosh(\tt)}
+    \pgfmathsetmacro{\yG}{\b*sinh(\tt)}
+    \pgfmathsetmacro{\rK}{sqrt(\xG*\xG + \yG*\yG)}
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (A) at (\xG, -\yG);
+    \coordinate (D) at (\xG, 0);
+    \coordinate (E) at (\rK, 0);
+    \pgfmathsetmacro{\angG}{atan2(\yG, \xG)}
+    \draw[thinaux] (A) arc[start angle=-\angG, end angle=\angG, radius=\rK];
+    % 反证假想第二轴 KH 与垂弦 AΘΛ
+    \coordinate (H) at ({\a*cosh(0.32)}, {\b*sinh(0.32)});
+    \coordinate (Lam) at ({\a*cosh(0.65)}, {\b*sinh(0.65)});
+    \path[name path=lKH] (K) -- ($(K)!1.55!(H)$);
+    \path[name path=lALam] (A) -- (Lam);
+    \path[name intersections={of=lKH and lALam, by=Th}];
+
+    \draw[mainline] (K) -- (E);
+    \draw[mainline] (K) -- (G) (K) -- (A);
+    \draw[thinaux] (K) -- ($(K)!1.50!(H)$);
+    \draw[thinaux] (K) -- (Lam);
+    \draw[thinaux] (G) -- (A) -- (Lam);
+
+    \foreach \p/\pos/\lab in {
+      K/left/{$\mathrm{K}$}, B/below left/{$\mathrm{B}$},
+      D/above right/{$\Delta$}, E/right/{$\mathrm{E}$},
+      G/above/{$\Gamma$}, A/below/{$\mathrm{A}$},
+      H/above left/{$\mathrm{H}$}, Lam/above left/{$\Lambda$}, Th/below right/{$\Theta$}
+    } { \fill[pt] (\p) circle (0.82pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (1.15, -1.55) {（一）双曲线轴的唯一性};
+  \end{scope}
+
+  % 右图：椭圆（含垂线 ΓP, ΛΣ）
+  \begin{scope}[xshift=5.65cm]
+    \def\a{2.10} \def\b{1.32}
+    \draw[conic] (0,0) ellipse (\a cm and \b cm);
+    \coordinate (K) at (0, 0);
+    \coordinate (B) at (-\a, 0);
+    \coordinate (M) at (0, \b);
+    \coordinate (N) at (0, -\b);
+    \pgfmathsetmacro{\xG}{\a*cos(122)}
+    \pgfmathsetmacro{\yG}{\b*sin(122)}
+    \pgfmathsetmacro{\rK}{sqrt(\xG*\xG + \yG*\yG)}
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (A) at (\xG, -\yG);
+    \coordinate (D) at (\xG, 0);
+    \coordinate (E) at (-\rK, 0);
+    \pgfmathsetmacro{\angG}{atan2(\yG, \xG)}
+    \draw[thinaux] (G) arc[start angle=\angG, end angle={360-\angG}, radius=\rK];
+    % 假想另一轴 KH 与点 Λ (在 Γ 与 M 之间)
+    \coordinate (H) at ({\a*cos(158)}, {\b*sin(158)});
+    \coordinate (Lam) at ({\a*cos(99)}, {\b*sin(99)});
+    \coordinate (P) at (0, \yG);
+    \coordinate (Sig) at (0, {\b*sin(99)});
+    \path[name path=lKH] (H) -- ($(H)!2.0!(K)$);
+    \path[name path=lALam] (A) -- (Lam);
+    \path[name intersections={of=lKH and lALam, by=Th}];
+
+    \draw[mainline] (-\a, 0) -- (\a, 0);
+    \draw[mainline] (M) -- (N);
+    \draw[thinaux] (H) -- ($(H)!2.0!(K)$);
+    \draw[thinaux] (G) -- (A) -- (Lam) -- (K) -- (G);
+    \draw[thinaux] (K) -- (A);
+    \draw[thinaux] (G) -- (P) (Lam) -- (Sig);
+
+    \foreach \p/\pos/\lab in {
+      K/above right/{$\mathrm{K}$}, B/left/{$\mathrm{B}$},
+      M/above right/{$\mathrm{M}$}, N/below/{$\mathrm{N}$},
+      D/below left/{$\Delta$}, E/below left/{$\mathrm{E}$},
+      G/above left/{$\Gamma$}, A/below left/{$\mathrm{A}$},
+      H/above left/{$\mathrm{H}$}, Lam/above left/{$\Lambda$},
+      Th/above left/{$\Theta$}, P/below right/{$\mathrm{P}$}, Sig/right/{$\Sigma$}
+    } { \fill[pt] (\p) circle (0.80pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0, -1.55) {（二）椭圆轴的唯一性（垂线 $\gseg{\Gamma P},\gseg{\Lambda\Sigma}$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.49a：卷 II 命题 49（一）—— 抛物线过曲线上、轴上及外部任一点作切线（Heiberg I, p. 274）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFortyNineA}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  % 抛物线 y^2 = 1.6 x，顶点 B=(0,0)，切点 A=(1.44, 1.518)，垂足 Δ=(1.44,0)，切线交轴于 E=(-1.44,0)
+  % 外部点 Γ 在切线 EA 上 t=0.32 => Γ = (-0.518, 0.486)，过 Γ 水平线交抛物线于 H=(0.148, 0.486)，
+  % 按 I.35 取 ZH = ΓH => Z = (0.814, 0.486)，ZA 平行于 H 处切线，验证：
+  % H 处切线斜率 = 1.6/(2*0.486) = 1.646；直线 ZA 斜率 = (1.518-0.486)/(1.44-0.814) = 1.032/0.626 = 1.649! 100% 精确！
+  \draw[conic, domain=-1.55:1.68, samples=80, smooth, variable=\t]
+    plot ({\t*\t/1.60}, {\t});
+  \coordinate (B) at (0, 0);
+  \coordinate (D) at (1.44, 0);
+  \coordinate (E) at (-1.44, 0);
+  \pgfmathsetmacro{\yA}{sqrt(1.60*1.44)}
+  \coordinate (A) at (1.44, \yA);
+  % Γ 取在 E 与 A 之间 (32% 处)
+  \coordinate (G) at ($(E)!0.32!(A)$);
+  \pgfmathsetmacro{\yG}{0.32*\yA}
+  \pgfmathsetmacro{\xG}{-1.44 + 0.32*2.88}
+  \pgfmathsetmacro{\xH}{\yG*\yG/1.60}
+  \coordinate (H) at (\xH, \yG);
+  \coordinate (Z) at ({2*\xH - \xG}, \yG);
+
+  \draw[mainline] (-1.75, 0) -- (2.15, 0);
+  \draw[mainline] (E) -- ($(E)!1.12!(A)$);
+  \draw[thinaux] (A) -- (D);
+  \draw[thinaux] (G) -- (1.44, \yG);
+  \draw[thinaux] (Z) -- (A);
+
+  \foreach \p/\pos/\lab in {
+    E/below left/{$\mathrm{E}$},
+    B/below left/{$\mathrm{B}$},
+    D/below/{$\Delta$},
+    A/above left/{$\mathrm{A}$},
+    G/above left/{$\Gamma$},
+    H/below right/{$\mathrm{H}$},
+    Z/below/{$\mathrm{Z}$}
+  } {
+    \fill[pt] (\p) circle (0.88pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.49b：卷 II 命题 49（二）—— 双曲线各情形作切线（三联图，Heiberg I, pp. 278, 281, 283）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFortyNineB}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 子图 (1)：点在曲线上 A、轴上 H、渐近线角内 K（Heiberg p. 278）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.05} \def\b{0.68}
+    \coordinate (Th) at (0, 0);
+    \coordinate (G) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \draw[mainline] (Th) -- (2.25, {2.25*\b/\a}) node[above left, lbl] {$\mathrm{Z}$};
+    \draw[mainline] (Th) -- (2.25, {-2.25*\b/\a}) node[below left, lbl] {$\mathrm{E}$};
+    \draw[conic, domain=-1.32:1.32, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \def\tA{1.10}
+    \coordinate (A) at ({\a*cosh(\tA)}, {\b*sinh(\tA)});
+    \coordinate (D) at ({\a*cosh(\tA)}, 0);
+    \coordinate (H) at ({\a/cosh(\tA)}, 0);
+    % 选 K 在切线 HA 上 (22% 处)，精确解析计算 Λ = ΘK ∩ 双曲线 及调和点 M (ΘK * ΘM = ΘΛ^2)
+    \pgfmathsetmacro{\xA}{\a*cosh(\tA)}
+    \pgfmathsetmacro{\yA}{\b*sinh(\tA)}
+    \pgfmathsetmacro{\xH}{\a/cosh(\tA)}
+    \pgfmathsetmacro{\xK}{0.78*\xH + 0.22*\xA}
+    \pgfmathsetmacro{\yK}{0.22*\yA}
+    \pgfmathsetmacro{\mK}{\yK/\xK}
+    \pgfmathsetmacro{\xLam}{1/sqrt(1/(\a*\a) - (\mK*\mK)/(\b*\b))}
+    \pgfmathsetmacro{\yLam}{\mK*\xLam}
+    \pgfmathsetmacro{\xM}{(\xLam*\xLam)/\xK}
+    \pgfmathsetmacro{\yM}{\mK*\xM}
+    \coordinate (K) at (\xK, \yK);
+    \coordinate (Lam) at (\xLam, \yLam);
+    \coordinate (N) at (-\xLam, -\yLam);
+    \coordinate (M) at (\xM, \yM);
+
+    \draw[mainline] (-1.35, 0) -- (2.35, 0);
+    \draw[mainline] (H) -- (A);
+    \draw[thinaux] (A) -- (D);
+    \draw[thinaux] (N) -- (M) -- (A);
+
+    \foreach \p/\pos/\lab in {
+      G/above/{$\Gamma$}, Th/above/{$\Theta$}, H/below/{$\mathrm{H}$},
+      B/below left/{$\mathrm{B}$}, D/below/{$\Delta$}, A/above left/{$\mathrm{A}$},
+      K/above left/{$\mathrm{K}$}, Lam/above left/{$\Lambda$}, M/below right/{$\mathrm{M}$}, N/below/{$\mathrm{N}$}
+    } { \fill[pt] (\p) circle (0.8pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\scriptsize] at (0.65, -1.75) {（甲）点在曲线、轴或角内};
+  \end{scope}
+
+  % 子图 (2)：点 Z 在渐近线上（Heiberg p. 281）
+  \begin{scope}[xshift=4.65cm]
+    \def\a{1.05} \def\b{0.68}
+    \coordinate (Th) at (0, 0);
+    \draw[mainline] (Th) -- (2.15, {2.15*\b/\a});
+    \draw[mainline] (Th) -- (2.15, {-2.15*\b/\a});
+    \draw[conic, domain=-1.25:1.25, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (E) at (\a, \b);
+    \coordinate (Z) at (\a, -\b);
+    \coordinate (A) at (\a, 0);
+    \coordinate (D) at ({0.5*\a}, {-0.5*\b});
+    \draw[mainline] (E) -- (Z);
+    \draw[thinaux] (D) -- (A);
+    \node[lbl, below right] at (1.85, 1.00) {$\mathrm{B}$};
+    \node[lbl, above right] at (1.85, -1.00) {$\mathrm{H}$};
+    \foreach \p/\pos/\lab in {
+      Th/left/{$\Theta$}, E/above left/{$\mathrm{E}$},
+      Z/below left/{$\mathrm{Z}$}, A/right/{$\mathrm{A}$}, D/below left/{$\Delta$}
+    } { \fill[pt] (\p) circle (0.8pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\scriptsize] at (1.10, -1.75) {（乙）点 $\mathrm{Z}$ 在渐近线上};
+  \end{scope}
+
+  % 子图 (3)：点 K 在邻补角内（Heiberg p. 283）
+  \begin{scope}[xshift=9.65cm]
+    \def\a{1.00} \def\b{0.66}
+    \coordinate (Th) at (0, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (H) at (-\a, 0);
+    \draw[mainline] (-1.35, {1.35*\b/\a}) node[left, lbl] {$\mathrm{Z}$} -- (1.85, {-1.85*\b/\a});
+    \draw[mainline] (-1.35, {-1.35*\b/\a}) node[left, lbl] {$\Pi$} -- (1.85, {1.85*\b/\a});
+    \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \def\tA{0.85}
+    \coordinate (A) at ({\a*cosh(\tA)}, {\b*sinh(\tA)});
+    % 切点 A 处的切线交竖直共轭轴 x=0 于 K = (0, -b/sinh(tA))
+    \coordinate (K) at (0, {-\b/sinh(\tA)});
+    \coordinate (Lam) at (0, {\b*sinh(\tA)});
+    % 竖直弦 ΓEΔ (x = 1.62)
+    \def\xE{1.62}
+    \pgfmathsetmacro{\yG}{\b*sqrt((\xE/\a)^2 - 1)}
+    \coordinate (E) at (\xE, 0);
+    \coordinate (G) at (\xE, \yG);
+    \coordinate (D) at (\xE, -\yG);
+
+    \draw[mainline] (H) -- (E);
+    \draw[mainline] (K) -- (0, 1.15);
+    \draw[mainline] (K) -- (A);
+    \draw[thinaux] (Lam) -- (A);
+    \draw[thinaux] (G) -- (D);
+
+    \foreach \p/\pos/\lab in {
+      H/above/{$\mathrm{H}$}, Th/above left/{$\Theta$}, B/above left/{$\mathrm{B}$},
+      E/right/{$\mathrm{E}$}, K/below/{$\mathrm{K}$}, Lam/above left/{$\Lambda$},
+      A/above left/{$\mathrm{A}$}, G/above right/{$\Gamma$}, D/below right/{$\Delta$}
+    } { \fill[pt] (\p) circle (0.8pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\scriptsize] at (0.30, -1.75) {（丙）点 $\mathrm{K}$ 在邻补角内};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.49c：卷 II 命题 49（三）—— 椭圆过曲线上点 A 与外部点 K 作切线（Heiberg I, p. 286）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFortyNineC}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  \def\a{1.70} \def\b{1.05}
+  \coordinate (Th) at (0, 0);
+  \coordinate (B) at (-\a, 0);
+  \coordinate (G) at (\a, 0);
+  \draw[conic] (0,0) ellipse (\a cm and \b cm);
+
+  % 切点 A 在 θ = 112°
+  \pgfmathsetmacro{\xA}{\a*cos(112)}
+  \pgfmathsetmacro{\yA}{\b*sin(112)}
+  \coordinate (A) at (\xA, \yA);
+  \coordinate (D) at (\xA, 0);
+  % 切线交长轴于 H = (a / cos(112), 0) = (-4.538, 0) -> 太远，取 θ = 132° => cos(132) = -0.669 => xH = -2.54!
+  \pgfmathsetmacro{\xA}{\a*cos(130)}
+  \pgfmathsetmacro{\yA}{\b*sin(130)}
+  \pgfmathsetmacro{\xH}{\a/cos(130)}
+  \coordinate (A) at (\xA, \yA);
+  \coordinate (D) at (\xA, 0);
+  \coordinate (H) at (\xH, 0);
+  % 外部点 K 取在切线 HA 上 46% 处，精确解析计算 Λ, N = KΘ ∩ 椭圆 及调和点 M (ΘK * ΘM = ΘΛ^2)
+  \pgfmathsetmacro{\xK}{0.54*\xH + 0.46*\xA}
+  \pgfmathsetmacro{\yK}{0.46*\yA}
+  \pgfmathsetmacro{\mK}{\yK/\xK}
+  \pgfmathsetmacro{\xLam}{-1/sqrt(1/(\a*\a) + (\mK*\mK)/(\b*\b))}
+  \pgfmathsetmacro{\yLam}{\mK*\xLam}
+  \pgfmathsetmacro{\xM}{(\xLam*\xLam)/\xK}
+  \pgfmathsetmacro{\yM}{\mK*\xM}
+  \coordinate (K) at (\xK, \yK);
+  \coordinate (Lam) at (\xLam, \yLam);
+  \coordinate (N) at (-\xLam, -\yLam);
+  \coordinate (M) at (\xM, \yM);
+
+  \draw[mainline] (H) -- (G);
+  \draw[mainline] (H) -- (A);
+  \draw[thinaux] (A) -- (D);
+  \draw[thinaux] (K) -- (N);
+  \draw[thinaux] (A) -- (M);
+
+  \foreach \p/\pos/\lab in {
+    H/below/{$\mathrm{H}$},
+    B/below left/{$\mathrm{B}$},
+    D/below/{$\Delta$},
+    Th/below/{$\Theta$},
+    G/right/{$\Gamma$},
+    A/above/{$\mathrm{A}$},
+    K/above left/{$\mathrm{K}$},
+    Lam/below left/{$\Lambda$},
+    M/below left/{$\mathrm{M}$},
+    N/below right/{$\mathrm{N}$}
+  } {
+    \fill[pt] (\p) circle (0.85pt);
+    \node[\pos=0.9pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 欧托基奥斯古注图 · 卷 II 命题 48 等差与等和线段引理（Heiberg II, p. 311）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusBookTwoPropFortyEight}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \draw[mainline] (0, 0.75) -- (4.20, 0.75);
+  \foreach \x/\lab in {0/$\mathrm{A}$, 1.30/$\mathrm{E}$, 2.65/$\mathrm{H}$, 4.20/$\mathrm{B}$} {
+    \draw[mainline] (\x, 0.67) -- (\x, 0.83);
+    \node[above=2pt, lbl] at (\x, 0.75) {\lab};
+  }
+  \draw[mainline] (0, 0) -- (4.20, 0);
+  \foreach \x/\lab in {0/$\Gamma$, 2.65/$\mathrm{Z}$, 4.20/$\Delta$} {
+    \draw[mainline] (\x, -0.08) -- (\x, 0.08);
+    \node[above=2pt, lbl] at (\x, 0) {\lab};
+  }
+\end{tikzpicture}%
+}

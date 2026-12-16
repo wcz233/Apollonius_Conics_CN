@@ -1,0 +1,215 @@
+% =============================================================================
+% book/public_chapters/book3_props_41_44.tex
+% 第三卷：命题 41--44（抛物线三切线截比、平行切线截距乘积与渐近线切线截距性质）暨欧托基奥斯古注
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 413--423 & 1893 Vol. 2 pp. 350--351）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{三切线截比、平行切线与渐近线截距定理（命题 41--44）}
+
+% -----------------------------------------------------------------------------
+% 命题 III.41
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.41}{抛物线三条相交切线互相截成相同的比例}{Heiberg I, 413--417}
+\heibergpage{I, 413--417}%
+
+\begin{protasis}
+如果与抛物线相切的三条直线彼此相交，那么它们将按相同的比例互相截分。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB\Gamma}$；三条互相相交的切线 $\gseg{A\Delta E}$（切于 $\mathrm{A}$）、$\gseg{EZ\Gamma}$（切于 $\Gamma$）、$\gseg{\Delta BZ}$（切于 $\mathrm{B}$，交前两条切线于 $\Delta,\mathrm{Z}$）；切点弦 $\gseg{A\Gamma}$ 及其中点 $\mathrm{H}$；直径 $\gseg{E\Theta H}$ 与过 $\Theta$ 平行于 $\gseg{A\Gamma}$ 的切线 $\gseg{K\Theta\Lambda}$；过 $\mathrm{B}$ 的直径 $\gseg{MNB\Xi\Pi}\parallel\gseg{EH}$；平行于 $\gseg{\Delta Z}$ 的纵坐标线 $\gseg{AO},\gseg{\Gamma\Pi}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFortyOne
+  \caption{卷 III 命题 41：抛物线三切线互截成等比 $\gseg{\Gamma Z}:\gseg{ZE}=\gseg{E\Delta}:\gseg{\Delta A}=\gseg{ZB}:\gseg{B\Delta}$（Heiberg I, p.\,415 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为抛物线，三条切线为 $\gseg{A\Delta E},\gseg{EZ\Gamma},\gseg{\Delta BZ}$。我断言：
+\[
+\gseg{\Gamma Z}:\gseg{ZE}=\gseg{E\Delta}:\gseg{\Delta A}=\gseg{ZB}:\gseg{B\Delta}.
+\]
+
+连接 $\gseg{A\Gamma}$ 并在 $\mathrm{H}$ 处将其二等分。显然，从 $\mathrm{E}$ 连至 $\mathrm{H}$ 的直线 $\gseg{EH}$ 是抛物线的一条直径\apollref{II.29}。
+
+如果 $\gseg{EH}$ 恰好经过点 $\mathrm{B}$，那么 $\gseg{\Delta Z}\parallel\gseg{A\Gamma}$\apollref{II.5}，且 $\gseg{\Delta Z}$ 在 $\mathrm{B}$ 处被 $\gseg{EH}$ 二等分\euclidref{VI.4}；由此根据卷 I 命题 35\apollref{I.35} 与《原本》VI.2\euclidref{VI.2}，就有 $\gseg{A\Delta}=\gseg{\Delta E}$ 且 $\gseg{\Gamma Z}=\gseg{ZE}$，所要证明的比例显然成立。
+
+如果 $\gseg{EH}$ 不经过 $\mathrm{B}$，而与抛物线交于 $\Theta$，那么过 $\Theta$ 平行于 $\gseg{A\Gamma}$ 作直线 $\gseg{K\Theta\Lambda}$。该直线必在 $\Theta$ 处与抛物线相切\apollref{I.32}，且按刚才所说，有 $\gseg{AK}=\gseg{KE}$ 与 $\gseg{\Lambda\Gamma}=\gseg{\Lambda E}$。再过 $\mathrm{B}$ 平行于 $\gseg{EH}$ 作直线 $\gseg{MNB\Xi}$，并过 $\mathrm{A},\Gamma$ 分别作平行于 $\gseg{\Delta Z}$ 的直线 $\gseg{AO},\gseg{\Gamma\Pi}$。
+
+由于 $\gseg{MB}\parallel\gseg{E\Theta}$，$\gseg{MB}$ 也是抛物线的直径\apollref{I.51 推论}；又因为 $\gseg{\Delta Z}$ 在 $\mathrm{B}$ 处与曲线相切，所以 $\gseg{AO},\gseg{\Gamma\Pi}$ 是直径 $\gseg{MB}$ 的纵坐标线\apollref{I.Def4}。在直径 $\gseg{MB}$ 上，切线为 $\gseg{\Gamma M}$、纵坐标线为 $\gseg{\Gamma\Pi}$，因此由卷 I 命题 35\apollref{I.35} 得到 $\gseg{MB}=\gseg{B\Pi}$，从而由平行线分线段成比例\euclidref{VI.2} 有 $\gseg{MZ}=\gseg{Z\Gamma}$。结合 $\gseg{E\Lambda}=\gseg{\Lambda\Gamma}$，得到
+\[
+\gseg{M\Gamma}:\gseg{\Gamma Z}=\gseg{E\Gamma}:\gseg{\Gamma\Lambda}\quad(=2:1),
+\]
+取更比\euclidref{V.16} 有 $\gseg{M\Gamma}:\gseg{\Gamma E}=\gseg{Z\Gamma}:\gseg{\Gamma\Lambda}$。但由相似三角形\euclidref{VI.4}，$\gseg{M\Gamma}:\gseg{\Gamma E}=\gseg{\Xi\Gamma}:\gseg{\Gamma H}$，所以 $\gseg{Z\Gamma}:\gseg{\Gamma\Lambda}=\gseg{\Xi\Gamma}:\gseg{\Gamma H}$。又因为 $\gseg{H\Gamma}:\gseg{\Gamma\Lambda}=\gseg{A\Gamma}:\gseg{\Gamma E}$（因为后一比的两项分别是前一比对应项的两倍\heibnote{Heiberg I, p.\,414 第 27 行与 p.\,416 第 10 行认为两处括号说明 \greek{διπλασία γὰρ ἑκατέρα (ἑκατέρας)} 系后人旁注误入正文而加方括号删去；中译保留其数学依据以便顺读。}），取首末比\euclidref{V.22} 得到 $\gseg{A\Gamma}:\gseg{\Gamma\Xi}=\gseg{E\Gamma}:\gseg{\Gamma Z}$；取反合比\euclidref{V.19 推论} 得到 $\gseg{E\Gamma}:\gseg{EZ}=\gseg{\Gamma A}:\gseg{A\Xi}$；取分比\euclidref{V.17} 就得到
+\[
+\gseg{\Gamma Z}:\gseg{ZE}=\gseg{\Gamma\Xi}:\gseg{\Xi A}.
+\]
+
+另一方面，在直径 $\gseg{MB}$ 上，切线为 $\gseg{AN}$、纵坐标线为 $\gseg{AO}$，因此同理\apollref{I.35}\euclidref{VI.2}有 $\gseg{NB}=\gseg{BO}$ 且 $\gseg{N\Delta}=\gseg{\Delta A}$。又因为 $\gseg{EK}=\gseg{KA}$，有 $\gseg{AE}:\gseg{AK}=\gseg{NA}:\gseg{A\Delta}$，取更比\euclidref{V.16} 得到 $\gseg{EA}:\gseg{AN}=\gseg{KA}:\gseg{A\Delta}$。而由相似三角形\euclidref{VI.4}，$\gseg{EA}:\gseg{AN}=\gseg{HA}:\gseg{A\Xi}$，所以 $\gseg{KA}:\gseg{A\Delta}=\gseg{HA}:\gseg{A\Xi}$。结合 $\gseg{\Gamma A}:\gseg{AH}=\gseg{EA}:\gseg{AK}$（均等于 $2:1$），取首末比\euclidref{V.22} 得到 $\gseg{\Gamma A}:\gseg{A\Xi}=\gseg{EA}:\gseg{A\Delta}$，再取分比\euclidref{V.17} 得到
+\[
+\gseg{\Gamma\Xi}:\gseg{\Xi A}=\gseg{E\Delta}:\gseg{\Delta A}.
+\]
+对照前面已证的 $\gseg{\Gamma\Xi}:\gseg{\Xi A}=\gseg{\Gamma Z}:\gseg{ZE}$，立即得到 $\gseg{\Gamma Z}:\gseg{ZE}=\gseg{E\Delta}:\gseg{\Delta A}$。
+
+最后，由于 $\gseg{\Gamma\Xi}:\gseg{\Xi A}=\gseg{\Gamma\Pi}:\gseg{AO}$\euclidref{VI.4, V.16}，且因为 $\gseg{\Gamma M}=2\gseg{MZ}$ 与 $\gseg{AN}=2\gseg{N\Delta}$ 而有 $\gseg{\Gamma\Pi}=2\gseg{BZ}$ 及 $\gseg{AO}=2\gseg{B\Delta}$\euclidref{VI.4}，因此
+\[
+\gseg{\Gamma\Xi}:\gseg{\Xi A}=\gseg{ZB}:\gseg{B\Delta}=\gseg{\Gamma Z}:\gseg{ZE}=\gseg{E\Delta}:\gseg{\Delta A}.
+\]
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 二次 Bézier 曲线与 de Casteljau 算法的古典源头]
+命题 41 揭示了抛物线的一个极其优美的仿射不变量：任意第三条切线 $\gseg{\Delta BZ}$ 按同一比例 $t:(1-t)$ 分割另两条切线 $\gseg{AE},\gseg{E\Gamma}$，且切点 $\mathrm{B}$ 本身也按完全相同的比例 $t:(1-t)$ 分割 $\gseg{Z\Delta}$！在现代计算几何与计算机图形学中，如果以控制三角形 $\gtri{AE\Gamma}$ 定义二次 Bézier 曲线 $\mathbf{P}(t)=(1-t)^2\Gamma+2t(1-t)\mathrm{E}+t^2\mathrm{A}$，那么 de Casteljau 递归插值正是：取 $\mathrm{Z}=(1-t)\Gamma+t\mathrm{E}$、$\Delta=(1-t)\mathrm{E}+t\mathrm{A}$，再取 $\mathrm{B}=(1-t)\mathrm{Z}+t\Delta$——这条二次 Bézier 曲线恰好是一段抛物线弧，其包络构造在两千多年前已被阿波罗尼奥斯严格证明。
+\end{modernnote}
+
+\leanref{Apollonius.Book3.Prop41}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.42
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.42}{直径两端的平行切线被任一切线所截线段的矩形等于特征图形的四分之一}{Heiberg I, 416--421}
+\heibergpage{I, 416--421}%
+
+\begin{protasis}
+如果在双曲线、椭圆、圆周或对置截线中，从一直径的两端点分别作平行于纵坐标线的直线（即端点切线），又任作曲线的另一条切线，那么该切线在这两条平行线上所截出的线段围成的矩形，等于建在该直径上的特征图形的四分之一。
+\end{protasis}
+
+\begin{geomobjects}
+中心圆锥截线（双曲线、椭圆、圆周或对置截线）；直径 $\gseg{AB}$（中心为 $\mathrm{Z}$）；与 $\gseg{AB}$ 共轭的半直径 $\gseg{ZH}$；过 $\mathrm{A},\mathrm{B}$ 平行于纵坐标线的切线 $\gseg{A\Gamma},\gseg{B\Delta}$；任一切线 $\gseg{\Gamma E\Delta}$（切于 $\mathrm{E}$，交 $\gseg{A\Gamma},\gseg{B\Delta},\gseg{ZH},\gseg{AB}$ 于 $\Gamma,\Delta,\Theta,\mathrm{K}$）；过 $\mathrm{E}$ 的纵坐标线 $\gseg{E\Lambda}\parallel\gseg{A\Gamma}$ 及 $\gseg{EM}\parallel\gseg{AB}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFortyTwo
+  \caption{卷 III 命题 42：直径两端切线截距乘积恒定 $\grect{A\Gamma}{B\Delta}=\gsq{ZH}=\frac{1}{4}\text{特征图形}(\gseg{AB})$（Heiberg I, pp.\,418--419 点标）}
+\end{figure}
+
+\begin{apollproof}
+设上述各截线之一有直径 $\gseg{AB}$，从端点 $\mathrm{A},\mathrm{B}$ 分别作平行于纵坐标线的直线 $\gseg{A\Gamma},\gseg{\Delta B}$，另作切线 $\gseg{\Gamma E\Delta}$ 在 $\mathrm{E}$ 处相切。我断言：$\grect{A\Gamma}{B\Delta}$ 等于建在 $\gseg{AB}$ 上的特征图形的四分之一。
+
+设 $\mathrm{Z}$ 为中心，过 $\mathrm{Z}$ 平行于 $\gseg{A\Gamma},\gseg{B\Delta}$ 作直线 $\gseg{ZH\Theta}$。因为 $\gseg{A\Gamma}\parallel\gseg{B\Delta}\parallel\gseg{ZH}$，所以 $\gseg{ZH}$ 与 $\gseg{AB}$ 为共轭直径\apollref{I.Def6}；由此半共轭直径上的正方形 $\gsq{ZH}$ 恰好等于建在 $\gseg{AB}$ 上的特征图形的四分之一\apollref{I.第二组定义 3}。
+
+在椭圆与圆的情形下，如果 $\gseg{ZH}$ 恰好经过切点 $\mathrm{E}$，那么 $\gseg{A\Gamma}=\gseg{ZH}=\gseg{B\Delta}$，立即显然有 $\grect{A\Gamma}{B\Delta}=\gsq{ZH}$，即等于该直径特征图形的四分之一。
+
+如果 $\gseg{ZH}$ 不经过 $\mathrm{E}$，延长 $\gseg{\Delta\Gamma}$ 与 $\gseg{BA}$ 使它们相交于 $\mathrm{K}$；过 $\mathrm{E}$ 作 $\gseg{E\Lambda}\parallel\gseg{A\Gamma}$ 与 $\gseg{EM}\parallel\gseg{AB}$。根据卷 I 命题 37\apollref{I.37}，$\grect{KZ}{Z\Lambda}=\gsq{AZ}$，化为连比例\euclidref{VI.17} 得到 $\gseg{KZ}:\gseg{ZA}=\gseg{ZA}:\gseg{Z\Lambda}$。由此按合比、余量比与更比\euclidref{V.12, V.19 推论, V.16}，有
+\[
+\gseg{KA}:\gseg{A\Lambda}=\gseg{KZ}:\gseg{ZA}=\gseg{KZ}:\gseg{ZB}.
+\]
+取反比\euclidref{V.7 推论}，得到 $\gseg{BZ}:\gseg{ZK}=\gseg{\Lambda A}:\gseg{AK}$；再按合比（对椭圆与圆）或分比（如本图双曲线情形）\euclidref{V.18, V.17}，得到 $\gseg{BK}:\gseg{KZ}=\gseg{\Lambda K}:\gseg{KA}$。由平行线构成的相似三角形\euclidref{VI.4}，就有
+\[
+\gseg{\Delta B}:\gseg{Z\Theta}=\gseg{E\Lambda}:\gseg{\Gamma A}.
+\]
+化为等积矩形\euclidref{VI.16}，并利用 $\gseg{E\Lambda}=\gseg{ZM}$\euclidref{I.34} 及卷 I 命题 38\apollref{I.38}，得到
+\[
+\grect{\Delta B}{\Gamma A}=\grect{Z\Theta}{E\Lambda}=\grect{\Theta Z}{ZM}=\gsq{ZH}.
+\]
+既然 $\gsq{ZH}$ 等于建在 $\gseg{AB}$ 上的特征图形的四分之一，那么 $\grect{\Delta B}{\Gamma A}$ 也等于建在 $\gseg{AB}$ 上的特征图形的四分之一。
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 通向焦点理论（命题 45--52）的总枢纽]
+如果取 $\gseg{AB}$ 为主轴（长 $2a$），那么特征图形的四分之一正是半短轴/半虚轴的平方 $b^2$，本命题即著名公式：中心圆锥曲线任意切线在两顶点切线上截出的线段乘积始终等于 $b^2$（$\grect{A\Gamma}{B\Delta}=b^2$）。正是凭借这一简洁有力的恒等式，阿波罗尼奥斯在紧随其后的命题 45--52 中一举建立起完整的椭圆与双曲线焦点理论——包括切线被两焦点张成直角、光学反射定律及焦半径和差定值！
+\end{modernnote}
+
+\leanref{Apollonius.Book3.Prop42}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.43
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.43}{双曲线任一切线在两渐近线上从中心截出的线段矩形恒定}{Heiberg I, 420--423}
+\heibergpage{I, 420--423}%
+
+\begin{protasis}
+如果一条直线与双曲线相切，那么它在两渐近线上从截线中心截出的两条线段所围成的矩形，等于过轴的顶点所作切线在两渐近线上所截两条线段围成的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB}$；渐近线 $\gseg{\Gamma\Delta},\gseg{\Delta E}$（中心为 $\Delta$）；主轴 $\gseg{B\Delta}$；顶点切线 $\gseg{ZBH}$；任一切线 $\gseg{\Gamma A\Theta}$（切于 $\mathrm{A}$，交两渐近线于 $\Gamma,\Theta$）；平行于 $\gseg{\Delta H}$ 的直线 $\gseg{AK},\gseg{B\Lambda}$ 与平行于 $\gseg{\Gamma\Delta}$ 的直线 $\gseg{AM},\gseg{BN}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFortyThree
+  \caption{卷 III 命题 43：双曲线任一切线截渐近线满足 $\grect{\Gamma\Delta}{\Delta\Theta}=\grect{Z\Delta}{\Delta H}$（Heiberg I, p.\,420 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为双曲线，渐近线为 $\gseg{\Gamma\Delta},\gseg{\Delta E}$，主轴为 $\gseg{B\Delta}$；过顶点 $\mathrm{B}$ 作切线 $\gseg{ZBH}$，再任作一条切线 $\gseg{\Gamma A\Theta}$。我断言：
+\[
+\grect{Z\Delta}{\Delta H}=\grect{\Gamma\Delta}{\Delta\Theta}.
+\]
+
+从 $\mathrm{A},\mathrm{B}$ 分别作平行于 $\gseg{\Delta H}$ 的直线 $\gseg{AK},\gseg{B\Lambda}$，又作平行于 $\gseg{\Gamma\Delta}$ 的直线 $\gseg{AM},\gseg{BN}$。因为 $\gseg{\Gamma A\Theta}$ 在 $\mathrm{A}$ 处与双曲线相切，由卷 II 命题 3\apollref{II.3} 得到 $\gseg{\Gamma A}=\gseg{A\Theta}$，从而 $\gseg{\Gamma\Theta}=2\gseg{\Theta A}$，且由平行关系\euclidref{VI.2, I.34, VI.4} 有 $\gseg{\Gamma\Delta}=2\gseg{AM}$ 与 $\gseg{\Delta\Theta}=2\gseg{AK}$。因此
+\[
+\grect{\Gamma\Delta}{\Delta\Theta}=4\,\grect{KA}{AM}.
+\]
+同理可证 $\grect{Z\Delta}{\Delta H}=4\,\grect{\Lambda B}{BN}$。但由卷 II 命题 12\apollref{II.12} 有 $\grect{KA}{AM}=\grect{\Lambda B}{BN}$；因此证得 $\grect{\Gamma\Delta}{\Delta\Theta}=\grect{Z\Delta}{\Delta H}$。
+
+即使 $\gseg{\Delta B}$ 不是主轴而是任意其他直径，上述结论同样以完全相同的方式成立。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop43}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.44
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.44}{双曲线两切线在两渐近线上对应交点的连线平行于切点弦}{Heiberg I, 422--423}
+\heibergpage{I, 422--423}%
+
+\begin{protasis}
+如果与双曲线或对置截线相切的两条直线与渐近线相交，那么连接渐近线上相应交点的直线将平行于两切点的连线。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线或对置截线 $\gseg{AB}$；渐近线 $\gseg{\Gamma\Delta},\gseg{\Delta E}$（中心为 $\Delta$）；两条相交切线 $\gseg{\Gamma A\Theta Z},\gseg{EB\Theta H}$（切于 $\mathrm{A},\mathrm{B}$，交于 $\Theta$，分别交两渐近线于 $\Gamma,\mathrm{Z}$ 与 $\mathrm{E},\mathrm{H}$）；连线 $\gseg{AB},\gseg{ZH},\gseg{\Gamma E}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFortyFour
+  \caption{卷 III 命题 44：渐近线上切线截点连线与切点弦三线互相平行 $\gseg{\Gamma E}\parallel\gseg{AB}\parallel\gseg{ZH}$（Heiberg I, pp.\,422--423 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为双曲线或对置截线，渐近线为 $\gseg{\Gamma\Delta},\gseg{\Delta E}$，切线为 $\gseg{\Gamma A\Theta Z},\gseg{EB\Theta H}$，连接 $\gseg{AB},\gseg{ZH},\gseg{\Gamma E}$。我断言：这三条直线互相平行。
+
+因为根据命题 43\apollref{III.43}（对置截线情形见下附欧托基奥斯古注\apollref{Eut.III.44}），有 $\grect{\Gamma\Delta}{\Delta Z}=\grect{H\Delta}{\Delta E}$，化为比例\euclidref{VI.16} 得到
+\[
+\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{H\Delta}:\gseg{\Delta Z},
+\]
+因此由相似三角形与内错角/同位角判定\euclidref{VI.6, I.27, I.28}，直线 $\gseg{\Gamma E}\parallel\gseg{ZH}$。由此得到 $\gseg{\Theta Z}:\gseg{Z\Gamma}=\gseg{\Theta H}:\gseg{HE}$\euclidref{VI.2}。又因为 $\gseg{HE}:\gseg{HB}=\gseg{\Gamma Z}:\gseg{AZ}$（由卷 II 命题 3\apollref{II.3} 可知两比的前项各自是后项的两倍），取首末比\euclidref{V.22} 得到
+\[
+\gseg{\Theta H}:\gseg{HB}=\gseg{\Theta Z}:\gseg{ZA}.
+\]
+因此由《原本》VI.2 的逆定理\euclidref{VI.2}，直线 $\gseg{ZH}\parallel\gseg{AB}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop44}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 命题 44 另证及对置截线补证（{\sffamily Heib.\,II,\,350--351}）\boxid{Eut.III.44}]
+\heibtag{II, 350--351}\textbf{【另证】}在证得 $\gseg{\Gamma E}\parallel\gseg{ZH}$ 后，在原图（Heiberg I, p.\,422）中连接 $\gseg{HA},\gseg{ZB}$。因为 $\gseg{ZH}\parallel\gseg{\Gamma E}$，同底等高的三角形 $\gtri{\Gamma HZ}=\gtri{EHZ}$\euclidref{I.37}。又由卷 II 命题 3\apollref{II.3} 有 $\gseg{\Gamma Z}=2\gseg{ZA}$ 与 $\gseg{EH}=2\gseg{HB}$，所以 $\gtri{\Gamma ZH}=2\gtri{AHZ}$ 且 $\gtri{EHZ}=2\gtri{BHZ}$\euclidref{VI.1}。从而 $\gtri{AHZ}=\gtri{BHZ}$，由此立即得到 $\gseg{ZH}\parallel\gseg{AB}$\euclidref{I.39}\heibnote{Heiberg II, p.\,351 拉丁译文此处误引 [Eucl. VI, 1]，实际所据为同底等积三角形顶点连线平行于底边的定理《原本》I.39。}。
+
+\medskip
+\textbf{【对置截线情形补证】}至于对置截线情形，\heibnote{Heiberg II, p.\,351 脚注 1：Halley 曾将此段移置命题 43 之下；但其实它旨在补证命题 44 在对置截线中用到的比例 $\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{H\Delta}:\gseg{\Delta Z}$（Heiberg I, p.\,422），这是很有道理的——因为前文命题 43 只针对单支双曲线作了证明。另：手稿 W, p 在“对置截线中 $\gseg{AB}$ 要么”之后脱文，Heiberg 补全了括号内文字。}直线 $\gseg{AB}$ 要么经过中心 $\Delta$，要么不经过中心。如果经过中心，那么由卷 II 命题 15\apollref{II.15} 立即知道所求结论成立；如果不经过中心 $\Delta$，那么过 $\Delta$ 平行于 $\gseg{\Gamma E}$ 作直径 $\gseg{K\Delta\Lambda}$，并过顶点 $\mathrm{K},\Lambda$ 分别作两支曲线的切线 $\gseg{MKN},\gseg{\Xi\Lambda O}$。
+\begin{center}
+  \figBookThreeEutFortyFour
+\end{center}
+这样便一目了然：因为由卷 II 命题 15\apollref{II.15} 有 $\grect{\Xi\Delta}{\Delta O}=\grect{M\Delta}{\Delta N}$，又分别对左右两支各用一次命题 43\apollref{III.43} 得到 $\grect{\Xi\Delta}{\Delta O}=\grect{E\Delta}{\Delta H}$ 与 $\grect{M\Delta}{\Delta N}=\grect{\Gamma\Delta}{\Delta Z}$，所以得到 $\grect{E\Delta}{\Delta H}=\grect{\Gamma\Delta}{\Delta Z}$。
+\end{eutociuscomment}
+\end{apollprop}

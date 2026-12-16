@@ -1,0 +1,943 @@
+% =============================================================================
+% book/figures/book5_figs_13_26.tex
+% 第五卷 命题 13--26（轴上极小线段逆定理、椭圆短轴极大极小线段与唯一性）
+% 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Halley (1710) Book V, pp. 12--21
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 5.13：卷 V 命题 13 —— 抛物线轴上极小线段逆定理（Halley p. 12）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropThirteen}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 抛物线开口向左，顶点 B(3.0, 0)，水平轴 BΓ，p=1.6, p/2=0.8
+  \pgfmathsetmacro{\xB}{3.0}
+  \pgfmathsetmacro{\pp}{1.6}
+  \pgfmathsetmacro{\halfp}{0.5*\pp}
+  \pgfmathsetmacro{\xG}{0.55}
+  \pgfmathsetmacro{\xD}{\xG + \halfp}
+  \pgfmathsetmacro{\yE}{sqrt(\pp*(\xB - \xD))}
+  % 反证假设 A 在 E 略偏左处
+  \pgfmathsetmacro{\xA}{\xD - 0.28}
+  \pgfmathsetmacro{\yA}{sqrt(\pp*(\xB - \xA))}
+
+  \coordinate (B) at (\xB, 0);
+  \coordinate (G) at (\xG, 0);
+  \coordinate (D) at (\xD, 0);
+  \coordinate (E) at (\xD, \yE);
+  \coordinate (A) at (\xA, \yA);
+
+  \draw[conic, domain=-0.32:1.96, samples=75, smooth, variable=\y]
+    plot ({\xB - \y*\y/\pp}, {\y});
+
+  \draw[mainline] (G) -- (B);
+  \draw[mainline, line width=1.15pt, accentink] (G) -- (A);
+  \draw[mainline] (D) -- (E);
+  \draw[thinaux] (G) -- (E);
+  \draw[auxline] (D) -- (A);
+
+  \foreach \ptname/\pos/\lab in {
+    G/below/{$\Gamma$}, D/below/{$\Delta$}, B/right/{$\mathrm{B}$},
+    A/above/{$\mathrm{A}$}, E/above right/{$\mathrm{E}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.14：卷 V 命题 14 —— 双曲线轴上极小线段逆定理（Halley p. 13）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFourteen}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 双曲线开口向左，顶点 B(2.2, 0)，中心 Δ(3.5, 0)，a=1.3, p=1.2
+  \pgfmathsetmacro{\aa}{1.3}
+  \pgfmathsetmacro{\pp}{1.2}
+  \pgfmathsetmacro{\xD}{3.5}
+  \pgfmathsetmacro{\xB}{\xD - \aa}
+  % 取分点 E 在 B 左侧 uE = 0.45: ΔE = a + uE = 1.75; EΓ = (p/(2a))*ΔE
+  \pgfmathsetmacro{\uE}{0.45}
+  \pgfmathsetmacro{\xE}{\xB - \uE}
+  \pgfmathsetmacro{\dE}{\aa + \uE}
+  \pgfmathsetmacro{\eG}{(\pp/(2*\aa))*\dE}
+  \pgfmathsetmacro{\xG}{\xE - \eG}
+  \pgfmathsetmacro{\yZ}{sqrt(\pp*\uE + (\pp/(2*\aa))*\uE*\uE)}
+  % 曲线上另一点 A（用于反证）
+  \pgfmathsetmacro{\uA}{0.26}
+  \pgfmathsetmacro{\xA}{\xB - \uA}
+  \pgfmathsetmacro{\yA}{sqrt(\pp*\uA + (\pp/(2*\aa))*\uA*\uA)}
+
+  \coordinate (D) at (\xD, 0);
+  \coordinate (B) at (\xB, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (G) at (\xG, 0);
+  \coordinate (Z) at (\xE, \yZ);
+  \coordinate (A) at (\xA, \yA);
+
+  \draw[conic, domain=0:1.15, samples=75, smooth, variable=\u]
+    plot ({\xB - \u}, {sqrt(\pp*\u + (\pp/(2*\aa))*\u*\u)});
+  \draw[conic, domain=0:0.15, samples=25, smooth, variable=\u]
+    plot ({\xB - \u}, {-sqrt(\pp*\u + (\pp/(2*\aa))*\u*\u)});
+
+  \draw[mainline] ({\xG - 0.15}, 0) -- (D);
+  \draw[mainline, line width=1.15pt, accentink] (G) -- (A);
+  \draw[mainline] (E) -- (Z);
+  \draw[thinaux] (G) -- (Z);
+  \draw[auxline] (E) -- (A);
+
+  \foreach \ptname/\pos/\lab in {
+    G/below/{$\Gamma$}, E/below/{$\mathrm{E}$}, B/below right/{$\mathrm{B}$},
+    D/below/{$\Delta$}, Z/above/{$\mathrm{Z}$}, A/above right/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.15：卷 V 命题 15 —— 椭圆长轴上极小线段逆定理（Halley p. 13）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFifteen}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 上半椭圆：长半轴 a=2.2，短半轴 b=1.35，中心 I(0,0)，Γ(-2.2, 0)，A(2.2, 0)
+  \pgfmathsetmacro{\aa}{2.2}
+  \pgfmathsetmacro{\bb}{1.35}
+  % 中心处垂线 IΔ 与假想极小 IB
+  \coordinate (I) at (0, 0);
+  \coordinate (G) at (-\aa, 0);
+  \coordinate (A) at (\aa, 0);
+  \coordinate (D) at (0, \bb);
+  \pgfmathsetmacro{\xB}{0.32}
+  \coordinate (B) at (\xB, {\bb*sqrt(1 - (\xB/\aa)*(\xB/\aa))});
+
+  % 一般点 H 在 Γ, I 之间：取 K(-1.25, 0)，于是 IK = 1.25，KH = (b^2/a^2)*IK
+  \pgfmathsetmacro{\xK}{-1.25}
+  \pgfmathsetmacro{\xH}{\xK + (\bb*\bb/(\aa*\aa))*abs(\xK)}
+  \pgfmathsetmacro{\yL}{\bb*sqrt(1 - (\xK/\aa)*(\xK/\aa))}
+  \pgfmathsetmacro{\xZ}{-0.92}
+  \pgfmathsetmacro{\yZ}{\bb*sqrt(1 - (\xZ/\aa)*(\xZ/\aa))}
+
+  \coordinate (K) at (\xK, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (L) at (\xK, \yL);
+  \coordinate (Z) at (\xZ, \yZ);
+
+  \draw[conic, domain=0:180, samples=85, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (G) -- (A);
+  % 中心部分
+  \draw[mainline] (I) -- (D);
+  \draw[thinaux] (I) -- (B);
+  % 一般点 H 部分
+  \draw[mainline] (K) -- (L);
+  \draw[thinaux] (H) -- (L);
+  \draw[mainline, line width=1.15pt, accentink] (H) -- (Z);
+  \draw[auxline] (K) -- (Z);
+
+  \foreach \ptname/\pos/\lab in {
+    G/left/{$\Gamma$}, K/below/{$\mathrm{K}$}, H/below/{$\mathrm{H}$},
+    I/below/{$\mathrm{I}$}, A/right/{$\mathrm{A}$},
+    L/above left/{$\Lambda$}, Z/above/{$\mathrm{Z}$},
+    D/above/{$\Delta$}, B/above right/{$\mathrm{B}$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.16：卷 V 命题 16 —— 椭圆短轴上距顶点 p'/2（落在椭圆内）的极大线段 ΓΔ（Halley p. 14）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropSixteen}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  % 椭圆竖轴为短轴 AΓ：短半轴 b=1.80，长半轴 a=2.15（满足 p'/2 = a^2/b = 2.568 < 2b = 3.60）
+  \pgfmathsetmacro{\bb}{1.80}
+  \pgfmathsetmacro{\aa}{2.15}
+  \pgfmathsetmacro{\halfp}{\aa*\aa/\bb}
+  \pgfmathsetmacro{\yD}{\bb - \halfp}
+  \pgfmathsetmacro{\yTh}{1.28}
+  \pgfmathsetmacro{\yK}{0.75}
+  \pgfmathsetmacro{\yL}{-1.28}
+
+  % 左半椭圆各点
+  \pgfmathsetmacro{\xZ}{-\aa*sqrt(1 - (\yTh/\bb)*(\yTh/\bb))}
+  \pgfmathsetmacro{\xE}{-\aa*sqrt(1 - (\yK/\bb)*(\yK/\bb))}
+  \pgfmathsetmacro{\xB}{-\aa*sqrt(1 - (\yD/\bb)*(\yD/\bb))}
+  \pgfmathsetmacro{\xH}{-\aa*sqrt(1 - (\yL/\bb)*(\yL/\bb))}
+
+  % 直线 ΞΠ: x = (halfp/b)*y
+  \pgfmathsetmacro{\xT}{(\halfp/\bb)*\yTh}
+  \pgfmathsetmacro{\xSig}{(\halfp/\bb)*\yD}
+  \pgfmathsetmacro{\xU}{(\halfp/\bb)*\yL}
+  \pgfmathsetmacro{\xX}{-\halfp}
+
+  % 直线 ΞΔ (斜率 1): x = y - yD
+  \pgfmathsetmacro{\xM}{\yTh - \yD}
+  \pgfmathsetmacro{\xgam}{\yL - \yD}
+  \pgfmathsetmacro{\xP}{-\bb - \yD}
+
+  \coordinate (Pi) at (0, 0);
+  \coordinate (G) at (0, \bb);
+  \coordinate (A) at (0, -\bb);
+  \coordinate (D) at (0, \yD);
+  \coordinate (Xi) at (\halfp, \bb);
+  \coordinate (tau) at (\xT, \bb);
+  \coordinate (xi) at (\xM, \bb);
+
+  \coordinate (Th) at (0, \yTh);
+  \coordinate (K) at (0, \yK);
+  \coordinate (L) at (0, \yL);
+
+  \coordinate (Z) at (\xZ, \yTh);
+  \coordinate (E) at (\xE, \yK);
+  \coordinate (B) at (\xB, \yD);
+  \coordinate (H) at (\xH, \yL);
+
+  \coordinate (T) at (\xT, \yTh);
+  \coordinate (M) at (\xM, \yTh);
+  \coordinate (Sig) at (\xSig, \yD);
+  \coordinate (U) at (\xU, \yL);
+  \coordinate (gam) at (\xgam, \yL);
+  \coordinate (X) at (\xX, -\bb);
+  \coordinate (P) at (\xP, -\bb);
+
+  % 平方差矩形 TMτξ 着色
+  \fill[excessfill] (T) -- (M) -- (xi) -- (tau) -- cycle;
+
+  % 完整椭圆
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  % 短轴、极大 ΓΔ 与构造线
+  \draw[mainline] (G) -- (A);
+  \draw[mainline, line width=1.25pt, accentink] (G) -- (D);
+  \draw[mainline] (G) -- (Xi);
+  \draw[mainline] (X) -- (A);
+  \draw[mainline] (Xi) -- (X);
+  \draw[mainline] (Xi) -- (P);
+
+  % 水平纵坐标线
+  \draw[thinaux] (Z) -- (M);
+  \draw[thinaux] (E) -- (K);
+  \draw[thinaux] (B) -- (D);
+  \draw[thinaux] (U) -- (L);
+
+  % 垂线 Tτ, Mξ
+  \draw[thinaux] (T) -- (tau);
+  \draw[thinaux] (M) -- (xi);
+
+  % 从 Δ 引向曲线的线段
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (D) -- (H);
+
+  \foreach \ptname/\pos/\lab in {
+    G/above/{$\Gamma$}, tau/above left/{$\tau$}, xi/above/{$\xi$}, Xi/above right/{$\Xi$},
+    Z/above left/{$\mathrm{Z}$}, E/left/{$\mathrm{E}$}, B/left/{$\mathrm{B}$}, H/above/{$\mathrm{H}$},
+    Th/below right/{$\Theta$}, K/right/{$\mathrm{K}$}, Pi/left/{$\Pi$},
+    D/right/{$\Delta$}, L/right/{$\Lambda$}, A/below/{$\mathrm{A}$},
+    T/below left/{$\mathrm{T}$}, M/below right/{$\mathrm{M}$},
+    Sig/above left/{$\Sigma$}, U/left/{$\Upsilon$}, gam/above left/{$\gamma$},
+    X/below left/{$\mathrm{X}$}, P/below/{$\mathrm{P}$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=1.0pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.17：卷 V 命题 17 —— 椭圆短轴恰等于 p'/2 时自对顶点 A 所引极大线段 AΓ（Halley p. 15）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropSeventeen}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 短半轴 b=1.40，长半轴 a=b*sqrt(2)=1.9799，因此 p'/2 = a^2/b = 2b = AΓ = 2.80
+  \pgfmathsetmacro{\bb}{1.40}
+  \pgfmathsetmacro{\aa}{\bb*sqrt(2)}
+  \pgfmathsetmacro{\halfp}{2*\bb}
+  \pgfmathsetmacro{\yTh}{1.02}
+  \pgfmathsetmacro{\yH}{0.45}
+  \pgfmathsetmacro{\yZ}{-0.52}
+
+  \pgfmathsetmacro{\xE}{-\aa*sqrt(1 - (\yTh/\bb)*(\yTh/\bb))}
+  \pgfmathsetmacro{\xL}{-\aa*sqrt(1 - (\yH/\bb)*(\yH/\bb))}
+  \pgfmathsetmacro{\xB}{-\aa*sqrt(1 - (\yZ/\bb)*(\yZ/\bb))}
+
+  % 直线 ΔO: x = 2*y；直线 ΔA: x = y + b
+  \pgfmathsetmacro{\xX}{2*\yZ}
+  \pgfmathsetmacro{\xXi}{\yZ + \bb}
+  \pgfmathsetmacro{\xK}{-2*\bb}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (G) at (0, \bb);
+  \coordinate (A) at (0, -\bb);
+  \coordinate (D) at (\halfp, \bb);
+  \coordinate (K) at (\xK, -\bb);
+
+  \coordinate (Th) at (0, \yTh);
+  \coordinate (H) at (0, \yH);
+  \coordinate (Z) at (0, \yZ);
+
+  \coordinate (E) at (\xE, \yTh);
+  \coordinate (L) at (\xL, \yH);
+  \coordinate (B) at (\xB, \yZ);
+  \coordinate (X) at (\xX, \yZ);
+  \coordinate (Xi) at (\xXi, \yZ);
+
+  % 突出三角形 ΔXΞ 的半差
+  \fill[excessfill] (D) -- (X) -- (Xi) -- cycle;
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (K) -- (A);
+  \draw[mainline] (G) -- (D);
+  \draw[mainline, line width=1.25pt, accentink] (A) -- (G);
+  \draw[mainline] (D) -- (K);
+  \draw[mainline] (D) -- (A);
+
+  \draw[thinaux] (E) -- ({2*\yTh}, \yTh);
+  \draw[thinaux] (L) -- ({2*\yH}, \yH);
+  \draw[thinaux] (B) -- (Xi);
+
+  \draw[mainline] (A) -- (E);
+  \draw[mainline] (A) -- (L);
+  \draw[mainline] (A) -- (B);
+
+  \foreach \ptname/\pos/\lab in {
+    G/above/{$\Gamma$}, D/above right/{$\Delta$},
+    E/above left/{$\mathrm{E}$}, L/left/{$\Lambda$}, B/left/{$\mathrm{B}$},
+    Th/below right/{$\Theta$}, H/above right/{$\mathrm{H}$}, O/below right/{$\mathrm{O}$},
+    Z/below/{$\mathrm{Z}$}, A/below/{$\mathrm{A}$},
+    X/below left/{$\mathrm{X}$}, Xi/below right/{$\Xi$}, K/left/{$\mathrm{K}$}
+  } { \fill[pt] (\ptname) circle (0.80pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.18：卷 V 命题 18 —— 椭圆短轴小于 p'/2 时轴外点 Δ 所引极大 ΓΔ 与极小 ΔA（Halley pp. 15--16）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropEighteen}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  % 短半轴 b=1.35，长半轴 a=2.15（p'/2 = a^2/b = 3.424 > 2b = 2.70），Δ 在 A 下方
+  \pgfmathsetmacro{\bb}{1.35}
+  \pgfmathsetmacro{\aa}{2.15}
+  \pgfmathsetmacro{\halfp}{\aa*\aa/\bb}
+  \pgfmathsetmacro{\yD}{\bb - \halfp}
+
+  \pgfmathsetmacro{\yL}{1.02}
+  \pgfmathsetmacro{\yTh}{0.58}
+  \pgfmathsetmacro{\yX}{0.18}
+  \pgfmathsetmacro{\yU}{-0.25}
+  \pgfmathsetmacro{\yT}{-0.72}
+  \pgfmathsetmacro{\yPi}{-1.02}
+
+  \pgfmathsetmacro{\xZ}{\aa*sqrt(1 - (\yL/\bb)*(\yL/\bb))}
+  \pgfmathsetmacro{\xE}{\aa*sqrt(1 - (\yTh/\bb)*(\yTh/\bb))}
+  \pgfmathsetmacro{\xB}{\aa*sqrt(1 - (\yX/\bb)*(\yX/\bb))}
+  \pgfmathsetmacro{\xSig}{\aa*sqrt(1 - (\yU/\bb)*(\yU/\bb))}
+  \pgfmathsetmacro{\xgam}{\aa*sqrt(1 - (\yT/\bb)*(\yT/\bb))}
+  \pgfmathsetmacro{\xxi}{\aa*sqrt(1 - (\yPi/\bb)*(\yPi/\bb))}
+
+  % M 在左侧 (-halfp, b)；直线 MN: x = -(halfp/b)*y；直线 MΔ: x = -(y - yD)
+  \pgfmathsetmacro{\xO}{-(\halfp/\bb)*\yPi}
+  \pgfmathsetmacro{\xK}{-(\yPi - \yD)}
+  \pgfmathsetmacro{\xXi}{\halfp}
+  \pgfmathsetmacro{\xP}{-(-\bb - \yD)}
+
+  \coordinate (N) at (0, 0);
+  \coordinate (G) at (0, \bb);
+  \coordinate (A) at (0, -\bb);
+  \coordinate (D) at (0, \yD);
+  \coordinate (M) at (-\halfp, \bb);
+  \coordinate (Xi) at (\xXi, -\bb);
+  \coordinate (P) at (\xP, -\bb);
+
+  \coordinate (L) at (0, \yL);
+  \coordinate (Th) at (0, \yTh);
+  \coordinate (X) at (0, \yX);
+  \coordinate (U) at (0, \yU);
+  \coordinate (T) at (0, \yT);
+  \coordinate (Pi) at (0, \yPi);
+
+  \coordinate (Z) at (\xZ, \yL);
+  \coordinate (E) at (\xE, \yTh);
+  \coordinate (B) at (\xB, \yX);
+  \coordinate (Sig) at (\xSig, \yU);
+  \coordinate (gam) at (\xgam, \yT);
+  \coordinate (xi) at (\xxi, \yPi);
+
+  \coordinate (O) at (\xO, \yPi);
+  \coordinate (K) at (\xK, \yPi);
+
+  % 平方差相关三角形 MOK 淡着色
+  \fill[excessfill] (M) -- (K) -- (O) -- cycle;
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (M) -- (G);
+  \draw[mainline] (P) -- (Xi);
+  \draw[mainline, line width=1.25pt, accentink] (G) -- (D);
+  \draw[mainline] (M) -- (Xi);
+  \draw[mainline] (M) -- (D);
+
+  \draw[thinaux] (L) -- (Z);
+  \draw[thinaux] (Th) -- (E);
+  \draw[thinaux] (X) -- (B);
+  \draw[thinaux] (U) -- (Sig);
+  \draw[thinaux] (T) -- (gam);
+  \draw[thinaux] (K) -- (O);
+
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (D) -- (Sig);
+  \draw[mainline] (D) -- (gam);
+  \draw[mainline] (D) -- (xi);
+
+  \foreach \ptname/\pos/\lab in {
+    M/above left/{$\mathrm{M}$}, G/above/{$\Gamma$},
+    Z/above right/{$\mathrm{Z}$}, E/above right/{$\mathrm{E}$},
+    B/right/{$\mathrm{B}$}, Sig/right/{$\Sigma$},
+    gam/below right/{$\gamma$}, xi/below right/{$\xi$},
+    L/above left/{$\Lambda$}, Th/left/{$\Theta$}, X/left/{$\mathrm{X}$},
+    N/left/{$\mathrm{N}$}, U/left/{$\Upsilon$}, T/left/{$\mathrm{T}$},
+    Pi/below left/{$\Pi$}, A/below right/{$\mathrm{A}$}, D/below/{$\Delta$},
+    K/above left/{$\mathrm{K}$}, P/below left/{$\mathrm{P}$},
+    O/above right/{$\mathrm{O}$}, Xi/below right/{$\Xi$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.19：卷 V 命题 19 —— 短轴上距顶点大于 p'/2 处的极大线段 ΓΔ（Halley p. 16）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropNineteen}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \pgfmathsetmacro{\bb}{1.75}
+  \pgfmathsetmacro{\aa}{2.05}
+  \pgfmathsetmacro{\halfp}{\aa*\aa/\bb}
+  \pgfmathsetmacro{\yH}{\bb - \halfp}
+  \pgfmathsetmacro{\yD}{\yH - 0.58}
+
+  \coordinate (G) at (0, \bb);
+  \coordinate (A) at (0, -\bb);
+  \coordinate (H) at (0, \yH);
+  \coordinate (D) at (0, \yD);
+
+  \coordinate (Z) at ({\aa*cos(122)}, {\bb*sin(122)});
+  \coordinate (E) at ({\aa*cos(152)}, {\bb*sin(152)});
+  \coordinate (B) at ({\aa*cos(185)}, {\bb*sin(185)});
+
+  \draw[conic, domain=90:270, samples=85, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (G) -- (A);
+  \draw[mainline, line width=1.25pt, accentink] (G) -- (D);
+
+  \draw[thinaux] (H) -- (Z);
+  \draw[thinaux] (H) -- (E);
+  \draw[thinaux] (H) -- (B);
+
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (D) -- (B);
+
+  \draw[thinaux] (G) -- (Z) -- (E) -- (B);
+
+  \foreach \ptname/\pos/\lab in {
+    G/above/{$\Gamma$}, Z/above left/{$\mathrm{Z}$}, E/above left/{$\mathrm{E}$},
+    B/left/{$\mathrm{B}$}, H/right/{$\mathrm{H}$}, D/right/{$\Delta$}, A/below/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.20a/b/c：卷 V 命题 20 —— 短轴上介于半短轴与 p'/2 之间的极大线段（法线）ZΔ（Halley pp. 17--18）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropTwentyA}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 子图（a）：Δ 落在椭圆内部（短半轴水平 b=1.75，长半轴竖直 a=2.05，p'/2=a^2/b=2.401 < 2b=3.50）
+  \pgfmathsetmacro{\bb}{1.75}
+  \pgfmathsetmacro{\aa}{2.05}
+  \pgfmathsetmacro{\halfp}{\aa*\aa/\bb}
+  \pgfmathsetmacro{\xM}{0.78}
+  % EM : MΔ = b : (p'/2) => MΔ = (halfp/b)*xM
+  \pgfmathsetmacro{\xD}{\xM - (\halfp/\bb)*\xM}
+  \pgfmathsetmacro{\xK}{1.28}
+  \pgfmathsetmacro{\xN}{1.54}
+  \pgfmathsetmacro{\xSig}{-1.25}
+
+  \pgfmathsetmacro{\yZ}{\aa*sqrt(1 - (\xM/\bb)*(\xM/\bb))}
+  \pgfmathsetmacro{\yH}{\aa*sqrt(1 - (\xK/\bb)*(\xK/\bb))}
+  \pgfmathsetmacro{\yTh}{\aa*sqrt(1 - (\xN/\bb)*(\xN/\bb))}
+  \pgfmathsetmacro{\yB}{\aa*sqrt(1 - (\xD/\bb)*(\xD/\bb))}
+  \pgfmathsetmacro{\yL}{\aa*sqrt(1 - (\xSig/\bb)*(\xSig/\bb))}
+
+  % 直线 ET: y = -(halfp/b)*x；直线 Δγ (斜率 -1): y = -(x - xD)
+  \pgfmathsetmacro{\ygam}{-(\halfp/\bb)*\xM}
+  \pgfmathsetmacro{\yX}{-(\halfp/\bb)*\xK}
+  \pgfmathsetmacro{\yI}{-(\xK - \xD)}
+  \pgfmathsetmacro{\yxi}{-(\bb - \xD)}
+  \pgfmathsetmacro{\yP}{-(\halfp/\bb)*\xD}
+
+  \coordinate (E) at (0, 0);
+  \coordinate (A) at (-\bb, 0);
+  \coordinate (G) at (\bb, 0);
+  \coordinate (T) at (\bb, -\halfp);
+  \coordinate (Pi) at (-\bb, \halfp);
+
+  \coordinate (M) at (\xM, 0);
+  \coordinate (D) at (\xD, 0);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (Sig) at (\xSig, 0);
+
+  \coordinate (Z) at (\xM, \yZ);
+  \coordinate (H) at (\xK, \yH);
+  \coordinate (Th) at (\xN, \yTh);
+  \coordinate (B) at (\xD, \yB);
+  \coordinate (L) at (\xSig, \yL);
+
+  \coordinate (gam) at (\xM, \ygam);
+  \coordinate (X) at (\xK, \yX);
+  \coordinate (I) at (\xK, \yI);
+  \coordinate (xi) at (\bb, \yxi);
+  \coordinate (P) at (\xD, \yP);
+
+  \fill[excessfill] (X) -- (I) -- (gam) -- cycle;
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\bb*cos(\t)}, {\aa*sin(\t)});
+
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (G) -- (T);
+  \draw[mainline] (A) -- (Pi);
+  \draw[mainline] (Pi) -- (T);
+  \draw[mainline] (D) -- (xi);
+
+  \draw[thinaux] (Z) -- (gam);
+  \draw[thinaux] (H) -- (X);
+  \draw[thinaux] (Th) -- (N);
+  \draw[thinaux] (B) -- (D);
+  \draw[thinaux] (L) -- (Sig);
+
+  \draw[mainline, line width=1.25pt, accentink] (D) -- (Z);
+  \draw[mainline] (D) -- (H);
+  \draw[mainline] (D) -- (Th);
+  \draw[mainline] (D) -- (L);
+
+  \foreach \ptname/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, G/right/{$\Gamma$}, E/above right/{$\mathrm{E}$},
+    D/below left/{$\Delta$}, M/below left/{$\mathrm{M}$}, K/below left/{$\mathrm{K}$},
+    N/below/{$\mathrm{N}$}, Sig/below/{$\Sigma$},
+    Z/above right/{$\mathrm{Z}$}, H/above right/{$\mathrm{H}$}, Th/right/{$\Theta$},
+    B/above/{$\mathrm{B}$}, L/above left/{$\Lambda$},
+    Pi/above left/{$\Pi$}, P/above right/{$\mathrm{P}$},
+    gam/left/{$\gamma$}, I/right/{$\mathrm{I}$}, X/below left/{$\mathrm{X}$},
+    xi/right/{$\xi$}, T/below right/{$\mathrm{T}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropTwentyB}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 子图（b）：Δ 恰好与对顶点 A 重合（短半轴水平 b=1.35，长半轴竖直 a=2.05，取 xM=0.58 使 xD=-b）
+  % 精确反推：xM*(halfp/b - 1) = b => xM = b / (a^2/b^2 - 1)
+  \pgfmathsetmacro{\bb}{1.35}
+  \pgfmathsetmacro{\aa}{2.25}
+  \pgfmathsetmacro{\halfp}{\aa*\aa/\bb}
+  \pgfmathsetmacro{\xM}{\bb/((\aa*\aa)/(\bb*\bb) - 1)}
+  \pgfmathsetmacro{\xD}{-\bb}
+  \pgfmathsetmacro{\xK}{1.04}
+  \pgfmathsetmacro{\xN}{1.24}
+  \pgfmathsetmacro{\xSig}{-0.65}
+
+  \pgfmathsetmacro{\yZ}{\aa*sqrt(1 - (\xM/\bb)*(\xM/\bb))}
+  \pgfmathsetmacro{\yH}{\aa*sqrt(1 - (\xK/\bb)*(\xK/\bb))}
+  \pgfmathsetmacro{\yTh}{\aa*sqrt(1 - (\xN/\bb)*(\xN/\bb))}
+  \pgfmathsetmacro{\yL}{\aa*sqrt(1 - (\xSig/\bb)*(\xSig/\bb))}
+
+  \pgfmathsetmacro{\ygam}{-(\halfp/\bb)*\xM}
+  \pgfmathsetmacro{\yX}{-(\halfp/\bb)*\xK}
+  \pgfmathsetmacro{\yI}{-(\xK - \xD)}
+  \pgfmathsetmacro{\yxi}{-(\bb - \xD)}
+
+  \coordinate (E) at (0, 0);
+  \coordinate (A) at (-\bb, 0);
+  \coordinate (G) at (\bb, 0);
+  \coordinate (T) at (\bb, -\halfp);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (Sig) at (\xSig, 0);
+
+  \coordinate (Z) at (\xM, \yZ);
+  \coordinate (H) at (\xK, \yH);
+  \coordinate (Th) at (\xN, \yTh);
+  \coordinate (L) at (\xSig, \yL);
+  \coordinate (gam) at (\xM, \ygam);
+  \coordinate (X) at (\xK, \yX);
+  \coordinate (I) at (\xK, \yI);
+  \coordinate (xi) at (\bb, \yxi);
+
+  \fill[excessfill] (X) -- (I) -- (gam) -- cycle;
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\bb*cos(\t)}, {\aa*sin(\t)});
+
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (G) -- (T);
+  \draw[mainline] ({-0.55*\bb}, {0.55*\halfp}) -- (T);
+  \draw[mainline] (A) -- (xi);
+
+  \draw[thinaux] (Z) -- (gam);
+  \draw[thinaux] (H) -- (X);
+  \draw[thinaux] (Th) -- (N);
+  \draw[thinaux] (L) -- (Sig);
+
+  \draw[mainline, line width=1.25pt, accentink] (A) -- (Z);
+  \draw[mainline] (A) -- (H);
+  \draw[mainline] (A) -- (Th);
+  \draw[mainline] (A) -- (L);
+
+  \foreach \ptname/\pos/\lab in {
+    A/left/{$\mathrm{A}(\Delta)$}, G/right/{$\Gamma$}, E/above/{$\mathrm{E}$},
+    M/below left/{$\mathrm{M}$}, K/below/{$\mathrm{K}$}, N/below right/{$\mathrm{N}$},
+    Sig/below/{$\Sigma$}, Z/above/{$\mathrm{Z}$}, H/above right/{$\mathrm{H}$},
+    Th/right/{$\Theta$}, L/above/{$\Lambda$},
+    gam/left/{$\gamma$}, I/right/{$\mathrm{I}$}, X/below/{$\mathrm{X}$},
+    xi/right/{$\xi$}, T/below right/{$\mathrm{T}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropTwentyC}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 子图（c）：Δ 落在椭圆外（A 左侧，短半轴 b=1.10，长半轴 a=1.95，p'/2=3.457 > 2b=2.20）
+  \pgfmathsetmacro{\bb}{1.10}
+  \pgfmathsetmacro{\aa}{1.95}
+  \pgfmathsetmacro{\halfp}{\aa*\aa/\bb}
+  \pgfmathsetmacro{\xM}{0.72}
+  \pgfmathsetmacro{\xD}{\xM - (\halfp/\bb)*\xM}
+  \pgfmathsetmacro{\xK}{0.94}
+  \pgfmathsetmacro{\xSig}{-0.28}
+
+  \pgfmathsetmacro{\yZ}{\aa*sqrt(1 - (\xM/\bb)*(\xM/\bb))}
+  \pgfmathsetmacro{\yH}{\aa*sqrt(1 - (\xK/\bb)*(\xK/\bb))}
+  \pgfmathsetmacro{\yL}{\aa*sqrt(1 - (\xSig/\bb)*(\xSig/\bb))}
+
+  \pgfmathsetmacro{\ygam}{-(\halfp/\bb)*\xM}
+  \pgfmathsetmacro{\yX}{-(\halfp/\bb)*\xK}
+  \pgfmathsetmacro{\yI}{-(\xK - \xD)}
+  \pgfmathsetmacro{\yxi}{-(\bb - \xD)}
+
+  \coordinate (E) at (0, 0);
+  \coordinate (A) at (-\bb, 0);
+  \coordinate (G) at (\bb, 0);
+  \coordinate (D) at (\xD, 0);
+  \coordinate (T) at (\bb, -\halfp);
+  \coordinate (Pi) at (-\bb, \halfp);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (Sig) at (\xSig, 0);
+
+  \coordinate (Z) at (\xM, \yZ);
+  \coordinate (H) at (\xK, \yH);
+  \coordinate (L) at (\xSig, \yL);
+  \coordinate (gam) at (\xM, \ygam);
+  \coordinate (X) at (\xK, \yX);
+  \coordinate (I) at (\xK, \yI);
+  \coordinate (xi) at (\bb, \yxi);
+
+  \fill[excessfill] (X) -- (I) -- (gam) -- cycle;
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\bb*cos(\t)}, {\aa*sin(\t)});
+
+  \draw[mainline] (D) -- (G);
+  \draw[mainline] (G) -- (T);
+  \draw[mainline] (A) -- (Pi);
+  \draw[mainline] (Pi) -- (T);
+  \draw[mainline] (D) -- (xi);
+
+  \draw[thinaux] (Z) -- (gam);
+  \draw[thinaux] (H) -- (X);
+  \draw[thinaux] (L) -- (Sig);
+
+  \draw[mainline, line width=1.25pt, accentink] (D) -- (Z);
+  \draw[mainline] (D) -- (H);
+  \draw[mainline] (D) -- (L);
+
+  \foreach \ptname/\pos/\lab in {
+    D/left/{$\Delta$}, A/below left/{$\mathrm{A}$}, E/above/{$\mathrm{E}$},
+    M/below left/{$\mathrm{M}$}, K/below/{$\mathrm{K}$}, G/right/{$\Gamma$},
+    Sig/below/{$\Sigma$}, Z/above right/{$\mathrm{Z}$}, H/above right/{$\mathrm{H}$},
+    L/above/{$\Lambda$}, Pi/above left/{$\Pi$},
+    gam/left/{$\gamma$}, I/right/{$\mathrm{I}$}, X/below left/{$\mathrm{X}$},
+    xi/right/{$\xi$}, T/below right/{$\mathrm{T}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.21：卷 V 命题 21 —— 短轴极大线段越过短轴延长后点 E 处仍以 EB 为极大（Halley p. 19）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropTwentyOne}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 椭圆竖轴为短轴 AΓ：b=1.70，a=2.15（短半轴竖直，长半轴水平）
+  \pgfmathsetmacro{\bb}{1.70}
+  \pgfmathsetmacro{\aa}{2.15}
+  \pgfmathsetmacro{\halfp}{\aa*\aa/\bb}
+  % 取点 B 在左上弧 (theta=155°)，纵坐标 yB = b*sin(155°)
+  \pgfmathsetmacro{\tB}{152}
+  \pgfmathsetmacro{\xB}{\aa*cos(\tB)}
+  \pgfmathsetmacro{\yB}{\bb*sin(\tB)}
+  % 极大线段对应短轴截距 Δ：yD = yB*(1 - a^2/b^2)
+  \pgfmathsetmacro{\yD}{\yB*(1 - (\aa*\aa)/(\bb*\bb))}
+
+  \coordinate (G) at (0, \bb);
+  \coordinate (A) at (0, -\bb);
+  \coordinate (D) at (0, \yD);
+  \coordinate (B) at (\xB, \yB);
+  \coordinate (E) at ($(B)!1.42!(D)$);
+
+  \coordinate (Z) at ({\aa*cos(126)}, {\bb*sin(126)});
+  \coordinate (H) at ({\aa*cos(104)}, {\bb*sin(104)});
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (G) -- (A);
+  \draw[mainline, line width=1.25pt, accentink] (E) -- (B);
+
+  \draw[thinaux] (D) -- (Z);
+  \draw[thinaux] (D) -- (H);
+  \draw[mainline] (E) -- (Z);
+  \draw[mainline] (E) -- (H);
+  \draw[mainline] (E) -- (G);
+  \draw[thinaux] (B) -- (Z) -- (H) -- (G);
+
+  \foreach \ptname/\pos/\lab in {
+    G/above/{$\Gamma$}, H/above/{$\mathrm{H}$}, Z/above left/{$\mathrm{Z}$},
+    B/left/{$\mathrm{B}$}, D/below left/{$\Delta$}, A/below/{$\mathrm{A}$},
+    E/below right/{$\mathrm{E}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.22：卷 V 命题 22 —— 椭圆短轴极大线段逆定理（Halley p. 19）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropTwentyTwo}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 椭圆竖轴为短轴 AΓ：b=1.40，a=2.15，中心 Δ(0,0)
+  \pgfmathsetmacro{\bb}{1.40}
+  \pgfmathsetmacro{\aa}{2.15}
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (0, \bb);
+  \coordinate (A) at (0, -\bb);
+  \coordinate (E) at (\aa, 0);
+  \coordinate (B) at ({\aa*cos(-12)}, {\bb*sin(-12)});
+
+  % 一般点 Z 在 Δ 下方：取 K(0, 0.56)，yZ = yK*(1 - a^2/b^2) = 0.56*(1 - 2.358) = -0.761
+  \pgfmathsetmacro{\yK}{0.56}
+  \pgfmathsetmacro{\yZ}{\yK*(1 - (\aa*\aa)/(\bb*\bb))}
+  \pgfmathsetmacro{\xH}{\aa*sqrt(1 - (\yK/\bb)*(\yK/\bb))}
+  \coordinate (K) at (0, \yK);
+  \coordinate (Z) at (0, \yZ);
+  \coordinate (H) at (\xH, \yK);
+  \coordinate (Th) at ({\aa*cos(44)}, {\bb*sin(44)});
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (G) -- (A);
+  \draw[mainline] (D) -- (E);
+  \draw[thinaux] (D) -- (B);
+  \draw[mainline] (K) -- (H);
+  \draw[mainline, line width=1.2pt, accentink] (Z) -- (H);
+  \draw[thinaux] (Z) -- (Th);
+  \draw[auxline] (K) -- (Th);
+
+  \foreach \ptname/\pos/\lab in {
+    G/above/{$\Gamma$}, K/left/{$\mathrm{K}$}, D/left/{$\Delta$},
+    Z/left/{$\mathrm{Z}$}, A/below/{$\mathrm{A}$},
+    Th/above right/{$\Theta$}, H/right/{$\mathrm{H}$},
+    E/right/{$\mathrm{E}$}, B/below right/{$\mathrm{B}$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.23：卷 V 命题 23 —— 椭圆短轴极大线段 KE 截长轴所得 EZ 即长轴极小线段（Halley p. 20）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropTwentyThree}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 椭圆水平长轴 AΓ（a=2.20），竖直短轴 BΔ（b=1.40），中心 Λ(0,0)
+  \pgfmathsetmacro{\aa}{2.20}
+  \pgfmathsetmacro{\bb}{1.40}
+  \pgfmathsetmacro{\tE}{142}
+  \pgfmathsetmacro{\xE}{\aa*cos(\tE)}
+  \pgfmathsetmacro{\yE}{\bb*sin(\tE)}
+  % 法线在长轴截距 Z：(xE*(1 - b^2/a^2), 0)；在短轴截距 K：(0, yE*(1 - a^2/b^2))
+  \pgfmathsetmacro{\xZ}{\xE*(1 - (\bb*\bb)/(\aa*\aa))}
+  \pgfmathsetmacro{\yK}{\yE*(1 - (\aa*\aa)/(\bb*\bb))}
+
+  \coordinate (L) at (0, 0);
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (B) at (0, \bb);
+  \coordinate (D) at (0, -\bb);
+  \coordinate (E) at (\xE, \yE);
+  \coordinate (H) at (0, \yE);
+  \coordinate (Th) at (\xE, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (K) at (0, \yK);
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (B) -- (D);
+  \draw[thinaux] (E) -- (H);
+  \draw[thinaux] (E) -- (Th);
+  \draw[mainline] (K) -- (Z);
+  \draw[mainline, line width=1.25pt, accentink] (Z) -- (E);
+
+  \foreach \ptname/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, G/right/{$\Gamma$}, B/above/{$\mathrm{B}$}, D/below/{$\Delta$},
+    E/above left/{$\mathrm{E}$}, H/right/{$\mathrm{H}$}, Th/below/{$\Theta$},
+    Z/below left/{$\mathrm{Z}$}, L/above right/{$\Lambda$}, K/right/{$\mathrm{K}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.24：卷 V 命题 24 —— 抛物线轴向曲线同一点至多引一条极小线段（Halley p. 20）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropTwentyFour}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \pgfmathsetmacro{\xB}{2.8}
+  \pgfmathsetmacro{\pp}{1.5}
+  \pgfmathsetmacro{\xE}{1.35}
+  \pgfmathsetmacro{\yA}{sqrt(\pp*(\xB - \xE))}
+  \coordinate (B) at (\xB, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (D) at ({\xE - 0.55}, 0);
+  \coordinate (G) at ({\xE - 1.05}, 0);
+  \coordinate (A) at (\xE, \yA);
+
+  \draw[conic, domain=-1.2:1.75, samples=80, smooth, variable=\y]
+    plot ({\xB - \y*\y/\pp}, {\y});
+
+  \draw[mainline] (G) -- (B);
+  \draw[mainline] (A) -- (E);
+  \draw[mainline, accentink] (A) -- (G);
+  \draw[auxline] (A) -- (D);
+
+  \foreach \ptname/\pos/\lab in {
+    G/below/{$\Gamma$}, D/below/{$\Delta$}, E/below/{$\mathrm{E}$},
+    B/right/{$\mathrm{B}$}, A/above/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.25a/b：卷 V 命题 25 —— 双曲线与椭圆轴向同一点至多引一条极小线段（Halley p. 20）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropTwentyFiveHyp}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  \pgfmathsetmacro{\aa}{0.95}
+  \pgfmathsetmacro{\pp}{1.35}
+  \pgfmathsetmacro{\xH}{0}
+  \pgfmathsetmacro{\xB}{-\aa}
+  \pgfmathsetmacro{\xG}{\aa}
+  \pgfmathsetmacro{\uZ}{0.75}
+  \pgfmathsetmacro{\xZ}{\xB - \uZ}
+  \pgfmathsetmacro{\yA}{sqrt(\pp*\uZ + (\pp/(2*\aa))*\uZ*\uZ)}
+
+  \coordinate (H) at (\xH, 0);
+  \coordinate (B) at (\xB, 0);
+  \coordinate (G) at (\xG, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (E) at ({\xZ - 0.65}, 0);
+  \coordinate (D) at ({\xZ - 1.15}, 0);
+  \coordinate (A) at (\xZ, \yA);
+
+  \draw[conic, domain=0:1.25, samples=70, smooth, variable=\u]
+    plot ({\xB - \u}, {sqrt(\pp*\u + (\pp/(2*\aa))*\u*\u)});
+  \draw[conic, domain=0:0.18, samples=25, smooth, variable=\u]
+    plot ({\xG + \u}, {sqrt(\pp*\u + (\pp/(2*\aa))*\u*\u)});
+
+  \draw[mainline] (D) -- ({\xG + 0.35}, 0);
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline, accentink] (A) -- (E);
+  \draw[auxline] (A) -- (D);
+
+  \foreach \ptname/\pos/\lab in {
+    D/below/{$\Delta$}, E/below/{$\mathrm{E}$}, Z/below/{$\mathrm{Z}$},
+    B/below right/{$\mathrm{B}$}, H/below/{$\mathrm{H}$}, G/below/{$\Gamma$},
+    A/above/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropTwentyFiveEll}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  \pgfmathsetmacro{\aa}{1.90}
+  \pgfmathsetmacro{\bb}{1.20}
+  \pgfmathsetmacro{\xZ}{-0.98}
+  \pgfmathsetmacro{\yA}{\bb*sqrt(1 - (\xZ/\aa)*(\xZ/\aa))}
+
+  \coordinate (H) at (0, 0);
+  \coordinate (B) at (-\aa, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (E) at (-0.60, 0);
+  \coordinate (D) at (-0.28, 0);
+  \coordinate (A) at (\xZ, \yA);
+
+  \draw[conic, domain=0:180, samples=85, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (B) -- (G);
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline, accentink] (A) -- (E);
+  \draw[auxline] (A) -- (D);
+
+  \foreach \ptname/\pos/\lab in {
+    B/left/{$\mathrm{B}$}, Z/below/{$\mathrm{Z}$}, E/below/{$\mathrm{E}$},
+    D/below/{$\Delta$}, H/below/{$\mathrm{H}$}, G/right/{$\Gamma$},
+    A/above/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.26：卷 V 命题 26 —— 椭圆短轴向曲线同一点至多引一条极大线段（Halley p. 21）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropTwentySix}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \pgfmathsetmacro{\bb}{1.65}
+  \pgfmathsetmacro{\aa}{2.05}
+  \pgfmathsetmacro{\yZ}{0.88}
+  \pgfmathsetmacro{\xB}{-\aa*sqrt(1 - (\yZ/\bb)*(\yZ/\bb))}
+
+  \coordinate (H) at (0, 0);
+  \coordinate (A) at (0, \bb);
+  \coordinate (G) at (0, -\bb);
+  \coordinate (Z) at (0, \yZ);
+  \coordinate (D) at (0, -0.52);
+  \coordinate (E) at (0, -1.05);
+  \coordinate (B) at (\xB, \yZ);
+
+  \draw[conic, domain=90:270, samples=85, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (A) -- (G);
+  \draw[thinaux] (-\aa, 0) -- (H);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline, accentink] (B) -- (D);
+  \draw[auxline] (B) -- (E);
+
+  \foreach \ptname/\pos/\lab in {
+    A/above/{$\mathrm{A}$}, Z/right/{$\mathrm{Z}$}, H/right/{$\mathrm{H}$},
+    D/right/{$\Delta$}, E/right/{$\mathrm{E}$}, G/below/{$\Gamma$},
+    B/above left/{$\mathrm{B}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}

@@ -1,0 +1,688 @@
+% =============================================================================
+% book/public_chapters/book1_props_17_31.tex
+% 第一卷：命题 17--31（顶点切线、纵坐标平方比、割线与切线交直径及中心平分性质）
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 68-95 & 1893 Vol. 2 pp. 228-246）
+% 现代学术书面汉语风格，遵循 grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{顶点切线、纵坐标平方比与直线交截线性质（命题 17--31）}
+
+% =============================================================================
+% 命题 I.17
+% =============================================================================
+\begin{apollprop}{I.17}{过顶点平行于纵坐标线的直线落在截线外部}{Heiberg I, 68--69}
+\heibergpage{I, 68--69}%
+
+\begin{protasis}
+在任意圆锥截线中，如果从曲线的顶点作一条平行于纵坐标线的直线，那么这条直线必落在截线外部。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线及其直径 $\gseg{AB}$（顶点为 $\mathrm{A}$）；反证假想落在截线内部的直线 $\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropSeventeen
+  \caption{卷 I 命题 17：过顶点 $\mathrm{A}$ 平行于纵坐标方向的直线必落在截线外而相切（Heiberg I, p.\,69 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一圆锥截线，其直径为 $\gseg{AB}$。我要证明：从顶点（即点 $\mathrm{A}$）平行于纵坐标线所作的直线必落在截线外部。
+
+如果可能，假设它落在截线内部，记为 $\gseg{A\Gamma}$。既然点 $\Gamma$ 是圆锥截线上的一个点，那么从点 $\Gamma$ 平行于纵坐标线引向截线内部的直线，必与直径 $\gseg{AB}$ 相交并被 $\gseg{AB}$ 平分\apollref{I.7}。由此，$\gseg{A\Gamma}$ 延长后应被 $\gseg{AB}$ 平分；但这是不可能的，因为弦 $\gseg{A\Gamma}$ 的延长线必落在截线外部\apollref{I.10}。
+
+因此，从点 $\mathrm{A}$ 平行于纵坐标线所作的直线不可能落在曲线内部，所以它必落在外部，从而与截线相切。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop17}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 17（{\sffamily Heib.\,II,\,228--231}）\boxid{Eut.I.17}]
+\heibtag{II, 228--231}欧几里得在《几何原本》第三卷命题 15\transnote{按现代通行的 Heiberg 校勘本《几何原本》编号，该命题为卷 III 命题 16；古代提翁（Theon）编次本中常作 III.15。}中证明了：在圆的直径端点作垂直于直径的直线，必落在圆外并与圆相切。阿波罗尼奥斯在这里则证明了一个更具普遍性的命题，它同时适用于三种圆锥截线与圆。圆与三种圆锥截线的区别仅在于：在圆中，纵坐标线总是垂直于直径（因为没有任何其他一组平行弦会被圆的直径平分）；而在三种圆锥截线中，纵坐标线未必垂直于直径，只有引向“轴”时才互相垂直。
+\end{eutociuscomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.18
+% =============================================================================
+\begin{apollprop}{I.18}{过截线内一点平行于切线的直线必在两侧交截线}{Heiberg I, 68--71}
+\heibergpage{I, 68--71}%
+
+\begin{protasis}
+如果一条直线与圆锥截线相交，且向两端延长都落在截线外部，又在截线内部取一点，过该点作一条平行于上述直线的直线，那么所作的这条直线向两端延长后必与截线相交。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线；切于点 $\mathrm{Z}$ 且两端延展均落在外部的直线 $\gseg{AZB}$；截线内部一点 $\Gamma$；过 $\Gamma$ 平行于 $\gseg{AB}$ 的直线 $\gseg{\Gamma\Delta}$；截线上另一点 $\mathrm{E}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropEighteen
+  \caption{卷 I 命题 18：过截线内一点 $\Gamma$ 平行于切线 $\gseg{AZB}$ 的直线必在两侧交截线（Heiberg I, p.\,71 两情形）}
+\end{figure}
+
+\begin{apollproof}
+设有一圆锥截线，直线 $\gseg{AZB}$ 与之交于点 $\mathrm{Z}$ 且向两端延长均落在截线外部；在截线内部取一点 $\Gamma$，过 $\Gamma$ 作 $\gseg{\Gamma\Delta} \parallel \gseg{AB}$。我要证明：$\gseg{\Gamma\Delta}$ 向两端延长后必与截线相交。
+
+在截线上任取一点 $\mathrm{E}$，连接 $\gseg{EZ}$。因为 $\gseg{AB} \parallel \gseg{\Gamma\Delta}$，且直线 $\gseg{EZ}$ 与 $\gseg{AB}$ 相交，所以 $\gseg{\Gamma\Delta}$ 延长后也必与 $\gseg{EZ}$ 相交。如果交点落在 $\mathrm{E},\mathrm{Z}$ 之间，由于弦 $\gseg{EZ}$ 位于截线内部\apollref{I.10}，显然 $\gseg{\Gamma\Delta}$ 必与截线相交；如果交点落在点 $\mathrm{E}$ 之外，那么它在遇到 $\gseg{EZ}$ 延长线之前就会先与截线相交。因此，$\gseg{\Gamma\Delta}$ 向 $\Delta,\mathrm{E}$ 一侧延长必与截线相交。同理可证，它向 $\mathrm{Z},\mathrm{B}$ 一侧延长也必与截线相交。所以，$\gseg{\Gamma\Delta}$ 向两端延长都必与截线相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop18}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 18（{\sffamily Heib.\,II,\,230--231}）\boxid{Eut.I.18}]
+\heibtag{II, 230--231}在部分抄本中，这道定理仅针对抛物线和双曲线陈述；但写成普遍形式更为妥当——那些抄本之所以略去椭圆，大概是因为对椭圆而言结论毫无悬念（椭圆是封闭曲线，位于其内部的直线 $\gseg{\Gamma\Delta}$ 向两端延长自然各交椭圆一次）。此外应当留意，即使直线 $\gseg{AZB}$ 割穿截线而非相切，同样的证明依然完全成立。
+\end{eutociuscomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.19
+% =============================================================================
+\begin{apollprop}{I.19}{从直径上任一点平行于纵坐标线所作直线必交截线}{Heiberg I, 70--73}
+\heibergpage{I, 70--73}%
+
+\begin{protasis}
+在任意圆锥截线中，凡是从直径上（截线内部的点）平行于纵坐标线所作的直线，延长后必与截线相交。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线及其直径 $\gseg{AB}$（顶点为 $\mathrm{A}$）；直径上一点 $\mathrm{B}$；过 $\mathrm{B}$ 平行于纵坐标线的直线 $\gseg{B\Gamma}$；截线上任一点 $\Delta$；$\gseg{A\Delta}$ 延长交 $\gseg{B\Gamma}$ 于 $\mathrm{E}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropNineteen
+  \caption{卷 I 命题 19：从直径上任意内点 $\mathrm{B}$ 沿纵坐标方向引出的直线必交截线（Heiberg I, p.\,70 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一圆锥截线，其直径为 $\gseg{AB}$。在直径上取一点 $\mathrm{B}$，过 $\mathrm{B}$ 平行于纵坐标线作直线 $\gseg{B\Gamma}$。我要证明：$\gseg{B\Gamma}$ 延长后必与截线相交。
+
+在截线上任取一点 $\Delta$；因为顶点 $\mathrm{A}$ 也在截线上，所以连接 $\mathrm{A}$ 与 $\Delta$ 的线段 $\gseg{A\Delta}$ 落在截线内部\apollref{I.10}。又因为从 $\mathrm{A}$ 平行于纵坐标线所作的直线落在截线外部\apollref{I.17}，而 $\gseg{A\Delta}$ 与它相交，且 $\gseg{B\Gamma}$ 平行于纵坐标线，所以 $\gseg{B\Gamma}$ 延长后必与 $\gseg{A\Delta}$ 相交。如果交点落在 $\mathrm{A},\Delta$ 之间，显然 $\gseg{B\Gamma}$ 继续延长必与截线相交；如果交点落在 $\Delta$ 之外（例如交于点 $\mathrm{E}$），那么它在到达 $\mathrm{E}$ 之前就会先与截线相交。因此，从点 $\mathrm{B}$ 平行于纵坐标线所作的直线必与截线相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop19}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.20 —— 抛物线纵坐标平方之比
+% =============================================================================
+\begin{apollprop}{I.20}{抛物线纵坐标线平方之比等于横截段之比}{Heath Prop.\,4 $\cdot$ Heiberg I, 72--73}
+\heibergpage{I, 72--73}%
+
+\begin{protasis}
+如果在抛物线中从截线向直径按序引出两条纵坐标线，那么以这两条线段为边的正方形之比，等于它们在直径上从截线顶点起所截下两线段之比。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线及其直径 $\gseg{AB}$（顶点为 $\mathrm{A}$）；直边 $\gseg{AH}$；截线上两点 $\Gamma,\Delta$；纵坐标线 $\gseg{\Gamma E},\gseg{\Delta Z}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwenty
+  \caption{卷 I 命题 20：抛物线两纵坐标平方之比 $\gsq{\Delta Z}:\gsq{\Gamma E}=\gseg{ZA}:\gseg{AE}$（Heiberg I, p.\,73 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一抛物线，直径为 $\gseg{AB}$。在抛物线上任取两点 $\Gamma,\Delta$，分别从 $\Gamma,\Delta$ 向直径 $\gseg{AB}$ 按序引纵坐标线 $\gseg{\Gamma E},\gseg{\Delta Z}$。我要证明：
+\begin{equation*}
+  \gsq{\Delta Z} : \gsq{\Gamma E} = \gseg{ZA} : \gseg{AE}.
+\end{equation*}
+
+设按序引至直径的纵坐标线平方所贴合的直边为 $\gseg{AH}$。由抛物线的特征关系\apollref{I.11}，有 $\gsq{\Delta Z} = \grect{ZA}{AH}$ 且 $\gsq{\Gamma E} = \grect{EA}{AH}$。因此
+\begin{equation*}
+  \gsq{\Delta Z} : \gsq{\Gamma E} = \grect{ZA}{AH} : \grect{EA}{AH}.
+\end{equation*}
+又因为等高矩形之比等于底边之比\euclidref{VI.1}，有 $\grect{ZA}{AH} : \grect{EA}{AH} = \gseg{ZA} : \gseg{AE}$。所以
+\begin{equation*}
+  \gsq{\Delta Z} : \gsq{\Gamma E} = \gseg{ZA} : \gseg{AE}.
+\end{equation*}
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop20}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 20 与抛物线直尺逐点绘法（{\sffamily Heib.\,II,\,230--233}）\boxid{Eut.I.20}]
+\heibtag{II, 230--233}从这道命题开始，阿波罗尼奥斯在随后各题中都将抛物线独有的特征关系单独论证，而对双曲线、椭圆与圆的共同性质则大多一并证明。
+
+此外，对于撰写机械学著作的人而言，由于缺少专用绘图仪器，有时在平面上通过一连串密集点来描绘圆锥截线也很有实用价值；借助本命题，就能求出连续的点并用直尺（曲线板）连接绘出抛物线：先作一直线 $\gseg{AB}$，在其上连续取点 $\mathrm{E},\mathrm{Z}$ 等，并作垂直于 $\gseg{AB}$ 的直线 $\gseg{E\Gamma},\gseg{Z\Delta}$ 等；在 $\gseg{E\Gamma}$ 上任取一点 $\Gamma$（如果想画宽阔些的抛物线，就使 $\Gamma$ 离 $\mathrm{E}$ 远些；如果想画狭窄些的，就取近些），再取点 $\Delta$ 满足 $\gsq{E\Gamma} : \gsq{Z\Delta} = \gseg{AE} : \gseg{AZ}$，那么 $\Gamma,\Delta$ 必在抛物线上。依此类推取得更多点，即可连成抛物线。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 抛物线无量纲比例形式]
+命题 I.20 消去了直边 $p$，给出抛物线最简洁的无参数比例式 $\dfrac{y_2^2}{y_1^2} = \dfrac{x_2}{x_1}$。它在后文中扮演着“坐标尺度换算器”的角色，也是 17 世纪伽利略研究抛体运动、惠更斯与牛顿分析抛物线轨道时引用最频繁的古典命题之一。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.21 —— 双曲线、椭圆与圆的纵坐标平方比
+% =============================================================================
+\begin{apollprop}{I.21}{双曲线、椭圆与圆的纵坐标平方与截段矩形之比}{Heath Prop.\,5 $\cdot$ Heiberg I, 72--75}
+\heibergpage{I, 72--75}%
+
+\begin{protasis}
+如果在双曲线、椭圆或圆周中向直径按序引出纵坐标线，那么以这些纵坐标线为边的正方形，与由它们在特征图形横边两端所截下两段围成的矩形之比，等于特征图形的直边与横边之比；而这些正方形彼此之比，等于上述截段所围各矩形彼此之比。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周；直径（横边）$\gseg{AB}$；直边 $\gseg{A\Gamma}$；特征图形对角线 $\gseg{B\Gamma}$；两纵坐标线 $\gseg{\Delta E},\gseg{ZH}$；$\gseg{E\Theta},\gseg{HK} \parallel \gseg{A\Gamma}$（交 $\gseg{B\Gamma}$ 或其延长线于 $\Theta,\mathrm{K}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwentyOne
+  \caption{卷 I 命题 21：双曲线与椭圆的通用无坐标二次比例式 $\gsq{ZH}:\grect{AH}{HB}=\gseg{A\Gamma}:\gseg{AB}$（Heiberg I, p.\,75 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AB}$，直边为 $\gseg{A\Gamma}$；向直径按序引出纵坐标线 $\gseg{\Delta E},\gseg{ZH}$。我要证明：
+\begin{equation*}
+  \gsq{ZH} : \grect{AH}{HB} = \gseg{A\Gamma} : \gseg{AB}, \qquad
+  \gsq{ZH} : \gsq{\Delta E} = \grect{AH}{HB} : \grect{AE}{EB}.
+\end{equation*}
+
+连接确定特征图形的直线 $\gseg{B\Gamma}$，过 $\mathrm{E},\mathrm{H}$ 分别作 $\gseg{E\Theta},\gseg{HK} \parallel \gseg{A\Gamma}$。由双曲线与椭圆的特征关系\apollref{I.12, I.13}，有 $\gsq{ZH} = \grect{KH}{HA}$，$\gsq{\Delta E} = \grect{\Theta E}{EA}$。又由相似三角形\euclidref{VI.4}得 $\gseg{KH} : \gseg{HB} = \gseg{\Gamma A} : \gseg{AB}$；以 $\gseg{AH}$ 为公共的高\euclidref{VI.1}，有 $\gseg{KH} : \gseg{HB} = \grect{KH}{HA} : \grect{BH}{HA}$，因此
+\begin{equation*}
+  \gseg{\Gamma A} : \gseg{AB} = \grect{KH}{HA} : \grect{BH}{HA} = \gsq{ZH} : \grect{BH}{HA}.
+\end{equation*}
+同理可得 $\gsq{\Delta E} : \grect{BE}{EA} = \gseg{\Gamma A} : \gseg{AB}$。于是
+\begin{equation*}
+  \gsq{ZH} : \grect{BH}{HA} = \gsq{\Delta E} : \grect{BE}{EA}.
+\end{equation*}
+更比就得到\euclidref{V.16}
+\begin{equation*}
+  \gsq{ZH} : \gsq{\Delta E} = \grect{BH}{HA} : \grect{BE}{EA}.
+\end{equation*}
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop21}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 21：圆的直边与双曲线/椭圆逐点绘法（{\sffamily Heib.\,II,\,232--235}）\boxid{Eut.I.21}]
+\heibtag{II, 232--235}这道定理叙述明晰，没有分情形讨论。不过应当指出：在圆中，直边等于直径本身。因为 $\gsq{\Delta E} : \grect{AE}{EB} = \gseg{\Gamma A} : \gseg{AB}$，而唯独在圆中总有 $\gsq{\Delta E} = \grect{AE}{EB}$，因此必有 $\gseg{\Gamma A} = \gseg{AB}$。同时应了解，圆周上的纵坐标线必定垂直于直径，且与平行于 $\gseg{A\Gamma}$ 的线段共线。
+
+此外，仿照命题 20 描绘抛物线的思路，利用本命题同样可以用直尺逐点绘出双曲线和椭圆：作线段 $\gseg{AB}$ 并向 $\mathrm{H}$ 方向延长，从 $\mathrm{A}$ 作 $\gseg{A\Gamma} \perp \gseg{AB}$，连接并延长 $\gseg{B\Gamma}$；在 $\gseg{AH}$ 上取点 $\mathrm{E},\mathrm{H}$ 等，作 $\gseg{E\Theta},\gseg{HK} \parallel \gseg{A\Gamma}$，然后取纵坐标使 $\gsq{\Delta E} = \grect{AE}{E\Theta}$、$\gsq{ZH} = \grect{AH}{HK}$，那么双曲线必依次经过点 $\mathrm{A},\Delta,\mathrm{Z}$；椭圆的作法完全类似。
+
+\begin{center}
+  \figEutociusPropTwentyOne
+\end{center}
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 中心二次曲线的万能比例式]
+命题 I.21 堪称全书使用率最高的公式之一：记横边 $d = 2a$、直边 $p = 2b^2/a$，则 $\dfrac{p}{d} = \dfrac{b^2}{a^2}$；如果以两顶点为端点的横截段分别为 $x_1, x_2$（在椭圆中 $x_1 + x_2 = 2a$，在双曲线中 $|x_1 - x_2| = 2a$），那么
+\[
+  \frac{y^2}{x_1 x_2} = \frac{p}{d} = \frac{b^2}{a^2} = \text{常数}, \qquad
+  \frac{y^2}{y'^2} = \frac{x_1 x_2}{x'_1 x'_2}.
+\]
+这一形式无需显式写出“超出/亏缺矩形”，使后续几乎全部切线、直径与面积定理的推演都变得极为凝练。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.22
+% =============================================================================
+\begin{apollprop}{I.22}{抛物线或双曲线的同侧割线延长必交直径于截线外}{Heiberg I, 76--77}
+\heibergpage{I, 76--77}%
+
+\begin{protasis}
+如果一条直线在两点处截抛物线或双曲线，且在截线内部不与直径相交，那么这条直线延长后必在截线外部与截线的直径相交。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线或双曲线；直径 $\gseg{AB}$（双曲线横边为 $\gseg{ZA}$）；截线上同侧两点 $\Gamma,\Delta$；纵坐标线 $\gseg{\Gamma E},\gseg{\Delta B}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwentyTwo
+  \caption{卷 I 命题 22：抛物线与双曲线上不跨直径的割线 $\gseg{\Gamma\Delta}$ 延长后必交直径于截线外（Heiberg I, p.\,77 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一抛物线或双曲线，其直径为 $\gseg{AB}$，某一直线在两点 $\Gamma,\Delta$ 处截该截线（且 $\gseg{\Gamma\Delta}$ 在截线内部不与直径相交）。我要证明：$\gseg{\Gamma\Delta}$ 延长后必在截线外部与 $\gseg{AB}$ 相交。
+
+从 $\Gamma,\Delta$ 分别按序引纵坐标线 $\gseg{\Gamma E},\gseg{\Delta B}$。先设截线是抛物线：由命题 I.20\apollref{I.20}有 $\gsq{\Gamma E} : \gsq{\Delta B} = \gseg{EA} : \gseg{AB}$；因为 $\gseg{AE} > \gseg{AB}$\heibnote{Heiberg I, p.\,76 校勘注：手稿 V 第 13 行误将 $\mathrm{AE}$ 抄作 $\mathrm{AB}$，第 15 行误将 $\Delta\mathrm{B}$ 抄作 $\mathrm{AB}$，Heiberg 据 p 本校改复原。}，所以 $\gsq{\Gamma E} > \gsq{\Delta B}$，从而 $\gseg{\Gamma E} > \gseg{\Delta B}$。又因为 $\gseg{\Gamma E}$ 与 $\gseg{\Delta B}$ 互相平行，所以 $\gseg{\Gamma\Delta}$ 延长后必在截线外部与直径 $\gseg{AB}$ 相交\erratanote{此处阿波罗尼奥斯由“两平行线段 $\gseg{\Gamma E} > \gseg{\Delta B}$ 且位于基线 $\gseg{EB}$ 同侧”直接推出连线 $\gseg{\Gamma\Delta}$ 向较短线段 $\gseg{\Delta B}$ 一侧延长必与基线 $\gseg{EB}$ 相交（且交点因 $\Delta$ 在曲线上而落在截线外）。该步依赖平行公设及梯形底边单调性，第三阶段 Lean 4 形式化需显式展开。}。
+
+再设截线是双曲线（横边为 $\gseg{ZA}$）：由命题 I.21\apollref{I.21}有
+\begin{equation*}
+  \gsq{\Gamma E} : \gsq{B\Delta} = \grect{ZE}{EA} : \grect{ZB}{BA}.
+\end{equation*}
+因为 $\grect{ZE}{EA} > \grect{ZB}{BA}$，所以 $\gsq{\Gamma E} > \gsq{\Delta B}$，从而 $\gseg{\Gamma E} > \gseg{\Delta B}$。又因为二者互相平行，因此 $\gseg{\Gamma\Delta}$ 延长后同样必在截线外部与截线的直径相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop22}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.23
+% =============================================================================
+\begin{apollprop}{I.23}{椭圆两共轭直径之间的割线延长必交两直径于截线外}{Heiberg I, 76--79}
+\heibergpage{I, 76--79}%
+
+\begin{protasis}
+如果一条直线在两条（共轭）直径之间截椭圆，那么这条直线延长后必在截线外部与这两条直径都相交。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆及其一对共轭直径 $\gseg{AB},\gseg{\Gamma\Delta}$；位于两直径之间的割线 $\gseg{EZ}$；引向 $\gseg{AB}$ 的纵坐标线 $\gseg{HE},\gseg{Z\Theta}$；引向 $\gseg{\Delta\Gamma}$ 的纵坐标线 $\gseg{EK},\gseg{Z\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwentyThree
+  \caption{卷 I 命题 23：位于椭圆两共轭直径间的割线 $\gseg{EZ}$ 延长必交两直径于椭圆外（Heiberg I, p.\,79 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一椭圆，其（共轭）直径为 $\gseg{AB},\gseg{\Gamma\Delta}$，直线 $\gseg{EZ}$ 在两直径 $\gseg{AB},\gseg{\Gamma\Delta}$ 之间截此椭圆。我要证明：$\gseg{EZ}$ 延长后必在截线外部与 $\gseg{AB},\gseg{\Gamma\Delta}$ 都相交。
+
+从 $\mathrm{E},\mathrm{Z}$ 分别向 $\gseg{AB}$ 按序引纵坐标线 $\gseg{HE},\gseg{Z\Theta}$，并向 $\gseg{\Delta\Gamma}$ 按序引纵坐标线 $\gseg{EK},\gseg{Z\Lambda}$。由命题 I.21\apollref{I.21}有
+\begin{equation*}
+  \gsq{EH} : \gsq{Z\Theta} = \grect{BH}{HA} : \grect{B\Theta}{\Theta A}, \qquad
+  \gsq{Z\Lambda} : \gsq{EK} = \grect{\Delta\Lambda}{\Lambda\Gamma} : \grect{\Delta K}{K\Gamma}.
+\end{equation*}
+由于点 $\mathrm{H}$ 比点 $\Theta$ 更靠近 $\gseg{AB}$ 的中点，由欧几里得\euclidref{II.5}可得 $\grect{BH}{HA} > \grect{B\Theta}{\Theta A}$；同理，$\grect{\Delta\Lambda}{\Lambda\Gamma} > \grect{\Delta K}{K\Gamma}$。因此 $\gsq{HE} > \gsq{Z\Theta}$ 且 $\gsq{Z\Lambda} > \gsq{EK}$，从而 $\gseg{HE} > \gseg{Z\Theta}$ 且 $\gseg{Z\Lambda} > \gseg{EK}$。又因为 $\gseg{HE} \parallel \gseg{Z\Theta}$ 且 $\gseg{Z\Lambda} \parallel \gseg{EK}$，所以 $\gseg{EZ}$ 延长后必在截线外部与两条直径 $\gseg{AB},\gseg{\Gamma\Delta}$ 都相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop23}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 23 的共轭前提与面积不等式（{\sffamily Heib.\,II,\,234--237}）\boxid{Eut.I.23}]
+\heibtag{II, 234--237}应当注意，题述中所说的“两条直径”并非任意两条直径，而是所谓\textbf{共轭直径}——其中每一条都平行于另一条的纵坐标线、且长度等于另一条特征图形两边的比例中项，因而各自平分平行于另一条的各弦\apollref{I.15}。如果不是共轭直径，位于两直径之间的割线就有可能平行于其中一条直径，从而与结论不符。
+
+此外，关于“$\mathrm{H}$ 更靠近 $\gseg{AB}$ 中点（记为 $\mathrm{M}$）所以 $\grect{BH}{HA} > \grect{B\Theta}{\Theta A}$”的详细依据：由欧几里得\euclidref{II.5}，有 $\grect{BH}{HA} + \gsq{HM} = \gsq{AM} = \grect{A\Theta}{\Theta B} + \gsq{\Theta M}$；因为 $\gsq{\Theta M} > \gsq{HM}$，所以必有 $\grect{BH}{HA} > \grect{B\Theta}{\Theta A}$。
+\end{eutociuscomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.24
+% =============================================================================
+\begin{apollprop}{I.24}{抛物线或双曲线的切线必在截线外与直径相交}{Heiberg I, 78--81}
+\heibergpage{I, 78--81}%
+
+\begin{protasis}
+如果一条直线与抛物线或双曲线仅交于一点，且向两端延长都落在截线外部，那么它必与直径相交。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线或双曲线及其直径 $\gseg{AB}$；切于点 $\Delta$ 且两端延展均落在截线外部的直线 $\gseg{\Gamma\Delta E}$；截线上另一点 $\mathrm{Z}$（位于 $\Delta$ 与 $\Gamma$ 同侧）；割线 $\gseg{Z\Delta}$ 延长交直径于 $\mathrm{A}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwentyFour
+  \caption{卷 I 命题 24：抛物线或双曲线的切线 $\gseg{\Gamma\Delta E}$ 必在截线外与直径相交（注意 $\mathrm{A}$ 为割线交点而非顶点，Heiberg I, p.\,79 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一抛物线或双曲线，其直径为 $\gseg{AB}$，直线 $\gseg{\Gamma\Delta E}$ 在点 $\Delta$ 处与截线相交，且向两端延长都落在截线外部。我要证明：$\gseg{\Gamma\Delta E}$ 必与直径 $\gseg{AB}$ 相交。
+
+在截线上（$\Delta$ 上方）任取一点 $\mathrm{Z}$，连接 $\gseg{\Delta Z}$。由命题 I.22\apollref{I.22}，$\gseg{\Delta Z}$ 延长后必在截线外部与直径相交；设交点为 $\mathrm{A}$。由于直线 $\gseg{\Gamma\Delta E}$ 夹在截线与直线 $\gseg{Z\Delta A}$ 之间，因此 $\gseg{\Gamma\Delta E}$ 延长后也必在截线外部与直径相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop24}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.25
+% =============================================================================
+\begin{apollprop}{I.25}{椭圆两共轭直径之间的切线必与两直径都相交}{Heiberg I, 80--81}
+\heibergpage{I, 80--81}%
+
+\begin{protasis}
+如果一条直线在椭圆的两条（共轭）直径之间与椭圆相交，且向两端延长都落在截线外部，那么它必与这两条直径都相交。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆及其共轭直径 $\gseg{AB},\gseg{\Gamma\Delta}$；切于点 $\mathrm{H}$（位于两直径之间）的切线 $\gseg{EZ}$；分别向 $\gseg{AB},\gseg{\Gamma\Delta}$ 所作纵坐标线 $\gseg{H\Theta},\gseg{HK}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwentyFive
+  \caption{卷 I 命题 25：椭圆两共轭直径间的切线 $\gseg{EZ}$ 必与两直径都相交（Heiberg I, p.\,81 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一椭圆，其（共轭）直径为 $\gseg{AB},\gseg{\Gamma\Delta}$；直线 $\gseg{EZ}$ 在两直径之间与椭圆交于点 $\mathrm{H}$，且向两端延长都落在截线外部。我要证明：$\gseg{EZ}$ 必与 $\gseg{AB},\gseg{\Gamma\Delta}$ 都相交。
+
+从点 $\mathrm{H}$ 分别向 $\gseg{AB},\gseg{\Gamma\Delta}$ 按序引纵坐标线 $\gseg{H\Theta},\gseg{HK}$。因为 $\gseg{HK} \parallel \gseg{AB}$，而直线 $\gseg{HZ}$ 与 $\gseg{HK}$ 相交（否则 $\gseg{EZ}$ 与 $\gseg{HK}$ 重合而落入椭圆内部），所以 $\gseg{HZ}$ 延长后必与 $\gseg{AB}$ 相交。同理，$\gseg{EZ}$ 延长后也必与 $\gseg{\Gamma\Delta}$ 相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop25}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 25 的另证（{\sffamily Heib.\,II,\,236--237}）\boxid{Eut.I.25}]
+\heibtag{II, 236--237}在一些抄本中还流传着另一种证法（直接仿照命题 24）：记切点为 $\mathrm{Z}$，在截线上 $\mathrm{Z}$ 与 $\mathrm{A}$ 之间取点 $\Theta$，连接 $\gseg{Z\Theta}$；由命题 I.23\apollref{I.23}，$\gseg{Z\Theta}$ 延长后必与 $\gseg{\Delta\Gamma}$ 相交，所以夹在截线与 $\gseg{Z\Theta}$ 之间的切线 $\gseg{ZE}$ 也必与 $\gseg{\Delta\Gamma}$ 相交。同理，在 $\mathrm{Z}$ 与 $\Gamma$ 之间取点 $\mathrm{K}$，连接 $\gseg{KZ}$ 并延长，它必与 $\gseg{BA}$ 的延长线相交，因此切线 $\gseg{ZH}$ 也必与之相交。
+\end{eutociuscomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.26
+% =============================================================================
+\begin{apollprop}{I.26}{平行于抛物线或双曲线直径的直线与截线仅交于一点}{Heiberg I, 80--83}
+\heibergpage{I, 80--83}%
+
+\begin{protasis}
+如果在抛物线或双曲线中作一条平行于截线直径的直线，那么它延长后必与截线相交，且仅交于一点。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线或双曲线；直径 $\gseg{AB\Gamma}$（双曲线横边为 $\gseg{AB}$）；直边 $\gseg{A\Delta}$；平行于直径的直线 $\gseg{EZ}$；从点 $\mathrm{E}$ 引出的平行于纵坐标线的线段 $\gseg{EH}$；点 $\Gamma$ 满足 $\grect{\Delta A}{A\Gamma} > \gsq{HE}$；纵坐标线 $\gseg{\Gamma\Theta}$；交点 $\mathrm{K}$ 与反证假想第二交点 $\Lambda$；双曲线辅助直线 $\gseg{\Delta B}$ 延长交 $\gseg{\Gamma M}\parallel\gseg{A\Delta}$ 于 $\mathrm{M}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwentySix
+  \caption{卷 I 命题 26：平行于抛物线或双曲线直径的直线 $\gseg{EZ}$ 与截线恰交于唯一一点 $\mathrm{K}$（Heiberg I, pp.\,82--83 点标）}
+\end{figure}
+
+\begin{apollproof}
+先设截线是一条抛物线，其直径为 $\gseg{AB\Gamma}$，直边为 $\gseg{A\Delta}$，作直线 $\gseg{EZ} \parallel \gseg{AB}$。我要证明：$\gseg{EZ}$ 延长后必与截线相交（且仅交于一点）。
+
+在 $\gseg{EZ}$ 上任取一点 $\mathrm{E}$，过 $\mathrm{E}$ 平行于纵坐标线作直线 $\gseg{EH}$（交直径或其延长线于 $\mathrm{H}$）；在直径内部取点 $\Gamma$，使得 $\grect{\Delta A}{A\Gamma} > \gsq{HE}$，并从 $\Gamma$ 按序作纵坐标线 $\gseg{\Gamma\Theta}$\apollref{I.8, I.19}。由抛物线特征关系\apollref{I.11}，$\gsq{\Theta\Gamma} = \grect{\Delta A}{A\Gamma}$。又因为 $\grect{\Delta A}{A\Gamma} > \gsq{EH}$，所以 $\gsq{\Theta\Gamma} > \gsq{EH}$，从而 $\gseg{\Theta\Gamma} > \gseg{EH}$。由于 $\gseg{\Theta\Gamma} \parallel \gseg{EH}$ 且 $\gseg{EZ} \parallel \gseg{H\Gamma}$，所以 $\gseg{EZ}$ 延长后必截线段 $\gseg{\Theta\Gamma}$，进而必与抛物线相交；设交点为 $\mathrm{K}$。
+
+我还要证明：$\gseg{EZ}$ 仅交于这唯一一点 $\mathrm{K}$。如果可能，假设它还与截线交于另一点 $\Lambda$。既然一条直线截抛物线于两点（且不跨直径），由命题 I.22\apollref{I.22}，该直线延长后必与抛物线的直径相交——但这与假设 $\gseg{EZ} \parallel \gseg{AB}$ 矛盾。因此，$\gseg{EZ}$ 延长后仅在唯一一点处与抛物线相交。
+
+再设截线是双曲线，特征图形的横边为 $\gseg{AB}$，直边为 $\gseg{A\Delta}$；连接 $\gseg{\Delta B}$ 并延长。作与前文相同的构造，并过 $\Gamma$ 作 $\gseg{\Gamma M} \parallel \gseg{A\Delta}$（交 $\gseg{B\Delta}$ 延长线于 $\mathrm{M}$）。由于 $\gseg{M\Gamma} > \gseg{\Delta A}$，有 $\grect{M\Gamma}{\Gamma A} > \grect{\Delta A}{A\Gamma}$。而由双曲线特征关系\apollref{I.12}有 $\gsq{\Gamma\Theta} = \grect{M\Gamma}{\Gamma A}$，又所取 $\Gamma$ 满足 $\grect{\Delta A}{A\Gamma} > \gsq{HE}$，所以 $\gsq{\Gamma\Theta} > \gsq{EH}$，从而 $\gseg{\Gamma\Theta} > \gseg{EH}$。以下推演与抛物线情形完全相同，因此 $\gseg{EZ}$ 同样仅与双曲线交于唯一一点\apollref{I.22}。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop26}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 26 的分图情形（{\sffamily Heib.\,II,\,236--237}）\boxid{Eut.I.26}]
+\heibtag{II, 236--237}本定理有多种情形：首先，$\gseg{EZ}$ 既可以位于截线的凸侧（如图所示），也可以位于凹侧（即截线内部）；其次，从 $\mathrm{E}$ 沿纵坐标方向引出的直线在截线内部与无限延伸的直径交于任意一点都没有区别，而在外部——尤其是双曲线情形——交点 $\mathrm{H}$ 既可以落在 $\mathrm{B}$ 的外侧，也可以恰落在 $\mathrm{B}$ 上，还可以落在 $\mathrm{A},\mathrm{B}$ 之间。
+\end{eutociuscomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.27
+% =============================================================================
+\begin{apollprop}{I.27}{截抛物线直径的直线向两端延长必交抛物线}{Heiberg I, 84--87}
+\heibergpage{I, 84--87}%
+
+\begin{protasis}
+如果一条直线（在截线内部）截抛物线的直径，那么这条直线向两端延长后必与抛物线相交。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线及其直径 $\gseg{AB}$（顶点为 $\mathrm{A}$）；直边 $\gseg{MA}$；在截线内部截直径于 $\Delta$ 的直线 $\gseg{\Gamma\Delta}$；顶点切线 $\gseg{AE}$ 交 $\gseg{\Gamma\Delta}$ 延线于 $\mathrm{E}$（先交抛物线于 $\mathrm{H}$）；纵坐标线 $\gseg{HZ}$；直径上满足 $\gsq{A\Delta} = \grect{BA}{AZ}$ 的点 $\mathrm{B}$；过 $\mathrm{B}$ 平行于纵坐标线的直线 $\gseg{BK}$ 交 $\gseg{\Delta\Gamma}$ 于 $\Gamma$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwentySeven
+  \caption{卷 I 命题 27：利用第三比例项 $\gseg{AB}$ 精确构造直线 $\gseg{\Gamma\Delta}$ 与抛物线的另一侧交点 $\Gamma$（Heiberg I, p.\,85 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一抛物线，其直径为 $\gseg{AB}$，直线 $\gseg{\Gamma\Delta}$ 在截线内部截直径于点 $\Delta$。我要证明：$\gseg{\Gamma\Delta}$ 向两端延长都必与抛物线相交。
+
+从顶点 $\mathrm{A}$ 平行于纵坐标线作直线 $\gseg{AE}$，于是 $\gseg{AE}$ 落在截线外部\apollref{I.17}。直线 $\gseg{\Gamma\Delta}$ 要么平行于 $\gseg{AE}$，要么不平行于 $\gseg{AE}$。
+
+如果 $\gseg{\Gamma\Delta} \parallel \gseg{AE}$，那么它本身就是纵坐标线，由命题 I.19\apollref{I.19}与直径平分性可知，它向两端延长必与抛物线相交。
+
+如果 $\gseg{\Gamma\Delta}$ 不平行于 $\gseg{AE}$，设它延长后与 $\gseg{AE}$ 相交于点 $\mathrm{E}$。那么它在 $\mathrm{E}$ 这一侧必与抛物线相交，这一点是显而易见的：既然它到达了位于截线外部的 $\gseg{AE}$，在此之前必然早已截过抛物线（设交点为 $\mathrm{H}$）。
+
+现在我要证明：它向另一侧延长也必与抛物线相交。设抛物线的直边为 $\gseg{MA}$，从 $\mathrm{H}$ 引纵坐标线 $\gseg{HZ}$；在直径上取点 $\mathrm{B}$ 使得 $\gsq{A\Delta} = \grect{BA}{AZ}$，再过 $\mathrm{B}$ 平行于纵坐标线作直线 $\gseg{BK}$，设它与 $\gseg{\Delta\Gamma}$ 相交于点 $\Gamma$\heibnote{Heiberg I, p.\,84 校勘注：手稿 V 第 21 行误作 $\Gamma\mathrm{K}$，p 本作 $\mathrm{B}\Gamma$，Heiberg 参照 Memus 并结合手稿图版中的点 $\mathrm{K}$ 校作 $\mathrm{BK}$。}。
+
+因为 $\grect{ZA}{AB} = \gsq{A\Delta}$，化为比例得 $\gseg{AB} : \gseg{A\Delta} = \gseg{\Delta A} : \gseg{AZ}$\euclidref{VI.17}；由合分比推论\euclidref{V.19}，余段之比等于全段之比，即 $\gseg{B\Delta} : \gseg{\Delta Z} = \gseg{BA} : \gseg{A\Delta}$，从而平方之比相等：
+\begin{equation*}
+  \gsq{B\Delta} : \gsq{Z\Delta} = \gsq{BA} : \gsq{A\Delta}.
+\end{equation*}
+另一方面，既然 $\gsq{A\Delta} = \grect{BA}{AZ}$，由复比定义\euclidref{V.Def9}有 $\gseg{BA} : \gseg{AZ} = \gsq{BA} : \gsq{A\Delta}$，因此 $\gseg{BA} : \gseg{AZ} = \gsq{B\Delta} : \gsq{\Delta Z}$。又由相似三角形 $\gtri{\Gamma B\Delta} \sim \gtri{HZ\Delta}$\euclidref{VI.4}有 $\gsq{B\Delta} : \gsq{\Delta Z} = \gsq{B\Gamma} : \gsq{ZH}$，且以 $\gseg{AM}$ 为公共的高\euclidref{VI.1}有 $\gseg{AB} : \gseg{AZ} = \grect{BA}{AM} : \grect{ZA}{AM}$，于是
+\begin{equation*}
+  \gsq{B\Gamma} : \gsq{ZH} = \grect{BA}{AM} : \grect{ZA}{AM}.
+\end{equation*}
+更比可得\euclidref{V.16}
+\begin{equation*}
+  \gsq{B\Gamma} : \grect{BA}{AM} = \gsq{ZH} : \grect{ZA}{AM}.
+\end{equation*}
+然而因为点 $\mathrm{H}$ 在抛物线上\apollref{I.11}，有 $\gsq{ZH} = \grect{ZA}{AM}$，因此必有 $\gsq{B\Gamma} = \grect{BA}{AM}$。既然 $\gseg{AM}$ 是直边\heibnote{Heiberg I, p.\,86 第 10 行原文手稿误将 $\gseg{AM}$ 写作 \greek{πλαγία}（“横边”），Heiberg 拉丁译也沿作 \textit{latus transuersum}；实则抛物线无横边，前文 p.\,84 第 20 行已明言 $\gseg{MA}$ 为直边（\greek{παρ’ ἣν δύνανται}），欧托基奥斯在卷 II p.\,240 第 19 行另证中也正作 \greek{ὀρθία}（直边）。此处依几何实义译为“直边”并留注存证。}、$\gseg{B\Gamma}$ 平行于纵坐标线，所以抛物线必经过点 $\Gamma$\apollref{I.20}，即直线 $\gseg{\Gamma\Delta}$ 在点 $\Gamma$ 处与抛物线相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop27}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 27 的古抄本另证与作图附注（{\sffamily Heib.\,II,\,236--243}）\boxid{Eut.I.27}]
+\heibtag{II, 236--243}在某些古抄本中，命题 27 载有另一种极具巧思的面积证法：设直边为 $\gseg{MA}$（垂直于 $\gseg{AB}$），沿反方向延长至 $\mathrm{Z}$ 使 $\gseg{MA} : \gseg{AZ} = \gsq{AE} : \gtri{AE\Delta}$；过 $\mathrm{M},\mathrm{Z}$ 分别作平行于 $\gseg{AB}$ 的直线 $\gseg{MN},\gseg{ZK}$（交 $\gseg{H\Delta}$ 于 $\mathrm{H}$，交顶点切线于 $\Lambda$）；作平行于 $\gseg{\Lambda A}$ 的直线 $\gseg{\Gamma KB}$ 使所截三角形 $\gtri{\Gamma KH}$ 等于四边形 $\Lambda\mathrm{A}\Delta\mathrm{H}$（具体作法可据欧几里得\euclidref{VI.25}作一三角形 $\gtri{\Sigma T\Upsilon}$ 面积等于四边形 $\Lambda\mathrm{A}\Delta\mathrm{H}$ 且相似于 $\gtri{AE\Delta}$，再截取等边就得到）。由面积加减与等底等高平行四边形\euclidref{I.35}，可推得 $\gtri{\Gamma\Delta B} = \text{平行四边形 }\Xi\mathrm{ZAB}$，进而得出 $\gsq{\Gamma B} = \grect{MA}{AB}$，即 $\Gamma$ 在抛物线上。此外显然可知：当 $\gseg{AB}$ 是抛物线的轴时，垂直于直径的直边 $\gseg{MA}$ 与曲线相切；如果 $\gseg{AB}$ 不是轴，那么垂线 $\gseg{MA}$ 会割穿曲线。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 韦达定理的古典几何雏形]
+本证中的构造条件 $\gsq{A\Delta} = \grect{BA}{AZ}$（即 $x_1 x_2 = x_0^2$！）隐藏着一个极美的抛物线不变量：过直径上定点 $(x_0, 0)$ 的任意割线与抛物线 $y^2 = px$ 的两个交点 $(x_1, y_1)$、$(x_2, y_2)$，其横坐标之积始终等于 $x_0^2$，且纵坐标之积始终等于 $-p x_0$！阿波罗尼奥斯借此直接用尺规“算”出了第二交点的精确坐标 $\mathrm{B}$。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.28
+% =============================================================================
+\begin{apollprop}{I.28}{对置截线中平行于一支切线的另一支内直线必交另一支}{Heiberg I, 86--89}
+\heibergpage{I, 86--89}%
+
+\begin{protasis}
+如果一条直线与对置截线的其中一支相切，在另一支内部取一点，并过该点作一条平行于该切线的直线，那么所作的直线向两端延长后必与这另一支相交。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线及其直径（横边）$\gseg{AB}$；切于 $\mathrm{A}$ 支的切线 $\gseg{\Gamma\Delta}$；$\mathrm{B}$ 支内部一点 $\mathrm{E}$；$\gseg{EZ} \parallel \gseg{\Gamma\Delta}$（延长交直径于 $\mathrm{H}$）；对称点 $\Theta$（满足 $\gseg{A\Theta} = \gseg{HB}$）；$\gseg{\Theta K} \parallel \gseg{ZE}$ 交 $\mathrm{A}$ 支于 $\mathrm{K}$；纵坐标线 $\gseg{K\Lambda}$；$\mathrm{M}$ 满足 $\gseg{HM} = \gseg{\Lambda\Theta}$；纵坐标线 $\gseg{MN}$ 交 $\gseg{EH}$ 延长线于 $\mathrm{N}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwentyEight
+  \caption{卷 I 命题 28：借由双支对称构造 $\gtri{K\Theta\Lambda}\cong\gtri{HMN}$ 证明 $\gseg{EZ}$ 必交右支于 $\mathrm{N}$（Heiberg I, p.\,89 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有对置截线，直径为 $\gseg{AB}$；直线 $\gseg{\Gamma\Delta}$ 与 $\mathrm{A}$ 支相切，在另一支（$\mathrm{B}$ 支）内部取一点 $\mathrm{E}$，过 $\mathrm{E}$ 作 $\gseg{EZ} \parallel \gseg{\Gamma\Delta}$。我要证明：$\gseg{EZ}$ 向两端延长后必与 $\mathrm{B}$ 支相交。
+
+前面已经证明，切线 $\gseg{\Gamma\Delta}$ 延长后必与直径 $\gseg{AB}$ 相交\apollref{I.24}；而 $\gseg{EZ} \parallel \gseg{\Gamma\Delta}$，所以 $\gseg{EZ}$ 延长后也必与直径相交，设交点为 $\mathrm{H}$。在直径延长线上取 $\gseg{A\Theta} = \gseg{HB}$，过 $\Theta$ 作 $\gseg{\Theta K} \parallel \gseg{ZE}$——由命题 I.18\apollref{I.18}，$\gseg{\Theta K}$ 必与 $\mathrm{A}$ 支相交，设交点为 $\mathrm{K}$。从 $\mathrm{K}$ 按序引纵坐标线 $\gseg{K\Lambda}$；再取 $\gseg{HM} = \gseg{\Lambda\Theta}$，过 $\mathrm{M}$ 平行于纵坐标线作直线 $\gseg{MN}$，并将 $\gseg{EH}$ 沿原方向延长与 $\gseg{MN}$ 相交于点 $\mathrm{N}$。
+
+因为 $\gseg{K\Lambda} \parallel \gseg{MN}$、$\gseg{K\Theta} \parallel \gseg{HN}$，且 $\Lambda\mathrm{M}$ 是同一直线，所以三角形 $\gtri{K\Theta\Lambda}$ 相似于三角形 $\gtri{HMN}$；又 $\gseg{\Lambda\Theta} = \gseg{HM}$，所以 $\gseg{K\Lambda} = \gseg{MN}$\euclidref{VI.4}，从而 $\gsq{K\Lambda} = \gsq{MN}$。另一方面，因为 $\gseg{\Lambda\Theta} = \gseg{HM}$、$\gseg{A\Theta} = \gseg{BH}$，且 $\gseg{AB}$ 为公共段，相加得 $\gseg{B\Lambda} = \gseg{AM}$ 与 $\gseg{\Lambda A} = \gseg{MB}$，因此 $\grect{B\Lambda}{\Lambda A} = \grect{AM}{MB}$，于是
+\begin{equation*}
+  \grect{B\Lambda}{\Lambda A} : \gsq{K\Lambda} = \grect{AM}{MB} : \gsq{MN}.
+\end{equation*}
+然而，因为点 $\mathrm{K}$ 在 $\mathrm{A}$ 支上，由命题 I.21\apollref{I.21}有 $\grect{B\Lambda}{\Lambda A} : \gsq{\Lambda K} = \text{横边} : \text{直边}$；因此 $\grect{AM}{MB} : \gsq{MN}$ 也等于横边与直边之比。所以点 $\mathrm{N}$ 位于 $\mathrm{B}$ 支截线上\apollref{I.21}，即 $\gseg{EZ}$ 延长后在点 $\mathrm{N}$ 处与 $\mathrm{B}$ 支相交。
+
+同理可证，$\gseg{EZ}$ 向另一侧延长也必与 $\mathrm{B}$ 支相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop28}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 28（{\sffamily Heib.\,II,\,242--243}）\boxid{Eut.I.28}]
+\heibtag{II, 242--243}即使直线 $\gseg{\Gamma\Delta}$ 割穿双曲线而非相切，同样的结论依然成立，正如我们在命题 18 中指出的那样\apollref{I.18}。
+\end{eutociuscomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.29
+% =============================================================================
+\begin{apollprop}{I.29}{过对置截线中心交一支的直线延长必交另一支}{Heiberg I, 88--91}
+\heibergpage{I, 88--91}%
+
+\begin{protasis}
+在对置截线中，如果一条经过中心的直线与其中一支相交，那么它延长后必截另一支。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线及其直径（横边）$\gseg{AB}$、中心 $\Gamma$；过 $\Gamma$ 截 $\mathrm{A}$ 支于 $\Delta$ 的直线 $\gseg{\Gamma\Delta}$；纵坐标线 $\gseg{E\Delta}$；对称点 $\mathrm{Z}$（满足 $\gseg{BZ} = \gseg{AE}$）；在反侧引出的纵坐标线 $\gseg{ZH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwentyNine
+  \caption{卷 I 命题 29：过对置截线中心 $\Gamma$ 交左支于 $\Delta$ 的直线必交右支于中心对称点 $\mathrm{H}$（Heiberg I, p.\,91 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有对置截线，其直径为 $\gseg{AB}$，中心为 $\Gamma$；过 $\Gamma$ 的直线 $\gseg{\Gamma\Delta}$ 截 $\mathrm{A}\Delta$ 支于 $\Delta$。我要证明：$\gseg{\Gamma\Delta}$ 延长后也必截另一支。
+
+从 $\Delta$ 按序引纵坐标线 $\gseg{E\Delta}$，在直径的另一端取 $\gseg{BZ} = \gseg{AE}$，并从 $\mathrm{Z}$ 向另一侧按序作纵坐标线 $\gseg{ZH}$ 交另一支于 $\mathrm{H}$。因为 $\gseg{EA} = \gseg{BZ}$ 且 $\gseg{AB}$ 为公共段，所以 $\grect{BE}{EA} = \grect{AZ}{ZB}$。又由命题 I.21\apollref{I.21}\heibnote{Heiberg I, p.\,90 校勘注：手稿 V 第 6--7 行因目跳脱漏第二个比例，Heiberg 参照 Memus 与第 92 页体例补全。}，
+\begin{equation*}
+  \grect{BE}{EA} : \gsq{\Delta E} = \text{横边} : \text{直边}, \qquad
+  \grect{AZ}{ZB} : \gsq{ZH} = \text{横边} : \text{直边},
+\end{equation*}
+因此 $\grect{BE}{EA} : \gsq{\Delta E} = \grect{AZ}{ZB} : \gsq{ZH}$。既然 $\grect{BE}{EA} = \grect{AZ}{ZB}$，因此必有 $\gsq{E\Delta} = \gsq{ZH}$\euclidref{V.9}，即 $\gseg{\Delta E} = \gseg{ZH}$。
+
+又因为 $\gseg{E\Gamma} = \gseg{\Gamma Z}$、$\gseg{\Delta E} = \gseg{ZH}$、$\gseg{EZ}$ 是一条直线且 $\gseg{E\Delta} \parallel \gseg{ZH}$，所以由欧几里得\euclidref{I.4, I.29, VI.32}可知，$\Delta,\Gamma,\mathrm{H}$ 三点共线，即 $\gseg{\Delta H}$ 是一条直线。因此，直线 $\gseg{\Gamma\Delta}$ 延长后必截另一支于点 $\mathrm{H}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop29}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.30 —— 中心弦被中心平分
+% =============================================================================
+\begin{apollprop}{I.30}{过椭圆或对置截线中心的弦必被中心平分}{Heiberg I, 90--93}
+\heibergpage{I, 90--93}%
+
+\begin{protasis}
+如果在椭圆或对置截线中，经过中心向两侧作一条直线与截线相交，那么这条线段必在中心处被平分。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆或对置截线；直径 $\gseg{AB}$ 及其中点（中心）$\Gamma$；过中心 $\Gamma$ 交截线于 $\Delta,\mathrm{E}$ 的直线 $\gseg{\Delta\Gamma E}$；纵坐标线 $\gseg{\Delta Z},\gseg{EH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirty
+  \caption{卷 I 命题 30：对置截线与椭圆的中心对称性——过中心 $\Gamma$ 的任意弦 $\gseg{\Delta\Gamma E}$ 均被 $\Gamma$ 平分（Heiberg I, p.\,90 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一椭圆或对置截线，直径为 $\gseg{AB}$，中心为 $\Gamma$；过 $\Gamma$ 作一直线 $\gseg{\Delta\Gamma E}$ 交截线于 $\Delta,\mathrm{E}$。我要证明：$\gseg{\Gamma\Delta} = \gseg{\Gamma E}$。
+
+分别从 $\Delta,\mathrm{E}$ 按序引纵坐标线 $\gseg{\Delta Z},\gseg{EH}$。由命题 I.21\apollref{I.21}，
+\begin{equation*}
+  \grect{BZ}{ZA} : \gsq{Z\Delta} = \text{横边} : \text{直边} = \grect{AH}{HB} : \gsq{HE},
+\end{equation*}
+更比可得\euclidref{V.16}
+\begin{equation*}
+  \grect{BZ}{ZA} : \grect{AH}{HB} = \gsq{\Delta Z} : \gsq{HE}.
+\end{equation*}
+另一方面，由相似三角形 $\gtri{\Delta Z\Gamma} \sim \gtri{EH\Gamma}$\euclidref{VI.4}有 $\gsq{\Delta Z} : \gsq{HE} = \gsq{Z\Gamma} : \gsq{\Gamma H}$；再次更比\euclidref{V.16}得
+\begin{equation*}
+  \grect{BZ}{ZA} : \gsq{Z\Gamma} = \grect{AH}{HB} : \gsq{\Gamma H}.
+\end{equation*}
+于是，在椭圆情形施以合比\euclidref{V.18, II.5}，在对置截线情形施以反比与转比\euclidref{V.7 推论, V.19 推论, II.6}，均可得
+\begin{equation*}
+  \gsq{A\Gamma} : \gsq{\Gamma Z} = \gsq{B\Gamma} : \gsq{\Gamma H}.
+\end{equation*}
+更比后\heibnote{Heiberg I, p.\,92 校勘注：第 12 行“\greek{καὶ ἐναλλάξ}”（更比）在 p 本中缺漏，Halley 删去；Heiberg 保留手稿 V 原文。}，因为 $\gsq{A\Gamma} = \gsq{\Gamma B}$，所以 $\gsq{Z\Gamma} = \gsq{\Gamma H}$，从而 $\gseg{Z\Gamma} = \gseg{\Gamma H}$。又因为 $\gseg{\Delta Z} \parallel \gseg{HE}$，由相似三角形\euclidref{VI.4}立即得到 $\gseg{\Delta\Gamma} = \gseg{\Gamma E}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop30}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 30 的比例变换详解（{\sffamily Heib.\,II,\,242--245}）\boxid{Eut.I.30}]
+\heibtag{II, 242--245}阿波罗尼奥斯简略地说“在椭圆施以合比，在对置截线施以反比与转比”，具体推导如下：
+
+（1）\textbf{椭圆情形}：由 $\grect{AZ}{ZB} : \gsq{Z\Gamma} = \grect{AH}{HB} : \gsq{H\Gamma}$，施以合比得 $(\grect{AZ}{ZB} + \gsq{Z\Gamma}) : \gsq{Z\Gamma} = (\grect{AH}{HB} + \gsq{H\Gamma}) : \gsq{H\Gamma}$。由于 $\gseg{AB}$ 在 $\Gamma$ 处平分、在 $\mathrm{Z}$ 处分成不等两段，据欧几里得\euclidref{II.5}有 $\grect{AZ}{ZB} + \gsq{Z\Gamma} = \gsq{A\Gamma}$，同理 $\grect{AH}{HB} + \gsq{H\Gamma} = \gsq{\Gamma B}$，所以 $\gsq{A\Gamma} : \gsq{\Gamma Z} = \gsq{\Gamma B} : \gsq{\Gamma H}$。
+
+（2）\textbf{对置截线情形}：由 $\grect{BZ}{ZA} : \gsq{Z\Gamma} = \grect{AH}{HB} : \gsq{\Gamma H}$，先取反比得 $\gsq{Z\Gamma} : \grect{BZ}{ZA} = \gsq{\Gamma H} : \grect{AH}{HB}$；再施以转比（\greek{ἀναστρέψαντι}，即取前项与“前项减后项”之比）得 $\gsq{Z\Gamma} : \gsq{\Gamma A} = \gsq{H\Gamma} : \gsq{\Gamma B}$——因为线段 $\gseg{AB}$ 平分于 $\Gamma$ 并延长至 $\mathrm{Z}$，据欧几里得\euclidref{II.6}有 $\grect{BZ}{ZA} + \gsq{A\Gamma} = \gsq{\Gamma Z}$，因此 $\gsq{\Gamma Z} - \grect{BZ}{ZA} = \gsq{A\Gamma}$，可见此处用“转比”十分精准。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 中心对称性的严格确立]
+命题 I.29 与 I.30 共同严格证明了椭圆与对置截线（完整双曲线）以直径中点 $\Gamma$ 为\textbf{中心对称点}：过 $\Gamma$ 的任意直线与曲线相交必成对称点对，并且所有中心弦都在 $\Gamma$ 处被平分。这是后文命题 I.46--50 证明“过中心的一切直线都是直径”的关键垫脚石。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.31
+% =============================================================================
+\begin{apollprop}{I.31}{从横边中点或更远点引至双曲线的直线延长后落在内部}{Heiberg I, 92--95}
+\heibergpage{I, 92--95}%
+
+\begin{protasis}
+如果在双曲线特征图形的横边上取一点，它从截线顶点起截下的线段不小于横边的一半，并从该点引一条直线与截线相交，那么这条直线继续延长后，在截线的后继部分必落在截线内部。
+\end{protasis}
+
+\begin{diorismos}
+双曲线横边为 $\gseg{AB}$（顶点为 $\mathrm{B}$）；点 $\Gamma$ 在 $\gseg{AB}$ 上满足 $\gseg{\Gamma B} \ge \tfrac{1}{2}\gseg{AB}$（即 $\Gamma$ 位于中心或比中心更远离顶点 $\mathrm{B}$ 的一侧）。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线及其直径（横边）$\gseg{AB}$；$\gseg{AB}$ 上满足 $\gseg{\Gamma B} \ge \tfrac{1}{2}\gseg{AB}$ 的点 $\Gamma$；交双曲线于 $\Delta$ 的直线 $\gseg{\Gamma\Delta}$；反证假想落在曲线外部的延长线 $\gseg{\Gamma\Delta E}$；纵坐标线 $\gseg{\Delta\Theta}$ 与 $\gseg{EH}$（交曲线于 $\mathrm{Z}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirtyOne
+  \caption{卷 I 命题 31：过中心 $\Gamma$（或 $\gseg{A\Gamma}$ 上点）交双曲线于 $\Delta$ 的射线延长必落在曲线内部（虚线 $\gseg{\Delta E}$ 为反证假想，Heiberg I, p.\,93 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线，直径（横边）为 $\gseg{AB}$；在 $\gseg{AB}$ 上取一点 $\Gamma$，使得 $\gseg{\Gamma B}$ 不小于 $\gseg{AB}$ 的一半；从 $\Gamma$ 引直线 $\gseg{\Gamma\Delta}$ 与截线相交于 $\Delta$。我要证明：$\gseg{\Gamma\Delta}$ 延长后必落在截线内部。
+
+如果可能，假设它落在截线外部，记为 $\gseg{\Gamma\Delta E}$。在延长线上任取一点 $\mathrm{E}$，按序引纵坐标线 $\gseg{EH}$（交双曲线于 $\mathrm{Z}$），再引纵坐标线 $\gseg{\Delta\Theta}$。
+
+先设 $\gseg{A\Gamma} = \gseg{\Gamma B}$（即 $\Gamma$ 为中心）。因为 $\gseg{EH} > \gseg{ZH}$，所以由欧几里得\euclidref{V.8}有
+\begin{equation*}
+  \gsq{EH} : \gsq{\Delta\Theta} > \gsq{ZH} : \gsq{\Delta\Theta}.
+\end{equation*}
+然而，因为 $\gseg{EH} \parallel \gseg{\Delta\Theta}$，由相似三角形\euclidref{VI.4}有 $\gsq{EH} : \gsq{\Delta\Theta} = \gsq{H\Gamma} : \gsq{\Gamma\Theta}$；又由双曲线的性质\apollref{I.21}有 $\gsq{ZH} : \gsq{\Delta\Theta} = \grect{AH}{HB} : \grect{A\Theta}{\Theta B}$。因此
+\begin{equation*}
+  \gsq{H\Gamma} : \gsq{\Gamma\Theta} > \grect{AH}{HB} : \grect{A\Theta}{\Theta B}.
+\end{equation*}
+更比可得
+\begin{equation*}
+  \gsq{\Gamma H} : \grect{AH}{HB} > \gsq{\Gamma\Theta} : \grect{A\Theta}{\Theta B}.
+\end{equation*}
+再施以分比（前项减去后项）得
+\begin{equation*}
+  \gsq{\Gamma B} : \grect{AH}{HB} > \gsq{\Gamma B} : \grect{A\Theta}{\Theta B}.
+\end{equation*}
+但这是不可能的：因为 $\grect{AH}{HB} > \grect{A\Theta}{\Theta B}$，同一量 $\gsq{\Gamma B}$ 与较大量之比必小于与较小量之比\euclidref{V.8}。
+
+因此 $\gseg{\Gamma\Delta E}$ 不可能落在截线外部，它必落在截线内部。由此立刻可知，从线段 $\gseg{A\Gamma}$ 上任一点（比中心更远离顶点 $\mathrm{B}$）引向 $\Delta$ 的直线，延长后更加落在 $\gseg{\Gamma\Delta}$ 的内侧，因而必然落在截线内部。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop31}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 31 的分比依据（{\sffamily Heib.\,II,\,244--246}）\boxid{Eut.I.31}]
+\heibtag{II, 244--246}关于“施以分比得 $\gsq{\Gamma B} : \grect{AH}{HB} > \gsq{\Gamma B} : \grect{A\Theta}{\Theta B}$”的理由：因为线段 $\gseg{AB}$ 在 $\Gamma$ 处平分并延长出 $\gseg{BH}$，据欧几里得\euclidref{II.6}有 $\grect{AH}{HB} + \gsq{\Gamma B} = \gsq{\Gamma H}$，从而 $\gsq{\Gamma H} - \grect{AH}{HB} = \gsq{\Gamma B}$；同理 $\gsq{\Gamma\Theta} - \grect{A\Theta}{\Theta B} = \gsq{\Gamma B}$。因此这里用分比完全正确。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 渐近线界限的先声与切线预备]
+命题 I.31 是卷 I 切线理论（I.33--36）与卷 II 渐近线理论（II.1--14）的直接前奏：过双曲线中心 $\Gamma$ 与曲线上一点 $\Delta$ 的直线斜率严格小于双曲线在 $\Delta$ 处的切线斜率（实际上，如果过中心 $\Gamma$ 的直线与双曲线有交点，那么它必位于两渐近线所夹的内部区域，因此继续向外延展必留在曲线内部）；反之，双曲线任意切线与横边 $\gseg{AB}$ 的交点必然严格落在中心 $\Gamma$ 与顶点 $\mathrm{B}$ 之间（即 $0 < \gseg{TB} < a$，见后文命题 I.34--36）。
+\end{modernnote}
+\end{apollprop}

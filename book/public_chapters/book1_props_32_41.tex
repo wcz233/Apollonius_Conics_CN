@@ -1,0 +1,779 @@
+% =============================================================================
+% book/public_chapters/book1_props_32_41.tex
+% 第一卷：命题 32--41（切线唯一性、抛物线与有心圆锥截线切线的充分必要条件、
+%         切线与主/第二直径的截距恒等式、复合比及等角平行四边形面积关系）
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 94--129 & 1893 Vol. 2 pp. 246--253）
+% 现代学术书面汉语风格，遵循 grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{切线理论与切线特征恒等式（命题 32--41）}
+
+% =============================================================================
+% 命题 I.32
+% =============================================================================
+\begin{apollprop}{I.32}{过顶点平行于纵坐标线的直线为唯一切线}{Heiberg I, 94--99}
+\heibergpage{I, 94--97}%
+
+\begin{protasis}
+如果过圆锥截线的顶点作一条平行于纵坐标线的直线，那么这条直线与截线相切，并且在圆锥截线与这条直线之间的区域内，不能再插入任何其他直线。
+\end{protasis}
+
+\begin{diorismos}
+命题分两类证明：（一）抛物线；（二）双曲线、椭圆或圆周。过顶点 $\mathrm{A}$ 平行于纵坐标线作直线 $\gseg{A\Gamma}$。
+\end{diorismos}
+
+\begin{geomobjects}
+圆锥截线及其直径 $\gseg{AB}$（顶点为 $\mathrm{A}$）；过 $\mathrm{A}$ 平行于纵坐标方向的直线 $\gseg{A\Gamma}$；直边 $\gseg{AZ}$；反证假想落在 $\gseg{A\Gamma}$ 与截线之间的直线 $\gseg{A\Delta}$；纵坐标线 $\gseg{\Delta E}$（交截线于 $\mathrm{H}$）；辅助纵坐标线 $\gseg{\Theta\Lambda K}$（交截线于 $\Lambda$，交 $\gseg{A\Delta}$ 于 $\mathrm{K}$）；双曲线与椭圆情形增设 $\gseg{BZ}$、$\gseg{EM}\parallel\gseg{AZ}$、延长点 $\mathrm{N}$ 及 $\gseg{AN}$ 与 $\gseg{ZM}$ 的交点 $\Xi$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirtyTwo
+  \caption{卷 I 命题 32：过顶点切线 $\gseg{A\Gamma}$ 与截线之间不能再插入任何直线（虚线 $\gseg{A\Delta}$ 为反证假想，Heiberg I, p.\,97 点标）}
+\end{figure}
+
+\begin{apollproof}
+\textbf{一、抛物线情形}。先设圆锥截线是所谓抛物线，其直径为 $\gseg{AB}$；从点 $\mathrm{A}$ 平行于纵坐标线作直线 $\gseg{A\Gamma}$。它必落在截线外部，这一点此前已经证明\apollref{I.17}。我现在进一步证明：在直线 $\gseg{A\Gamma}$ 与截线之间的区域内，不能再插入任何其他直线。
+
+如果可能，假设有另一条直线 $\gseg{A\Delta}$ 插入其间。在 $\gseg{A\Delta}$ 上任取一点 $\Delta$，按序引纵坐标线 $\gseg{\Delta E}$（交抛物线于 $\mathrm{H}$），并设各纵坐标线平方所贴合的直边为 $\gseg{AZ}$。因为 $\gseg{\Delta E} > \gseg{HE}$，所以有\euclidref{V.8}
+\begin{equation*}
+  \gsq{\Delta E} : \gsq{EA} > \gsq{HE} : \gsq{EA}.
+\end{equation*}
+又因为 $\gsq{HE} = \grect{ZA}{AE}$\apollref{I.11}，所以
+\begin{equation*}
+  \gsq{\Delta E} : \gsq{EA} > \grect{ZA}{AE} : \gsq{EA}, \qquad\text{即}\qquad \gsq{\Delta E} : \gsq{EA} > \gseg{ZA} : \gseg{AE}.
+\end{equation*}
+于是可在线段 $\gseg{AE}$ 上取一点 $\Theta$，使
+\begin{equation*}
+  \gsq{\Delta E} : \gsq{EA} = \gseg{ZA} : \gseg{A\Theta},
+\end{equation*}
+并过 $\Theta$ 作 $\gseg{\Theta\Lambda K} \parallel \gseg{E\Delta}$（交抛物线于 $\Lambda$，交 $\gseg{A\Delta}$ 于 $\mathrm{K}$）。由此可得
+\begin{equation*}
+  \gsq{\Delta E} : \gsq{EA} = \gseg{ZA} : \gseg{A\Theta} = \grect{ZA}{A\Theta} : \gsq{A\Theta}.
+\end{equation*}
+然而，由相似三角形\euclidref{VI.4}有 $\gsq{\Delta E} : \gsq{EA} = \gsq{K\Theta} : \gsq{\Theta A}$，且由抛物线的特征关系\apollref{I.11}有 $\grect{ZA}{A\Theta} = \gsq{\Theta\Lambda}$。因此
+\begin{equation*}
+  \gsq{K\Theta} : \gsq{\Theta A} = \gsq{\Lambda\Theta} : \gsq{\Theta A},
+\end{equation*}
+从而 $\gseg{K\Theta} = \gseg{\Theta\Lambda}$\euclidref{V.9}，这是荒谬的\transnote{因为点 $\mathrm{K}$ 位于假想的外部直线 $\gseg{A\Delta}$ 上，而点 $\Lambda$ 位于抛物线上，按反证假设 $\gseg{K\Theta}$ 严格大于 $\gseg{\Lambda\Theta}$。}。所以，在直线 $\gseg{A\Gamma}$ 与抛物线之间的区域内，不可能再插入任何其他直线。
+
+\heibergpage{I, 98--99}%
+\textbf{二、双曲线、椭圆与圆周情形}。再设截线为双曲线、椭圆或圆周，其直径为 $\gseg{AB}$，直边为 $\gseg{AZ}$；连接 $\gseg{BZ}$ 并延长，从点 $\mathrm{A}$ 平行于纵坐标线作直线 $\gseg{A\Gamma}$。它必落在截线外部，这一点此前已经证明\apollref{I.17}\euclidref{III.16}。我现在证明：在直线 $\gseg{A\Gamma}$ 与截线之间的区域内，同样不能再插入任何其他直线。
+
+如果可能，假设有直线 $\gseg{A\Delta}$ 插入其间。在 $\gseg{A\Delta}$ 上任取一点 $\Delta$，按序引纵坐标线 $\gseg{\Delta E}$（交截线于 $\mathrm{H}$），过 $\mathrm{E}$ 作 $\gseg{EM} \parallel \gseg{AZ}$（交 $\gseg{BZ}$ 或其延长线于 $\mathrm{M}$）。由双曲线或椭圆的特征关系\apollref{I.12, I.13}有 $\gsq{HE} = \grect{AE}{EM}$，而 $\gseg{\Delta E} > \gseg{HE}$，我们可以延长 $\gseg{EM}$ 至 $\mathrm{N}$，使
+\begin{equation*}
+  \grect{AE}{EN} = \gsq{\Delta E}.
+\end{equation*}
+连接 $\gseg{AN}$ 交 $\gseg{ZM}$ 于点 $\Xi$；过 $\Xi$ 作 $\gseg{\Xi\Theta} \parallel \gseg{ZA}$（交直径于 $\Theta$），再过 $\Theta$ 作 $\gseg{\Theta\Lambda K} \parallel \gseg{A\Gamma}$（交截线于 $\Lambda$，交 $\gseg{A\Delta}$ 于 $\mathrm{K}$）。因为 $\gsq{\Delta E} = \grect{AE}{EN}$，所以有 $\gseg{NE} : \gseg{E\Delta} = \gseg{\Delta E} : \gseg{EA}$\euclidref{VI.17}，从而
+\begin{equation*}
+  \gseg{NE} : \gseg{EA} = \gsq{\Delta E} : \gsq{EA}.
+\end{equation*}
+但由平行线与相似三角形\euclidref{VI.4}有
+\begin{equation*}
+  \gseg{NE} : \gseg{EA} = \gseg{\Xi\Theta} : \gseg{\Theta A}, \qquad \gsq{\Delta E} : \gsq{EA} = \gsq{K\Theta} : \gsq{\Theta A}.
+\end{equation*}
+于是 $\gseg{\Xi\Theta} : \gseg{\Theta A} = \gsq{K\Theta} : \gsq{\Theta A}$，即 $\gseg{K\Theta}$ 是 $\gseg{\Xi\Theta}$ 与 $\gseg{\Theta A}$ 的比例中项，从而\euclidref{VI.17}
+\begin{equation*}
+  \gsq{\Theta K} = \grect{A\Theta}{\Theta\Xi}.
+\end{equation*}
+然而，由截线的特征关系\apollref{I.12, I.13}又有 $\gsq{\Lambda\Theta} = \grect{A\Theta}{\Theta\Xi}$。于是 $\gsq{K\Theta} = \gsq{\Lambda\Theta}$，这是荒谬的。因此，在直线 $\gseg{A\Gamma}$ 与截线之间的区域内，绝不可能再插入任何其他直线。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop32}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 32（{\sffamily Heib.\,II,\,246--247}）\boxid{Eut.I.32}]
+\heibtag{II, 246--247}在命题 17 中，阿波罗尼奥斯只是较简略地证明了过顶点平行于纵坐标线的直线落在截线外部并相切；在这里，他把《几何原本》\euclidref{III.16}中仅对圆证明过的性质，更普遍地推广到了所有圆锥截线上。
+
+不过应当留意（正如在《几何原本》那里也已指出的）：在切线与曲线之间插入一条\textbf{曲线}或许并无荒谬之处，但插入一条\textbf{直线}却绝无可能——因为该直线势必割穿截线而非与之相切，在同一交点上不可能存在两条切线。
+
+由于本定理在古代各种不同传本中有多种不同证法，我们在这里选取并整理了最为简洁明晰的一种证明\heibnote{Heiberg II, p.\,246 校勘注：手稿 W 与 p 在第 16 行均脱漏“\greek{ἀπόδειξιν}”（证明），Heiberg 据文意校补。欧托基奥斯的这句说明是研究《圆锥曲线论》古代流传版本史的重要一手证言。}。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 无微积分的局部切线唯一性]
+在斜坐标系（原点在顶点 $\mathrm{A}$，横轴沿直径 $\gseg{AB}$，纵轴沿纵坐标方向 $\gseg{A\Gamma}$）中，三种圆锥截线的特征方程为 $y^2 = px$ 或 $y^2 = px \pm \frac{p}{d}x^2$。命题 I.32 证明：任意斜率为 $m > 0$ 的射线 $y = mx$ 无论斜率多大，只要取充分小的 $x = x_{\Theta} > 0$，必有 $m^2 x_{\Theta}^2 = p x_{\Theta}$（或 $p x_{\Theta} \pm \frac{p}{d}x_{\Theta}^2$），即射线必与曲线交于顶点之外的一点 $\Lambda = \mathrm{K}$。这正是用纯综合比例法（不借助极限或导数）严格确立的“角状区域（角形隙）中无直线可插入”的切线唯一性定理。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.33
+% =============================================================================
+\begin{apollprop}{I.33}{抛物线切线的充分构造条件}{Heiberg I, 98--101}
+\heibergpage{I, 98--101}%
+
+\begin{protasis}
+如果在抛物线上取一点，从该点向直径按序引一条纵坐标线，并从直径上截线顶点这一端起向外沿同一直线截取一段，等于该纵坐标线在直径上靠近顶点所截得的线段，那么连接新端点与抛物线上所取点的直线必与抛物线相切。
+\end{protasis}
+
+\begin{diorismos}
+抛物线顶点为 $\mathrm{E}$，曲线上任取异于顶点的点 $\Gamma$，纵坐标线 $\gseg{\Gamma\Delta}$ 落在直径上；在直径反向延长线上取 $\mathrm{A}$，满足 $\gseg{AE} = \gseg{E\Delta}$。
+\end{diorismos}
+
+\begin{geomobjects}
+抛物线及其直径 $\gseg{AB}$（顶点为 $\mathrm{E}$）；曲线上一点 $\Gamma$；纵坐标线 $\gseg{\Gamma\Delta}$；满足 $\gseg{AE} = \gseg{E\Delta}$ 的直径外点 $\mathrm{A}$；待证切线 $\gseg{A\Gamma}$；反证假想落在曲线内部的线段 $\gseg{\Gamma Z}$；过 $\mathrm{Z}$ 的纵坐标线 $\gseg{HB}$（交抛物线于 $\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirtyThree
+  \caption{卷 I 命题 33：当 $\gseg{AE} = \gseg{E\Delta}$ 时，直线 $\gseg{A\Gamma}$ 切抛物线于 $\Gamma$（反证两种位置情形，Heiberg I, p.\,101 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一抛物线，其直径为 $\gseg{AB}$（顶点为 $\mathrm{E}$），按序引纵坐标线 $\gseg{\Gamma\Delta}$，在直径延长线上取 $\gseg{AE} = \gseg{E\Delta}$，并连接 $\gseg{A\Gamma}$。我要证明：$\gseg{A\Gamma}$ 延长后必落在截线外部\transnote{即整条直线除点 $\Gamma$ 外均位于抛物线外部，从而与抛物线相切。注意阿波罗尼奥斯的反证法同时涵盖了点 $\mathrm{Z}$ 落在 $\Gamma$ 外侧（图甲）与落在 $\mathrm{A},\Gamma$ 之间（图乙）两种情形。}。
+
+如果可能，假设它落在截线内部，记其上一点为 $\mathrm{Z}$（构成 $\gseg{\Gamma Z}$），过 $\mathrm{Z}$ 按序引纵坐标线 $\gseg{HB}$（交抛物线于 $\mathrm{H}$，交直径于 $\mathrm{B}$）。因为 $\gseg{BH} > \gseg{ZB}$，所以有\euclidref{V.8}
+\begin{equation*}
+  \gsq{BH} : \gsq{\Gamma\Delta} > \gsq{ZB} : \gsq{\Gamma\Delta}.
+\end{equation*}
+然而，由相似三角形\euclidref{VI.4}有 $\gsq{ZB} : \gsq{\Gamma\Delta} = \gsq{BA} : \gsq{A\Delta}$，又由抛物线纵坐标平方比的性质\apollref{I.20}有 $\gsq{HB} : \gsq{\Gamma\Delta} = \gseg{BE} : \gseg{\Delta E}$。因此
+\begin{equation*}
+  \gseg{BE} : \gseg{E\Delta} > \gsq{BA} : \gsq{A\Delta}.
+\end{equation*}
+将左端比的前后项同乘以四倍 $\gseg{EA}$，有
+\begin{equation*}
+  \gseg{BE} : \gseg{E\Delta} = 4\grect{BE}{EA} : 4\grect{AE}{E\Delta},
+\end{equation*}
+从而
+\begin{equation*}
+  4\grect{BE}{EA} : 4\grect{AE}{E\Delta} > \gsq{BA} : \gsq{A\Delta}.
+\end{equation*}
+更比后得
+\begin{equation*}
+  4\grect{BE}{EA} : \gsq{AB} > 4\grect{AE}{E\Delta} : \gsq{A\Delta}.
+\end{equation*}
+但这是不可能的：因为 $\gseg{AE} = \gseg{E\Delta}$，所以 $4\grect{AE}{E\Delta} = \gsq{A\Delta}$；而点 $\mathrm{E}$ 并不是线段 $\gseg{AB}$ 的中点，据欧几里得\euclidref{II.5}必有 $4\grect{BE}{EA} < \gsq{BA}$\heibnote{Heiberg I, p.\,100 校勘注：第 22 行手稿 V 误作“\greek{ἐκτός}”（外部），p 本据文意校正为“\greek{ἐντός}”（内部）。}。因此，直线 $\gseg{A\Gamma}$ 不可能落在截线内部，它必与截线相切。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop33}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 抛物线次切距定理与均值不等式]
+在抛物线 $y^2 = px$ 中，曲线上点 $\Gamma(x_0, y_0)$ 处的切线方程为 $y_0 y = \frac{p}{2}(x + x_0)$，令 $y = 0$ 就得到切线与直径的交点 $\mathrm{A}(-x_0, 0)$，即\textbf{抛物线的次切距等于横坐标的两倍}（$\gseg{AE} = \gseg{E\Delta} = x_0$）。阿波罗尼奥斯的反证法极其精妙：本质上是把抛物线切线条件化归为几何算术—几何平均不等式 $4 x_0 x < (x + x_0)^2$（当且仅当 $x \ne x_0$，即《几何原本》II.5），从而一步同时排除了割线落在点 $\Gamma$ 左侧与右侧的全部可能。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.34
+% =============================================================================
+\begin{apollprop}{I.34}{双曲线、椭圆与圆切线的调和分割充分条件}{Heiberg I, 100--105}
+\heibergpage{I, 100--103}%
+
+\begin{protasis}
+如果在双曲线、椭圆或圆周上取一点，从该点向直径按序引一条纵坐标线；如果在特征图形横边所在直线上另取一点，使它分横边所得两段之比，等于上述纵坐标线至横边两端点所截得两段之比，且靠近截线顶点的两段互为对应项，那么连接横边上所取点与截线上所取点的直线必与截线相切。
+\end{protasis}
+
+\begin{diorismos}
+双曲线或椭圆（含圆）的横边为 $\gseg{AB}$（双曲线顶点为 $\mathrm{A}$，椭圆两顶点为 $\mathrm{A},\mathrm{B}$）；点 $\Gamma$ 在曲线上（在椭圆中异于两顶点及中心正上方纵坐标端点）；纵坐标足为 $\Delta$；点 $\mathrm{E}$ 位于横边所在直线上，满足调和比例 $\gseg{B\Delta} : \gseg{\Delta A} = \gseg{BE} : \gseg{EA}$（双曲线中 $\mathrm{E}$ 落在 $\gseg{AB}$ 内部，椭圆中 $\mathrm{E}$ 落在 $\gseg{AB}$ 延长线上）。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周及其直径 $\gseg{AB}$；曲线上一点 $\Gamma$；纵坐标线 $\gseg{\Gamma\Delta}$；满足 $\gseg{B\Delta}:\gseg{\Delta A} = \gseg{BE}:\gseg{EA}$ 的直径上点 $\mathrm{E}$；待证切线 $\gseg{E\Gamma}$；反证假想割线 $\gseg{E\Gamma Z}$（含内点 $\mathrm{Z}$）；纵坐标线 $\gseg{HZ\Theta}$（交直径于 $\mathrm{H}$，交曲线于 $\Theta$）；过 $\mathrm{A},\mathrm{B}$ 平行于 $\gseg{E\Gamma}$ 的直线 $\gseg{A\Lambda},\gseg{BK}$；延长线 $\gseg{\Delta\Gamma K},\gseg{B\Gamma\Xi},\gseg{H\Gamma M}$ 及其与 $\gseg{A\Lambda}$ 的交点 $\mathrm{N},\Xi,\mathrm{O}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirtyFour
+  \caption{卷 I 命题 34：调和点 $\mathrm{E}$ 引向 $\Gamma$ 的直线 $\gseg{E\Gamma}$ 必切曲线于 $\Gamma$（Heiberg I, pp.\,102--103 双曲线与椭圆点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AB}$；在截线上任取一点 $\Gamma$，从 $\Gamma$ 按序引纵坐标线 $\gseg{\Gamma\Delta}$；在横边所在直线上取点 $\mathrm{E}$，使
+\begin{equation*}
+  \gseg{B\Delta} : \gseg{\Delta A} = \gseg{BE} : \gseg{EA},
+\end{equation*}
+并连接 $\gseg{E\Gamma}$。我要证明：$\gseg{\Gamma E}$ 与截线相切。
+
+如果可能，假设它割截线于另一处，记为 $\gseg{E\Gamma Z}$；在其落在截线内部的部分上任取一点 $\mathrm{Z}$，过 $\mathrm{Z}$ 按序引纵坐标线 $\gseg{HZ\Theta}$（交直径于 $\mathrm{H}$，交截线于 $\Theta$）\heibnote{Heiberg I, p.\,102 校勘注：第 17 行手稿 V 误作 $\mathrm{H}\Xi\Theta$，Memus 校订为 $\mathrm{HZ}\Theta$，p 本作 $\Theta\mathrm{ZH}$。}。过 $\mathrm{A},\mathrm{B}$ 分别作 $\gseg{A\Lambda},\gseg{BK}$ 平行于 $\gseg{E\Gamma}$；连接 $\gseg{\Delta\Gamma},\gseg{B\Gamma},\gseg{H\Gamma}$ 并分别延长至交点 $\mathrm{K},\Xi,\mathrm{M}$\heibnote{Heiberg I, p.\,103 校勘注：第 19 行手稿 V 原次序写作“至 $\mathrm{M},\Xi,\mathrm{K}$ 点”，Halley 按与 $\Delta\Gamma,\mathrm{B}\Gamma,\mathrm{H}\Gamma$ 一一对应的次序校订为“$\mathrm{K},\Xi,\mathrm{M}$”。}（记 $\gseg{\Delta\Gamma}$ 交 $\gseg{A\Lambda}$ 于 $\mathrm{N}$，$\gseg{H\Gamma}$ 交 $\gseg{A\Lambda}$ 于 $\mathrm{O}$）。
+
+因为 $\gseg{B\Delta} : \gseg{\Delta A} = \gseg{BE} : \gseg{EA}$，而由相似三角形\euclidref{VI.4}有
+\begin{equation*}
+  \gseg{B\Delta} : \gseg{\Delta A} = \gseg{BK} : \gseg{AN},
+\end{equation*}
+又由平行线截比例线段与相似三角形\euclidref{VI.2, VI.4}有
+\begin{equation*}
+  \gseg{BE} : \gseg{AE} = \gseg{B\Gamma} : \gseg{\Gamma\Xi} = \gseg{BK} : \gseg{\Xi N},
+\end{equation*}
+于是可得
+\begin{equation*}
+  \gseg{BK} : \gseg{AN} = \gseg{BK} : \gseg{N\Xi},
+\end{equation*}
+从而 $\gseg{AN} = \gseg{N\Xi}$\euclidref{V.9}。
+
+既然点 $\mathrm{N}$ 是线段 $\gseg{A\Xi}$ 的中点，而点 $\mathrm{O}$ 异于中点，据欧几里得\euclidref{II.5}有
+\begin{equation*}
+  \grect{AN}{N\Xi} > \grect{AO}{O\Xi}.
+\end{equation*}
+由此可得\transnote{由矩形不等式推出比的不等式及其逆命题，欧托基奥斯在下方古注中专门补写了完整引理。}
+\begin{equation*}
+  \gseg{N\Xi} : \gseg{\Xi O} > \gseg{OA} : \gseg{AN}.
+\end{equation*}
+但由相似三角形\euclidref{VI.4}有 $\gseg{N\Xi} : \gseg{\Xi O} = \gseg{KB} : \gseg{BM}$，因此
+\begin{equation*}
+  \gseg{KB} : \gseg{BM} > \gseg{OA} : \gseg{AN},
+\end{equation*}
+从而 $\grect{KB}{AN} > \grect{MB}{AO}$。于是\euclidref{V.8}
+\begin{equation*}
+  \grect{KB}{AN} : \gsq{\Gamma E} > \grect{MB}{AO} : \gsq{\Gamma E}.
+\end{equation*}
+
+\heibergpage{I, 104--105}%
+然而，由于三角形 $\gtri{BK\Delta}$、$\gtri{E\Gamma\Delta}$、$\gtri{NA\Delta}$ 彼此相似，所以有
+\begin{equation*}
+  \grect{KB}{AN} : \gsq{\Gamma E} = \grect{B\Delta}{\Delta A} : \gsq{\Delta E},
+\end{equation*}
+同理，由三角形 $\gtri{BMH}$、$\gtri{E\Gamma H}$、$\gtri{OAH}$ 相似，有
+\begin{equation*}
+  \grect{MB}{AO} : \gsq{\Gamma E} = \grect{BH}{HA} : \gsq{HE}.
+\end{equation*}
+因此
+\begin{equation*}
+  \grect{B\Delta}{\Delta A} : \gsq{\Delta E} > \grect{BH}{HA} : \gsq{HE}.
+\end{equation*}
+更比后得
+\begin{equation*}
+  \grect{B\Delta}{\Delta A} : \grect{BH}{HA} > \gsq{\Delta E} : \gsq{EH}.
+\end{equation*}
+但是，由双曲线与椭圆纵坐标平方比的性质\apollref{I.21}，有 $\grect{B\Delta}{\Delta A} : \grect{BH}{HA} = \gsq{\Gamma\Delta} : \gsq{H\Theta}$；又由相似三角形\euclidref{VI.4}，有 $\gsq{\Delta E} : \gsq{EH} = \gsq{\Gamma\Delta} : \gsq{ZH}$。所以
+\begin{equation*}
+  \gsq{\Gamma\Delta} : \gsq{\Theta H} > \gsq{\Gamma\Delta} : \gsq{ZH},
+\end{equation*}
+由此推出 $\gseg{\Theta H} < \gseg{ZH}$\euclidref{V.10}。但这是不可能的（因为 $\mathrm{Z}$ 位于截线内部，应有 $\gseg{ZH} < \gseg{\Theta H}$）。因此，$\gseg{E\Gamma}$ 不可能割穿截线，它必与截线相切。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop34}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 34 的情形分类与两条引理（{\sffamily Heib.\,II,\,246--251}）\boxid{Eut.I.34}]
+\heibtag{II, 246--249}应当留意：按序引向直径的纵坐标线 $\gseg{\Gamma\Delta}$，在双曲线中先确定了线段 $\gseg{\Delta B},\gseg{\Delta A}$，从而要求我们在 $\gseg{BA}$ 内部截出满足 $\gseg{B\Delta}:\gseg{\Delta A}$ 之比的点 $\mathrm{E}$；而在椭圆与圆中则恰好相反，$\gseg{\Gamma\Delta}$ 先把 $\gseg{BA}$ 按定比 $\gseg{B\Delta}:\gseg{\Delta A}$ 内分，再要求我们在延长线上寻求满足同样比值的 $\gseg{BE}:\gseg{EA}$——既然给定了一个比，作出与之相等的比并无困难。
+
+还应当知道，对于每一种截线，依据反证点 $\mathrm{Z}$ 取在 $\Gamma$ 的内侧还是外侧，各有两幅图式，因此总共存在六种情形。此外，阿波罗尼奥斯在本证中隐含使用了两条引理，下面依次补证：
+
+\textbf{引理一（对 Heib.\,I,\,102, 24--26“因此 $\grect{AN}{N\Xi} > \grect{AO}{O\Xi}$，所以 $\gseg{N\Xi}:\gseg{\Xi O} > \gseg{OA}:\gseg{AN}$”）}：因为 $\grect{AN}{N\Xi} > \grect{AO}{O\Xi}$，可取线段 $\gseg{\Xi\Pi} > \gseg{\Xi O}$，使 $\grect{AO}{\Xi\Pi} = \grect{AN}{N\Xi}$。于是 $\gseg{OA} : \gseg{AN} = \gseg{N\Xi} : \gseg{\Xi\Pi}$。而因为 $\gseg{\Xi O} < \gseg{\Xi\Pi}$，由欧几里得\euclidref{V.8}有 $\gseg{N\Xi} : \gseg{\Xi O} > \gseg{N\Xi} : \gseg{\Xi\Pi}$，从而 $\gseg{OA} : \gseg{AN} < \gseg{N\Xi} : \gseg{\Xi O}$\heibnote{Heiberg II, p.\,248--249 校勘注：手稿 W 与 p 在第 14 行此处误写为“\greek{μείζονα}”（大于），Commandino 改订为“\greek{ἐλάττονα}”（小于）；Heiberg 认为可能是欧托基奥斯本人笔误。}。显然其逆命题同样成立：如果 $\gseg{N\Xi} : \gseg{\Xi O} > \gseg{OA} : \gseg{AN}$，那么必有 $\grect{\Xi N}{NA} > \grect{AO}{O\Xi}$；因为只要取 $\gseg{\Xi\Pi} > \gseg{\Xi O}$ 使 $\gseg{N\Xi}:\gseg{\Xi\Pi} = \gseg{OA}:\gseg{AN}$，就有 $\grect{\Xi N}{NA} = \grect{AO}{\Xi\Pi} > \grect{AO}{O\Xi}$。
+
+\heibtag{II, 249--251}\textbf{引理二（对 Heib.\,I,\,104, 2--4“而 $\grect{BK}{AN} : \gsq{\Gamma E} = \grect{B\Delta}{\Delta A} : \gsq{E\Delta}$”）}：因为 $\gseg{AN},\gseg{E\Gamma},\gseg{KB}$ 互相平行，据欧几里得\euclidref{I.29, VI.4}有 $\gseg{AN}:\gseg{E\Gamma} = \gseg{A\Delta}:\gseg{\Delta E}$，且 $\gseg{E\Gamma}:\gseg{KB} = \gseg{E\Delta}:\gseg{\Delta B}$。由首末比\euclidref{V.22}得 $\gseg{AN}:\gseg{KB} = \gseg{A\Delta}:\gseg{\Delta B}$，从而
+\begin{equation*}
+  \gsq{AN} : \grect{AN}{KB} = \gsq{A\Delta} : \grect{A\Delta}{\Delta B}.
+\end{equation*}
+又由相似三角形\euclidref{VI.4}有 $\gsq{E\Gamma} : \gsq{AN} = \gsq{E\Delta} : \gsq{\Delta A}$。再取首末比得 $\gsq{E\Gamma} : \grect{AN}{KB} = \gsq{E\Delta} : \grect{A\Delta}{\Delta B}$，取反比就得到 $\grect{KB}{AN} : \gsq{E\Gamma} = \grect{B\Delta}{\Delta A} : \gsq{E\Delta}$。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 调和共轭点与极点极线思想的萌芽]
+条件 $\gseg{B\Delta} : \gseg{\Delta A} = \gseg{BE} : \gseg{EA}$ 表明，\textbf{纵坐标足 $\Delta$ 与切线和直径的交点 $\mathrm{E}$ 调和分割横边 $\gseg{AB}$}，即交比 $(\mathrm{A},\mathrm{B};\Delta,\mathrm{E}) = -1$。如果取中心为原点、横边端点为 $\pm a$，那么点 $\Delta(x_0, 0)$ 对应的切线横截距必为 $x_{\mathrm{E}} = \frac{a^2}{x_0}$——无论是双曲线（$|x_0|>a \Rightarrow |x_{\mathrm{E}}|<a$）还是椭圆（$|x_0|<a \Rightarrow |x_{\mathrm{E}}|>a$），都服从同一公式 $x_0 x_{\mathrm{E}} = a^2$（这正是后文命题 I.37 的直接结论）。阿波罗尼奥斯在此运用的辅助平行线射影构造（$\mathrm{A}\Lambda,\mathrm{BK}$），本质上是用纯综合几何完成了射影几何中“调和点列在过 $\Gamma$ 的线束下保持不变”的论证。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.35
+% =============================================================================
+\begin{apollprop}{I.35}{抛物线切线的必要条件与切线唯一性}{Heiberg I, 104--107}
+\heibergpage{I, 104--107}%
+
+\begin{protasis}
+如果一条直线与抛物线相切，且在截线外部与直径相交，那么从切点向直径按序引出的纵坐标线，在直径上从截线顶点起所截下的线段，等于顶点与切线交点之间的线段；并且，在切线与截线之间的区域内，不能再插入任何其他直线。
+\end{protasis}
+
+\begin{diorismos}
+抛物线顶点为 $\mathrm{H}$，切线 $\gseg{A\Gamma}$ 在截线外部交直径于 $\mathrm{A}$，切点 $\Gamma$ 异于顶点 $\mathrm{H}$。
+\end{diorismos}
+
+\begin{geomobjects}
+抛物线及其直径 $\gseg{AB}$（顶点为 $\mathrm{H}$）；切线 $\gseg{A\Gamma}$；切点纵坐标线 $\gseg{B\Gamma}$；反证辅助点 $\mathrm{E}$（满足 $\gseg{HE} = \gseg{AH}$ 或 $\gseg{HE} = \gseg{H\Delta}$）与纵坐标线 $\gseg{EZ}$；反证假想插入直线 $\gseg{\Gamma\Delta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirtyFive
+  \caption{卷 I 命题 35：抛物线切线必满足 $\gseg{AH} = \gseg{HB}$，且 $\gseg{A\Gamma}$ 与抛物线间不能再插入直线（Heiberg I, p.\,107 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一抛物线，其直径为 $\gseg{AB}$（顶点为 $\mathrm{H}$），按序引纵坐标线 $\gseg{B\Gamma}$，并设 $\gseg{A\Gamma}$ 与截线相切于 $\Gamma$。
+
+\textbf{一、证明 $\gseg{AH} = \gseg{HB}$}。如果可能，假设二者不等。在直径内部取点 $\mathrm{E}$，使 $\gseg{HE} = \gseg{AH}$，按序引纵坐标线 $\gseg{EZ}$ 交抛物线于 $\mathrm{Z}$，并连接 $\gseg{AZ}$。由前文定理\apollref{I.33}可知，$\gseg{AZ}$ 必与抛物线相切于 $\mathrm{Z}$，从而 $\gseg{AZ}$ 向外延长必落在抛物线外部，因此必与切线 $\gseg{A\Gamma}$ 另交一点\transnote{点 $\mathrm{Z}$ 位于弧 $\mathrm{H}\Gamma$ 上且落在曲线与弦/切线区域内，过 $\mathrm{A}$ 的切线 $\gseg{AZ}$ 经过 $\mathrm{Z}$ 后进入截线外部，在跨出三角形区域时必与 $\gseg{A\Gamma}$ 再次相交（如果 $\mathrm{Z}$ 在 $\Gamma$ 外侧，那么 $\gseg{A\Gamma}$ 延长后与 $\gseg{AZ}$ 再次相交）。}。但这是不可能的，因为两条不同直线不可能共享相同的两端点。所以 $\gseg{AH}$ 与 $\gseg{HB}$ 不可能不相等，从而 $\gseg{AH} = \gseg{HB}$。
+
+\textbf{二、证明在直线 $\gseg{A\Gamma}$ 与截线之间不能再插入任何直线}。如果可能，假设有直线 $\gseg{\Gamma\Delta}$ 插入其间（交直径延长线于 $\Delta$，位于 $\mathrm{A}$ 与 $\mathrm{H}$ 之间）。在直径内部取 $\gseg{HE} = \gseg{H\Delta}$，按序引纵坐标线 $\gseg{EZ}$ 交抛物线于 $\mathrm{Z}$。于是，连接 $\Delta$ 与 $\mathrm{Z}$ 的直线 $\gseg{\Delta Z}$ 必与抛物线相切\apollref{I.33}，其延长线必落在抛物线外部，从而必与 $\gseg{\Delta\Gamma}$ 再次相交；这样两条直线便共享相同的两端点，这是荒谬的。因此，在抛物线与切线 $\gseg{A\Gamma}$ 之间的区域内，绝不可能再插入任何直线。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop35}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 反证唯一性与隐含凸性前提]
+命题 I.35 与 I.36 分别是 I.33 与 I.34 的逆命题，并且同时确立了一般切点处的切线唯一性（正如 I.32 确立了顶点处的切线唯一性）。值得注意的是，阿波罗尼奥斯在反证时说“切线 $\gseg{AZ}$ 延长后必落在截线外部，因而必与 $\gseg{A\Gamma}$ 再交”，此处隐含使用了抛物线弧的连续性与凸性（帕施公理 / 约尔当分离性质）：点 $\mathrm{Z}$ 严格位于由射线 $\gseg{A\Gamma}$、曲线弧 $\mathrm{H}\Gamma$ 和直径 $\gseg{AH}$ 围成的区域一侧，因此射线 $\gseg{AZ}$ 必穿过边界 $\gseg{A\Gamma}$。第三阶段 Lean 4 形式化时可据此显式补全凸性/顺序引理。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.36
+% =============================================================================
+\begin{apollprop}{I.36}{双曲线、椭圆与圆切线的调和必要条件与唯一性}{Heiberg I, 106--109}
+\heibergpage{I, 106--109}%
+
+\begin{protasis}
+如果一条直线与双曲线、椭圆或圆周相切，并与特征图形的横边（或其延长线）相交，且从切点向直径按序引一条纵坐标线，那么切线至横边一端所截得的线段与切线至横边另一端所截得的线段之比，等于纵坐标线至横边一端所截得的线段与纵坐标线至横边另一端所截得的线段之比，并且互为对应的两段相邻相连；此外，在切线与圆锥截线之间的区域内，不能再插入任何其他直线。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周的横边为 $\gseg{AB}$，切线 $\gseg{\Gamma\Delta}$ 与横边所在直线相交于 $\Delta$（即在椭圆与圆中切线不平行于直径 $\gseg{AB}$），纵坐标线为 $\gseg{\Gamma E}$。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周及其直径 $\gseg{AB}$；切线 $\gseg{\Gamma\Delta}$；纵坐标线 $\gseg{\Gamma E}$；反证辅助点 $\mathrm{H}$ 及纵坐标线 $\gseg{HZ}$；反证假想插入直线 $\gseg{\Gamma\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirtySix
+  \caption{卷 I 命题 36：切线 $\gseg{\Gamma\Delta}$ 必满足调和比例 $\gseg{BE}:\gseg{EA} = \gseg{B\Delta}:\gseg{\Delta A}$ 且无直线可插入其间（Heiberg I, p.\,109 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AB}$；直线 $\gseg{\Gamma\Delta}$ 与之相切于 $\Gamma$，按序引纵坐标线 $\gseg{\Gamma E}$。
+
+\textbf{一、证明 $\gseg{BE} : \gseg{EA} = \gseg{B\Delta} : \gseg{\Delta A}$}。如果不成立，就可以在直径上取异于 $\mathrm{E}$ 的点 $\mathrm{H}$，使 $\gseg{B\Delta} : \gseg{\Delta A} = \gseg{BH} : \gseg{HA}$，并按序引纵坐标线 $\gseg{HZ}$ 交截线于 $\mathrm{Z}$\heibnote{Heiberg I, p.\,108 校勘注：第 6 行手稿 V 与 c 误作 $\mathrm{HE}$，p 本校正为 $\mathrm{HZ}$。}。于是，连接 $\Delta$ 与 $\mathrm{Z}$ 的直线 $\gseg{\Delta Z}$ 必与截线相切\apollref{I.34}，从而 $\gseg{\Delta Z}$ 延长后必与 $\gseg{\Gamma\Delta}$ 再次相交；这样两条直线便共享相同的两端点，这是荒谬的。
+
+\textbf{二、证明在截线与直线 $\gseg{\Gamma\Delta}$ 之间不能再插入任何直线}。如果可能，假设有直线 $\gseg{\Gamma\Theta}$ 插入其间（交直径于 $\Theta$）。在直径上取点 $\mathrm{H}$，使
+\begin{equation*}
+  \gseg{B\Theta} : \gseg{\Theta A} = \gseg{BH} : \gseg{HA},
+\end{equation*}
+并按序引纵坐标线 $\gseg{HZ}$ 交截线于 $\mathrm{Z}$。于是，连接 $\Theta$ 与 $\mathrm{Z}$ 的直线 $\gseg{\Theta Z}$ 必与截线相切\apollref{I.34}，其延长线必与 $\gseg{\Theta\Gamma}$ 再次相交\heibnote{Heiberg I, p.\,108 校勘注：第 17 行手稿 V 误作 $\Delta\Gamma$，p 本校正为 $\Theta\Gamma$。}；这样两条直线便共享相同的两端点，这是不可能的。因此，在截线与切线 $\gseg{\Gamma\Delta}$ 之间的区域内，不可能再插入任何直线。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop36}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 切线交横边的存在性范围]
+在双曲线中，由命题 I.31 可知任意非顶点切线必与横边 $\gseg{AB}$ 相交于中心与顶点 $\mathrm{A}$ 之间（不可能平行于横边，也不可能落在中心另一侧）；在椭圆或圆中，切线在共轭直径的两端点处平行于横边 $\gseg{AB}$，其余所有非顶点切线都交 $\gseg{AB}$ 的延长线于外部一点 $\Delta$。命题 I.34 与 I.36 合在一起给出了有心圆锥截线切线的\textbf{充要调和刻画}。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.37
+% =============================================================================
+\begin{apollprop}{I.37}{切线与纵坐标线在直径上所截中心距的乘积及比例定理}{Heiberg I, 108--113}
+\heibergpage{I, 108--111}%
+
+\begin{protasis}
+如果一条直线与双曲线、椭圆或圆周相切，且与直径相交，并从切点向直径按序引一条纵坐标线，那么：纵坐标线至截线中心所截得的线段，与切线至截线中心所截得的线段围成的矩形，等于以半直径为边的正方形；而纵坐标线至截线中心所截得的线段，与纵坐标线和切线之间所夹线段围成的矩形，与以纵坐标线为边的正方形之比，等于横边与直边之比。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周的直径为 $\gseg{AB}$，中心为 $\mathrm{Z}$；切线 $\gseg{\Gamma\Delta}$ 交直径所在直线于 $\Delta$，纵坐标线为 $\gseg{\Gamma E}$。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周及其直径 $\gseg{AB}$；中心 $\mathrm{Z}$；切线 $\gseg{\Gamma\Delta}$；纵坐标线 $\gseg{\Gamma E}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirtySeven
+  \caption{卷 I 命题 37：$\grect{\Delta Z}{ZE} = \gsq{ZB}$ 且 $\grect{\Delta E}{EZ} : \gsq{E\Gamma} = \text{横边}:\text{直边}$（Heiberg I, pp.\,111--112 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AB}$，中心为 $\mathrm{Z}$；作切线 $\gseg{\Gamma\Delta}$，并按序引纵坐标线 $\gseg{\Gamma E}$。我要证明：
+\begin{equation*}
+  \grect{\Delta Z}{ZE} = \gsq{ZB}, \qquad\text{且}\qquad \grect{\Delta E}{EZ} : \gsq{E\Gamma} = \text{横边} : \text{直边}.
+\end{equation*}
+
+因为 $\gseg{\Gamma\Delta}$ 与截线相切，且 $\gseg{\Gamma E}$ 为纵坐标线，由前文定理\apollref{I.36}有
+\begin{equation*}
+  \gseg{A\Delta} : \gseg{\Delta B} = \gseg{AE} : \gseg{EB}.
+\end{equation*}
+施以合比\euclidref{V.18}，得\heibnote{Heiberg I, p.\,110 校勘注：第 13 行手稿 V 因跳眼脱漏“$\mathrm{A}\Delta\text{……}\mathrm{AE}$”，Memus 校补。}
+\begin{equation*}
+  (\gseg{A\Delta} + \gseg{\Delta B}) : \gseg{\Delta B} = (\gseg{AE} + \gseg{EB}) : \gseg{EB}.
+\end{equation*}
+取两前项的一半\euclidref{V.15}，下面分情形论证：
+
+\textbf{一、双曲线情形}。此时 $\gseg{AE} + \gseg{EB}$ 的一半是 $\gseg{ZE}$，而 $\gseg{A\Delta} + \gseg{\Delta B} = \gseg{AB}$ 的一半是 $\gseg{ZB}$。因此
+\begin{equation*}
+  \gseg{ZE} : \gseg{EB} = \gseg{ZB} : \gseg{B\Delta}.
+\end{equation*}
+施以转比\euclidref{V.19 推论}，得 $\gseg{EZ} : \gseg{ZB} = \gseg{ZB} : \gseg{Z\Delta}$，由此立即得到\euclidref{VI.17}
+\begin{equation*}
+  \grect{EZ}{Z\Delta} = \gsq{ZB}.
+\end{equation*}
+又因为 $\gseg{ZE} : \gseg{EB} = \gseg{ZB} : \gseg{B\Delta} = \gseg{AZ} : \gseg{\Delta B}$，更比\euclidref{V.16}得 $\gseg{AZ} : \gseg{ZE} = \gseg{\Delta B} : \gseg{BE}$，再施以合比\euclidref{V.18}得 $\gseg{AE} : \gseg{EZ} = \gseg{\Delta E} : \gseg{EB}$，于是\euclidref{VI.16}
+\begin{equation*}
+  \grect{AE}{EB} = \grect{ZE}{E\Delta}.
+\end{equation*}
+而由双曲线的性质\apollref{I.21}有 $\grect{AE}{EB} : \gsq{\Gamma E} = \text{横边} : \text{直边}$，所以同样有
+\begin{equation*}
+  \grect{ZE}{E\Delta} : \gsq{\Gamma E} = \text{横边} : \text{直边}.
+\end{equation*}
+
+\heibergpage{I, 112--113}%
+\textbf{二、椭圆与圆周情形}。此时 $\gseg{A\Delta} + \gseg{\Delta B}$ 的一半是 $\gseg{\Delta Z}$，而 $\gseg{AE} + \gseg{EB} = \gseg{AB}$ 的一半是 $\gseg{ZB}$。因此
+\begin{equation*}
+  \gseg{Z\Delta} : \gseg{\Delta B} = \gseg{ZB} : \gseg{BE}.
+\end{equation*}
+施以转比\euclidref{V.19 推论}，得 $\gseg{\Delta Z} : \gseg{ZB} = \gseg{BZ} : \gseg{ZE}$，于是\euclidref{VI.17}
+\begin{equation*}
+  \grect{\Delta Z}{ZE} = \gsq{BZ}.
+\end{equation*}
+然而，由欧几里得\euclidref{II.3}有 $\grect{\Delta Z}{ZE} = \grect{\Delta E}{EZ} + \gsq{ZE}$，又由欧几里得\euclidref{II.5}有 $\gsq{BZ} = \grect{AE}{EB} + \gsq{ZE}$。从等式两端同时减去公共的 $\gsq{EZ}$，就得到余量相等\heibnote{Heiberg I, p.\,112 校勘注：第 10--11 行手稿 V 脱漏“\greek{λοιπῷ — ΔΕΖ}”，Halley 据文意校补。}：
+\begin{equation*}
+  \grect{\Delta E}{EZ} = \grect{AE}{EB}.
+\end{equation*}
+因此 $\grect{\Delta E}{EZ} : \gsq{\Gamma E} = \grect{AE}{EB} : \gsq{\Gamma E}$\euclidref{V.7}。而由椭圆与圆的性质\apollref{I.21}，有 $\grect{AE}{EB} : \gsq{\Gamma E} = \text{横边} : \text{直边}$，所以
+\begin{equation*}
+  \grect{\Delta E}{EZ} : \gsq{E\Gamma} = \text{横边} : \text{直边}.
+\end{equation*}
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop37}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 37 的作图推论（{\sffamily Heib.\,II,\,250--251}）\boxid{Eut.I.37}]
+\heibtag{II, 250--251}借助这两道定理（指命题 37 与命题 38），显然可以轻易看出：如何过直径上任意给定一点，以及过截线的顶点（即截线上任意给定一点），作出截线的切线\transnote{古希腊原文写作“\greek{τῆς κορυφῆς τῆς τομῆς}”（字面义“截线的顶点”），欧托基奥斯此处泛指截线上给定的切点 $\mathrm{E}$。正如 Heiberg 在卷 II 第 251 页注 2--3 所补释：由等式 $\grect{\Delta Z}{ZE} = \gsq{ZB}$（或第二直径上的 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$），如果给定直径上一点，就可以立即确定纵坐标足与切点；反之，如果给定截线上一点，那么纵坐标线与中心距都已知，由第二关系即可确定切线在直径上的交点。}。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 极点反演公式与次切距恒等式]
+如果取中心 $\mathrm{Z}$ 为斜坐标系原点，横半轴为 $a = \gseg{ZB}$，共轭半轴为 $b$（满足 $\frac{b^2}{a^2} = \frac{p}{d}$），设切点 $\Gamma$ 的坐标为 $(x, y)$，切线在横轴上的截距为 $x_{\Delta}$：
+\begin{enumerate}
+  \item 第一恒等式 $\grect{\Delta Z}{ZE} = \gsq{ZB}$ 即 $x_{\Delta} \cdot x = a^2$（有心圆锥曲线的经典\textbf{圆反演/极点公式}）；
+  \item 第二恒等式 $\grect{\Delta E}{EZ} : \gsq{E\Gamma} = d : p$，在双曲线中因 $\gseg{\Delta E} = x - x_{\Delta} = x - \frac{a^2}{x} = \frac{x^2-a^2}{x}$，有 $\grect{\Delta E}{EZ} = x^2 - a^2 = \frac{a^2}{b^2} y^2$；在椭圆中因 $\gseg{\Delta E} = x_{\Delta} - x = \frac{a^2-x^2}{x}$，有 $\grect{\Delta E}{EZ} = a^2 - x^2 = \frac{a^2}{b^2} y^2$。两者都等价于有心圆锥曲线的标准中心方程 $\frac{x^2}{a^2} \mp \frac{y^2}{b^2} = 1$。
+\end{enumerate}
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.38
+% =============================================================================
+\begin{apollprop}{I.38}{切线交第二直径的中心距乘积、比例与调和分割定理}{Heiberg I, 112--119}
+\heibergpage{I, 112--115}%
+
+\begin{protasis}
+如果一条直线与双曲线、椭圆或圆周相切，并与第二直径相交，又从切点向这同一条第二直径作一条平行于第一直径的直线，那么：所引直线至截线中心在第二直径上所截得的线段，与切线至截线中心所截得的线段围成的矩形，等于以第二直径一半为边的正方形；而所引直线至截线中心所截得的线段，与所引直线和切线之间所夹线段围成的矩形，与以所引直线为边的正方形之比，等于特征图形的直边与横边之比。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周的第一直径（横边）为 $\gseg{AHB}$，中心为 $\mathrm{H}$，第二直径为 $\gseg{\Gamma H\Delta}$；切线 $\gseg{E\Lambda Z}$ 交 $\gseg{AB}$ 于 $\Lambda$、交 $\gseg{\Gamma\Delta}$ 于 $\mathrm{Z}$；过切点 $\mathrm{E}$ 作 $\gseg{\Theta E} \parallel \gseg{AB}$ 交第二直径于 $\Theta$。在双曲线中，$\mathrm{Z}$ 与 $\Theta$ 分居中心 $\mathrm{H}$ 的两侧；在椭圆与圆中，$\mathrm{Z}$ 与 $\Theta$ 位于中心 $\mathrm{H}$ 的同侧。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周；第一直径 $\gseg{AHB}$（中心为 $\mathrm{H}$）；第二直径 $\gseg{\Gamma H\Delta}$；切线 $\gseg{E\Lambda Z}$（切于 $\mathrm{E}$，交 $\gseg{AB}$ 于 $\Lambda$，交 $\gseg{\Gamma\Delta}$ 于 $\mathrm{Z}$）；$\gseg{\Theta E} \parallel \gseg{AB}$；纵坐标线 $\gseg{ME}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirtyEight
+  \caption{卷 I 命题 38：切线 $\gseg{E\Lambda Z}$ 交第二直径 $\gseg{\Gamma H\Delta}$ 于 $\mathrm{Z}$，总有 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$（Heiberg I, p.\,115 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AHB}$，第二直径为 $\gseg{\Gamma H\Delta}$；切线 $\gseg{E\Lambda Z}$ 与截线相切于 $\mathrm{E}$ 并交 $\gseg{\Gamma\Delta}$ 于 $\mathrm{Z}$\heibnote{Heiberg I, p.\,114 校勘注：第 3 行手稿 V 仅作 $\Lambda\mathrm{Z}$，Commandino 校补为 $\mathrm{E}\Lambda\mathrm{Z}$。}，且 $\gseg{\Theta E} \parallel \gseg{AB}$。我要证明：
+\begin{equation*}
+  \grect{ZH}{H\Theta} = \gsq{H\Gamma}, \qquad\text{且}\qquad \grect{H\Theta}{\Theta Z} : \gsq{\Theta E} = \text{直边} : \text{横边}.
+\end{equation*}
+
+\textbf{一、主体证明}。按序引纵坐标线 $\gseg{ME}$。由前文定理\apollref{I.37}有
+\begin{equation*}
+  \grect{HM}{M\Lambda} : \gsq{ME} = \text{横边} : \text{直边}.
+\end{equation*}
+然而，由第二直径的定义\apollref{第二组定义 3}，横边 $\gseg{BA}$ 与 $\gseg{\Gamma\Delta}$ 之比等于 $\gseg{\Gamma\Delta}$ 与直边之比\heibnote{Heiberg I, p.\,114 校勘注：第 10 行手稿 V 脱漏“\greek{πρὸς ΓΔ}”，Memus 校补。}，从而由二次比定义\euclidref{V.Def9}，横边与直边之比等于 $\gsq{AB} : \gsq{\Gamma\Delta}$，也等于其四分之一之比\euclidref{V.15}，即 $\gsq{HA} : \gsq{H\Gamma}$。因此
+\begin{equation*}
+  \grect{HM}{M\Lambda} : \gsq{ME} = \gsq{HA} : \gsq{H\Gamma}.
+\end{equation*}
+但 $\grect{HM}{M\Lambda} : \gsq{ME}$ 是由 $\gseg{HM}:\gseg{ME}$ 与 $\gseg{\Lambda M}:\gseg{ME}$ 复合而成的比，且在平行四边形 $\mathrm{MH}\Theta\mathrm{E}$ 中 $\gseg{ME} = \gseg{H\Theta}$\euclidref{I.34}。于是取反比后有
+\begin{align*}
+  \gsq{\Gamma H} : \gsq{HA} &= (\gseg{EM} : \gseg{MH}) \gcomp (\gseg{EM} : \gseg{M\Lambda}) \\
+  &= (\gseg{\Theta H} : \gseg{HM}) \gcomp (\gseg{ZH} : \gseg{H\Lambda}) && \text{\euclidref{VI.4}} \\
+  &= \grect{ZH}{H\Theta} : \grect{MH}{H\Lambda}.
+\end{align*}
+\heibergpage{I, 116--117}%
+更比\euclidref{V.16}可得
+\begin{equation*}
+  \grect{ZH}{H\Theta} : \gsq{\Gamma H} = \grect{MH}{H\Lambda} : \gsq{HA}.
+\end{equation*}
+因为由前文定理\apollref{I.37}已有 $\grect{MH}{H\Lambda} = \gsq{HA}$，所以立即得到
+\begin{equation*}
+  \grect{ZH}{H\Theta} = \gsq{H\Gamma}.
+\end{equation*}
+
+其次，由前文定理\apollref{I.37}取反比可知，直边与横边之比等于 $\gsq{EM} : \grect{HM}{M\Lambda}$。然而\heibnote{Heiberg I, p.\,116 校勘注：第 5--6 行手稿 V 脱漏“\greek{καὶ τὸ ἀπὸ ΕΜ πρὸς τὸ ὑπὸ ΗΜΛ}”，Memus 校补。}，由平行四边形对边相等与相似三角形\euclidref{I.34, VI.4}，有
+\begin{align*}
+  \gsq{EM} : \grect{HM}{M\Lambda} &= (\gseg{EM} : \gseg{HM}) \gcomp (\gseg{EM} : \gseg{M\Lambda}) \\
+  &= (\gseg{\Theta H} : \gseg{\Theta E}) \gcomp (\gseg{ZH} : \gseg{H\Lambda}) \\
+  &= (\gseg{\Theta H} : \gseg{\Theta E}) \gcomp (\gseg{Z\Theta} : \gseg{\Theta E}) \\
+  &= \grect{Z\Theta}{\Theta H} : \gsq{\Theta E}.
+\end{align*}
+因此，$\grect{Z\Theta}{\Theta H} : \gsq{\Theta E} = \text{直边} : \text{横边}$。
+
+\textbf{二、第二直径上的调和分割附证}。在相同假设下，还需证明：切线与“位于所引直线同侧的第二直径端点”之间的线段，与切线和“第二直径另一端点”之间的线段之比\heibnote{Heiberg I, p.\,116 第 15--18 行古希腊原文此处文字略有讹省：第 16 行作“\greek{καὶ τῆς δευτέρας διαμέτρου}”（疑脱“\greek{τοῦ ἑτέρου πέρατος}”，即“另一端点”），第 17--18 行又连续两次作“\greek{τοῦ ἑτέρου πέρατος}”（“另一端点”）。译文据后文实际所证比例 $\gseg{\Gamma Z} : \gseg{Z\Delta} = \gseg{\Delta\Theta} : \gseg{\Theta\Gamma}$ 顺释其意。}，等于“另一端点与所引直线之间线段”与“前所言端点与所引直线之间线段”之比\erratanote{本附证原文只按双曲线中 $\gseg{HZ} > \gseg{H\Delta}$ 且 $\mathrm{Z},\Theta$ 分居中心 $\mathrm{H}$ 两侧的图示推进，从而推出 $\gseg{\Gamma Z}:\gseg{Z\Delta} = \gseg{\Delta\Theta}:\gseg{\Theta\Gamma}$；但在双曲线中如果 $\mathrm{Z}$ 落在 $\mathrm{H},\Delta$ 之间（此时 $\Theta$ 落在 $\Gamma$ 上方，见下方欧托基奥斯古注），须先取反比再转比；而在椭圆中因 $\mathrm{Z},\Theta$ 位于中心 $\mathrm{H}$ 的\textbf{同侧}（$\Delta$ 侧），应得 $\gseg{\Gamma Z}:\gseg{Z\Delta} = \gseg{\Gamma\Theta}:\gseg{\Theta\Delta}$（端点顺序相反）。第三阶段 Lean 4 形式化时须按圆锥曲线类型与点序分情形严密陈述。}。
+
+证明如下：因为 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$，也就是等于 $\grect{\Gamma H}{H\Delta}$（由于 $\gseg{\Gamma H} = \gseg{H\Delta}$），所以由欧几里得\euclidref{VI.16}有
+\begin{equation*}
+  \gseg{ZH} : \gseg{H\Delta} = \gseg{\Gamma H} : \gseg{H\Theta}.
+\end{equation*}
+施以转比\euclidref{V.19 推论}，得
+\begin{equation*}
+  \gseg{HZ} : \gseg{Z\Delta} = \gseg{H\Gamma} : \gseg{\Gamma\Theta}.
+\end{equation*}
+将两前项加倍\euclidref{V.15}：由于 $\gseg{\Gamma H} = \gseg{H\Delta}$，$\gseg{HZ}$ 的两倍等于 $\gseg{\Gamma Z} + \gseg{Z\Delta}$，而 $\gseg{H\Gamma}$ 的两倍等于 $\gseg{\Gamma\Delta}$。因此
+\begin{equation*}
+  (\gseg{\Gamma Z} + \gseg{Z\Delta}) : \gseg{Z\Delta} = \gseg{\Delta\Gamma} : \gseg{\Gamma\Theta}.
+\end{equation*}
+再施以分比\euclidref{V.17}，就得到
+\begin{equation*}
+  \gseg{\Gamma Z} : \gseg{Z\Delta} = \gseg{\Delta\Theta} : \gseg{\Theta\Gamma}.
+\end{equation*}
+
+\heibergpage{I, 118--119}%
+\textbf{【推论】} 由以上所证显然可见：无论满足 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$，还是满足 $\grect{Z\Theta}{\Theta H} : \gsq{\Theta E} = \text{直边} : \text{横边}$\heibnote{Heiberg I, p.\,118 校勘注：第 3 行手稿 V 误作 $\mathrm{ZH}\Theta$，Memus 校订为 $\mathrm{Z}\Theta\mathrm{H}$。}，直线 $\gseg{EZ}$ 都必与截线相切；因为这只要反向推演即可证得\erratanote{此处即历史上著名的“I.38 推论漏洞”：无向线段等式 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$ 在第二直径上确定中心 $\mathrm{H}$ 两侧的\textbf{两个}对称点（双曲线须限定 $\mathrm{Z},\Theta$ 居 $\mathrm{H}$ 异侧，椭圆须限定居 $\mathrm{H}$ 同侧），而比例条件 $\grect{Z\Theta}{\Theta H} : \gsq{\Theta E} = p : d$ 更是仅确定距 $\Theta$ 为定长的两个点（在双曲线中除真实切线截点 $y_{\mathrm{Z}} = -b^2/y$ 外，在 $\Theta$ 上方还有另一伪解 $y_{\mathrm{Z}'} = 2y + b^2/y$，其连线 $\gseg{EZ'}$ 并非切线！）。此外，反推还需假定 $\mathrm{E}$ 异于横边顶点（$y \ne 0$）。留待第三阶段 Lean 4 形式化严格补全定向前提。}。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop38}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 38 的手稿异本与三情形讨论（{\sffamily Heib.\,II,\,250--253}）\boxid{Eut.I.38}]
+\heibtag{II, 250--253}在某些抄本中，这道命题仅针对双曲线作出证明，但在这里它被普遍地证明了，因为同样的性质对其他截线也成立。而且在阿波罗尼奥斯看来，不仅双曲线有第二直径，椭圆同样也有第二直径，正如我们在前文已经多次听他说过的那样。
+
+此外，本命题在椭圆中没有分情形，而在双曲线中则有三种情形：因为切线与第二直径的交点 $\mathrm{Z}$，或者位于 $\Delta$ 下方，或者恰落在 $\Delta$ 上，或者位于 $\Delta$ 上方；相应地，点 $\Theta$ 也有三种位置。应当留意：当 $\mathrm{Z}$ 落在 $\Delta$ 下方时，$\Theta$ 必落在 $\Gamma$ 下方；当 $\mathrm{Z}$ 恰在 $\Delta$ 上时，$\Theta$ 也恰在 $\Gamma$ 上；当 $\mathrm{Z}$ 落在 $\Delta$ 上方时，$\Theta$ 也必落在 $\Gamma$ 上方\transnote{因为由 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$ 与 $\gseg{H\Gamma} = \gseg{H\Delta}$，可知 $\gseg{ZH} : \gseg{H\Delta} = \gseg{H\Gamma} : \gseg{H\Theta}$，因此 $\gseg{ZH} \gtrless \gseg{H\Delta} \iff \gseg{H\Theta} \lessgtr \gseg{H\Gamma}$。}。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 对偶于共轭直径的切线截距公式]
+命题 I.38 是命题 I.37 关于\textbf{第二直径（共轭直径）}的对偶定理。在斜坐标系下，设主半轴为 $a = \gseg{HA}$，共轭半轴为 $b = \gseg{H\Gamma}$，切点为 $\mathrm{E}(x, y)$，切线与第二直径的交点纵坐标为 $y_{\mathrm{Z}}$：
+\begin{itemize}
+  \item 在双曲线 $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ 中，切线方程 $\frac{x X}{a^2} - \frac{y Y}{b^2} = 1$ 令 $X = 0$ 得 $y_{\mathrm{Z}} = -\frac{b^2}{y}$，因此无向长度满足 $\gseg{ZH}\cdot\gseg{H\Theta} = b^2 = \gsq{H\Gamma}$，且 $\gseg{Z\Theta}\cdot\gseg{\Theta H} = (y + \frac{b^2}{y}) y = y^2 + b^2 = \frac{b^2}{a^2} x^2 = \frac{p}{d}\gsq{\Theta E}$；
+  \item 在椭圆 $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ 中，令 $X = 0$ 得 $y_{\mathrm{Z}} = \frac{b^2}{y}$，因此同样满足 $\gseg{ZH}\cdot\gseg{H\Theta} = b^2$，且 $\gseg{Z\Theta}\cdot\gseg{\Theta H} = (\frac{b^2}{y} - y) y = b^2 - y^2 = \frac{b^2}{a^2} x^2 = \frac{p}{d}\gsq{\Theta E}$。
+\end{itemize}
+由于古希腊几何只处理无向正线段，这一统一度量恒等式掩盖了双曲线与椭圆的符号差异，也正是附证与推论产生符号/定向缺口的根源。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.39
+% =============================================================================
+\begin{apollprop}{I.39}{纵坐标线与切线或中心截距之比的复合比表示}{Heiberg I, 118--121}
+\heibergpage{I, 118--121}%
+
+\begin{protasis}
+如果一条直线与双曲线、椭圆或圆周相切，并与直径相交，且从切点向直径按序引一条纵坐标线，那么在下面两条线段——其一位于纵坐标线与截线中心之间，另一位于纵坐标线与切线之间——之中任取其一，纵坐标线与所取线段之比，等于以下两比的复合比：上述两条线段中另一条与纵坐标线之比，以及特征图形直边与横边之比。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周的直径为 $\gseg{AB}$，中心为 $\mathrm{Z}$；切线 $\gseg{\Gamma\Delta}$ 交直径于 $\Delta$，纵坐标线为 $\gseg{\Gamma E}$。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周及其直径 $\gseg{AB}$；中心 $\mathrm{Z}$；切线 $\gseg{\Gamma\Delta}$；纵坐标线 $\gseg{\Gamma E}$；辅助线段 $\mathrm{H}$（满足 $\grect{ZE}{E\Delta} = \grect{E\Gamma}{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirtyNine
+  \caption{卷 I 命题 39：纵坐标线 $\gseg{\Gamma E}$ 与 $\gseg{ZE},\gseg{E\Delta}$ 之一的比可表为复合比（Heiberg I, p.\,119 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AB}$，中心为 $\mathrm{Z}$；作切线 $\gseg{\Gamma\Delta}$，并按序引纵坐标线 $\gseg{\Gamma E}$。我要证明：$\gseg{\Gamma E}$ 与线段 $\gseg{ZE},\gseg{E\Delta}$ 之中任一条的比，等于“直边与横边之比”和“$\gseg{ZE},\gseg{E\Delta}$ 中另一条与 $\gseg{E\Gamma}$ 之比”的复合比，即
+\begin{align*}
+  \gseg{\Gamma E} : \gseg{E\Delta} &= (\text{直边} : \text{横边}) \gcomp (\gseg{ZE} : \gseg{E\Gamma}), \\
+  \gseg{\Gamma E} : \gseg{ZE} &= (\text{直边} : \text{横边}) \gcomp (\gseg{E\Delta} : \gseg{E\Gamma}).
+\end{align*}
+
+作辅助线段 $\mathrm{H}$，使 $\grect{ZE}{E\Delta} = \grect{E\Gamma}{H}$。由前文定理\apollref{I.37}，有
+\begin{equation*}
+  \grect{ZE}{E\Delta} : \gsq{\Gamma E} = \text{横边} : \text{直边}.
+\end{equation*}
+以 $\grect{\Gamma E}{H}$ 代换 $\grect{ZE}{E\Delta}$\heibnote{Heiberg I, p.\,118 校勘注：第 26 行手稿 V 脱漏“\greek{τῷ ὑπὸ ΓΕ, Η}”，p 本据文意校补。}，得 $\grect{\Gamma E}{H} : \gsq{\Gamma E} = \text{横边} : \text{直边}$，即 $\gseg{H} : \gseg{E\Gamma} = \text{横边} : \text{直边}$。
+
+又因为 $\grect{ZE}{E\Delta} = \grect{\Gamma E}{H}$，由欧几里得\euclidref{VI.16}有 $\gseg{EZ} : \gseg{E\Gamma} = \gseg{H} : \gseg{E\Delta}$。然而，比 $\gseg{\Gamma E} : \gseg{E\Delta}$ 由 $\gseg{\Gamma E} : \gseg{H}$ 与 $\gseg{H} : \gseg{E\Delta}$ 复合而成；其中 $\gseg{\Gamma E} : \gseg{H} = \text{直边} : \text{横边}$，而 $\gseg{H} : \gseg{\Delta E} = \gseg{ZE} : \gseg{E\Gamma}$。因此
+\begin{equation*}
+  \gseg{\Gamma E} : \gseg{E\Delta} = (\text{直边} : \text{横边}) \gcomp (\gseg{ZE} : \gseg{E\Gamma}).
+\end{equation*}
+完全同理可证另一式\transnote{原文仅写出 $\gseg{\Gamma E} : \gseg{E\Delta}$ 一式；由于构造等式 $\grect{ZE}{E\Delta} = \grect{E\Gamma}{H}$ 对 $\gseg{ZE}$ 与 $\gseg{E\Delta}$ 完全对称，互换二者即可立即得到 $\gseg{\Gamma E} : \gseg{ZE} = (\text{直边} : \text{横边}) \gcomp (\gseg{E\Delta} : \gseg{E\Gamma})$。}。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop39}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 为命题 I.41 和 I.43 准备的“斜率乘积”桥接引理]
+从代数上看，命题 I.39 不过是将 I.37 的面积恒等式 $\frac{\gseg{ZE}\cdot\gseg{E\Delta}}{\gsq{\Gamma E}} = \frac{d}{p}$ 改写为比例乘积形式
+\begin{equation*}
+  \frac{\gseg{\Gamma E}}{\gseg{E\Delta}} = \frac{p}{d}\cdot\frac{\gseg{ZE}}{\gseg{E\Gamma}} \qquad\text{与}\qquad \frac{\gseg{\Gamma E}}{\gseg{ZE}} = \frac{p}{d}\cdot\frac{\gseg{E\Delta}}{\gseg{E\Gamma}}.
+\end{equation*}
+前者给出切线斜率与向径斜率的著名乘积关系 $k_{\text{切}} \cdot k_{\text{径}} = \pm \frac{b^2}{a^2} = \pm \frac{p}{d}$（切线与过切点的直径互为共轭方向）；而后者正是后文紧接着证明命题 I.41 与命题 I.43（三角形面积等价定理）的直接桥梁！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.40
+% =============================================================================
+\begin{apollprop}{I.40}{引向第二直径的平行线与切线或中心截距的复合比}{Heiberg I, 120--123}
+\heibergpage{I, 120--123}%
+
+\begin{protasis}
+如果一条直线与双曲线、椭圆或圆周相切，并与第二直径相交，且从切点向这同一条第二直径作一条平行于第一直径的直线，那么在下面两条线段——其一位于所引直线与截线中心之间，另一位于所引直线与切线之间——之中任取其一，所引直线与所取线段之比，等于以下两比的复合比：特征图形横边与直边之比，以及上述两条线段中另一条与所引直线之比。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周为 $\mathrm{AB}$，第一直径为 $\gseg{BZ\Gamma}$（中心为 $\mathrm{Z}$），第二直径为 $\gseg{\Delta ZE}$；切线 $\gseg{\Theta\Lambda A}$ 切于 $\mathrm{A}$、交 $\gseg{\Delta E}$ 于 $\Theta$、交 $\gseg{B\Gamma}$ 于 $\Lambda$；$\gseg{AH} \parallel \gseg{B\Gamma}$ 交 $\gseg{\Delta E}$ 于 $\mathrm{H}$。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周 $\mathrm{AB}$；第一直径 $\gseg{BZ\Gamma}$（中心为 $\mathrm{Z}$）；第二直径 $\gseg{\Delta ZE}$；切线 $\gseg{\Theta\Lambda A}$；平行线 $\gseg{AH} \parallel \gseg{B\Gamma}$；辅助线段 $\mathrm{K}$（满足 $\grect{HA}{K} = \grect{\Theta H}{HZ}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropForty
+  \caption{卷 I 命题 40：引向第二直径的 $\gseg{AH}$ 与 $\gseg{\Theta H},\gseg{ZH}$ 之一的复合比（Heiberg I, p.\,121 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周 $\mathrm{AB}$，其直径为 $\gseg{BZ\Gamma}$\heibnote{Heiberg I, p.\,120 校勘注：第 23 行手稿 V 误作 $\mathrm{A}\Gamma$，p 本校订为 $\mathrm{B}\Gamma$。}，第二直径为 $\gseg{\Delta ZE}$；作切线 $\gseg{\Theta\Lambda A}$，并作 $\gseg{AH} \parallel \gseg{B\Gamma}$ 交第二直径于 $\mathrm{H}$。我要证明：$\gseg{AH}$ 与线段 $\gseg{\Theta H},\gseg{ZH}$ 中任一条的比，等于“横边与直边之比”和“$\gseg{\Theta H},\gseg{ZH}$ 中另一条与 $\gseg{HA}$ 之比”的复合比。
+
+作辅助线段 $\mathrm{K}$，使 $\grect{HA}{K} = \grect{\Theta H}{HZ}$\heibnote{Heiberg I, p.\,122 校勘注：第 1 行手稿 V 误作 $\Theta\mathrm{ZH}$，p 本校正为 $\Theta\mathrm{H},\mathrm{HZ}$。}。由前文定理\apollref{I.38}有
+\begin{equation*}
+  \grect{\Theta H}{HZ} : \gsq{HA} = \text{直边} : \text{横边}.
+\end{equation*}
+既然 $\grect{HA}{K} = \grect{\Theta H}{HZ}$，就有 $\grect{HA}{K} : \gsq{HA} = \text{直边} : \text{横边}$，即 $\gseg{K} : \gseg{AH} = \text{直边} : \text{横边}$。
+
+又因为
+\begin{equation*}
+  \gseg{AH} : \gseg{HZ} = (\gseg{AH} : \gseg{K}) \gcomp (\gseg{K} : \gseg{HZ}),
+\end{equation*}
+其中 $\gseg{HA} : \gseg{K} = \text{横边} : \text{直边}$，而由 $\grect{\Theta H}{HZ} = \grect{AH}{K}$ 得 $\gseg{K} : \gseg{HZ} = \gseg{\Theta H} : \gseg{HA}$\euclidref{VI.16}，因此
+\begin{equation*}
+  \gseg{AH} : \gseg{HZ} = (\text{横边} : \text{直边}) \gcomp (\gseg{H\Theta} : \gseg{HA}).
+\end{equation*}
+完全同理可证 $\gseg{AH} : \gseg{\Theta H} = (\text{横边} : \text{直边}) \gcomp (\gseg{ZH} : \gseg{HA})$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop40}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 命题 I.39 的第二直径对偶]
+命题 I.40 仅将命题 I.38 的恒等式 $\frac{\gseg{\Theta H}\cdot\gseg{HZ}}{\gsq{HA}} = \frac{p}{d}$ 重写为复合比 $\frac{\gseg{AH}}{\gseg{HZ}} = \frac{d}{p}\cdot\frac{\gseg{H\Theta}}{\gseg{HA}}$ 与 $\frac{\gseg{AH}}{\gseg{H\Theta}} = \frac{d}{p}\cdot\frac{\gseg{ZH}}{\gseg{HA}}$，与命题 I.39 构成完美对偶（后文命题 I.45 虽然直接经由命题 I.39 与平行四边形对边相等来推导第二直径上的面积差定理，但命题 I.40 为第二直径坐标系提供了完全平行的比例表述）。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.41
+% =============================================================================
+\begin{apollprop}{I.41}{纵坐标线、半直径与中心截距上的等角平行四边形面积定理}{Heiberg I, 122--129}
+\heibergpage{I, 122--125}%
+
+\begin{protasis}
+如果在双曲线、椭圆或圆周中向直径按序引一条纵坐标线，并在纵坐标线与半直径上各作一个等角平行四边形，使得纵坐标线所在边与其图形另一边之比，等于以下两比的复合比：半直径与其图形另一边之比，以及截线特征图形的直边与横边之比；那么，在中心与纵坐标线之间线段上所作相似于半直径上图形的图形，在双曲线中比纵坐标线上的图形大出半直径上的图形；而在椭圆与圆周中，它与纵坐标线上的图形之和等于半直径上的图形。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周的直径为 $\gseg{AB}$，中心为 $\mathrm{E}$，纵坐标线为 $\gseg{\Gamma\Delta}$（在椭圆中须假定 $\Delta$ 异于中心 $\mathrm{E}$；$\Delta$ 恰与 $\mathrm{E}$ 重合的退化情形见下方欧托基奥斯古注）。平行四边形 $\mathrm{AZ}$（建在 $\gseg{EA}$ 与 $\gseg{EZ}$ 上）与平行四边形 $\Delta\mathrm{H}$（建在 $\gseg{\Gamma\Delta}$ 与 $\gseg{\Gamma H}$ 上）彼此等角，且满足 $\gseg{\Gamma\Delta} : \gseg{\Gamma H} = (\gseg{AE} : \gseg{EZ}) \gcomp (\text{直边} : \text{横边})$。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周及其直径 $\gseg{AB}$；中心 $\mathrm{E}$；纵坐标线 $\gseg{\Gamma\Delta}$；等角平行四边形 $\mathrm{AZ}$（边 $\gseg{EA},\gseg{EZ}$）与 $\Delta\mathrm{H}$（边 $\gseg{\Gamma\Delta},\gseg{\Gamma H}$）；延长线 $\gseg{H\Gamma}$ 上的点 $\Theta$（满足 $\gseg{\Delta\Gamma}:\gseg{\Gamma\Theta} = \text{直边}:\text{横边}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFortyOne
+  \caption{卷 I 命题 41：等角平行四边形 $\mathrm{AZ}$、$\Delta\mathrm{H}$ 与建在中心截距 $\gseg{E\Delta}$ 上的相似形之间的面积加减关系（Heiberg I, p.\,125 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AB}$，中心为 $\mathrm{E}$，按序引纵坐标线 $\gseg{\Gamma\Delta}$；分别在 $\gseg{EA}$ 与 $\gseg{\Gamma\Delta}$ 上作等角平行四边形 $\mathrm{AZ}$ 与 $\Delta\mathrm{H}$，且满足
+\begin{equation*}
+  \gseg{\Gamma\Delta} : \gseg{\Gamma H} = (\gseg{AE} : \gseg{EZ}) \gcomp (\text{直边} : \text{横边}).
+\end{equation*}
+我要证明：建在 $\gseg{E\Delta}$ 上且与 $\mathrm{AZ}$ 相似并相似放置的图形，在双曲线中等于 $\mathrm{AZ} + \mathrm{H}\Delta$；在椭圆与圆周中，它与 $\mathrm{H}\Delta$ 之和等于 $\mathrm{AZ}$。
+
+在 $\gseg{H\Gamma}$ 延长线上取点 $\Theta$，使 $\gseg{\Delta\Gamma} : \gseg{\Gamma\Theta} = \text{直边} : \text{横边}$。既然 $\gseg{\Delta\Gamma} : \gseg{\Gamma\Theta} = \gsq{\Delta\Gamma} : \grect{\Delta\Gamma}{\Gamma\Theta}$，而由截线的性质\apollref{I.21}又有 $\text{直边} : \text{横边} = \gsq{\Delta\Gamma} : \grect{B\Delta}{\Delta A}$，因此必有\euclidref{V.9}
+\begin{equation*}
+  \grect{B\Delta}{\Delta A} = \grect{\Delta\Gamma}{\Gamma\Theta}.
+\end{equation*}
+
+又因为按假设有 $\gseg{\Delta\Gamma} : \gseg{\Gamma H} = (\gseg{AE} : \gseg{EZ}) \gcomp (\text{直边} : \text{横边}) = (\gseg{AE} : \gseg{EZ}) \gcomp (\gseg{\Delta\Gamma} : \gseg{\Gamma\Theta})$，同时总有 $\gseg{\Delta\Gamma} : \gseg{\Gamma H} = (\gseg{\Delta\Gamma} : \gseg{\Gamma\Theta}) \gcomp (\gseg{\Theta\Gamma} : \gseg{\Gamma H})$，所以
+\begin{equation*}
+  (\gseg{AE} : \gseg{EZ}) \gcomp (\gseg{\Delta\Gamma} : \gseg{\Gamma\Theta}) = (\gseg{\Delta\Gamma} : \gseg{\Gamma\Theta}) \gcomp (\gseg{\Theta\Gamma} : \gseg{\Gamma H}).
+\end{equation*}
+\heibergpage{I, 126--127}%
+消去公共比 $\gseg{\Gamma\Delta} : \gseg{\Gamma\Theta}$，就得到其余两比相等：
+\begin{equation*}
+  \gseg{AE} : \gseg{EZ} = \gseg{\Theta\Gamma} : \gseg{\Gamma H}.
+\end{equation*}
+但 $\gseg{\Theta\Gamma} : \gseg{\Gamma H} = \grect{\Theta\Gamma}{\Gamma\Delta} : \grect{H\Gamma}{\Gamma\Delta}$，且 $\gseg{AE} : \gseg{EZ} = \gsq{AE} : \grect{AE}{EZ}$，所以
+\begin{equation*}
+  \grect{\Theta\Gamma}{\Gamma\Delta} : \grect{H\Gamma}{\Gamma\Delta} = \gsq{EA} : \grect{AE}{EZ}.
+\end{equation*}
+既已证得 $\grect{\Theta\Gamma}{\Gamma\Delta} = \grect{B\Delta}{\Delta A}$，代换后得 $\grect{B\Delta}{\Delta A} : \grect{H\Gamma}{\Gamma\Delta} = \gsq{AE} : \grect{AE}{EZ}$，更比\euclidref{V.16}就得到
+\begin{equation*}
+  \grect{B\Delta}{\Delta A} : \gsq{AE} = \grect{H\Gamma}{\Gamma\Delta} : \grect{AE}{EZ}.
+\end{equation*}
+然而，因为平行四边形 $\Delta\mathrm{H}$ 与 $\mathrm{ZA}$ 等角，它们面积之比等于对应边之比的复合比 $(\gseg{H\Gamma} : \gseg{AE}) \gcomp (\gseg{\Gamma\Delta} : \gseg{EZ})$，即等于 $\grect{H\Gamma}{\Gamma\Delta} : \grect{AE}{EZ}$\euclidref{VI.23}。从而
+\begin{equation*}
+  \grect{B\Delta}{\Delta A} : \gsq{EA} = \text{平行四边形}\,\mathrm{H}\Delta : \text{平行四边形}\,\mathrm{AZ}.
+\end{equation*}
+
+\textbf{一、双曲线情形}。对此式施以合比\heibnote{Heiberg I, p.\,126 校勘注：第 15--16 行手稿 V 原有“[\greek{ὡς πάντα πρὸς πάντα, ἓν πρὸς ἓν}]”（“如全体比全体，即单项比单项”）一语，Commandino 与 Heiberg 指出此处应为合比（\greek{συνθέντι}），该语系后人误注衍文，因此 Heiberg 用方括号括删。}\euclidref{V.18}，得
+\begin{equation*}
+  (\grect{B\Delta}{\Delta A} + \gsq{AE}) : \gsq{AE} = (\mathrm{H}\Delta + \mathrm{AZ}) : \mathrm{AZ}.
+\end{equation*}
+由欧几里得\euclidref{II.6}知 $\grect{B\Delta}{\Delta A} + \gsq{AE} = \gsq{\Delta E}$，所以 $\gsq{\Delta E} : \gsq{EA} = (\mathrm{H}\Delta + \mathrm{AZ}) : \mathrm{AZ}$。又因相似图形的面积比等于对应边的二次比\euclidref{VI.20 推论}，有
+\begin{equation*}
+  \gsq{E\Delta} : \gsq{EA} = (\text{建在}\,\gseg{E\Delta}\,\text{上与}\,\mathrm{AZ}\,\text{相似并相似放置的图形}) : \mathrm{AZ}.
+\end{equation*}
+因此，建在 $\gseg{E\Delta}$ 上与 $\mathrm{AZ}$ 相似的图形必等于 $\mathrm{H}\Delta + \mathrm{AZ}$。
+
+\heibergpage{I, 128--129}%
+\textbf{二、椭圆与圆周情形}。由上式更比\euclidref{V.16}得 $\gsq{AE} : \mathrm{AZ} = \grect{A\Delta}{\Delta B} : \Delta\mathrm{H}$。既然“全体比全体等于减去的量比减去的量”，所以余量比余量也等于全体比全体\euclidref{V.19}。由欧几里得\euclidref{II.5}，从 $\gsq{EA}$ 中减去 $\grect{B\Delta}{\Delta A}$ 余下 $\gsq{\Delta E}$，于是
+\begin{equation*}
+  \gsq{\Delta E} : (\mathrm{AZ} - \Delta\mathrm{H}) = \gsq{AE} : \mathrm{AZ}.
+\end{equation*}
+又因为 $\gsq{AE} : \mathrm{AZ} = \gsq{\Delta E} : (\text{建在}\,\gseg{\Delta E}\,\text{上与}\,\mathrm{AZ}\,\text{相似的图形})$\euclidref{VI.20 推论, V.16}，所以
+\begin{equation*}
+  \gsq{\Delta E} : (\mathrm{AZ} - \Delta\mathrm{H}) = \gsq{\Delta E} : (\text{建在}\,\gseg{\Delta E}\,\text{上与}\,\mathrm{AZ}\,\text{相似的图形}).
+\end{equation*}
+由此立即得到\euclidref{V.9}：建在 $\gseg{\Delta E}$ 上与 $\mathrm{AZ}$ 相似的图形等于 $\mathrm{AZ} - \Delta\mathrm{H}$；因而它与 $\Delta\mathrm{H}$ 之和等于 $\mathrm{AZ}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop41}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 41 在椭圆中心的退化情形（{\sffamily Heib.\,II,\,252--253}）\boxid{Eut.I.41}]
+\heibtag{II, 252--253}本定理在双曲线中没有其他分情形；但在椭圆中，如果纵坐标线恰好落在中心上，而其余条件不变，那么建在纵坐标线上的图形恰好等于建在半直径上的图形。
+
+\begin{center}
+  \figEutociusPropFortyOne
+\end{center}
+
+设有一椭圆，直径为 $\gseg{AB}$，中心为 $\Delta$，按序引纵坐标线 $\gseg{\Gamma\Delta}$；分别在 $\gseg{\Gamma\Delta}$ 与 $\gseg{A\Delta}$ 上作等角平行四边形 $\mathrm{AZ},\Delta\mathrm{H}$，且满足 $\gseg{\Delta\Gamma}:\gseg{\Gamma H} = (\gseg{A\Delta}:\gseg{\Delta Z}) \gcomp (\text{直边}:\text{横边})$。我要证明 $\mathrm{AZ} = \Delta\mathrm{H}$。因为在阿波罗尼奥斯的正文\heibtag{I, 126, 26--28}中已证得 $\gsq{A\Delta} : \mathrm{AZ} = \grect{A\Delta}{\Delta B} : \Delta\mathrm{H}$，更比就得到 $\gsq{A\Delta} : \grect{A\Delta}{\Delta B} = \mathrm{AZ} : \Delta\mathrm{H}$；而因为 $\Delta$ 是中心，$\gsq{A\Delta} = \grect{A\Delta}{\Delta B}$，所以 $\mathrm{AZ} = \Delta\mathrm{H}$。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 相似图形推广版标准方程与通往直径变换的枢纽]
+如果记半直径 $a = \gseg{EA}$，横坐标 $x = \gseg{E\Delta}$，纵坐标 $y = \gseg{\Gamma\Delta}$，平行四边形 $\mathrm{AZ}$ 的另一边为 $u = \gseg{EZ}$，平行四边形 $\Delta\mathrm{H}$ 的另一边为 $v = \gseg{\Gamma H}$，两者夹角均为 $\omega$。题设条件
+\begin{equation*}
+  \frac{y}{v} = \frac{a}{u}\cdot\frac{p}{d} = \frac{a}{u}\cdot\frac{b^2}{a^2} \implies v = \frac{a u}{b^2}\,y,
+\end{equation*}
+因此平行四边形面积分别为：
+\begin{equation*}
+  S(\mathrm{AZ}) = a u \sin\omega, \qquad S(\Delta\mathrm{H}) = y v \sin\omega = \frac{a u}{b^2} y^2 \sin\omega, \qquad S_{\text{相似于}\,\mathrm{AZ}}(\gseg{E\Delta}) = \frac{x^2}{a^2}\cdot a u \sin\omega = \frac{u}{a} x^2 \sin\omega.
+\end{equation*}
+于是命题 I.41 的面积恒等式 $S_{\text{相似}}(\gseg{E\Delta}) = S(\mathrm{AZ}) \pm S(\Delta\mathrm{H})$（双曲线取加、椭圆取减）在消去公共因子 $a u \sin\omega$ 后，正是 $\frac{x^2}{a^2} = 1 \pm \frac{y^2}{b^2}$！阿波罗尼奥斯之所以将普通的正方形恒等式推广到任意等角平行四边形（从而也可化为任意相似三角形，取其一半即可），正是为了紧接着在命题 I.43--45 中直接把由\textbf{切线}、\textbf{纵坐标线}和\textbf{向径}围成的斜三角形纳入这一面积守恒框架，最终一举完成“任意点处都可更换新直径”的核心大戏（命题 I.46--51）！
+\end{modernnote}
+\end{apollprop}

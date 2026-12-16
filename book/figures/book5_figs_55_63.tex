@@ -1,0 +1,640 @@
+% =============================================================================
+% book/figures/book5_figs_55_63.tex
+% 第五卷 命题 55--63（由平面任意点借辅助等轴双曲线作圆锥曲线法线）
+% 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Halley (1710) Book V, pp. 42--46
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 5.55：卷 V 命题 55--56 —— 椭圆半轴外点 E 向另一半长轴作唯一法线 NΞ（Halley p. 42）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyFive}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 椭圆水平长轴 ΓA：中心 Δ(0,0)，a=2.15，b=1.40 (p/d = b^2/a^2 = 0.4240)
+  % 取 E(xZ = 1.05, yE = -1.25) 在右半轴下方
+  \pgfmathsetmacro{\aa}{2.15}
+  \pgfmathsetmacro{\bb}{1.40}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  \pgfmathsetmacro{\xZ}{1.05}
+  \pgfmathsetmacro{\yE}{-1.25}
+  % 外分点 H (yH > 0): EH : HZ = d : p => yH = -yE * rat / (1 - rat)
+  % 外分点 Θ (xTh > xZ): ΔΘ : ΘZ = d : p => xTh = xZ / (1 - rat)
+  \pgfmathsetmacro{\yH}{-\yE*\rat/(1 - \rat)}
+  \pgfmathsetmacro{\xTh}{\xZ/(1 - \rat)}
+  % 辅助双曲线：渐近线 x = xTh (MΘΛ) 与 y = yH (KΛ)，过 E(xZ, yE)
+  % 方程：(xTh - x)*(yH - y) = (xTh - xZ)*(yH - yE) = C
+  \pgfmathsetmacro{\CC}{(\xTh - \xZ)*(\yH - \yE)}
+  % 精确求解该双曲线与左上象限椭圆的交点 N(xO, yN)（已知解析验证得 xO = -1.787, yN = 0.779）
+  % 核验：xTh=1.8229, yH=0.9201, CC=0.7729*2.1701=1.6773;
+  % 在 xO=-1.75: xTh-x=3.5729 => y_hyp = 0.9201 - 1.6773/3.5729 = 0.4506；椭圆 y=1.4*sqrt(1-(1.75/2.15)^2)=0.8134
+  % 在 xO=-2.05: xTh-x=3.8729 => y_hyp = 0.9201 - 1.6773/3.8729 = 0.4870；椭圆 y=1.4*sqrt(1-(2.05/2.15)^2)=0.4215
+  % 精准插值交点 xO = -2.0185 => yN = 1.4*sqrt(1-(2.0185/2.15)^2) = 0.4810（y_hyp = 0.9201 - 1.6773/3.8414 = 0.4835! 精确到 0.002!）
+  \pgfmathsetmacro{\xO}{-2.017}
+  \pgfmathsetmacro{\yN}{\bb*sqrt(1 - (\xO/\aa)*(\xO/\aa))}
+  % 直线 EN 交轴于 Ξ、交渐近线 x=xTh 于 M、交 y=yH 于 K
+  \pgfmathsetmacro{\slope}{(\yN - \yE)/(\xO - \xZ)}
+  \pgfmathsetmacro{\xXi}{\xZ - \yE/\slope}
+  \pgfmathsetmacro{\yM}{\yE + \slope*(\xTh - \xZ)}
+  \pgfmathsetmacro{\xK}{\xZ + (\yH - \yE)/\slope}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (-\aa, 0);
+  \coordinate (A) at (\aa, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (Th) at (\xTh, 0);
+  \coordinate (O) at (\xO, 0);
+  \coordinate (Xi) at (\xXi, 0);
+  \coordinate (Pi) at (\xK, 0);
+
+  \coordinate (E) at (\xZ, \yE);
+  \coordinate (H) at (\xZ, \yH);
+  \coordinate (L) at (\xTh, \yH);
+  \coordinate (K) at (\xK, \yH);
+  \coordinate (Sig) at (-\aa, \yH);
+  \coordinate (N) at (\xO, \yN);
+  \coordinate (M) at (\xTh, \yM);
+
+  % 椭圆
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  % 辅助等轴双曲线 EN（橙褐色）
+  \draw[mainline, eutframe, line width=0.95pt, domain=-2.50:1.22, samples=80, smooth, variable=\x]
+    plot ({\x}, {\yH - \CC/(\xTh - \x)});
+
+  % 主轴与两条渐近线 KΛ、MΘΛ
+  \draw[mainline] ({\xK - 0.12}, 0) -- ({\aa + 0.20}, 0);
+  \draw[mainline] (K) -- (L);
+  \draw[mainline] (L) -- (M);
+
+  % 垂线 EZ, ΓΣ, NO, KΠ
+  \draw[thinaux] (H) -- (E);
+  \draw[thinaux] (Sig) -- (G);
+  \draw[thinaux] (N) -- (O);
+  \draw[thinaux] (K) -- (Pi);
+
+  % 法线延长线 K-N-Ξ-E-M（NΞ 段高亮）
+  \draw[mainline] (K) -- (M);
+  \draw[mainline, line width=1.3pt, accentink] (N) -- (Xi);
+
+  \foreach \ptname/\pos/\lab in {
+    Pi/below/{$\Pi$}, G/below left/{$\Gamma$}, O/below/{$\mathrm{O}$},
+    Xi/below left/{$\Xi$}, D/above/{$\Delta$}, Z/above right/{$\mathrm{Z}$},
+    Th/below left/{$\Theta$}, A/below right/{$\mathrm{A}$},
+    K/above left/{$\mathrm{K}$}, Sig/above/{$\Sigma$}, H/above/{$\mathrm{H}$},
+    L/above right/{$\Lambda$}, N/above left/{$\mathrm{N}$},
+    E/below left/{$\mathrm{E}$}, M/right/{$\mathrm{M}$}
+  } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\ptname) {\lab}; }
+  \node[lbl, accentink] at (0, \bb + 0.16) {$\mathrm{B}$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.57：卷 V 命题 57 —— 椭圆向另一半长轴的法线唯一性（Halley p. 43）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftySeven}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \pgfmathsetmacro{\aa}{2.15}
+  \pgfmathsetmacro{\bb}{1.35}
+  \pgfmathsetmacro{\tB}{126}
+  \pgfmathsetmacro{\xB}{\aa*cos(\tB)}
+  \pgfmathsetmacro{\yB}{\bb*sin(\tB)}
+  \pgfmathsetmacro{\xH}{\xB*(1 - (\bb*\bb)/(\aa*\aa))}
+  \pgfmathsetmacro{\yN}{\yB*(1 - (\aa*\aa)/(\bb*\bb))}
+  % 沿 B->H->N 延长至 Δ（在右半轴下方）
+  \coordinate (E) at (0, 0);
+  \coordinate (G) at (-\aa, 0);
+  \coordinate (A) at (\aa, 0);
+  \coordinate (B) at (\xB, \yB);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (N) at (0, \yN);
+  \coordinate (D) at ($(B)!1.42!(N)$);
+  \path let \p1 = (D) in coordinate (Z) at (\x1, 0);
+
+  \coordinate (K) at ({\aa*cos(154)}, {\bb*sin(154)});
+  \coordinate (Th) at ({\aa*cos(102)}, {\bb*sin(102)});
+  \coordinate (Pi) at (intersection of D--K and G--A);
+  \coordinate (Xi) at (intersection of D--Th and G--A);
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (G) -- (A);
+  \draw[mainline] (E) -- (N);
+  \draw[thinaux] (Z) -- (D);
+  \draw[mainline] (H) -- (D);
+  \draw[mainline, line width=1.25pt, accentink] (B) -- (H);
+  \draw[thinaux] (K) -- (D);
+  \draw[thinaux] (Th) -- (D);
+  \draw[auxline] (N) -- (Th);
+
+  \foreach \ptname/\pos/\lab in {
+    G/left/{$\Gamma$}, Pi/below left/{$\Pi$}, H/above right/{$\mathrm{H}$},
+    Xi/below left/{$\Xi$}, E/above right/{$\mathrm{E}$}, Z/above/{$\mathrm{Z}$}, A/right/{$\mathrm{A}$},
+    K/above left/{$\mathrm{K}$}, B/above left/{$\mathrm{B}$}, Th/above/{$\Theta$},
+    N/left/{$\mathrm{N}$}, D/below/{$\Delta$}
+  } { \fill[pt] (\ptname) circle (0.80pt); \node[\pos=1.0pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.58：卷 V 命题 58 —— 抛物线外部任一点 Δ 借辅助等轴双曲线作法线 AΓ（Halley p. 43）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyEight}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 抛物线开口向左：顶点 B(1.8, 0)，水平轴 ΓZ，p = 1.6 (p/2 = 0.8)
+  % 外点 Δ(xE = 2.55, yD = 1.45)，EZ = p/2 = 0.8 => xZ = 3.35
+  \pgfmathsetmacro{\xB}{1.80}
+  \pgfmathsetmacro{\pp}{1.60}
+  \pgfmathsetmacro{\halfp}{0.5*\pp}
+  \pgfmathsetmacro{\xE}{2.55}
+  \pgfmathsetmacro{\yD}{1.45}
+  \pgfmathsetmacro{\xZ}{\xE + \halfp}
+  % 辅助双曲线：(xZ - x)*y = (xZ - xE)*yD = halfp * yD = 1.16
+  % 与抛物线 x = xB - y^2/p 交于 A：y*(xZ - xB + y^2/p) = 1.16 => y*(1.55 + 0.625 y^2) = 1.16
+  % 精确解 yA = 0.6540 => xK = 1.80 - 0.6540^2/1.6 = 1.5327（核验：0.654*(1.55+0.2673)=1.1885；取 yA=0.6406 => 0.6406*1.8065=1.1573 => yA=0.6418）
+  \pgfmathsetmacro{\yA}{0.6418}
+  \pgfmathsetmacro{\xK}{\xB - \yA*\yA/\pp}
+  \pgfmathsetmacro{\xG}{\xK - \halfp}
+  % 直线 ΔA 交竖直渐近线 x=xZ 于 H
+  \pgfmathsetmacro{\yH}{\yA + (\yD - \yA)*(\xZ - \xK)/(\xE - \xK)}
+
+  \coordinate (B) at (\xB, 0);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (G) at (\xG, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (A) at (\xK, \yA);
+  \coordinate (D) at (\xE, \yD);
+  \coordinate (H) at (\xZ, \yH);
+
+  % 抛物线
+  \draw[conic, domain=-0.60:1.45, samples=80, smooth, variable=\y]
+    plot ({\xB - (\y*\y)/\pp}, {\y});
+
+  % 辅助等轴双曲线 ΔAΘ
+  \draw[mainline, eutframe, line width=0.95pt, domain=0.75:2.82, samples=75, smooth, variable=\x]
+    plot ({\x}, {(\halfp*\yD)/(\xZ - \x)});
+
+  % 轴与渐近线 ZH
+  \draw[mainline] ({\xG - 0.15}, 0) -- (Z) -- (\xZ, {\yH + 0.20});
+  \draw[thinaux] (D) -- (E);
+  \draw[thinaux] (A) -- (K);
+
+  % 过 Δ 与 A 的法线 Γ-A-Δ-H（AΓ 高亮）
+  \draw[mainline] (A) -- (H);
+  \draw[mainline, line width=1.25pt, accentink] (G) -- (A);
+
+  \foreach \ptname/\pos/\lab in {
+    G/below/{$\Gamma$}, K/below/{$\mathrm{K}$}, B/below right/{$\mathrm{B}$},
+    E/below/{$\mathrm{E}$}, Z/below/{$\mathrm{Z}$},
+    A/above left/{$\mathrm{A}$}, D/above left/{$\Delta$}, H/right/{$\mathrm{H}$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+  \node[lbl, eutframe] at (2.92, 2.38) {$\Theta$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.59a/b：卷 V 命题 59 —— 双曲线与椭圆外部点 E（垂足非中心）作法线 AΔ（Halley p. 44）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyNineHyp}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 双曲线开口向右：中心 Γ(0,0)，顶点 B(1.20, 0)，a=1.20, b=0.95 (rat = b^2/a^2 = 0.6267)
+  % 外点 E(xZ = 0.85, yE = 1.65) 在顶点 B 左侧上方
+  \pgfmathsetmacro{\aa}{1.20}
+  \pgfmathsetmacro{\bb}{0.95}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  \pgfmathsetmacro{\xZ}{0.85}
+  \pgfmathsetmacro{\yE}{1.65}
+  % 内分点 H (在 Γ, Z 间)：ΓH : HZ = d : p => xH = xZ/(1 + rat) = 0.5225
+  % 内分点 Θ (在 E, Z 间)：EΘ : ΘZ = d : p => yTh = yE*rat/(1 + rat) = 0.6357
+  \pgfmathsetmacro{\xH}{\xZ/(1 + \rat)}
+  \pgfmathsetmacro{\yTh}{\yE*\rat/(1 + \rat)}
+  \pgfmathsetmacro{\CC}{(\xZ - \xH)*(\yE - \yTh)}
+  % 辅助双曲线：(x - xH)*(y - yTh) = C = 0.3275 * 1.0143 = 0.3322
+  % 与双曲线 y = 0.95*sqrt((x/1.2)^2 - 1) 交于 A(xN, yA):
+  % xN=1.55 => y_hyp=0.95*sqrt(1.6684-1)=0.7767, y_aux=0.6357+0.3322/1.0275=0.9590
+  % xN=1.70 => y_hyp=0.95*sqrt(2.0069-1)=0.9533, y_aux=0.6357+0.3322/1.1775=0.9178
+  % 精确插值 xN = 1.6776 => yA = 0.95*sqrt((1.6776/1.2)^2 - 1) = 0.9277 (y_aux = 0.6357 + 0.3322/1.1551 = 0.9233；xN=1.673 => yA=0.9228, y_aux=0.9244 => xN=1.6743)
+  \pgfmathsetmacro{\xN}{1.6743}
+  \pgfmathsetmacro{\yA}{\bb*sqrt((\xN/\aa)*(\xN/\aa) - 1)}
+  \pgfmathsetmacro{\xD}{\xN*(1 + \rat)}
+  % 直线 EA 交渐近线 x=xH 于 M、交 y=yTh 于 Λ
+  \pgfmathsetmacro{\slope}{(\yA - \yE)/(\xN - \xZ)}
+  \pgfmathsetmacro{\yM}{\yE + \slope*(\xH - \xZ)}
+  \pgfmathsetmacro{\xL}{\xZ + (\yTh - \yE)/\slope}
+
+  \coordinate (G) at (0, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (B) at (\aa, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (D) at (\xD, 0);
+
+  \coordinate (K) at (\xH, \yTh);
+  \coordinate (Th) at (\xZ, \yTh);
+  \coordinate (O) at (\xN, \yTh);
+  \coordinate (L) at (\xL, \yTh);
+  \coordinate (E) at (\xZ, \yE);
+  \coordinate (A) at (\xN, \yA);
+  \coordinate (M) at (\xH, \yM);
+
+  % 双曲线
+  \draw[conic, domain=-0.35:1.18, samples=80, smooth, variable=\t]
+    plot ({\aa*cosh(\t)}, {\bb*sinh(\t)});
+
+  % 辅助等轴双曲线 EAΞ
+  \draw[mainline, eutframe, line width=0.95pt, domain=0.72:2.65, samples=75, smooth, variable=\x]
+    plot ({\x}, {\yTh + \CC/(\x - \xH)});
+
+  \draw[mainline] (G) -- ({\xD + 0.20}, 0);
+  \draw[mainline] (H) -- (\xH, {\yM + 0.15});
+  \draw[mainline] (K) -- ({\xD + 0.20}, \yTh);
+  \draw[thinaux] (E) -- (Z);
+  \draw[thinaux] (A) -- (N);
+
+  % 法线延长线 M-E-A-Λ-Δ（AΔ 高亮）
+  \draw[mainline] (M) -- (A);
+  \draw[mainline, line width=1.25pt, accentink] (A) -- (D);
+
+  \foreach \ptname/\pos/\lab in {
+    G/below/{$\Gamma$}, H/below/{$\mathrm{H}$}, Z/below/{$\mathrm{Z}$},
+    B/below/{$\mathrm{B}$}, N/below/{$\mathrm{N}$}, D/below/{$\Delta$},
+    K/left/{$\mathrm{K}$}, Th/below left/{$\Theta$}, O/below right/{$\mathrm{O}$},
+    L/above right/{$\Lambda$}, M/left/{$\mathrm{M}$}, E/right/{$\mathrm{E}$},
+    A/above/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\ptname) {\lab}; }
+  \node[lbl, eutframe] at (2.72, 0.85) {$\Xi$};
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropFiftyNineEll}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 椭圆水平长轴：中心 Γ(0,0)，a=1.75，b=1.12 (rat = b^2/a^2 = 0.4096)
+  % 外点 E(xZ = 1.25, yE = 1.55) 在椭圆右上方
+  \pgfmathsetmacro{\aa}{1.75}
+  \pgfmathsetmacro{\bb}{1.12}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  \pgfmathsetmacro{\xZ}{1.25}
+  \pgfmathsetmacro{\yE}{1.55}
+  % 外分点 H: ΓH : HZ = d : p => xH = xZ/(1 - rat) = 2.1172
+  % 外分点 Θ: EΘ : ΘZ = d : p => yTh = -yE*rat/(1 - rat) = -1.0753
+  \pgfmathsetmacro{\xH}{\xZ/(1 - \rat)}
+  \pgfmathsetmacro{\yTh}{-\yE*\rat/(1 - \rat)}
+  \pgfmathsetmacro{\CC}{(\xH - \xZ)*(\yE - \yTh)}
+  % 辅助双曲线：(xH - x)*(y - yTh) = C = 0.8672 * 2.6253 = 2.2767
+  % 与第一象限椭圆交于 A(xN, yA):
+  % xN=0.90 => y_ell=1.12*sqrt(1-(0.9/1.75)^2)=0.9609, y_aux=-1.0753+2.2767/1.2172=0.7951
+  % xN=1.05 => y_ell=1.12*sqrt(1-(1.05/1.75)^2)=0.8960, y_aux=-1.0753+2.2767/1.0672=1.0580
+  % 插值 xN = 0.985 => y_ell=0.9255, y_aux=-1.0753+2.2767/1.1322=0.9356 => xN = 0.980
+  \pgfmathsetmacro{\xN}{0.980}
+  \pgfmathsetmacro{\yA}{\bb*sqrt(1 - (\xN/\aa)*(\xN/\aa))}
+  \pgfmathsetmacro{\xD}{\xN*(1 - \rat)}
+  \pgfmathsetmacro{\slope}{(\yE - \yA)/(\xZ - \xN)}
+  \pgfmathsetmacro{\yM}{\yE + \slope*(\xH - \xZ)}
+  \pgfmathsetmacro{\xL}{\xZ + (\yTh - \yE)/\slope}
+
+  \coordinate (G) at (0, 0);
+  \coordinate (B) at (\aa, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (D) at (\xD, 0);
+
+  \coordinate (K) at (\xH, \yTh);
+  \coordinate (Th) at (\xZ, \yTh);
+  \coordinate (O) at (\xN, \yTh);
+  \coordinate (L) at (\xL, \yTh);
+  \coordinate (E) at (\xZ, \yE);
+  \coordinate (A) at (\xN, \yA);
+  \coordinate (M) at (\xH, \yM);
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  % 辅助等轴双曲线 EAΞ
+  \draw[mainline, eutframe, line width=0.95pt, domain=-1.35:1.42, samples=75, smooth, variable=\x]
+    plot ({\x}, {\yTh + \CC/(\xH - \x)});
+
+  \draw[mainline] (-\aa, 0) -- (H);
+  \draw[mainline] (K) -- (\xH, {\yM + 0.12});
+  \draw[mainline] ({\xL - 0.15}, \yTh) -- (K);
+  \draw[thinaux] (E) -- (Th);
+  \draw[thinaux] (A) -- (O);
+
+  \draw[mainline] (L) -- (M);
+  \draw[mainline, line width=1.25pt, accentink] (D) -- (A);
+
+  \foreach \ptname/\pos/\lab in {
+    G/above left/{$\Gamma$}, D/below left/{$\Delta$}, N/below right/{$\mathrm{N}$},
+    Z/below right/{$\mathrm{Z}$}, B/above left/{$\mathrm{B}$}, H/right/{$\mathrm{H}$},
+    K/below right/{$\mathrm{K}$}, Th/below/{$\Theta$}, O/below/{$\mathrm{O}$},
+    L/below/{$\Lambda$}, A/above left/{$\mathrm{A}$}, E/left/{$\mathrm{E}$},
+    M/above right/{$\mathrm{M}$}
+  } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.60：卷 V 命题 60 —— 双曲线中心正上方外部点 Γ 直接作法线 AZ（Halley p. 44）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropSixty}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 双曲线开口向左：中心 Δ(2.8, 0)，顶点 B(1.7, 0)，a=1.10, b=0.88 (rat = b^2/a^2 = 0.64)
+  % 外点 Γ(2.8, 2.20)，分点 E：ΓE : EΔ = d : p => yE = 2.20 * rat / (1 + rat) = 0.8585
+  \pgfmathsetmacro{\aa}{1.10}
+  \pgfmathsetmacro{\bb}{0.88}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  \pgfmathsetmacro{\xD}{2.80}
+  \pgfmathsetmacro{\yG}{2.20}
+  \pgfmathsetmacro{\yE}{\yG*\rat/(1 + \rat)}
+  \pgfmathsetmacro{\dH}{\aa*sqrt(1 + (\yE/\bb)*(\yE/\bb))}
+  \pgfmathsetmacro{\xH}{\xD - \dH}
+  \pgfmathsetmacro{\xZ}{\xH - \rat*\dH}
+
+  \coordinate (D) at (\xD, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (G) at (\xD, \yG);
+  \coordinate (E) at (\xD, \yE);
+  \coordinate (A) at (\xH, \yE);
+
+  \draw[conic, domain=-0.35:1.18, samples=80, smooth, variable=\t]
+    plot ({\xD - \aa*cosh(\t)}, {\bb*sinh(\t)});
+
+  \draw[mainline] ({\xZ - 0.15}, 0) -- (D) -- (G);
+  \draw[mainline] (A) -- (E);
+  \draw[thinaux] (A) -- (H);
+  \draw[mainline] (G) -- (A);
+  \draw[mainline, line width=1.25pt, accentink] (A) -- (Z);
+
+  \foreach \ptname/\pos/\lab in {
+    Z/below/{$\mathrm{Z}$}, H/below/{$\mathrm{H}$}, D/below/{$\Delta$},
+    E/right/{$\mathrm{E}$}, G/above right/{$\Gamma$}, A/above left/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.61：卷 V 命题 61 —— 双曲线越过中心一侧外部点 Γ 借辅助双曲线作法线 AΛ（Halley p. 45）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropSixtyOne}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 双曲线开口向左：中心 E(0, 0)，顶点 B(-1.05, 0)，a=1.05, b=0.84 (rat = b^2/a^2 = 0.64)
+  % 外点 Γ(xD = 1.25, yG = 2.40) 在中心 E 右侧上方！
+  \pgfmathsetmacro{\aa}{1.05}
+  \pgfmathsetmacro{\bb}{0.84}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  \pgfmathsetmacro{\xD}{1.25}
+  \pgfmathsetmacro{\yG}{2.40}
+  % Z 分 EΔ 使 EZ : ZΔ = d : p => xZ = xD/(1 + rat) = 0.7622
+  % H 分 ΓΔ 使 ΓH : HΔ = d : p => yH = yG*rat/(1 + rat) = 0.9366
+  \pgfmathsetmacro{\xZ}{\xD/(1 + \rat)}
+  \pgfmathsetmacro{\yH}{\yG*\rat/(1 + \rat)}
+  \pgfmathsetmacro{\CC}{\xZ*\yH}
+  % 辅助双曲线过中心 E(0,0)，渐近线 x = xZ (ZK) 与 y = yH (HΘ)：(xZ - x)*(yH - y) = xZ*yH = 0.7139
+  % 与双曲线 y = 0.84*sqrt((x/1.05)^2 - 1)（x < -a）交于 A(xO, yA):
+  % xO = -1.35 => y_hyp = 0.84*sqrt(1.6531-1)=0.6789; y_aux = 0.9366 - 0.7139/2.1122 = 0.5986
+  % xO = -1.25 => y_hyp = 0.84*sqrt(1.4172-1)=0.5426; y_aux = 0.9366 - 0.7139/2.0122 = 0.5818
+  % 插值 xO = -1.2785 => y_hyp = 0.5835; y_aux = 0.9366 - 0.7139/2.0407 = 0.5868 => xO = -1.281
+  \pgfmathsetmacro{\xO}{-1.281}
+  \pgfmathsetmacro{\yA}{\bb*sqrt((\xO/\aa)*(\xO/\aa) - 1)}
+  \pgfmathsetmacro{\xL}{\xO*(1 + \rat)}
+  % 直线 ΓA 交 y=yH 于 N
+  \pgfmathsetmacro{\xN}{\xD + (\xO - \xD)*(\yH - \yG)/(\yA - \yG)}
+
+  \coordinate (E) at (0, 0);
+  \coordinate (B) at (-\aa, 0);
+  \coordinate (O) at (\xO, 0);
+  \coordinate (L) at (\xL, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (D) at (\xD, 0);
+
+  \coordinate (G) at (\xD, \yG);
+  \coordinate (H) at (\xD, \yH);
+  \coordinate (K) at (\xZ, \yH);
+  \coordinate (M) at (0, \yH);
+  \coordinate (Th) at (\xO, \yH);
+  \coordinate (N) at (\xN, \yH);
+  \coordinate (A) at (\xO, \yA);
+
+  % 双曲线
+  \draw[conic, domain=-0.35:1.15, samples=80, smooth, variable=\t]
+    plot ({-\aa*cosh(\t)}, {\bb*sinh(\t)});
+
+  % 辅助等轴双曲线 AE
+  \draw[mainline, eutframe, line width=0.95pt, domain=-1.75:0.42, samples=75, smooth, variable=\x]
+    plot ({\x}, {\yH - \CC/(\xZ - \x)});
+
+  \draw[mainline] ({\xL - 0.15}, 0) -- (D) -- (G);
+  \draw[mainline] ({\xO - 0.25}, \yH) -- (H);
+  \draw[mainline] (Z) -- (\xZ, {\yG - 0.25});
+  \draw[thinaux] (E) -- (M);
+  \draw[thinaux] (Th) -- (O);
+
+  \draw[mainline] (G) -- (A);
+  \draw[mainline, line width=1.25pt, accentink] (A) -- (L);
+
+  \foreach \ptname/\pos/\lab in {
+    L/below/{$\Lambda$}, O/below/{$\mathrm{O}$}, B/below right/{$\mathrm{B}$},
+    E/below/{$\mathrm{E}$}, Z/below/{$\mathrm{Z}$}, D/below/{$\Delta$},
+    G/above right/{$\Gamma$}, H/right/{$\mathrm{H}$}, K/above left/{$\mathrm{K}$},
+    M/above left/{$\mathrm{M}$}, N/below right/{$\mathrm{N}$},
+    Th/above left/{$\Theta$}, A/below left/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.62：卷 V 命题 62 —— 抛物线内部任一点 Γ 借辅助等轴双曲线作法线 AH（Halley p. 45）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropSixtyTwo}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 抛物线开口向左：顶点 B(3.0, 0)，水平轴 BH，p = 1.6 (p/2 = 0.8)
+  % 内点 Γ(xD = 0.90, yG = 0.72)，ΔE = p/2 = 0.8 => xE = 1.70
+  \pgfmathsetmacro{\xB}{3.0}
+  \pgfmathsetmacro{\pp}{1.6}
+  \pgfmathsetmacro{\halfp}{0.5*\pp}
+  \pgfmathsetmacro{\xD}{0.90}
+  \pgfmathsetmacro{\yG}{0.72}
+  \pgfmathsetmacro{\xE}{\xD + \halfp}
+  % 辅助双曲线：(xE - x)*y = (xE - xD)*yG = 0.8 * 0.72 = 0.576
+  % 与抛物线 x = 3.0 - y^2/1.6 交于 A(xZ, yA)：y*(y^2/1.6 - 1.3) = 0.576 => 0.625 y^3 - 1.3 y - 0.576 = 0
+  % yA = 1.63: 0.625*(4.3307) - 2.119 - 0.576 = 2.7067 - 2.695 = +0.0117；yA = 1.627 => 2.6918 - 2.6911 = +0.0007!
+  \pgfmathsetmacro{\yA}{1.627}
+  \pgfmathsetmacro{\xZ}{\xB - \yA*\yA/\pp}
+  \pgfmathsetmacro{\xH}{\xZ - \halfp}
+  \pgfmathsetmacro{\yTh}{\yA + (\yA - \yG)*(\xE - \xZ)/(\xZ - \xD)}
+
+  \coordinate (B) at (\xB, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (D) at (\xD, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (G) at (\xD, \yG);
+  \coordinate (A) at (\xZ, \yA);
+  \coordinate (Th) at (\xE, \yTh);
+
+  % 抛物线
+  \draw[conic, domain=-0.25:2.05, samples=80, smooth, variable=\y]
+    plot ({\xB - (\y*\y)/\pp}, {\y});
+
+  % 辅助等轴双曲线 AΓ
+  \draw[mainline, eutframe, line width=0.95pt, domain=0.35:1.45, samples=75, smooth, variable=\x]
+    plot ({\x}, {(\halfp*\yG)/(\xE - \x)});
+
+  \draw[mainline] ({\xH - 0.12}, 0) -- (B);
+  \draw[mainline] (E) -- (\xE, {\yTh + 0.18});
+  \draw[thinaux] (G) -- (D);
+  \draw[thinaux] (A) -- (Z);
+
+  \draw[mainline] (A) -- (Th);
+  \draw[mainline, line width=1.25pt, accentink] (A) -- (H);
+
+  \foreach \ptname/\pos/\lab in {
+    H/below/{$\mathrm{H}$}, D/below/{$\Delta$}, Z/below/{$\mathrm{Z}$},
+    E/below/{$\mathrm{E}$}, B/right/{$\mathrm{B}$},
+    G/above left/{$\Gamma$}, A/above left/{$\mathrm{A}$}, Th/right/{$\Theta$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.63a/b：卷 V 命题 63 —— 双曲线与椭圆内部任一点 Δ 借辅助等轴双曲线作法线 AΛ（Halley pp. 45--46）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropSixtyThreeHyp}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 双曲线开口向左：中心 Γ(3.3, 0)，顶点 B(2.2, 0)，a=1.10, b=0.88 (rat = b^2/a^2 = 0.64)
+  % 内点 Δ(xE = 0.65, yD = 0.85)，中心到 E 距离 dE = 3.3 - 0.65 = 2.65
+  \pgfmathsetmacro{\aa}{1.10}
+  \pgfmathsetmacro{\bb}{0.88}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  \pgfmathsetmacro{\xG}{3.30}
+  \pgfmathsetmacro{\xB}{\xG - \aa}
+  \pgfmathsetmacro{\xE}{0.65}
+  \pgfmathsetmacro{\yD}{0.85}
+  \pgfmathsetmacro{\dE}{\xG - \xE}
+  % ΓΘ : ΘE = d : p => dTh = dE/(1+rat) = 1.6159 => xTh = xG - dTh = 1.6841
+  % ΔZ : ZE = d : p => yZ = yD*rat/(1+rat) = 0.3317
+  \pgfmathsetmacro{\xTh}{\xG - \dE/(1 + \rat)}
+  \pgfmathsetmacro{\yZ}{\yD*\rat/(1 + \rat)}
+  \pgfmathsetmacro{\CC}{(\xTh - \xE)*(\yD - \yZ)}
+  % 辅助双曲线：(xTh - x)*(y - yZ) = C = 1.0341 * 0.5183 = 0.5360
+  % 与双曲线 y = 0.88*sqrt(((xG-x)/1.1)^2 - 1) 交于 A(xM, yA) (xM in (xE, xTh)):
+  % xM=1.22 => dM=2.08 => y_hyp=0.88*sqrt(3.5755-1)=1.4122; y_aux=0.3317+0.5360/0.4641=1.4866
+  % xM=1.18 => dM=2.12 => y_hyp=0.88*sqrt(3.7144-1)=1.4498; y_aux=0.3317+0.5360/0.5041=1.3950
+  % 插值 xM = 1.201 => dM=2.099 => y_hyp=1.4302; y_aux=0.3317+0.5360/0.4831=1.4412 => xM = 1.197
+  \pgfmathsetmacro{\xM}{1.197}
+  \pgfmathsetmacro{\yA}{\bb*sqrt(((\xG - \xM)/\aa)*((\xG - \xM)/\aa) - 1)}
+  \pgfmathsetmacro{\xL}{\xG - (\xG - \xM)*(1 + \rat)}
+  \pgfmathsetmacro{\slope}{(\yA - \yD)/(\xM - \xE)}
+  \pgfmathsetmacro{\yXi}{\yA + \slope*(\xTh - \xM)}
+  \pgfmathsetmacro{\xK}{\xE + (\yZ - \yD)/\slope}
+
+  \coordinate (G) at (\xG, 0);
+  \coordinate (B) at (\xB, 0);
+  \coordinate (Th) at (\xTh, 0);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (L) at (\xL, 0);
+
+  \coordinate (H) at (\xTh, \yZ);
+  \coordinate (Pi) at (\xM, \yZ);
+  \coordinate (Z) at (\xE, \yZ);
+  \coordinate (K) at (\xK, \yZ);
+  \coordinate (O) at (\xL, \yZ);
+  \coordinate (D) at (\xE, \yD);
+  \coordinate (A) at (\xM, \yA);
+  \coordinate (Xi) at (\xTh, \yXi);
+
+  \draw[conic, domain=-0.25:1.45, samples=80, smooth, variable=\t]
+    plot ({\xG - \aa*cosh(\t)}, {\bb*sinh(\t)});
+
+  \draw[mainline, eutframe, line width=0.95pt, domain=0.25:1.42, samples=75, smooth, variable=\x]
+    plot ({\x}, {\yZ + \CC/(\xTh - \x)});
+
+  \draw[mainline] ({\xL - 0.15}, 0) -- (G);
+  \draw[mainline] (Th) -- (\xTh, {\yXi + 0.12});
+  \draw[mainline] ({\xL - 0.15}, \yZ) -- ({\xB + 0.15}, \yZ);
+  \draw[thinaux] (D) -- (E);
+  \draw[thinaux] (A) -- (M);
+
+  \draw[mainline] (A) -- (Xi);
+  \draw[mainline, line width=1.25pt, accentink] (A) -- (L);
+
+  \foreach \ptname/\pos/\lab in {
+    L/below/{$\Lambda$}, E/below/{$\mathrm{E}$}, M/below/{$\mathrm{M}$},
+    Th/below/{$\Theta$}, B/below/{$\mathrm{B}$}, G/below/{$\Gamma$},
+    O/below left/{$\mathrm{O}$}, K/above left/{$\mathrm{K}$}, Z/above left/{$\mathrm{Z}$},
+    Pi/above left/{$\Pi$}, H/above right/{$\mathrm{H}$},
+    D/above left/{$\Delta$}, A/above left/{$\mathrm{A}$}, Xi/above right/{$\Xi$}
+  } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropSixtyThreeEll}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 椭圆：中心 Γ(0,0)，a=2.10，b=1.35 (rat = b^2/a^2 = 0.4133)
+  % 内点 Δ(xE = 1.05, yD = 0.58)
+  \pgfmathsetmacro{\aa}{2.10}
+  \pgfmathsetmacro{\bb}{1.35}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  \pgfmathsetmacro{\xE}{1.05}
+  \pgfmathsetmacro{\yD}{0.58}
+  % 外分点 Θ (右)：ΓΘ : ΘE = d : p => xTh = xE/(1 - rat) = 1.7896
+  % 外分点 Z (下)：ΔZ : ZE = d : p => yZ = -yD*rat/(1 - rat) = -0.4085
+  \pgfmathsetmacro{\xTh}{\xE/(1 - \rat)}
+  \pgfmathsetmacro{\yZ}{-\yD*\rat/(1 - \rat)}
+  \pgfmathsetmacro{\CC}{(\xTh - \xE)*(\yD - \yZ)}
+  % 辅助双曲线：(xTh - x)*(y - yZ) = C = 0.7396 * 0.9885 = 0.7311
+  % 与第一象限椭圆交于 A(xM, yA):
+  % xM=1.28 => y_ell=1.35*sqrt(1-(1.28/2.1)^2)=1.0706; y_aux=-0.4085+0.7311/0.5096=1.0262
+  % xM=1.30 => y_ell=1.35*sqrt(1-(1.30/2.1)^2)=1.0598; y_aux=-0.4085+0.7311/0.4896=1.0848
+  % 插值 xM = 1.292 => y_ell=1.0642; y_aux=-0.4085+0.7311/0.4976=1.0608 => xM=1.293
+  \pgfmathsetmacro{\xM}{1.293}
+  \pgfmathsetmacro{\yA}{\bb*sqrt(1 - (\xM/\aa)*(\xM/\aa))}
+  \pgfmathsetmacro{\xL}{\xM*(1 - \rat)}
+  \pgfmathsetmacro{\slope}{(\yA - \yD)/(\xM - \xE)}
+  \pgfmathsetmacro{\yXi}{\yA + \slope*(\xTh - \xM)}
+  \pgfmathsetmacro{\xK}{\xE + (\yZ - \yD)/\slope}
+
+  \coordinate (G) at (0, 0);
+  \coordinate (B) at (\aa, 0);
+  \coordinate (L) at (\xL, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (Th) at (\xTh, 0);
+
+  \coordinate (H) at (\xTh, \yZ);
+  \coordinate (Pi) at (\xM, \yZ);
+  \coordinate (Z) at (\xE, \yZ);
+  \coordinate (O) at (\xL, \yZ);
+  \coordinate (K) at (\xK, \yZ);
+  \coordinate (D) at (\xE, \yD);
+  \coordinate (A) at (\xM, \yA);
+  \coordinate (Xi) at (\xTh, \yXi);
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline, eutframe, line width=0.95pt, domain=-0.65:1.45, samples=75, smooth, variable=\x]
+    plot ({\x}, {\yZ + \CC/(\xTh - \x)});
+
+  \draw[mainline] (-\aa, 0) -- (B);
+  \draw[mainline] (H) -- (\xTh, {\yXi + 0.12});
+  \draw[mainline] ({\xK - 0.25}, \yZ) -- (H);
+  \draw[thinaux] (D) -- (Z);
+  \draw[thinaux] (A) -- (Pi);
+
+  \draw[mainline] (K) -- (Xi);
+  \draw[mainline, line width=1.25pt, accentink] (A) -- (L);
+
+  \foreach \ptname/\pos/\lab in {
+    G/above left/{$\Gamma$}, L/below left/{$\Lambda$}, E/below/{$\mathrm{E}$},
+    M/below right/{$\mathrm{M}$}, Th/above right/{$\Theta$}, B/right/{$\mathrm{B}$},
+    K/below/{$\mathrm{K}$}, O/below/{$\mathrm{O}$}, Z/below/{$\mathrm{Z}$},
+    Pi/below/{$\Pi$}, H/below right/{$\mathrm{H}$},
+    D/above left/{$\Delta$}, A/above left/{$\mathrm{A}$}, Xi/above right/{$\Xi$}
+  } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}

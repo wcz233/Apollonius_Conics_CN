@@ -1,0 +1,515 @@
+% =============================================================================
+% book/public_chapters/book7_preface_01_11.tex
+% 第七卷：致阿塔罗斯序言及命题 1--11（同源线定义与共轭直径基本比例关系）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book VII, pp. 99--106，
+% 直译自牛津 Bodleian MS. Marsh 667 阿拉伯文抄本）
+% 现代学术书面汉语风格，遵循 la-to-zh / grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\chapter{共轭直径与限定条件}
+\booksubtitle{\textit{Conicorum Liber VII} \quad $\cdot$ \quad \textit{De Diorismis}（致阿塔罗斯序与命题 1--51 全本）}
+
+% -----------------------------------------------------------------------------
+% 第七卷序言（致阿塔罗斯书）
+% -----------------------------------------------------------------------------
+\section*{阿波罗尼奥斯致阿塔罗斯序言}
+\addcontentsline{toc}{section}{第七卷序言（致阿塔罗斯书）}
+\markright{第七卷序言（致阿塔罗斯书）}
+\halleypage{99}%
+\apollid{VII.Praef}\quad\textbf{阿波罗尼奥斯向阿塔罗斯（Attalus）致意：}
+
+我现随信将《圆锥曲线论》第七卷寄给你。本卷收录了大量全新的命题，专门探讨圆锥截线的直径以及建在这些直径上的特征图形。所有这些命题在许多类作图问题中都有重要作用，尤其在确定这些问题的\textbf{限定条件}（\greek{διορισμοί}）方面更是如此。\transnote{Halley 1710 拉丁译本此处特意保留了希腊文原词的与格形式 \greek{διορισμοῖς}（词典主格单数 \greek{διορισμός}，复数 \greek{διορισμοί}，拉丁化 \textit{diorismus}），指古典几何作图问题中“问题何时有解、有多少解、极值边界何在”的判定条件。阿波罗尼奥斯在此明言：第七卷的全部不等式与极值定理，正是为失传的第八卷中的具体作图问题提供限定条件。}关于它们的许多应用实例，都可以见于我在第八卷中求解并证明的带有限定条件的圆锥曲线作图问题——该卷相当于本卷的附录，我将尽快设法整理寄给你。祝安好。
+
+\begin{modernnote}[现代几何导览 · 第七卷的“同源线”革命与阿波罗尼奥斯不变量]
+第七卷共 51 题，是现存七卷原著的收官巅峰之作。阿波罗尼奥斯在本卷中创造了古典综合几何最精妙的代数化工具之一——\textbf{同源线}（\textit{recta homologa}，命题 2--3）：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item 对于主轴长 $d=2a$、直边长 $p=2b^2/a$（现代解析几何称通径，主轴情形也称正焦弦）的双曲线或椭圆，在主轴上截取（或延长出）与直边成比例的\textbf{同源线} $h = \frac{dp}{d \pm p} = \frac{2ab^2}{a^2 \pm b^2}$，将复杂的斜共轭直径 $(2a', 2b')$ 的平方比、和、差、积、平方和与平方差，全部转化为直线段上单个动点 $\mathrm{M}$ 到两定点 $\mathrm{N},\Xi$ 距离的\textbf{一维线性有理函数}（命题 6--11）！
+  \item 借助这一“一维线性化”坐标，阿波罗尼奥斯如探囊取物般导出了著名的\textbf{阿波罗尼奥斯第一定理}（椭圆 $a'^2 + b'^2 = a^2 + b^2$，双曲线 $a'^2 - b'^2 = a^2 - b^2$，命题 12--13）与\textbf{阿波罗尼奥斯第二定理}（共轭直径平行四边形面积守恒 $a'b'\sin\omega = ab$，命题 31），并彻底刻画了共轭直径的和、差、积、平方和、直边及特征图形等各类组合量的单调性与极大极小值（命题 14--51），构成一部完整的二次曲线不变量与极值理论体系。
+\end{itemize}
+\end{modernnote}
+
+% =============================================================================
+\needspace{14\baselineskip}
+\section{同源线与共轭直径基本比例（命题 1--11）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 VII.1
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.1}{抛物线顶点弦的平方等于轴截段与加直边后截段所围矩形}{Halley 1710, p.\,99}
+\halleypage{99}%
+
+\begin{protasis}
+如果将抛物线的主轴从顶点向外延长，使延长段等于该截线的直边，并从顶点向截线上任一点作一条弦，再从该端点向主轴作垂线，那么所作顶点弦上的正方形等于下列两条线段所围成的矩形：一条是顶点与垂足之间的轴截段，另一条是垂足与主轴延长端点之间的线段。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB}$，主轴 $\gseg{A\Gamma}$；从顶点 $\mathrm{A}$ 向外延长 $\gseg{A\Delta}$ 等于直边；顶点弦 $\gseg{AB}$ 及纵坐标垂线 $\gseg{B\Gamma} \perp \gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropOne
+  \caption{卷 VII 命题 1：抛物线顶点弦 $\gsq{AB} = \grect{\Delta\Gamma}{\Gamma A}$（Halley p.\,99 点标）}
+  \label{fig:VII.1}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为一条抛物线，其主轴为 $\gseg{A\Gamma}$；延长 $\gseg{\Gamma A}$ 至 $\Delta$，使 $\gseg{A\Delta}$ 等于直边。从顶点 $\mathrm{A}$ 向截线任作一条弦 $\gseg{AB}$，并作 $\gseg{B\Gamma}$ 垂直于主轴。我断言：
+\[
+\gsq{AB} = \grect{\Delta\Gamma}{\Gamma A}.
+\]
+
+事实上，由于 $\gseg{A\Gamma}$ 是截线的主轴，$\gseg{B\Gamma}$ 垂直于主轴，且 $\gseg{A\Delta}$ 等于直边，所以由卷 I 命题 11\apollref{I.11} 可得 $\gsq{B\Gamma} = \grect{\Delta A}{A\Gamma}$。在此等式两边同加 $\gsq{A\Gamma}$，就得到
+\[
+\gsq{A\Gamma} + \gsq{\Gamma B} = \grect{\Delta A}{A\Gamma} + \gsq{A\Gamma} = \grect{\Delta\Gamma}{\Gamma A}.
+\]
+又由直角三角形斜边上的正方形等于两直角边上的正方形之和\euclidref{I.47}，$\gsq{A\Gamma} + \gsq{\Gamma B} = \gsq{AB}$。因此，$\gsq{AB} = \grect{\Delta\Gamma}{\Gamma A}$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.2
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.2}{双曲线的同源线及顶点弦平方比例关系}{Halley 1710, p.\,100}
+\halleypage{100}%
+
+\begin{protasis}
+如果将双曲线的横轴按“横轴与直边之比”内分，使邻接于横轴某一端点的那一段对应于直边，并从同一端点向截线上任一点作弦，再从该端点向横轴作垂线，那么所作弦上的正方形，与“垂足到对应直边那一段的两个端点所截两线段所围矩形”之比，等于横轴与横轴其余部分之比。我们将横轴上对应于直边的那一段称为\textbf{同源线}（\textit{recta homologa}）。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线及其横轴延长线 $\gseg{A\Gamma Z}$，特征图形 $\gseg{\Gamma\Delta}$（直边 $\gseg{A\Delta}$）；横轴 $\gseg{A\Gamma}$ 内分点 $\Theta$ 满足 $\gseg{\Gamma\Theta}:\gseg{\Theta A} = \gseg{\Gamma A}:\gseg{A\Delta}$，称 $\gseg{A\Theta}$ 为\textbf{同源线}；弦 $\gseg{AB}$ 及垂线 $\gseg{BE}\perp\gseg{A\Gamma}$，辅助点 $\mathrm{Z}$ 满足 $\grect{AE}{EZ} = \gsq{BE}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropTwo
+  \caption{卷 VII 命题 2：双曲线同源线 $\gseg{A\Theta}$ 与顶点弦平方比 $\gsq{AB}:\grect{\Theta E}{EA} = \gseg{A\Gamma}:\gseg{\Gamma\Theta}$（Halley p.\,100 点标）}
+  \label{fig:VII.2}
+\end{figure}
+
+\begin{apollproof}
+设双曲线的横轴（及其延长线）为 $\gseg{A\Gamma Z}$，特征图形为 $\gseg{\Gamma\Delta}$（其中 $\gseg{A\Delta}$ 为直边）。在点 $\Theta$ 处内分横轴 $\gseg{A\Gamma}$，使得 $\gseg{\Gamma\Theta}:\gseg{\Theta A} = \gseg{\Gamma A}:\gseg{A\Delta}$（即横轴与直边之比）；从端点 $\mathrm{A}$（可为近顶点或远顶点）向截线任作弦 $\gseg{AB}$，并作垂线 $\gseg{BE}$ 垂直于主轴。我断言：
+\[
+\gsq{AB} : \grect{\Theta E}{EA} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}.
+\]
+
+在横轴延长线上取点 $\mathrm{Z}$，使 $\grect{AE}{EZ} = \gsq{BE}$，于是有
+\[
+\grect{AE}{EZ} : \grect{AE}{E\Gamma} = \gsq{BE} : \grect{AE}{E\Gamma}.
+\]
+而根据卷 I 命题 21\apollref{I.21}，$\gsq{BE} : \grect{AE}{E\Gamma} = \gseg{A\Delta} : \gseg{A\Gamma}$；因此 $\grect{AE}{EZ} : \grect{AE}{E\Gamma} = \gseg{A\Delta} : \gseg{A\Gamma}$，消去公高 $\gseg{AE}$ 就得到
+\[
+\gseg{ZE} : \gseg{E\Gamma} = \gseg{A\Delta} : \gseg{A\Gamma} = \gseg{A\Theta} : \gseg{\Theta\Gamma}.
+\]
+由合比定理，得 $\gseg{Z\Gamma} : \gseg{E\Gamma} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}$。依据“比例前项之和/差与后项之和/差仍成同一比例”\euclidref{V.12}\euclidref{V.19}（图（a）中取差 $\gseg{Z\Gamma}-\gseg{A\Gamma}=\gseg{ZA}$ 与 $\gseg{E\Gamma}-\gseg{\Gamma\Theta}=\gseg{E\Theta}$；图（b）中取和 $\gseg{Z\Gamma}+\gseg{\Gamma A}=\gseg{ZA}$ 与 $\gseg{E\Gamma}+\gseg{\Gamma\Theta}=\gseg{\Theta E}$），总有
+\[
+\gseg{ZA} : \gseg{\Theta E} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}.
+\]
+以 $\gseg{AE}$ 为公高，就有 $\grect{ZA}{AE} : \grect{\Theta E}{EA} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}$。然而 $\grect{ZA}{AE} = \grect{ZE}{EA} + \gsq{AE} = \gsq{BE} + \gsq{AE} = \gsq{AB}$\euclidref{I.47}。因此，
+\[
+\gsq{AB} : \grect{\Theta E}{EA} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.3
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.3}{椭圆的同源线及顶点弦平方比例关系}{Halley 1710, pp.\,100--101}
+\halleypage{100--101}%
+
+\begin{protasis}
+如果将椭圆的任一条主轴向截线外延长，使得延长后的总轴长与截线外延长段彼此之比，等于该主轴与其直边彼此之比，并从邻接于对应直边那一段的顶点向截线上任一点作弦，再从该端点向该轴作垂线，那么所作弦上的正方形，与“垂足到对应直边那一段的两个端点所截两线段所围矩形”之比，等于该主轴与对应于主轴的那一段之比。我们同样称对应于直边的那一段为\textbf{同源线}（\textit{recta homologa}）。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆及其主轴 $\gseg{A\Gamma}$（图（a）为长轴，图（b）为短轴），特征图形 $\gseg{\Gamma\Delta}$（直边 $\gseg{A\Delta}$）；延长轴至外侧点 $\Theta$ 使 $\gseg{\Gamma\Theta}:\gseg{\Theta A} = \gseg{\Gamma A}:\gseg{A\Delta}$，称 $\gseg{A\Theta}$ 为\textbf{同源线}；顶点弦 $\gseg{AB}$、垂线 $\gseg{BE}\perp\gseg{A\Gamma}$，辅助点 $\mathrm{Z}$ 满足 $\grect{AE}{EZ} = \gsq{BE}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropThree
+  \caption{卷 VII 命题 3：椭圆长轴与短轴的同源线 $\gseg{A\Theta}$ 及 $\gsq{AB}:\grect{AE}{E\Theta} = \gseg{A\Gamma}:\gseg{\Gamma\Theta}$（Halley p.\,101 点标）}
+  \label{fig:VII.3}
+\end{figure}
+
+\begin{apollproof}
+设椭圆的主轴为 $\gseg{A\Gamma}$，特征图形为 $\gseg{\Gamma\Delta}$；在主轴延长线上取点 $\Theta$，使得
+\[
+\gseg{\Gamma\Theta} : \gseg{\Theta A} = \gseg{\Gamma A} : \gseg{A\Delta}.
+\]
+（当 $\gseg{A\Gamma}$ 为长轴时 $\gseg{\Gamma A}>\gseg{A\Delta}$，因此 $\Theta$ 落在 $\mathrm{A}$ 外侧；当 $\gseg{A\Gamma}$ 为短轴时 $\gseg{\Gamma A}<\gseg{A\Delta}$，因此 $\Theta$ 落在 $\Gamma$ 外侧。）从顶点 $\mathrm{A}$ 任作弦 $\gseg{AB}$，并作垂线 $\gseg{BE}\perp\gseg{A\Gamma}$。我断言：
+\[
+\gsq{AB} : \grect{AE}{E\Theta} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}.
+\]
+
+在主轴（或其延长线）上，在 $\mathrm{E}$ 朝向 $\Gamma$ 的一侧取点 $\mathrm{Z}$，使 $\grect{AE}{EZ} = \gsq{BE}$。于是
+\[
+\grect{AE}{EZ} : \grect{AE}{E\Gamma} = \gsq{BE} : \grect{AE}{E\Gamma}.
+\]
+根据卷 I 命题 21\apollref{I.21}，$\gsq{BE} : \grect{AE}{E\Gamma} = \gseg{A\Delta} : \gseg{A\Gamma}$，因此 $\grect{AE}{EZ} : \grect{AE}{E\Gamma} = \gseg{A\Delta} : \gseg{A\Gamma}$，消去公高 $\gseg{AE}$ 得到
+\[
+\gseg{ZE} : \gseg{E\Gamma} = \gseg{A\Delta} : \gseg{A\Gamma} = \gseg{A\Theta} : \gseg{\Theta\Gamma}.
+\]
+由分比定理（长轴情形 $\gseg{E\Gamma}-\gseg{ZE}=\gseg{Z\Gamma}$ 与 $\gseg{\Theta\Gamma}-\gseg{A\Theta}=\gseg{A\Gamma}$ 相应；短轴情形 $\gseg{ZE}-\gseg{E\Gamma}=\gseg{Z\Gamma}$ 与 $\gseg{A\Theta}-\gseg{\Theta\Gamma}=\gseg{A\Gamma}$ 相应），都得到
+\[
+\gseg{Z\Gamma} : \gseg{\Gamma E} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}.
+\]
+依据“比例前项之和/差与后项之和/差仍成同一比例”\euclidref{V.12}\euclidref{V.19}（长轴情形取差 $\gseg{A\Gamma}-\gseg{Z\Gamma}=\gseg{ZA}$ 与 $\gseg{\Gamma\Theta}-\gseg{\Gamma E}=\gseg{E\Theta}$；短轴情形取和 $\gseg{A\Gamma}+\gseg{Z\Gamma}=\gseg{ZA}$ 与 $\gseg{\Gamma\Theta}+\gseg{\Gamma E}=\gseg{E\Theta}$），总有
+\[
+\gseg{ZA} : \gseg{E\Theta} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}.
+\]
+取 $\gseg{AE}$ 为公高，就得到 $\grect{ZA}{AE} : \grect{AE}{E\Theta} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}$。又因为点 $\mathrm{E}$ 介于 $\mathrm{A},\mathrm{Z}$ 之间，所以 $\grect{ZA}{AE} = \gsq{AE} + \grect{ZE}{EA} = \gsq{AE} + \gsq{BE} = \gsq{AB}$\euclidref{I.47}。因此，
+\[
+\gsq{AB} : \grect{AE}{E\Theta} = \gseg{A\Gamma} : \gseg{\Gamma\Theta}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.4
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.4}{切线与平行共轭半直径的平方比等于次切距与中心距之比}{Halley 1710, pp.\,101--102}
+\halleypage{101--102}%
+
+\begin{protasis}
+如果从双曲线或椭圆上任一点作截线的切线交主轴于一点，又从切点向主轴作垂线，并从中心作一条平行于切线的线段，使其等于与过切点的那条直径共轭的半直径（即止于截线或其共轭截线），那么切线上的正方形与所作共轭半直径上的正方形之比，等于切线在主轴上的截点到垂足的线段与垂足到中心之间的线段之比。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线（图（a））或椭圆（图（b）），主轴 $\gseg{A\Gamma}$，中心 $\Theta$；切点 $\mathrm{B}$，切线 $\gseg{B\Delta}$ 交主轴于 $\Delta$，垂线 $\gseg{BE}\perp\gseg{A\Gamma}$；直径 $\gseg{B\Theta Z}$，共轭半直径 $\gseg{\Theta H}\parallel\gseg{B\Delta}$；过顶点 $\mathrm{A}$ 作 $\gseg{A\Lambda}\parallel\gseg{BE}$ 交切线 $\gseg{B\Delta}$ 于 $\mathrm{O}$、交直径 $\gseg{BZ}$ 于 $\Lambda$，过 $\Delta$ 作 $\gseg{\Delta K}\parallel\gseg{BE}$ 交直径 $\gseg{BZ}$ 于 $\mathrm{K}$；辅助线段 $\mathrm{M}$ 满足 $\mathrm{M}:\gseg{B\Delta}=\gseg{OB}:\gseg{B\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropFour
+  \caption{卷 VII 命题 4：切线与平行共轭半直径之比 $\gsq{B\Delta}:\gsq{\Theta H} = \gseg{\Delta E}:\gseg{E\Theta}$（Halley pp.\,101--102 点标）}
+  \label{fig:VII.4}
+\end{figure}
+
+\begin{apollproof}
+设双曲线或椭圆的主轴为 $\gseg{A\Gamma}$，中心为 $\Theta$；从截线上一点 $\mathrm{B}$ 作切线 $\gseg{B\Delta}$ 交主轴于 $\Delta$，作垂线 $\gseg{BE}\perp\gseg{A\Gamma}$，又过中心 $\Theta$ 作 $\gseg{\Theta H}\parallel\gseg{B\Delta}$ 为共轭半直径（止于截线或其共轭截线）。我断言：
+\[
+\gsq{B\Delta} : \gsq{\Theta H} = \gseg{\Delta E} : \gseg{E\Theta}.
+\]
+
+过 $\mathrm{B},\Theta$ 作直径 $\gseg{B\Theta Z}$；从顶点 $\mathrm{A}$ 作 $\gseg{A\Lambda}\parallel\gseg{BE}$（依次交切线 $\gseg{B\Delta}$ 于 $\mathrm{O}$、交直径 $\gseg{BZ}$ 或其延长线于 $\Lambda$），又从 $\Delta$ 作 $\gseg{\Delta K}\parallel\gseg{BE}$ 交直径 $\gseg{BZ}$（或其延长线）于 $\mathrm{K}$；并取线段 $\mathrm{M}$，使得
+\[
+\mathrm{M} : \gseg{B\Delta} = \gseg{OB} : \gseg{B\Lambda}.
+\]
+由卷 I 命题 50\apollref{I.50} 可知，线段 $\mathrm{M}$ 恰好是斜直径 $\gseg{BZ}$ 对应直边的一半（即以 $2\mathrm{M}$ 为直边，使所有平行于切线 $\gseg{B\Delta}$ 的纵坐标线的平方等于建在 $2\mathrm{M}$ 上且超出或亏缺一个与 $\grect{ZB}{2\mathrm{M}}$ 相似的图形的矩形）。又因为 $\gseg{\Theta H}$ 是与直径 $\gseg{ZB}$ 共轭的直径的一半，所以由卷 I 命题 15\apollref{I.15} 与卷 II 命题 20\apollref{II.20} 可得
+\[
+\grect{\Theta B}{\mathrm{M}} = \gsq{\Theta H}.
+\]
+
+另一方面，因为 $\gseg{O\Lambda}\parallel\gseg{\Delta K}$，所以在相似三角形 $\triangle\mathrm{BO\Lambda}\sim\triangle\mathrm{B\Delta K}$ 中有 $\gseg{OB} : \gseg{B\Lambda} = \gseg{B\Delta} : \gseg{BK}$；结合所设 $\mathrm{M} : \gseg{B\Delta} = \gseg{OB} : \gseg{B\Lambda}$，就得到
+\[
+\mathrm{M} : \gseg{B\Delta} = \gseg{B\Delta} : \gseg{BK}, \qquad\text{从而}\qquad \grect{\mathrm{M}}{BK} = \gsq{B\Delta}.
+\]
+于是，比较 $\grect{\mathrm{M}}{BK} = \gsq{B\Delta}$ 与 $\grect{\mathrm{M}}{\Theta B} = \gsq{\Theta H}$，消去公边 $\mathrm{M}$ 就得到
+\[
+\gsq{B\Delta} : \gsq{\Theta H} = \grect{\mathrm{M}}{BK} : \grect{\mathrm{M}}{\Theta B} = \gseg{BK} : \gseg{B\Theta}.
+\]
+最后，由于 $\gseg{\Delta K}\parallel\gseg{BE}$，所以 $\gseg{BK} : \gseg{B\Theta} = \gseg{E\Delta} : \gseg{E\Theta}$。因此，
+\[
+\gsq{B\Delta} : \gsq{\Theta H} = \gseg{\Delta E} : \gseg{E\Theta}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.5
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.5}{抛物线斜直径的直边等于主轴直边加上顶点截距的四倍}{Halley 1710, p.\,102}
+\halleypage{102}%
+
+\begin{protasis}
+抛物线任意一条（斜）直径所对应的直边，等于主轴的直边加上从抛物线主顶点到该直径顶点向主轴所作垂足之间截段的四倍。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB}$，主轴 $\gseg{AH}$，主轴直边 $\gseg{A\Gamma}$；斜直径 $\gseg{BI}$（平行于主轴），纵坐标垂线 $\gseg{BZ}\perp\gseg{AH}$；主顶点切线 $\gseg{AE}$ 交 $\gseg{BI}$ 于 $\mathrm{E}$，过 $\mathrm{B}$ 的切线 $\gseg{B\Delta}$ 交 $\gseg{AE}$ 于 $\Theta$、交主轴于 $\Delta$；过 $\mathrm{B}$ 作切线的垂线（法线）$\gseg{BH}\perp\gseg{B\Delta}$ 交主轴于 $\mathrm{H}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropFive
+  \caption{卷 VII 命题 5：抛物线斜直径 $\gseg{BI}$ 的直边 $p_{\gseg{BI}} = \gseg{A\Gamma} + 4\gseg{AZ}$（Halley p.\,102 点标）}
+  \label{fig:VII.5}
+\end{figure}
+
+\begin{apollproof}
+设抛物线的主轴为 $\gseg{AH}$，直边为 $\gseg{A\Gamma}$；任取一条斜直径 $\gseg{BI}$，从其顶点 $\mathrm{B}$ 向主轴作垂线 $\gseg{BZ}$。我断言：斜直径 $\gseg{BI}$ 所对应的直边等于 $\gseg{A\Gamma} + 4\gseg{AZ}$。
+
+从主顶点 $\mathrm{A}$ 作主轴垂线（即主顶点切线）$\gseg{AE}$，交 $\gseg{BI}$ 的反向延长线于 $\mathrm{E}$；从 $\mathrm{B}$ 作截线的切线 $\gseg{B\Delta}$，交 $\gseg{AE}$ 于 $\Theta$、交主轴延长线于 $\Delta$；再从 $\mathrm{B}$ 作 $\gseg{BH}$ 垂直于切线 $\gseg{B\Delta}$，交主轴于 $\mathrm{H}$。
+
+由于 $\gseg{BE}\parallel\gseg{AZ}$ 且 $\gseg{AE}\parallel\gseg{BZ}$，所以 $\gseg{AZ} = \gseg{EB}$。按卷 I 命题 35\apollref{I.35}，切线截段满足 $\gseg{\Delta A} = \gseg{AZ}$，从而 $\gseg{\Delta A} = \gseg{EB}$；进而在全等直角三角形 $\triangle\mathrm{\Delta A\Theta}\cong\triangle\mathrm{BE\Theta}$ 中，有 $\gseg{\Delta\Theta} = \gseg{\Theta B}$ 且 $\gseg{A\Theta} = \gseg{\Theta E}$。又因为 $\angle\mathrm{\Delta BH}$ 为直角而 $\gseg{BZ}\perp\gseg{\Delta H}$，所以在直角三角形 $\triangle\mathrm{\Delta BH}$ 中，$\gsq{BZ} = \grect{\Delta Z}{ZH}$\euclidref{VI.8 推论}。然而按卷 I 命题 11\apollref{I.11}，也有 $\gsq{BZ} = \grect{\Gamma A}{AZ}$；比较两式得 $\grect{\Delta Z}{ZH} = \grect{\Gamma A}{AZ}$。因为 $\gseg{\Delta Z} = 2\gseg{AZ}$，由此推出 $\gseg{\Gamma A} = 2\gseg{ZH}$，即 $\gseg{ZH} = \tfrac{1}{2}\gseg{A\Gamma}$。
+
+另一方面，在直角三角形 $\triangle\mathrm{\Delta BH}$ 与 $\triangle\mathrm{BE\Theta}$ 中，$\angle\mathrm{\Delta BH}=\angle\mathrm{BE\Theta}=90^\circ$，且因 $\gseg{BE}\parallel\gseg{\Delta H}$ 而有 $\angle\mathrm{B\Delta H}=\angle\mathrm{EB\Theta}$，所以 $\triangle\mathrm{\Delta BH}\sim\triangle\mathrm{BE\Theta}$，从而
+\[
+\gseg{\Delta H} : \gseg{\Delta B} = \gseg{B\Theta} : \gseg{BE}.
+\]
+又按卷 I 命题 49\apollref{I.49}，斜直径 $\gseg{BI}$ 的直边 $p'$ 与 $2\gseg{B\Delta}$ 之比等于 $\gseg{B\Theta} : \gseg{BE}$，即
+\[
+p' : 2\gseg{B\Delta} = \gseg{B\Theta} : \gseg{BE} = \gseg{\Delta H} : \gseg{\Delta B} = 2\gseg{\Delta H} : 2\gseg{\Delta B},
+\]
+因此 $p' = 2\gseg{\Delta H}$。但 $\gseg{\Delta H} = \gseg{\Delta Z} + \gseg{ZH} = 2\gseg{AZ} + \tfrac{1}{2}\gseg{A\Gamma}$，两边同乘以 $2$ 就得到\transnote{在现代解析几何中，设抛物线为 $y^2 = px$，点 $\mathrm{B}(x_0, y_0)$ 到焦点 $(\frac{p}{4}, 0)$ 的焦半径恰为 $r = x_0 + \frac{p}{4}$，因此斜直径的直边（现代解析几何称通径）$p' = p + 4x_0 = 4r$，正是焦半径的四倍。}
+\[
+p' = 2\gseg{\Delta H} = \gseg{A\Gamma} + 4\gseg{AZ}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.6
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.6}{双曲线共轭直径的平方比等于垂足至两同源线端点之比}{Halley 1710, pp.\,102--103}
+\halleypage{102--103}%
+
+\begin{protasis}
+如果在双曲线的横轴上作两条同源线（分别邻接于横轴的两个顶点），并任取一对共轭直径；又从横轴的一个顶点向截线作一条平行于其中直直径（第二直径）的弦，从该弦在截线上的端点向横轴作垂线，那么横直径上的正方形与其直直径上的正方形之比，等于垂足到邻接于较远顶点的同源线端点的线段，与垂足到邻接于较近顶点（作弦顶点）的同源线端点的线段之比（无论两条同源线分居中心两侧，还是彼此交叉越过中心）。并且，该横直径与其直边之比，也等于上述两条线段之比。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线及其横轴 $\gseg{A\Gamma}$，中心 $\Theta$；两条等长同源线 $\gseg{AN},\gseg{\Gamma\Xi}$（图（a）为 $\gseg{A\Gamma}>p$，图（b）为 $\gseg{A\Gamma}<p$）；任意一对共轭直径 $\gseg{BK},\gseg{ZH}$；从顶点 $\mathrm{A}$ 作弦 $\gseg{A\Lambda}\parallel\gseg{ZH}$ 交直径 $\gseg{BK}$ 于 $\mathrm{O}$，连接 $\gseg{\Gamma\Lambda}$；垂线 $\gseg{\Lambda M}\perp\gseg{A\Gamma}$，过 $\mathrm{B}$ 作切线 $\gseg{B\Delta}\parallel\gseg{ZH}$ 及垂线 $\gseg{BE}\perp\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropSix
+  \caption{卷 VII 命题 6：双曲线共轭直径比 $\gsq{BK}:\gsq{ZH} = \gseg{BK}:p' = \gseg{M\Xi}:\gseg{MN}$（Halley p.\,103 点标）}
+  \label{fig:VII.6}
+\end{figure}
+
+\begin{apollproof}
+设双曲线的横轴为 $\gseg{A\Gamma}$，中心为 $\Theta$；在横轴上从两个顶点分别截出两条相等的同源线 $\gseg{AN},\gseg{\Gamma\Xi}$。又设 $\gseg{BK},\gseg{ZH}$ 为任意一对共轭直径（其中 $\gseg{BK}$ 为横直径，$\gseg{ZH}$ 为直直径）；从顶点 $\mathrm{A}$ 作弦 $\gseg{A\Lambda}\parallel\gseg{ZH}$，从 $\Lambda$ 向横轴延长线作垂线 $\gseg{\Lambda M}$。我断言：
+\[
+\gsq{BK} : \gsq{ZH} = \gseg{BK} : p' = \gseg{M\Xi} : \gseg{MN},
+\]
+其中 $p'$ 为直径 $\gseg{BK}$ 对应的直边。
+
+连接 $\gseg{\Gamma\Lambda}$；从 $\mathrm{B}$ 作切线 $\gseg{B\Delta}\parallel\gseg{ZH}$（交横轴于 $\Delta$），并作垂线 $\gseg{BE}\perp\gseg{A\Gamma}$。由于 $\gseg{A\Lambda}\parallel\gseg{ZH}$，直径 $\gseg{B\Theta}$ 平分弦 $\gseg{A\Lambda}$ 于点 $\mathrm{O}$；又 $\Theta$ 平分 $\gseg{A\Gamma}$，所以在 $\triangle\mathrm{A\Gamma\Lambda}$ 中，中位线 $\gseg{\Theta O}$（即直径 $\gseg{\Theta B}$）平行于 $\gseg{\Gamma\Lambda}$。由此，因为 $\gseg{B\Delta}\parallel\gseg{A\Lambda}$、$\gseg{B\Theta}\parallel\gseg{\Gamma\Lambda}$ 且 $\gseg{BE}\parallel\gseg{\Lambda M}$，所以 $\triangle\mathrm{B\Delta E}\sim\triangle\mathrm{\Lambda AM}$ 且 $\triangle\mathrm{B\Theta E}\sim\triangle\mathrm{\Lambda\Gamma M}$，于是：
+\[
+\gseg{\Delta E} : \gseg{E\Theta} = \gseg{AM} : \gseg{M\Gamma}, \qquad
+\gseg{\Theta B} : \gseg{B\Delta} = \gseg{\Gamma\Lambda} : \gseg{A\Lambda}.
+\]
+而由本卷命题 4\apollref{VII.4}，$\gsq{B\Delta} : \gsq{\Theta H} = \gseg{\Delta E} : \gseg{E\Theta} = \gseg{AM} : \gseg{M\Gamma}$；同时由上述相似三角形，$\gsq{\Theta B} : \gsq{B\Delta} = \gsq{\Gamma\Lambda} : \gsq{A\Lambda}$。将这两组比例相乘（复比），就得到
+\[
+\gsq{\Theta B} : \gsq{\Theta H} = \bigl(\gsq{\Gamma\Lambda} : \gsq{A\Lambda}\bigr) \circ \bigl(\gseg{AM} : \gseg{M\Gamma}\bigr).
+\]
+现将比值 $\gsq{\Gamma\Lambda} : \gsq{A\Lambda}$ 拆分为三个比的复比：
+\[
+\gsq{\Gamma\Lambda} : \gsq{A\Lambda} = \bigl(\gsq{\Gamma\Lambda} : \grect{\Gamma M}{M\Xi}\bigr) \circ \bigl(\grect{\Gamma M}{M\Xi} : \grect{AM}{MN}\bigr) \circ \bigl(\grect{AM}{MN} : \gsq{A\Lambda}\bigr).
+\]
+根据本卷命题 2\apollref{VII.2}（分别应用于顶点 $\Gamma$ 及同源线 $\gseg{\Gamma\Xi}$，以及顶点 $\mathrm{A}$ 及同源线 $\gseg{AN}$），有
+\[
+\gsq{\Gamma\Lambda} : \grect{\Gamma M}{M\Xi} = \gseg{A\Gamma} : \gseg{A\Xi}, \qquad
+\grect{AM}{MN} : \gsq{A\Lambda} = \gseg{\Gamma N} : \gseg{A\Gamma}.
+\]
+又矩形比 $\grect{\Gamma M}{M\Xi} : \grect{AM}{MN}$ 恰好是 $\bigl(\gseg{\Gamma M} : \gseg{AM}\bigr) \circ \bigl(\gseg{M\Xi} : \gseg{MN}\bigr)$。将以上各比代入 $\gsq{\Theta B} : \gsq{\Theta H}$ 的复比式中，得
+\[
+\gsq{\Theta B} : \gsq{\Theta H} = \bigl(\gseg{A\Gamma} : \gseg{A\Xi}\bigr) \circ \bigl(\gseg{\Gamma N} : \gseg{A\Gamma}\bigr) \circ \bigl(\gseg{\Gamma M} : \gseg{AM}\bigr) \circ \bigl(\gseg{M\Xi} : \gseg{MN}\bigr) \circ \bigl(\gseg{AM} : \gseg{M\Gamma}\bigr).
+\]
+由于两条同源线相等（$\gseg{AN} = \gseg{\Gamma\Xi}$），所以其余段也相等（$\gseg{\Gamma N} = \gseg{A\Xi}$），从而 $\bigl(\gseg{A\Gamma}:\gseg{A\Xi}\bigr)\circ\bigl(\gseg{\Gamma N}:\gseg{A\Gamma}\bigr) = \gseg{\Gamma N}:\gseg{A\Xi} = 1$；又 $\bigl(\gseg{\Gamma M}:\gseg{AM}\bigr)\circ\bigl(\gseg{AM}:\gseg{M\Gamma}\bigr) = 1$。因此，上述复比化简后仅余唯一一项：
+\[
+\gsq{\Theta B} : \gsq{\Theta H} = \gseg{M\Xi} : \gseg{MN}.
+\]
+两边前后项同乘以 $4$，就得到 $\gsq{BK} : \gsq{ZH} = \gseg{M\Xi} : \gseg{MN}$。最后，由于共轭直径满足 $\gsq{ZH} = \grect{BK}{p'}$，所以 $\gsq{BK} : \gsq{ZH} = \gseg{BK} : p'$，从而 $\gseg{BK} : p' = \gseg{M\Xi} : \gseg{MN}$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.7
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.7}{椭圆共轭直径的平方比等于垂足至两同源线端点之比}{Halley 1710, pp.\,103--104}
+\halleypage{103--104}%
+
+\begin{protasis}
+如果在椭圆的任一条主轴上作两条同源线（分别邻接于该主轴的两个顶点），并任取一对共轭直径；又从该主轴的一个顶点向截线作一条平行于其中一条共轭直径的弦，从该弦在截线上的端点向该主轴作垂线，那么另一条共轭直径上的正方形与平行于所作弦的那条共轭直径上的正方形之比，等于垂足到邻接于另一顶点的同源线端点的线段，与垂足到邻接于作弦顶点的同源线端点的线段之比（无论两条同源线位于长轴延长线外侧，还是位于短轴上跨轴交错）。并且，该直径与其直边之比，也等于上述两条线段之比。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆及其主轴 $\gseg{A\Gamma}$（图（a）为长轴，图（b）为短轴），中心 $\Theta$；两条等长同源线 $\gseg{AN},\gseg{\Gamma\Xi}$；任意一对共轭直径 $\gseg{BK},\gseg{ZH}$；从顶点 $\mathrm{A}$ 作弦 $\gseg{A\Lambda}\parallel\gseg{ZH}$ 交 $\gseg{BK}$ 于 $\mathrm{O}$，连接 $\gseg{\Gamma\Lambda}$；垂线 $\gseg{\Lambda M}\perp\gseg{A\Gamma}$，过 $\mathrm{B}$ 作切线 $\gseg{B\Delta}\parallel\gseg{ZH}$ 及垂线 $\gseg{BE}\perp\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropSeven
+  \caption{卷 VII 命题 7：椭圆共轭直径比 $\gsq{BK}:\gsq{ZH} = \gseg{BK}:p' = \gseg{M\Xi}:\gseg{MN}$（Halley p.\,104 点标）}
+  \label{fig:VII.7}
+\end{figure}
+
+\begin{apollproof}
+设椭圆的主轴为 $\gseg{A\Gamma}$，两条相等的同源线为 $\gseg{AN},\gseg{\Gamma\Xi}$，共轭直径为 $\gseg{BK},\gseg{ZH}$；从顶点 $\mathrm{A}$ 作弦 $\gseg{A\Lambda}\parallel\gseg{ZH}$，从 $\Lambda$ 向主轴作垂线 $\gseg{\Lambda M}$。我断言：
+\[
+\gsq{BK} : \gsq{ZH} = \gseg{BK} : p' = \gseg{M\Xi} : \gseg{MN}.
+\]
+
+连接 $\gseg{\Gamma\Lambda}$；从 $\mathrm{B}$ 向主轴作垂线 $\gseg{BE}$，并过 $\mathrm{B}$ 作切线 $\gseg{B\Delta}\parallel\gseg{ZH}$。由于 $\gseg{\Gamma\Theta}=\gseg{\Theta A}$ 且 $\gseg{AO}=\gseg{O\Lambda}$，所以 $\gseg{\Gamma\Lambda}\parallel\gseg{B\Theta}$。于是由相似三角形立即得到 $\gseg{\Delta E}:\gseg{E\Theta}=\gseg{AM}:\gseg{M\Gamma}$ 及 $\gsq{\Theta B}:\gsq{B\Delta}=\gsq{\Gamma\Lambda}:\gsq{A\Lambda}$。又根据本卷命题 4\apollref{VII.4}，$\gsq{B\Delta}:\gsq{\Theta H}=\gseg{\Delta E}:\gseg{E\Theta}=\gseg{AM}:\gseg{M\Gamma}$。将两个比复合，就有
+\[
+\gsq{\Theta B} : \gsq{\Theta H} = \bigl(\gsq{\Gamma\Lambda} : \gsq{A\Lambda}\bigr) \circ \bigl(\gseg{AM} : \gseg{M\Gamma}\bigr).
+\]
+同上题一样，将 $\gsq{\Gamma\Lambda} : \gsq{A\Lambda}$ 拆分为三个比的复比，并改用本卷命题 3\apollref{VII.3}（椭圆同源线定理）代入：
+\[
+\gsq{\Gamma\Lambda} : \grect{\Gamma M}{M\Xi} = \gseg{A\Gamma} : \gseg{A\Xi}, \qquad
+\grect{AM}{MN} : \gsq{A\Lambda} = \gseg{\Gamma N} : \gseg{A\Gamma},
+\]
+以及 $\grect{\Gamma M}{M\Xi} : \grect{AM}{MN} = \bigl(\gseg{\Gamma M}:\gseg{AM}\bigr)\circ\bigl(\gseg{M\Xi}:\gseg{MN}\bigr)$。于是
+\[
+\gsq{\Theta B} : \gsq{\Theta H} = \bigl(\gseg{A\Gamma}:\gseg{A\Xi}\bigr) \circ \bigl(\gseg{\Gamma N}:\gseg{A\Gamma}\bigr) \circ \bigl(\gseg{\Gamma M}:\gseg{AM}\bigr) \circ \bigl(\gseg{M\Xi}:\gseg{MN}\bigr) \circ \bigl(\gseg{AM}:\gseg{M\Gamma}\bigr).
+\]
+因为两条同源线相等（$\gseg{AN}=\gseg{\Gamma\Xi}$），所以 $\gseg{\Gamma N}=\gseg{A\Xi}$，前两比复合成等比 $1$；又 $\bigl(\gseg{\Gamma M}:\gseg{AM}\bigr)\circ\bigl(\gseg{AM}:\gseg{M\Gamma}\bigr)=1$。因此得到
+\[
+\gsq{\Theta B} : \gsq{\Theta H} = \gseg{M\Xi} : \gseg{MN},
+\]
+从而 $\gsq{BK} : \gsq{ZH} = \gseg{BK} : p' = \gseg{M\Xi} : \gseg{MN}$。
+
+\textbf{推论}：由此显然可见，在椭圆中，如果从点 $\Lambda$ 向主轴所作的垂线恰好落在截线的中心 $\Theta$（即 $\mathrm{M}$ 与 $\Theta$ 重合），那么因为 $\gseg{M\Xi}=\gseg{MN}$，直径 $\gseg{KB}$ 必等于其共轭直径 $\gseg{ZH}$（这就是椭圆的\textbf{等共轭直径}）。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.8
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.8}{主轴平方与两共轭直径之和的平方之比}{Halley 1710, p.\,105}
+\halleypage{105}%
+
+\begin{protasis}
+沿用前两题（命题 6 与命题 7）对双曲线及椭圆的同一作图设定。那么主轴 $\gseg{A\Gamma}$ 上的正方形，与两共轭直径 $\gseg{BK},\gseg{ZH}$ 首尾相接之和上的正方形之比，等于矩形 $\grect{\Gamma N}{M\Xi}$ 与“$\gseg{M\Xi}$ 以及以矩形 $\grect{NM}{M\Xi}$ 为正方形的线段（即 $\gseg{MN},\gseg{M\Xi}$ 的比例中项）二者之和”上的正方形之比。
+\end{protasis}
+
+\begin{geomobjects}
+同图~\ref{fig:VII.6}（双曲线）与图~\ref{fig:VII.7}（椭圆）的构造，增设辅助线段 $\gseg{\Xi I}$ 为 $\gseg{MN}$ 与 $\gseg{M\Xi}$ 的比例中项（$\gsq{\Xi I}=\grect{NM}{M\Xi}$），并记 $\gseg{MI}=\gseg{M\Xi}+\gseg{\Xi I}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropEightHyp
+  \caption{卷 VII 命题 8--9 及 11：双曲线中比例中项 $\gseg{\Xi I}$ 与共轭直径组合比（Halley p.\,105 点标；椭圆情形见图~\ref{fig:VII.10}）}
+  \label{fig:VII.8}
+\end{figure}
+
+\begin{apollproof}
+设线段 $\gseg{\Xi I}$ 为 $\gseg{MN}$ 与 $\gseg{M\Xi}$ 的比例中项，即 $\gsq{\Xi I} = \grect{NM}{M\Xi}$。我断言：
+\[
+\gsq{A\Gamma} : (\gseg{BK} + \gseg{ZH})^2 = \grect{\Gamma N}{M\Xi} : (\gseg{M\Xi} + \gseg{\Xi I})^2.
+\]
+
+首先确立本卷后续所有定理的核心比例恒等式 $\gsq{A\Gamma} : \gsq{BK} = \gseg{\Gamma N} : \gseg{M\Xi}$：
+因为 $\gseg{A\Gamma}=2\gseg{A\Theta}$ 且 $\gseg{BK}=2\gseg{\Theta B}$，所以 $\gsq{A\Gamma} : \gsq{BK} = \gsq{A\Theta} : \gsq{\Theta B}$。根据卷 I 命题 37\apollref{I.37}，$\gsq{A\Theta} = \grect{\Delta\Theta}{\Theta E}$，因此
+\[
+\gsq{A\Gamma} : \gsq{BK} = \grect{\Delta\Theta}{\Theta E} : \gsq{\Theta B}.
+\]
+又因为 $\gseg{\Delta B}\parallel\gseg{A\Lambda}$ 且 $\gseg{B\Theta}\parallel\gseg{\Gamma\Lambda}$，且垂线 $\gseg{BE}\parallel\gseg{\Lambda M}$，所以由帕普斯关于卷 II 的引理 9\transnote{Halley p.\,105 在此引证“\textit{per Lemma IX. in Lib. secundum}”（即帕普斯《数学汇编》卷 VII 为阿波罗尼奥斯《圆锥曲线论》所作引理）。其几何证明一步即明：由 $\gseg{\Delta B}\parallel\gseg{A\Lambda}$、$\gseg{B\Theta}\parallel\gseg{\Gamma\Lambda}$ 及 $\gseg{BE}\parallel\gseg{\Lambda M}$，有 $\triangle\mathrm{B\Delta\Theta}\sim\triangle\mathrm{\Lambda A\Gamma}$ 且 $\triangle\mathrm{B\Theta E}\sim\triangle\mathrm{\Lambda\Gamma M}$，因此 $\gseg{\Delta\Theta}:\gseg{\Theta B}=\gseg{A\Gamma}:\gseg{\Gamma\Lambda}$ 与 $\gseg{\Theta E}:\gseg{\Theta B}=\gseg{\Gamma M}:\gseg{\Gamma\Lambda}$；两式相乘就得到 $\grect{\Delta\Theta}{\Theta E}:\gsq{\Theta B}=\grect{A\Gamma}{\Gamma M}:\gsq{\Gamma\Lambda}$。}可得
+\[
+\grect{\Delta\Theta}{\Theta E} : \gsq{\Theta B} = \grect{A\Gamma}{\Gamma M} : \gsq{\Gamma\Lambda},
+\]
+于是 $\gsq{A\Gamma} : \gsq{BK} = \grect{A\Gamma}{\Gamma M} : \gsq{\Gamma\Lambda}$。取 $\gseg{\Gamma M}$ 为公高，显然有 $\gseg{\Gamma A} : \gseg{\Gamma N} = \grect{A\Gamma}{\Gamma M} : \grect{M\Gamma}{\Gamma N}$；而根据本卷命题 2 与命题 3\apollref{VII.2}\apollref{VII.3}，
+\[
+\gsq{\Gamma\Lambda} : \grect{\Xi M}{M\Gamma} = \gseg{A\Gamma} : \gseg{A\Xi} = \gseg{A\Gamma} : \gseg{\Gamma N}
+\]
+（因为两条同源线相等，所以 $\gseg{\Gamma N}=\gseg{A\Xi}$）。由此得 $\grect{A\Gamma}{\Gamma M} : \grect{M\Gamma}{\Gamma N} = \gsq{\Gamma\Lambda} : \grect{\Xi M}{M\Gamma}$；更比后，就有
+\[
+\grect{A\Gamma}{\Gamma M} : \gsq{\Gamma\Lambda} = \grect{M\Gamma}{\Gamma N} : \grect{\Gamma M}{M\Xi} = \gseg{\Gamma N} : \gseg{M\Xi}.
+\]
+结合前式，立即得到核心恒等式：
+\[
+\gsq{A\Gamma} : \gsq{BK} = \gseg{\Gamma N} : \gseg{M\Xi} = \grect{\Gamma N}{M\Xi} : \gsq{M\Xi}.
+\]
+
+其次，根据本卷命题 6 与命题 7\apollref{VII.6}\apollref{VII.7}，有 $\gsq{BK} : \gsq{ZH} = \gseg{M\Xi} : \gseg{MN}$。由于 $\gseg{\Xi I}$ 是 $\gseg{M\Xi}$ 与 $\gseg{MN}$ 的比例中项（$\gsq{\Xi I}=\grect{NM}{M\Xi}$），所以 $\gseg{M\Xi} : \gseg{MN} = \gsq{M\Xi} : \gsq{\Xi I}$，从而开方得
+\[
+\gseg{BK} : \gseg{ZH} = \gseg{M\Xi} : \gseg{\Xi I}.
+\]
+由合比定理，记 $\gseg{MI} = \gseg{M\Xi} + \gseg{\Xi I}$（将 $\gseg{\Xi I}$ 接续在 $\gseg{M\Xi}$ 之后），得
+\[
+\gseg{BK} : (\gseg{BK} + \gseg{ZH}) = \gseg{M\Xi} : (\gseg{M\Xi} + \gseg{\Xi I}) = \gseg{M\Xi} : \gseg{MI},
+\]
+两边平方就得到 $\gsq{BK} : (\gseg{BK} + \gseg{ZH})^2 = \gsq{M\Xi} : \gsq{MI}$。将其与前面已证得的 $\gsq{A\Gamma} : \gsq{BK} = \grect{\Gamma N}{M\Xi} : \gsq{M\Xi}$ 首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : (\gseg{BK} + \gseg{ZH})^2 = \grect{\Gamma N}{M\Xi} : (\gseg{M\Xi} + \gseg{\Xi I})^2,
+\]
+其中 $\gsq{\Xi I} = \grect{NM}{M\Xi}$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.9
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.9}{主轴平方与两共轭直径之差的平方之比}{Halley 1710, pp.\,105--106}
+\halleypage{105--106}%
+
+\begin{protasis}
+沿用命题 6 与命题 7 的同一设定（见图~\ref{fig:VII.8} 与图~\ref{fig:VII.10}）。那么主轴 $\gseg{A\Gamma}$ 上的正方形，与两共轭直径 $\gseg{BK},\gseg{ZH}$ 之差上的正方形之比，等于矩形 $\grect{N\Gamma}{M\Xi}$ 与“$\gseg{M\Xi}$ 同以矩形 $\grect{NM}{M\Xi}$ 为正方形的线段 $\gseg{\Xi I}$ 二者之差”上的正方形之比。
+\end{protasis}
+
+\begin{apollproof}
+由本卷命题 8\apollref{VII.8} 的证明已得 $\gseg{KB} : \gseg{ZH} = \gseg{M\Xi} : \gseg{\Xi I}$，其中 $\gsq{\Xi I} = \grect{NM}{M\Xi}$。取前项与后项之差并平方，就得到
+\[
+\gsq{KB} : (\gseg{BK} - \gseg{ZH})^2 = \gsq{M\Xi} : (\gseg{M\Xi} - \gseg{\Xi I})^2.
+\]
+又由命题 8 的核心恒等式，已知
+\[
+\gsq{A\Gamma} : \gsq{BK} = \grect{\Gamma N}{M\Xi} : \gsq{M\Xi}.
+\]
+将两比例首尾相联（首末比），立即得到
+\[
+\gsq{A\Gamma} : (\gseg{BK} - \gseg{ZH})^2 = \grect{N\Gamma}{M\Xi} : (\gseg{M\Xi} - \gseg{\Xi I})^2,
+\]
+其中 $\gsq{\Xi I} = \grect{NM}{M\Xi}$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.10
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.10}{主轴平方与两共轭直径所围矩形之比}{Halley 1710, p.\,106}
+\halleypage{106}%
+
+\begin{protasis}
+沿用前面几题的同一设定。那么主轴 $\gseg{A\Gamma}$ 上的正方形，与两共轭直径 $\gseg{BK},\gseg{ZH}$ 所围矩形之比，等于线段 $\gseg{N\Gamma}$ 与以矩形 $\grect{NM}{M\Xi}$ 为正方形的线段（即 $\gseg{\Xi I}$）之比。
+\end{protasis}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropTenEll
+  \caption{卷 VII 命题 8--10：椭圆中比例中项 $\gseg{\Xi I}$ 与共轭直径之和、差、积之比（Halley p.\,106 点标）}
+  \label{fig:VII.10}
+\end{figure}
+
+\begin{apollproof}
+由本卷命题 8\apollref{VII.8} 已证得 $\gsq{A\Gamma} : \gsq{BK} = \gseg{\Gamma N} : \gseg{M\Xi}$；且同样由该题证明已知 $\gseg{BK} : \gseg{ZH} = \gseg{M\Xi} : \gseg{\Xi I}$，因此以 $\gseg{BK}$ 为公边，有
+\[
+\gsq{BK} : \grect{BK}{ZH} = \gseg{BK} : \gseg{ZH} = \gseg{M\Xi} : \gseg{\Xi I}.
+\]
+将两比例首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : \grect{BK}{ZH} = \gseg{\Gamma N} : \gseg{\Xi I},
+\]
+其中 $\gseg{\Xi I}$ 为以矩形 $\grect{NM}{M\Xi}$ 为正方形的线段（$\gsq{\Xi I} = \grect{NM}{M\Xi}$）。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.11
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.11}{双曲线横轴平方与两共轭直径平方和之比}{Halley 1710, p.\,106}
+\halleypage{106}%
+
+\begin{protasis}
+沿用命题 6 对双曲线的同一作图设定（见图~\ref{fig:VII.8}）。那么横轴 $\gseg{A\Gamma}$ 上的正方形，与两共轭直径 $\gseg{BK},\gseg{ZH}$ 上两个正方形之和之比，等于线段 $\gseg{\Gamma N}$ 与线段 $\gseg{NM},\gseg{M\Xi}$ 之和之比。
+\end{protasis}
+
+\begin{apollproof}
+由本卷命题 8\apollref{VII.8} 已知 $\gsq{A\Gamma} : \gsq{BK} = \gseg{\Gamma N} : \gseg{M\Xi}$。又根据本卷命题 6\apollref{VII.6}，$\gsq{BK} : \gsq{ZH} = \gseg{M\Xi} : \gseg{MN}$；由合比定理，得
+\[
+\gsq{BK} : (\gsq{BK} + \gsq{ZH}) = \gseg{M\Xi} : (\gseg{M\Xi} + \gseg{MN}).
+\]
+将两比例首尾相联（首末比），立即得到
+\[
+\gsq{A\Gamma} : (\gsq{BK} + \gsq{ZH}) = \gseg{\Gamma N} : (\gseg{NM} + \gseg{M\Xi}).
+\]
+\end{apollproof}
+\end{apollprop}

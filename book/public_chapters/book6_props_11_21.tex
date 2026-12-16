@@ -1,0 +1,470 @@
+% =============================================================================
+% book/public_chapters/book6_props_11_21.tex
+% 第六卷 命题 11--21（圆锥截线与相似截段的相似理论）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book VI, pp. 71--80）
+% =============================================================================
+
+\section{圆锥截线与截段的相似理论（命题 11--21）}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.11
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.11}{一切抛物线彼此相似}{Halley 1710, pp.\,71--72}
+\halleypage{71--72}%
+
+\begin{protasis}
+所有的抛物线都彼此相似。
+\end{protasis}
+
+\begin{geomobjects}
+两条抛物线 $\gseg{AB}$、$\gseg{\Gamma\Delta}$，主轴分别为 $\gseg{AK}$、$\gseg{\Gamma O}$，直边分别为 $\gseg{A\Pi}$、$\gseg{\Gamma X}$；使 $\gseg{AK}:\gseg{A\Pi}=\gseg{\Gamma O}:\gseg{\Gamma X}$；分别按相同比例分 $\gseg{AK}$ 于 $\mathrm{Z}$、$\Theta$，分 $\gseg{\Gamma O}$ 于 $\mathrm{M}$、$\Sigma$；双纵坐标弦 $\gseg{EI}$、$\gseg{HP}$、$\gseg{B\Xi}$ 与 $\gseg{\Lambda\tau}$、$\gseg{N\Upsilon}$、$\gseg{\Delta\gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropEleven
+  \caption{卷 VI 命题 11：任意两条抛物线都彼此相似（按直边之比伸缩即可使对应纵坐标成比例，Halley pp.\,71--72 点标）}
+  \label{fig:VI.11}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$、$\gseg{\Gamma\Delta}$ 为任意两条抛物线，其主轴为 $\gseg{AK}$、$\gseg{\Gamma O}$，直边分别为 $\gseg{A\Pi}$、$\gseg{\Gamma X}$。我断言：这两条截线彼此相似。
+
+在两主轴上取截段 $\gseg{AK}$、$\gseg{\Gamma O}$ 使 $\gseg{AK}:\gseg{A\Pi}=\gseg{\Gamma O}:\gseg{\Gamma X}$，在 $\gseg{AK}$ 上任取分点 $\mathrm{Z}$、$\Theta$，并按完全相同的比例在 $\gseg{\Gamma O}$ 上取对应分点 $\mathrm{M}$、$\Sigma$；过分点 $\mathrm{Z}$、$\Theta$、$\mathrm{K}$ 与 $\mathrm{M}$、$\Sigma$、$\mathrm{O}$ 分别向主轴作纵坐标垂线 $\gseg{ZE}$、$\gseg{\Theta H}$、$\gseg{KB}$ 与 $\gseg{M\Lambda}$、$\gseg{\Sigma N}$、$\gseg{O\Delta}$（并延长至对侧得双纵坐标弦 $\gseg{EI}$、$\gseg{HP}$、$\gseg{B\Xi}$ 与 $\gseg{\Lambda\tau}$、$\gseg{N\Upsilon}$、$\gseg{\Delta\gamma}$）。
+
+因为 $\gseg{\Pi A}:\gseg{AK}=\gseg{\Gamma X}:\gseg{\Gamma O}$，并且按卷 I 命题 11\apollref{I.11}，$\gseg{KB}$ 是 $\gseg{\Pi A}$ 与 $\gseg{AK}$ 的比例中项，而 $\gseg{\Delta O}$ 是 $\gseg{\Gamma X}$ 与 $\gseg{\Gamma O}$ 的比例中项，所以
+\[
+\gseg{KB}:\gseg{KA}=\gseg{\Delta O}:\gseg{O\Gamma};
+\]
+又因为全弦 $\gseg{B\Xi}=2\gseg{BK}$ 且 $\gseg{\Delta\gamma}=2\gseg{\Delta O}$，因此 $\gseg{B\Xi}:\gseg{AK}=\gseg{\Delta\gamma}:\gseg{\Gamma O}$。
+
+同样，由 $\gseg{\Pi A}:\gseg{AK}=\gseg{\Gamma X}:\gseg{\Gamma O}$ 与 $\gseg{AK}:\gseg{A\Theta}=\gseg{\Gamma O}:\gseg{\Gamma\Sigma}$，首末相消\euclidref{V.22}得到 $\gseg{\Pi A}:\gseg{A\Theta}=\gseg{\Gamma X}:\gseg{\Gamma\Sigma}$；用与刚才完全相同的推理就得到 $\gseg{PH}:\gseg{A\Theta}=\gseg{N\Upsilon}:\gseg{\Gamma\Sigma}$。完全同理可得 $\gseg{EI}:\gseg{AZ}=\gseg{\tau\Lambda}:\gseg{\Gamma M}$。既然所有垂弦 $\gseg{B\Xi}$、$\gseg{HP}$、$\gseg{EI}$ 与轴截段 $\gseg{AK}$、$\gseg{A\Theta}$、$\gseg{AZ}$ 之比都分别等于 $\gseg{\Delta\gamma}$、$\gseg{N\Upsilon}$、$\gseg{\tau\Lambda}$ 与轴截段 $\gseg{\Gamma O}$、$\gseg{\Gamma\Sigma}$、$\gseg{\Gamma M}$ 之比，而且两轴上所截出的各段彼此对应成比例，所以按本卷定义 2\apollref{VI.Def2}，抛物线 $\gseg{AB}$ 相似于抛物线 $\gseg{\Gamma\Delta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop11}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.12
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.12}{双曲线或椭圆相似当且仅当其建在主轴上的特征图形相似}{Halley 1710, pp.\,72--73}
+\halleypage{72--73}%
+
+\begin{protasis}
+如果两条双曲线或两条椭圆建在主轴上的特征图形彼此相似，那么这两条截线也彼此相似；反之，如果这两条截线彼此相似，那么它们建在主轴上的特征图形也彼此相似。
+\end{protasis}
+
+\begin{geomobjects}
+两条双曲线或两条椭圆 $\gseg{AB}$、$\gseg{\Gamma\Delta}$，主轴为 $\gseg{AK}$、$\gseg{\Gamma O}$，横直径为 $\gseg{A\Pi}$、$\gseg{\Gamma X}$；按横直径之比所取的轴段 $\gseg{AK}$、$\gseg{\Gamma O}$ 及其按相同比例所取的分点 $\mathrm{Z}$、$\Theta$ 与 $\mathrm{M}$、$\Sigma$；双纵坐标弦 $\gseg{EI}$、$\gseg{HP}$、$\gseg{B\Xi}$ 与 $\gseg{\Lambda\tau}$、$\gseg{N\Upsilon}$、$\gseg{\Delta\gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwelveHyp
+  \par\smallskip{\small （a）双曲线情形}
+  \par\medskip
+  \figBookSixPropTwelveEll
+  \par\smallskip{\small （b）椭圆情形}
+  \caption{卷 VI 命题 12：双曲线或椭圆彼此相似当且仅当主轴特征图形相似（Halley p.\,72 点标）}
+  \label{fig:VI.12}
+\end{figure}
+
+\begin{apollproof}
+先设两条双曲线或两条椭圆 $\gseg{AB}$、$\gseg{\Gamma\Delta}$ 建在主轴上的特征图形彼此相似（即横直径与其各自直边之比相等），其中主轴为 $\gseg{AK}$、$\gseg{\Gamma O}$，横直径为 $\gseg{A\Pi}$、$\gseg{\Gamma X}$。截取 $\gseg{AK}$、$\gseg{\Gamma O}$ 使 $\gseg{AK}:\gseg{A\Pi}=\gseg{\Gamma O}:\gseg{\Gamma X}$，任分 $\gseg{AK}$ 于 $\mathrm{Z}$、$\Theta$，并按相同比例分 $\gseg{\Gamma O}$ 于 $\mathrm{M}$、$\Sigma$，作垂直纵坐标线 $\gseg{BK}$、$\gseg{\Theta H}$、$\gseg{ZE}$ 与 $\gseg{O\Delta}$、$\gseg{\Sigma N}$、$\gseg{M\Lambda}$。
+
+因为两条截线的特征图形相似，根据卷 I 命题 21\apollref{I.21}，有
+\[
+\gsq{BK}:\grect{\Pi K}{KA}=\gsq{\Delta O}:\grect{XO}{O\Gamma}.
+\]
+又由 $\gseg{AK}:\gseg{A\Pi}=\gseg{\Gamma O}:\gseg{\Gamma X}$ 取合比（双曲线）或分比（椭圆），得到 $\gseg{\Pi K}:\gseg{KA}=\gseg{XO}:\gseg{O\Gamma}$，从而
+\[
+\grect{\Pi K}{KA}:\gsq{KA}=\grect{XO}{O\Gamma}:\gsq{O\Gamma}.
+\]
+将上两式首末相消\euclidref{V.22}并开方，就得到 $\gseg{BK}:\gseg{KA}=\gseg{\Delta O}:\gseg{O\Gamma}$，从而全弦满足 $\gseg{B\Xi}:\gseg{KA}=\gseg{\Delta\gamma}:\gseg{\Gamma O}$。再由 $\gseg{\Pi A}:\gseg{AK}=\gseg{X\Gamma}:\gseg{\Gamma O}$ 与 $\gseg{KA}:\gseg{A\Theta}=\gseg{O\Gamma}:\gseg{\Gamma\Sigma}$ 首末相消，得到 $\gseg{\Pi A}:\gseg{A\Theta}=\gseg{X\Gamma}:\gseg{\Gamma\Sigma}$，依照同样论证就得到 $\gseg{HP}:\gseg{A\Theta}=\gseg{N\Upsilon}:\gseg{\Gamma\Sigma}$；完全同理可得 $\gseg{EI}:\gseg{AZ}=\gseg{\tau\Lambda}:\gseg{\Gamma M}$。因此按定义 2\apollref{VI.Def2}，截线 $\gseg{AB}$ 相似于截线 $\gseg{\Gamma\Delta}$。
+
+反之，设截线 $\gseg{AB}$ 相似于截线 $\gseg{\Gamma\Delta}$。按定义 2\apollref{VI.Def2}，向两主轴作对应成比例的垂弦，使得 $\gseg{BK}:\gseg{AK}=\gseg{\Delta O}:\gseg{O\Gamma}$、$\gseg{KA}:\gseg{A\Theta}=\gseg{O\Gamma}:\gseg{\Gamma\Sigma}$ 且 $\gseg{A\Theta}:\gseg{\Theta H}=\gseg{\Gamma\Sigma}:\gseg{\Sigma N}$。由此连比得到 $\gseg{BK}:\gseg{\Theta H}=\gseg{\Delta O}:\gseg{N\Sigma}$，两边平方后按卷 I 命题 21\apollref{I.21} 改写为矩形比：
+\[
+\grect{\Pi K}{KA}:\grect{\Pi\Theta}{\Theta A}=\grect{XO}{O\Gamma}:\grect{X\Sigma}{\Sigma\Gamma}.
+\]
+但已知 $\gseg{KA}:\gseg{A\Theta}=\gseg{O\Gamma}:\gseg{\Gamma\Sigma}$，约去公共比就得到 $\gseg{K\Pi}:\gseg{\Pi\Theta}=\gseg{OX}:\gseg{X\Sigma}$；取分比（双曲线）或转比（椭圆）可得 $\gseg{\Pi\Theta}:\gseg{\Theta K}=\gseg{X\Sigma}:\gseg{\Sigma O}$。又因为由已知比例有 $\gseg{\Theta K}:\gseg{\Sigma O}=\gseg{A\Theta}:\gseg{\Gamma\Sigma}$，首末相消得到 $\gseg{\Pi\Theta}:\gseg{\Theta A}=\gseg{X\Sigma}:\gseg{\Sigma\Gamma}$，于是
+\[
+\grect{\Pi\Theta}{\Theta A}:\gsq{\Theta A}=\grect{X\Sigma}{\Sigma\Gamma}:\gsq{\Sigma\Gamma}.
+\]
+最后结合已知 $\gseg{A\Theta}:\gseg{\Theta H}=\gseg{\Gamma\Sigma}:\gseg{\Sigma N}$（即 $\gsq{\Theta A}:\gsq{\Theta H}=\gsq{\Sigma\Gamma}:\gsq{\Sigma N}$），首末相消就得到
+\[
+\grect{\Pi\Theta}{\Theta A}:\gsq{\Theta H}=\grect{X\Sigma}{\Sigma\Gamma}:\gsq{\Sigma N}.
+\]
+然而根据卷 I 命题 21\apollref{I.21}，左端等于横直径 $\gseg{A\Pi}$ 与其直边之比，右端等于横直径 $\gseg{\Gamma X}$ 与其直边之比。因此，建在 $\gseg{\Pi A}$ 与 $\gseg{\Gamma X}$ 上的两个特征图形彼此相似。
+\end{apollproof}
+
+\begin{modernnote}[现代几何解读 · 离心率作为唯一的相似不变量]
+在现代解析几何中，横轴与直边（现代常称通径 $p$，主轴情形也称正焦弦）之比为 $d:p = \frac{2a}{2b^2/a} = \frac{a^2}{b^2} = \frac{1}{|e^2-1|}$。因此命题 11 与命题 12 共同给出了经典结论：\textbf{两条圆锥曲线相似的充要条件是它们的离心率 $e$ 相等}——一切抛物线都有 $e=1$ 因而全部相似，而两条双曲线（或两条椭圆）相似当且仅当轴长比 $a/b$（等价于离心率 $e$）相等。
+\end{modernnote}
+
+\leanref{Apollonius.Book6.Prop12}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.13
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.13}{双曲线或椭圆的非轴斜直径相似准则}{Halley 1710, pp.\,73--74}
+\halleypage{73--74}%
+
+\begin{protasis}
+如果两条双曲线或两条椭圆建在主轴之外某对直径上的特征图形彼此相似，并且引至这两条直径的纵坐标线各自与直径所成的角相等，那么这两条截线彼此相似。
+\end{protasis}
+
+\begin{geomobjects}
+两条双曲线或两条椭圆，中心分别为 $\mathrm{Z}$、$\mathrm{I}$，横轴分别为 $\gseg{AB}$、$\gseg{\Delta K}$；非轴直径 $\gseg{\Gamma\Lambda}$、$\gseg{EM}$；过顶点 $\Gamma$、$\mathrm{E}$ 的切线 $\gseg{\Gamma\Theta}$、$\gseg{EO}$（交主轴于 $\Theta$、$\mathrm{O}$）；顶点切线 $\gseg{AH}\perp\gseg{AB}$ 与 $\gseg{\Delta X}\perp\gseg{\Delta K}$（分别交斜直径于 $\mathrm{H}$、$\mathrm{X}$）；直角三角形 $\triangle\mathrm{ZAH}$ 与 $\triangle\mathrm{I\Delta X}$ 的外接圆（直径分别为 $\gseg{ZH}$、$\gseg{IX}$）；过 $\mathrm{A}$、$\Delta$ 分别平行于 $\gseg{\Gamma\Theta}$、$\gseg{EO}$ 的圆弦 $\gseg{A\xi\Upsilon}$、$\gseg{\Delta\tau\upsilon}$（交斜直径于 $\xi$、$\tau$，再交圆周于 $\Upsilon$、$\upsilon$）；主轴纵坐标线 $\gseg{\Gamma N}$、$\gseg{E\Sigma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropThirteenHyp
+  \par\smallskip{\small （a）双曲线情形}
+  \par\medskip
+  \figBookSixPropThirteenEll
+  \par\smallskip{\small （b）椭圆情形}
+  \caption{卷 VI 命题 13：非轴斜直径特征图形相似且纵坐标倾角相等必推出圆锥截线相似（外接圆直径 $\gseg{ZH}$、$\gseg{IX}$ 构造，Halley pp.\,73--74 点标）}
+  \label{fig:VI.13}
+\end{figure}
+
+\begin{apollproof}
+设两条双曲线或两条椭圆的中心为 $\mathrm{Z}$、$\mathrm{I}$，非轴直径为 $\gseg{\Gamma\Lambda}$、$\gseg{EM}$，引至这两条直径的纵坐标线分别与直径成等角，且建在 $\gseg{\Gamma\Lambda}$、$\gseg{EM}$ 上的特征图形彼此相似。我断言：这两条截线彼此相似。
+
+过点 $\Gamma$、$\mathrm{E}$ 分别作两条截线的切线 $\gseg{\Gamma\Theta}$、$\gseg{EO}$，交两主轴 $\gseg{AB}$、$\gseg{\Delta K}$ 于点 $\Theta$、$\mathrm{O}$。因为切线平行于对应直径的纵坐标线，所以 $\angle\Theta\Gamma\mathrm{Z}=\angle\mathrm{OEI}$。过主顶点 $\mathrm{A}$、$\Delta$ 分别作主轴垂线（即主顶点切线）$\gseg{AH}$、$\gseg{\Delta X}$，交直径 $\gseg{\Gamma\Lambda}$、$\gseg{EM}$ 于点 $\mathrm{H}$、$\mathrm{X}$；分别作直角三角形 $\triangle\mathrm{ZAH}$ 与 $\triangle\mathrm{I\Delta X}$ 的外接圆（于是 $\gseg{ZH}$、$\gseg{IX}$ 恰好是两圆的直径）；再分别过 $\mathrm{A}$、$\Delta$ 作平行于切线 $\gseg{\Gamma\Theta}$、$\gseg{EO}$ 的直线 $\gseg{A\xi\Upsilon}$、$\gseg{\Delta\tau\upsilon}$，交直径 $\gseg{\Gamma\Lambda}$、$\gseg{EM}$ 于 $\xi$、$\tau$，并交两圆周于另一点 $\Upsilon$、$\upsilon$。
+
+因为建在 $\gseg{\Gamma\Lambda}$、$\gseg{EM}$ 上的特征图形相似，而 $\gseg{AH}$、$\gseg{\Delta X}$ 为截线切线，$\gseg{A\xi}$、$\gseg{\Delta\tau}$ 为引至直径 $\gseg{\Gamma\Lambda}$、$\gseg{EM}$ 的纵坐标线，所以根据卷 I 命题 37\apollref{I.37}，有
+\[
+\grect{Z\xi}{\xi H}:\gsq{A\xi}=\grect{I\tau}{\tau X}:\gsq{\Delta\tau},
+\]
+因为左右两端分别等于两条斜直径与其各自直边之比。又由圆的相交弦与割线性质\euclidref{III.35, III.36}，$\grect{Z\xi}{\xi H}=\grect{\Upsilon\xi}{\xi A}$ 且 $\grect{I\tau}{\tau X}=\grect{\upsilon\tau}{\tau\Delta}$；代入得到
+\[
+\grect{\Upsilon\xi}{\xi A}:\gsq{\xi A}=\grect{\Delta\tau}{\tau\upsilon}:\gsq{\Delta\tau},
+\]
+从而 $\gseg{\Upsilon\xi}:\gseg{\xi A}=\gseg{\tau\upsilon}:\gseg{\Delta\tau}$。又因为 $\gseg{A\Upsilon}\parallel\gseg{\Gamma\Theta}$、$\gseg{\Delta\upsilon}\parallel\gseg{EO}$，所以两圆弦与两圆直径 $\gseg{HZ}$、$\gseg{XI}$ 在交点 $\xi$、$\tau$ 处所夹的角相等（且不是直角，因为 $\gseg{\Gamma\Lambda}$、$\gseg{EM}$ 不是主轴）。因此，根据帕普斯《数学汇编》卷 VII 前两条引理，有 $\angle\mathrm{Z}=\angle\mathrm{I}$。
+
+既然 $\angle\mathrm{Z}=\angle\mathrm{I}$ 且 $\angle\mathrm{Z\Gamma\Theta}=\angle\mathrm{IEO}$，那么两三角形 $\triangle\mathrm{Z\Gamma\Theta}$ 与 $\triangle\mathrm{IEO}$ 相似。从点 $\Gamma$、$\mathrm{E}$ 分别向两主轴作垂线 $\gseg{\Gamma N}$、$\gseg{E\Sigma}$，由相似三角形的对应高线比例（帕普斯前述引理的逆定理）得到
+\[
+\grect{ZN}{N\Theta}:\gsq{\Gamma N}=\grect{I\Sigma}{\Sigma O}:\gsq{E\Sigma}.
+\]
+但根据卷 I 命题 37\apollref{I.37}，左端等于横轴 $\gseg{AB}$ 与其直边之比，右端等于横轴 $\gseg{\Delta K}$ 与其直边之比。由此根据前一条命题 12\apollref{VI.12} 可知，这两条截线彼此相似。（需要说明：在椭圆情形中，两轴 $\gseg{AB}$、$\gseg{\Delta K}$ 须同为长轴或同为短轴，以确保横轴与直边之比同向匹配；只要同为长轴或同为短轴，结论都同样成立。）
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop13}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.14
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.14}{抛物线既不相似于双曲线，也不相似于椭圆}{Halley 1710, pp.\,74--75}
+\halleypage{74--75}%
+
+\begin{protasis}
+任何抛物线既不可能相似于双曲线，也不可能相似于椭圆。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB}$（主轴 $\gseg{AH}$）与双曲线或椭圆 $\gseg{\Gamma\Delta}$（主轴 $\gseg{\Gamma\Lambda}$、横直径 $\gseg{M\Gamma}$）；假定相似时所作的对应纵坐标垂弦 $\gseg{B\Xi}$、$\gseg{ZN}$ 与 $\gseg{\Sigma\Delta}$、$\gseg{OK}$（交轴于 $\mathrm{E}$、$\mathrm{H}$ 与 $\Theta$、$\Lambda$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropFourteen
+  \caption{卷 VI 命题 14：抛物线既不相似于双曲线也不相似于椭圆（Halley p.\,75 点标）}
+  \label{fig:VI.14}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为主轴为 $\gseg{AH}$ 的抛物线；如果可能，假设某条双曲线或椭圆 $\gseg{\Gamma\Delta}$（主轴 $\gseg{\Gamma\Lambda}$、横直径 $\gseg{M\Gamma}$）与它相似。按定义 2\apollref{VI.Def2}，在两条截线中分别作对应垂弦 $\gseg{B\Xi}$、$\gseg{ZN}$ 与 $\gseg{\Sigma\Delta}$、$\gseg{OK}$，使 $\gseg{ZH}:\gseg{HA}=\gseg{K\Lambda}:\gseg{\Lambda\Gamma}$、$\gseg{HA}:\gseg{AE}=\gseg{\Lambda\Gamma}:\gseg{\Gamma\Theta}$ 且 $\gseg{AE}:\gseg{EB}=\gseg{\Gamma\Theta}:\gseg{\Theta\Delta}$。由此连比得到 $\gseg{ZH}:\gseg{EB}=\gseg{K\Lambda}:\gseg{\Delta\Theta}$，所以
+\[
+\gsq{ZH}:\gsq{EB}=\gsq{K\Lambda}:\gsq{\Delta\Theta}.
+\]
+然而在抛物线中，根据卷 I 命题 20\apollref{I.20}，有 $\gsq{ZH}:\gsq{EB}=\gseg{HA}:\gseg{AE}=\gseg{\Lambda\Gamma}:\gseg{\Gamma\Theta}$；从而推得 $\gsq{K\Lambda}:\gsq{\Delta\Theta}=\gseg{\Lambda\Gamma}:\gseg{\Gamma\Theta}$。但在双曲线与椭圆中，根据卷 I 命题 21\apollref{I.21} 必然有
+\[
+\gsq{K\Lambda}:\gsq{\Delta\Theta}=\grect{M\Lambda}{\Lambda\Gamma}:\grect{M\Theta}{\Theta\Gamma}.
+\]
+将两式相比，约去公共比 $\gseg{\Lambda\Gamma}:\gseg{\Gamma\Theta}$ 就会推得 $\gseg{M\Lambda}=\gseg{M\Theta}$——这显然是荒谬的！因此，抛物线绝不可能相似于双曲线或椭圆。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop14}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.15
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.15}{双曲线不相似于椭圆}{Halley 1710, p.\,75}
+\halleypage{75}%
+
+\begin{protasis}
+任何双曲线都不相似于任何椭圆。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB}$（主轴 $\gseg{AK}$、横直径 $\gseg{EA}$）与椭圆 $\gseg{\Gamma\Delta}$（主轴 $\gseg{\Gamma M}$、横直径 $\gseg{\Gamma\Lambda}$）；对应垂弦 $\gseg{BN}$、$\gseg{\Theta\Xi}$ 与 $\gseg{ZO}$、$\gseg{\Delta\Pi}$（交轴于 $\mathrm{H}$、$\mathrm{K}$ 与 $\mathrm{I}$、$\mathrm{M}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropFifteen
+  \caption{卷 VI 命题 15：双曲线 $\gseg{AB}$ 不可能相似于椭圆 $\gseg{\Gamma\Delta}$（Halley p.\,75 点标）}
+  \label{fig:VI.15}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为横直径为 $\gseg{EA}$ 的双曲线，$\gseg{\Gamma\Delta}$ 为横直径为 $\gseg{\Gamma\Lambda}$ 的椭圆；如果可能，假设二者相似，并按定义 2\apollref{VI.Def2} 作对应垂弦 $\gseg{BN}$、$\gseg{\Theta\Xi}$ 与 $\gseg{ZO}$、$\gseg{\Delta\Pi}$。仿照前一条命题 14\apollref{VI.14} 的论证，可得 $\gsq{\Theta K}:\gsq{BH}=\gsq{\Delta M}:\gsq{ZI}$。根据卷 I 命题 21\apollref{I.21} 改写为矩形比：
+\[
+\grect{EK}{KA}:\grect{EH}{HA}=\grect{\Gamma M}{M\Lambda}:\grect{\Gamma I}{I\Lambda}.
+\]
+又由相似假设已有 $\gseg{KA}:\gseg{AH}=\gseg{M\Gamma}:\gseg{\Gamma I}$，约去公共比就得到 $\gseg{KE}:\gseg{EH}=\gseg{M\Lambda}:\gseg{\Lambda I}$。然而当 $\gseg{KA}>\gseg{AH}$ 时，在双曲线中 $\gseg{KE}>\gseg{EH}$，而在椭圆中却有 $\gseg{M\Lambda}<\gseg{\Lambda I}$，前后两比一个大于 $1$、一个小于 $1$，这是荒谬的！因此，双曲线绝不相似于椭圆。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop15}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.16
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.16}{对置截线两支彼此相似且全等}{Halley 1710, p.\,75}
+\halleypage{75}%
+
+\begin{protasis}
+对置截线的两支彼此既相似又全等。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线两支 $\mathrm{A}$、$\mathrm{B}$，公共横轴 $\gseg{AB}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropSixteen
+  \caption{卷 VI 命题 16：对置截线两支 $\mathrm{A}$、$\mathrm{B}$ 既相似又全等（Halley p.\,75 点标）}
+  \label{fig:VI.16}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A}$、$\mathrm{B}$ 为以 $\gseg{AB}$ 为公共横轴的对置截线。根据卷 I 命题 14\apollref{I.14}，两支截线的直边相等，并且共享同一横边 $\gseg{AB}$；因此建在同一横轴 $\gseg{AB}$ 上的两个特征图形彼此相似且全等。由此根据本卷命题 2 与命题 12\apollref{VI.2, VI.12} 可知，截线 $\mathrm{A}$ 与截线 $\mathrm{B}$ 彼此既相似又全等。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop16}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.17
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.17}{两抛物线中相似斜截段的充要条件}{Halley 1710, pp.\,75--76}
+\halleypage{75--76}%
+
+\begin{protasis}
+如果向两条相似圆锥截线引切线，使它们与各自的主轴相交并成等角，再从切点引截线的直径，在两直径上各取一点，使从直径顶点至所取点的截段与各自切线成相同比例，并过所取点作平行于切线的弦，那么这两条平行弦在两条截线上截出的截段必然相似且相似放置。反之，如果两截段相似且相似放置，那么直径截段与切线之比相等，而且直径与切线（以及切线与主轴）所成的角也相等。（本命题先证明抛物线情形。）
+\end{protasis}
+
+\begin{geomobjects}
+两条抛物线 $\gseg{AB\Gamma}$、$\gseg{K\Lambda M}$，主轴 $\gseg{AZ}$、$\gseg{KO}$；切线 $\gseg{\Gamma Z}$、$\gseg{MO}$（满足 $\angle\mathrm{AZ\Gamma}=\angle\mathrm{KOM}$）；过切点的直径 $\gseg{\Gamma E}$、$\gseg{M\Xi}$；截段底弦 $\gseg{\Delta B}\parallel\gseg{\Gamma Z}$ 与 $\gseg{N\Lambda}\parallel\gseg{MO}$；顶点切线 $\gseg{A\Theta H}\perp\gseg{AZ}$ 与 $\gseg{K\Pi X}\perp\gseg{KO}$（分别交切线于 $\Theta$、$\Pi$，交直径反向延长线于 $\mathrm{H}$、$\mathrm{X}$）；两条斜直径对应的直边 $\gseg{\Gamma P}$、$\gseg{M\xi}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropSeventeen
+  \caption{卷 VI 命题 17：两抛物线中斜截段 $\gseg{B\Gamma\Delta}$、$\gseg{\Lambda MN}$ 相似当且仅当 $\angle\mathrm{AZ\Gamma}=\angle\mathrm{KOM}$ 且 $\gseg{E\Gamma}:\gseg{\Gamma Z}=\gseg{\Xi M}:\gseg{MO}$（Halley p.\,76 点标）}
+  \label{fig:VI.17}
+\end{figure}
+
+\begin{apollproof}
+先设两条截线为抛物线 $\gseg{AB\Gamma}$、$\gseg{K\Lambda M}$，主轴为 $\gseg{AZ}$、$\gseg{KO}$，切线 $\gseg{\Gamma Z}$、$\gseg{MO}$ 与主轴成等角（$\angle\mathrm{AZ\Gamma}=\angle\mathrm{KOM}$），过切点 $\Gamma$、$\mathrm{M}$ 引直径 $\gseg{\Gamma E}$、$\gseg{M\Xi}$ 并使 $\gseg{E\Gamma}:\gseg{\Gamma Z}=\gseg{\Xi M}:\gseg{MO}$，过 $\mathrm{E}$、$\Xi$ 作 $\gseg{\Delta B}\parallel\gseg{\Gamma Z}$ 与 $\gseg{N\Lambda}\parallel\gseg{MO}$。我断言：截段 $\gseg{B\Gamma\Delta}$ 与截段 $\gseg{\Lambda MN}$ 相似且相似放置。
+
+过主顶点 $\mathrm{A}$、$\mathrm{K}$ 作主轴垂线 $\gseg{AH}$、$\gseg{KX}$，与反向延长的直径 $\gseg{E\Gamma}$、$\gseg{\Xi M}$ 分别交于 $\mathrm{H}$、$\mathrm{X}$（与切线交于 $\Theta$、$\Pi$）；作线段 $\gseg{\Gamma P}$、$\gseg{M\xi}$ 使
+\[
+\gseg{\Gamma P}:2\gseg{\Gamma Z}=\gseg{\Theta\Gamma}:\gseg{\Gamma H}, \qquad \gseg{\xi M}:2\gseg{MO}=\gseg{\Pi M}:\gseg{MX}.
+\]
+根据卷 I 命题 49\apollref{I.49}，$\gseg{\Gamma P}$、$\gseg{M\xi}$ 正是直径 $\gseg{\Gamma E}$、$\gseg{M\Xi}$ 所对应的直边，因此 $\gsq{\Delta E}=\grect{P\Gamma}{\Gamma E}$ 且 $\gsq{N\Xi}=\grect{\xi M}{M\Xi}$。又因为 $\gseg{X\Xi}\parallel\gseg{OK}$ 且 $\gseg{HE}\parallel\gseg{ZA}$\apollref{I.46}，由 $\angle\mathrm{KOM}=\angle\mathrm{AZ\Gamma}$ 可得 $\angle\mathrm{XMO}=\angle\mathrm{H\Gamma Z}$；再加上 $\mathrm{H}$、$\mathrm{X}$ 处都是直角，两直角三角形 $\triangle\Theta\mathrm{H\Gamma}\sim\triangle\Pi\mathrm{XM}$，从而 $\gseg{\Theta\Gamma}:\gseg{\Gamma H}=\gseg{\Pi M}:\gseg{MX}$，进而
+\[
+\gseg{P\Gamma}:\gseg{\Gamma Z}=\gseg{\xi M}:\gseg{MO}.
+\]
+将此式与已知条件 $\gseg{\Gamma Z}:\gseg{\Gamma E}=\gseg{MO}:\gseg{M\Xi}$ 首末相消\euclidref{V.22}，就得到 $\gseg{P\Gamma}:\gseg{\Gamma E}=\gseg{\xi M}:\gseg{M\Xi}$。由此沿用命题 11\apollref{VI.11} 完全相同的论证，在 $\gseg{\Gamma E}$、$\gseg{M\Xi}$ 上作任意等比分割的平行于底的弦，各平行弦与相应直径截段之比都分别相等；而且底与直径所成的角相等（因为 $\angle\mathrm{H\Gamma Z}=\angle\mathrm{XMO}$）。因此按定义 7\apollref{VI.Def7}，截段 $\gseg{B\Gamma\Delta}$ 相似于截段 $\gseg{\Lambda MN}$ 且相似放置。
+
+反之，设截段 $\gseg{\Delta\Gamma B}$ 相似于截段 $\gseg{NM\Lambda}$。保留全部作图。因为两截段相似，底与直径的夹角相等，从而由平行线性质可知钝角 $\angle\mathrm{Z\Gamma E}=\angle\mathrm{OM\Xi}$，进而内错角 $\angle\mathrm{Z}=\angle\mathrm{O}$（即 $\angle\mathrm{AZ\Gamma}=\angle\mathrm{KOM}$）。又按相似截段的定义 7\apollref{VI.Def7}，$\gseg{\Delta B}:\gseg{E\Gamma}=\gseg{N\Lambda}:\gseg{\Xi M}$，取半得到 $\gseg{\Delta E}:\gseg{E\Gamma}=\gseg{N\Xi}:\gseg{\Xi M}$；结合抛物线的特征关系 $\gseg{P\Gamma}:\gseg{\Delta E}=\gseg{\Delta E}:\gseg{E\Gamma}$ 与 $\gseg{\xi M}:\gseg{N\Xi}=\gseg{N\Xi}:\gseg{\Xi M}$，可得 $\gseg{P\Gamma}:\gseg{\Delta E}=\gseg{\xi M}:\gseg{N\Xi}$，首末相消就得到 $\gseg{P\Gamma}:\gseg{E\Gamma}=\gseg{\xi M}:\gseg{M\Xi}$。但如前所述，由 $\triangle\Gamma\Theta\mathrm{H}\sim\triangle\mathrm{M\Pi X}$ 与卷 I 命题 49\apollref{I.49} 已有 $\gseg{P\Gamma}:\gseg{\Gamma Z}=\gseg{\xi M}:\gseg{MO}$；将两式首末相消，就得到 $\gseg{E\Gamma}:\gseg{\Gamma Z}=\gseg{M\Xi}:\gseg{MO}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop17}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.18
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.18}{两相似双曲线或椭圆中相似斜截段的充要条件}{Halley 1710, pp.\,77--78}
+\halleypage{77--78}%
+
+\begin{protasis}
+如果两条相似截线为双曲线或椭圆，保持前题命题 17 的全部作图并将两直径延长过截线中心，那么两个斜截段相似且相似放置，当且仅当两条切线与主轴的夹角相等，并且直径截段与切线之比相等（在椭圆中两主轴须同为长轴或同为短轴）。
+\end{protasis}
+
+\begin{geomobjects}
+两条相似双曲线或相似椭圆，中心分别为 $\mathrm{I}$、$\mathrm{T}$，主轴（顶点 $\mathrm{A}$、$\mathrm{K}$）上的切线交点 $\mathrm{Z}$、$\mathrm{O}$；切点 $\Gamma$、$\mathrm{M}$ 及其直径 $\gseg{\Gamma\delta}$、$\gseg{M\zeta}$（含截段直径 $\gseg{\Gamma E}$、$\gseg{M\Xi}$）；截段底弦 $\gseg{\Delta B}\parallel\gseg{\Gamma Z}$ 与 $\gseg{N\Lambda}\parallel\gseg{MO}$；主顶点切线 $\gseg{AH}$、$\gseg{KX}$（交切线于 $\Theta$、$\Pi$，交直径于 $\mathrm{H}$、$\mathrm{X}$）；主轴纵坐标线 $\gseg{\Gamma\gamma}$、$\gseg{M\upsilon}$；斜直径直边 $\gseg{\Gamma P}$、$\gseg{M\xi}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropEighteenHyp
+  \par\smallskip{\small （a）相似双曲线情形}
+  \par\medskip
+  \figBookSixPropEighteenEll
+  \par\smallskip{\small （b）相似椭圆情形}
+  \caption{卷 VI 命题 18：相似双曲线与相似椭圆中斜截段 $\gseg{\Delta\Gamma B}$、$\gseg{NM\Lambda}$ 相似的充要条件（Halley pp.\,77--78 点标）}
+  \label{fig:VI.18}
+\end{figure}
+
+\begin{apollproof}
+先证充分性：设两条双曲线或两条椭圆相似，$\angle\mathrm{AZ\Gamma}=\angle\mathrm{KOM}$ 且 $\gseg{\Gamma E}:\gseg{\Gamma Z}=\gseg{\Xi M}:\gseg{MO}$。作线段 $\gseg{\Gamma P}$、$\gseg{\xi M}$ 使 $\gseg{\Gamma P}:2\gseg{\Gamma Z}=\gseg{\Theta\Gamma}:\gseg{\Gamma H}$ 且 $\gseg{\xi M}:2\gseg{MO}=\gseg{\Pi M}:\gseg{MX}$，根据卷 I 命题 50\apollref{I.50}，它们正是两条斜直径对应的直边。作主轴垂线 $\gseg{AH}$、$\gseg{KX}$ 及 $\gseg{\Gamma\gamma}$、$\gseg{M\upsilon}$。
+
+因为两条截线相似，由命题 12\apollref{VI.12} 可知它们的主轴特征图形相似，所以根据卷 I 命题 37\apollref{I.37}，有
+\[
+\grect{I\gamma}{\gamma Z}:\gsq{\Gamma\gamma}=\grect{T\upsilon}{\upsilon O}:\gsq{\upsilon M}.
+\]
+又因为 $\angle\mathrm{Z}=\angle\mathrm{O}$ 且 $\gamma$、$\upsilon$ 处都是直角，所以 $\triangle\Gamma\gamma\mathrm{Z}\sim\triangle\mathrm{M\upsilon O}$，进而由帕普斯《数学汇编》卷 VII 引理 3 与引理 5 推得 $\triangle\Gamma\gamma\mathrm{I}\sim\triangle\mathrm{M\upsilon T}$，从而中心角相等（$\angle\mathrm{I}=\angle\mathrm{T}$），进而得到 $\angle\mathrm{Z\Gamma I}=\angle\mathrm{TMO}$（因此截段底与直径所成的角在 $\mathrm{E}$、$\Xi$ 处相等），且 $\angle\mathrm{H}=\angle\mathrm{X}$。因此 $\triangle\Theta\Gamma\mathrm{H}\sim\triangle\Pi\mathrm{MX}$，于是 $\gseg{\Theta\Gamma}:\gseg{\Gamma H}=\gseg{\Pi M}:\gseg{MX}$，推得 $\gseg{\Gamma P}:\gseg{\Gamma Z}=\gseg{M\xi}:\gseg{MO}$。再由 $\triangle\Gamma\mathrm{ZI}\sim\triangle\mathrm{MOT}$ 得到 $\gseg{\Gamma Z}:\gseg{\Gamma I}=\gseg{OM}:\gseg{MT}$，首末相消并把半直径加倍，就得到 $\gseg{\Gamma P}:\gseg{\Gamma\delta}=\gseg{M\xi}:\gseg{M\zeta}$，即两条斜直径上的特征图形相似。同时，由 $\gseg{\Gamma P}:\gseg{\Gamma Z}=\gseg{M\xi}:\gseg{MO}$ 与 $\gseg{\Gamma Z}:\gseg{\Gamma E}=\gseg{MO}:\gseg{M\Xi}$ 得到 $\gseg{P\Gamma}:\gseg{\Gamma E}=\gseg{M\xi}:\gseg{M\Xi}$。由此仿照命题 12\apollref{VI.12} 的比例推演，在 $\gseg{\Gamma E}$、$\gseg{M\Xi}$ 上作任意等比分割的平行于底的弦，各平行弦与直径截段都对应成相同比例，因此截段 $\gseg{\Delta\Gamma B}$ 相似于截段 $\gseg{NM\Lambda}$ 且相似放置。
+
+下面证明必要性：设截段 $\gseg{\Delta\Gamma B}$ 相似于截段 $\gseg{NM\Lambda}$。按定义 7\apollref{VI.Def7} 与卷 I 命题 50\apollref{I.50}，在两斜直径上的对应平行弦都满足特征图形的比例关系，仿照命题 12\apollref{VI.12} 的逆命题即可证得 $\gseg{\Gamma P}:\gseg{\Gamma\delta}=\gseg{M\xi}:\gseg{M\zeta}$；而且纵坐标线与斜直径的夹角相等，所以按本卷命题 13\apollref{VI.13}，两条截线相似且主轴特征图形相似。于是由卷 I 命题 37\apollref{I.37} 仍有 $\grect{I\gamma}{\gamma Z}:\gsq{\Gamma\gamma}=\grect{T\upsilon}{\upsilon O}:\gsq{M\upsilon}$，又已知 $\angle\mathrm{Z\Gamma I}=\angle\mathrm{OMT}$ 且 $\gamma$、$\upsilon$ 处都是直角，根据帕普斯卷 VII 引理 3 与引理 5 得到 $\triangle\mathrm{I\Gamma Z}\sim\triangle\mathrm{TMO}$，因此 $\angle\Gamma\mathrm{ZA}=\angle\mathrm{MOK}$（椭圆中须两轴 $\gseg{AI}$、$\gseg{KT}$ 同为长轴或同为短轴）。
+
+最后，由 $\gseg{P\Gamma}:\gseg{\Gamma\delta}=\gseg{\xi M}:\gseg{M\zeta}$ 结合卷 I 命题 21\apollref{I.21}（适用于斜直径），有
+\[
+\grect{\delta E}{E\Gamma}:\gsq{\Delta E}=\gseg{\delta\Gamma}:\gseg{\Gamma P}=\gseg{\zeta M}:\gseg{M\xi}=\grect{\zeta\Xi}{\Xi M}:\gsq{N\Xi}.
+\]
+又因为两截段相似，$\gsq{\Delta E}:\gsq{E\Gamma}=\gsq{N\Xi}:\gsq{M\Xi}$；将两式首末相消得到 $\grect{\delta E}{E\Gamma}:\gsq{E\Gamma}=\grect{\zeta\Xi}{\Xi M}:\gsq{\Xi M}$，即 $\gseg{\delta E}:\gseg{E\Gamma}=\gseg{\zeta\Xi}:\gseg{\Xi M}$；取分比（双曲线）或合比（椭圆）就得到 $\gseg{\delta\Gamma}:\gseg{\Gamma E}=\gseg{\zeta M}:\gseg{M\Xi}$。另一方面，由 $\triangle\mathrm{I\Gamma Z}\sim\triangle\mathrm{TMO}$ 把半直径加倍可知 $\gseg{\delta\Gamma}:\gseg{\Gamma Z}=\gseg{\zeta M}:\gseg{MO}$；两式相消，就得到 $\gseg{\Gamma E}:\gseg{\Gamma Z}=\gseg{M\Xi}:\gseg{MO}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop18}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.19
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.19}{同抛物线或双曲线中轴对称截段相似且不与其余任何截段相似}{Halley 1710, pp.\,78--79}
+\halleypage{78--79}%
+
+\begin{protasis}
+如果向抛物线或双曲线的主轴作垂线，那么由任意两条垂线在主轴两侧所截出的截段彼此相似且全等；而同一截线中的任何其他截段都不可能与它们相似。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线或双曲线 $\gseg{\Gamma AK}$，主轴 $\gseg{A\Lambda}$；两条垂直于轴的全弦 $\gseg{B\Theta}$、$\gseg{\Gamma K}$ 及两侧截段 $\gseg{B\Gamma}$、$\gseg{\Theta K}$；假定相似的另一截段 $\gseg{\Delta E}$；两弦延长交轴于 $\mathrm{H}$、$\mathrm{Z}$；平分平行弦 $\gseg{\Gamma B}$、$\gseg{\Delta E}$ 于 $\Xi$、$\mathrm{N}$ 的直径 $\gseg{M\Xi}$；过 $\mathrm{M}$ 平行于弦的切线 $\gseg{MI}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropNineteen
+  \caption{卷 VI 命题 19：抛物线或双曲线的轴对称截段 $\gseg{B\Gamma}$、$\gseg{\Theta K}$ 彼此相似，而其余任何截段 $\gseg{\Delta E}$ 都不与它们相似（Halley p.\,79 点标）}
+  \label{fig:VI.19}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{\Gamma AK}$ 为主轴为 $\gseg{A\Lambda}$ 的抛物线或双曲线，两条垂直于主轴的弦 $\gseg{B\Theta}$、$\gseg{\Gamma K}$ 截出截段 $\gseg{B\Gamma}$、$\gseg{\Theta K}$，另取不是由这两条垂线截出的截段 $\gseg{\Delta E}$。根据本卷命题 7\apollref{VI.7}，$\gseg{B\Gamma}$ 与 $\gseg{\Theta K}$ 全等，所以自然相似。
+
+下面证明 $\gseg{\Delta E}$ 不可能相似于 $\gseg{\Theta K}$。否则，因为 $\gseg{\Theta K}\sim\gseg{B\Gamma}$，就有 $\gseg{\Delta E}\sim\gseg{B\Gamma}$。按前两条命题 17--18\apollref{VI.17, VI.18}，两底弦 $\gseg{B\Gamma}$、$\gseg{\Delta E}$ 延长交主轴所成的角 $\angle\mathrm{AHB}$ 与 $\angle\mathrm{AZE}$ 必然相等，所以 $\gseg{\Gamma B}\parallel\gseg{\Delta E}$。作平分两平行弦 $\gseg{\Gamma B}$、$\gseg{\Delta E}$ 于中点 $\Xi$、$\mathrm{N}$ 的直线 $\gseg{M\Xi}$，并过 $\mathrm{M}$ 作 $\gseg{MI}\parallel\gseg{\Delta EZ}$。根据卷 II 命题 28\apollref{II.28}\halleynote{Halley 1710（p.\,79）印作“per 28\textsuperscript{am} secundi”（《圆锥曲线论》卷 II 命题 28：过两条平行弦中点的直线是圆锥截线的直径），电子版 OCR 误识作 18\textsuperscript{am}。}，$\gseg{M\Xi}$ 是截线的直径，而 $\gseg{MI}$ 与截线相切。然而既然假设截段 $\gseg{\Gamma B}$ 相似于 $\gseg{\Delta E}$，按命题 17--18\apollref{VI.17, VI.18} 必然有 $\gseg{MI}:\gseg{M\Xi}=\gseg{MI}:\gseg{MN}$，从而 $\gseg{M\Xi}=\gseg{MN}$——这是荒谬的！因此截段 $\gseg{\Delta ME}$ 绝不可能相似于截段 $\gseg{\Theta K}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop19}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.20
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.20}{同椭圆中四重对称截段相似且不与其余任何截段相似}{Halley 1710, p.\,79}
+\halleypage{79}%
+
+\begin{protasis}
+如果向椭圆的一条轴作垂线，那么由任意两条垂线在轴两侧所截出的截段彼此相似且全等，并与在中心另一侧距中心等距的两条垂线所截出的两个截段也相似、全等且相似放置；而该椭圆中的任何其他截段都不可能与它们相似。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆，轴 $\gseg{A\Lambda}$；距中心等距的四条垂直全弦 $\gseg{B\Theta}$、$\gseg{\Gamma K}$、$\gseg{ZI}$、$\gseg{HO}$ 所截出的四个对称截段 $\gseg{B\Gamma}$、$\gseg{\Theta K}$、$\gseg{ZH}$、$\gseg{IO}$；假定相似的另一截段 $\gseg{\Delta E}$；平分平行弦 $\gseg{B\Gamma}$ 与 $\gseg{\Delta E}$ 于 $\Xi$、$\mathrm{N}$ 的直径 $\gseg{M\Xi N}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwenty
+  \caption{卷 VI 命题 20：椭圆的四重对称截段 $\gseg{B\Gamma}$、$\gseg{\Theta K}$、$\gseg{ZH}$、$\gseg{IO}$ 彼此相似，而其余任何截段 $\gseg{\Delta E}$ 都不与它们相似（Halley p.\,79 点标）}
+  \label{fig:VI.20}
+\end{figure}
+
+\begin{apollproof}
+四个对称截段 $\gseg{B\Gamma}$、$\gseg{\Theta K}$、$\gseg{ZH}$、$\gseg{IO}$ 彼此相似且相似放置，这一点由本卷命题 8\apollref{VI.8}（它们全等并可叠合）显然成立。
+
+下面证明其余任意截段 $\gseg{\Delta E}$ 不可能与它们相似。否则，设 $\gseg{\Delta E}\sim\gseg{B\Gamma}$。连接弦 $\gseg{\Delta E}$、$\gseg{B\Gamma}$ 并延长交轴，按本卷命题 18\apollref{VI.18}，二者与轴的夹角相等，所以 $\gseg{\Delta E}\parallel\gseg{\Gamma B}$。作平分两平行弦于点 $\Xi$、$\mathrm{N}$ 的直线 $\gseg{M\Xi N}$，根据卷 II 命题 28\apollref{II.28}，它是两个截段的公共直径。如果截段 $\gseg{\Delta E}$ 与 $\gseg{\Gamma B}$ 相似，按定义 7\apollref{VI.Def7} 必然有 $\gseg{\Gamma B}:\gseg{\Xi M}=\gseg{\Delta E}:\gseg{MN}$；但这一比例会迫使连接并延长 $\gseg{MB}$、$\gseg{M\Gamma}$ 的两条直线恰好穿过端点 $\mathrm{E}$、$\Delta$（从而直线与椭圆交于三点），这与椭圆的严格凸性\apollref{I.10}相矛盾！因此 $\gseg{\Delta E}$ 不可能相似于 $\gseg{\Gamma B}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop20}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.21
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.21}{两抛物线中与直边成比例截距所截对应截段彼此相似}{Halley 1710, pp.\,79--80}
+\halleypage{79--80}%
+
+\begin{protasis}
+如果向两条抛物线的主轴分别作垂线，使各自从顶点起在主轴上截出的截段与两截线的直边成相同比例，那么其中一条抛物线中由这些垂线截出的截段，分别相似且相似放置于另一条抛物线中对应的截段；并且在两条抛物线中再无任何其他截段与上述截段相似。
+\end{protasis}
+
+\begin{geomobjects}
+两条抛物线 $\gseg{AB}$、$\gseg{EZ}$，主轴 $\gseg{AZ}$、$\gseg{E\delta}$，直边 $\gseg{A\Pi}$、$\gseg{EP}$；垂线 $\gseg{BM}$、$\gseg{\Delta Z}$ 与 $\gseg{Z\gamma}$、$\gseg{X\delta}$ 满足 $\gseg{AM}:\gseg{A\Pi}=\gseg{E\gamma}:\gseg{EP}$ 与 $\gseg{ZA}:\gseg{A\Pi}=\gseg{E\delta}:\gseg{EP}$；弦 $\gseg{\Delta B}$、$\gseg{XZ}$ 延长交轴于 $\mathrm{K}$、$\sigma$，其中点为 $\Theta$、$\xi$；平行于主轴的直径 $\gseg{\Gamma\Theta\Lambda}$、$\gseg{H\xi\tau}$；垂线 $\gseg{\Gamma N}$、$\gseg{Ho}$（分别交弦于 $\mathrm{I}$、$\mathrm{T}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwentyOne
+  \caption{卷 VI 命题 21：两抛物线中与直边成比例的轴截距截出对应相似截段 $\gseg{\Delta\Gamma B}\sim\gseg{XHZ}$（Halley p.\,80 点标）}
+  \label{fig:VI.21}
+\end{figure}
+
+\begin{apollproof}
+设两条抛物线 $\gseg{AB}$、$\gseg{EZ}$ 的主轴为 $\gseg{AZ}$、$\gseg{E\delta}$，直边为 $\gseg{A\Pi}$、$\gseg{EP}$，垂线 $\gseg{BM}$、$\gseg{\Delta Z}$ 与 $\gseg{Z\gamma}$、$\gseg{X\delta}$ 满足 $\gseg{AM}:\gseg{A\Pi}=\gseg{E\gamma}:\gseg{EP}$ 及 $\gseg{ZA}:\gseg{A\Pi}=\gseg{E\delta}:\gseg{EP}$。我断言：截段 $\gseg{BAO}\sim\gseg{ZE\Sigma}$、$\gseg{\Delta A}\sim\gseg{XE}$ 且 $\gseg{B\Delta}\sim\gseg{ZX}$。
+
+截段 $\gseg{BAO}\sim\gseg{ZE\Sigma}$ 与 $\gseg{\Delta A}\sim\gseg{XE}$ 已在命题 11\apollref{VI.11} 中证明。下面证明 $\gseg{B\Delta}\sim\gseg{ZX}$：连接底弦 $\gseg{B\Delta}$、$\gseg{ZX}$ 并延长交主轴延长线于 $\mathrm{K}$、$\sigma$，取两弦中点 $\Theta$、$\xi$，过中点作平行于主轴的直径 $\gseg{\Gamma\Theta\Lambda}$、$\gseg{H\xi\tau}$，并从直径顶点 $\Gamma$、$\mathrm{H}$ 向主轴作垂线 $\gseg{\Gamma N}$、$\gseg{Ho}$（分别交弦 $\gseg{\Delta K}$、$\gseg{X\sigma}$ 于 $\mathrm{I}$、$\mathrm{T}$）。
+
+由题设可知 $\gseg{AZ}:\gseg{AM}=\gseg{E\delta}:\gseg{E\gamma}$，按卷 I 命题 20\apollref{I.20} 得到 $\gsq{\Delta Z}:\gsq{BM}=\gsq{X\delta}:\gsq{Z\gamma}$，即 $\gseg{\Delta Z}:\gseg{BM}=\gseg{X\delta}:\gseg{Z\gamma}$；从而由相似三角形可知 $\gseg{ZK}:\gseg{KM}=\gseg{\delta\sigma}:\gseg{\sigma\gamma}$，取转比得到 $\gseg{KZ}:\gseg{ZM}=\gseg{\sigma\delta}:\gseg{\delta\gamma}$。又由 $\gseg{AZ}:\gseg{AM}=\gseg{\delta E}:\gseg{E\gamma}$ 取转比得到 $\gseg{AZ}:\gseg{ZM}=\gseg{\delta E}:\gseg{\delta\gamma}$，两式相消得到 $\gseg{KZ}:\gseg{ZA}=\gseg{\sigma\delta}:\gseg{\delta E}$。再根据命题 11\apollref{VI.11} 已有 $\gseg{ZA}:\gseg{Z\Delta}=\gseg{E\delta}:\gseg{\delta X}$，首末相消就得到 $\gseg{KZ}:\gseg{Z\Delta}=\gseg{\sigma\delta}:\gseg{\delta X}$。因为 $\mathrm{Z}$、$\delta$ 处都是直角，所以 $\triangle\mathrm{KZ\Delta}\sim\triangle\sigma\delta\mathrm{X}$，从而两底弦与主轴所夹的角相等：$\angle\mathrm{K}=\angle\sigma$。
+
+其次，由 $\triangle\mathrm{KZ\Delta}\sim\triangle\sigma\delta\mathrm{X}$ 及平行线性质得到 $\gseg{\Delta K}:\gseg{KB}=\gseg{X\sigma}:\gseg{\sigma Z}$，取转比得到 $\gseg{K\Delta}:\gseg{\Delta B}=\gseg{X\sigma}:\gseg{XZ}$；取半（$\Theta$、$\xi$ 为中点）得到 $\gseg{K\Delta}:\gseg{\Delta\Theta}=\gseg{X\sigma}:\gseg{X\xi}$，由平行线分比例就得到 $\gseg{\Delta Z}:\gseg{Z\Lambda}=\gseg{X\delta}:\gseg{\delta\tau}$。又因为 $\gseg{Z\Lambda}=\gseg{\Gamma N}$ 且 $\gseg{\delta\tau}=\gseg{Ho}$，所以 $\gseg{\Delta Z}:\gseg{\Gamma N}=\gseg{X\delta}:\gseg{Ho}$；按卷 I 命题 20\apollref{I.20} 两边平方就得到 $\gseg{ZA}:\gseg{AN}=\gseg{\delta E}:\gseg{Eo}$，取转比得到 $\gseg{ZA}:\gseg{ZN}=\gseg{\delta E}:\gseg{\delta o}$。结合已证的 $\gseg{KZ}:\gseg{ZA}=\gseg{\sigma\delta}:\gseg{\delta E}$，首末相消得到 $\gseg{KZ}:\gseg{ZN}=\gseg{\sigma\delta}:\gseg{\delta o}$，即 $\gseg{K\Delta}:\gseg{\Delta I}=\gseg{\sigma X}:\gseg{XT}$。再结合 $\gseg{K\Theta}:\gseg{\Theta\Delta}=\gseg{\sigma\xi}:\gseg{\xi X}$ 化出 $\gseg{K\Theta}:\gseg{\Theta I}=\gseg{\sigma\xi}:\gseg{\xi T}$，并由 $\triangle\mathrm{I\Theta\Gamma}\sim\triangle\mathrm{T\xi H}$ 得到 $\gseg{I\Theta}:\gseg{\Theta\Gamma}=\gseg{T\xi}:\gseg{\xi H}$，首末相消就得到
+\[
+\gseg{K\Theta}:\gseg{\Theta\Gamma}=\gseg{\sigma\xi}:\gseg{\xi H}.
+\]
+注意：因为过 $\Gamma$ 的切线平行于 $\gseg{K\Delta}$ 且夹在两条平行线（主轴与直径 $\gseg{\Gamma\Theta}$）之间，所以 $\gseg{\Theta K}$ 恰好等于过 $\Gamma$ 截在主轴上的切线段；同理 $\gseg{\sigma\xi}$ 恰好等于过 $\mathrm{H}$ 截在主轴上的切线段。由此推得两条切线段与截段直径 $\gseg{\Gamma\Theta}$、$\gseg{H\xi}$ 成相同比例，并且切线与主轴的夹角相等（$\angle\mathrm{K}=\angle\sigma$）；因此按本卷命题 17\apollref{VI.17}，截段 $\gseg{\Delta\Gamma B}$ 相似于截段 $\gseg{XHZ}$。
+
+最后，如果另取并非由上述对应垂线截出的任意截段 $\gseg{\vartheta\iota}$，它必然不相似于 $\gseg{\Delta\Gamma B}$：否则因为 $\gseg{\Delta\Gamma B}\sim\gseg{XHZ}$，就会推得同一抛物线中的 $\gseg{XHZ}\sim\gseg{\vartheta\iota}$，这与命题 19\apollref{VI.19} 相矛盾！
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop21}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

@@ -1,0 +1,448 @@
+% =============================================================================
+% book/public_chapters/book2_props_15_23.tex
+% 第二卷：命题 15--23（对置截线与共轭截线的渐近线、切线与割线性质）暨欧托基奥斯古注
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 218--235 & 1893 Vol. 2 pp. 302--305）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{对置截线与共轭截线的渐近线与切线（命题 15--23）}
+
+% -----------------------------------------------------------------------------
+% 命题 II.15
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.15}{对置截线共享同一对渐近线}{Heiberg I, 218--219}
+\heibergpage{I, 218--219}%
+
+\begin{protasis}
+一对对置截线有公共的渐近线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线两支 $\mathrm{A},\mathrm{B}$；横直径 $\gseg{AB}$，中心 $\Gamma$；顶点切线 $\gseg{\Delta AE}$ 与 $\gseg{ZBH}$（各半段平方等于就 $\gseg{AB}$ 所作特征图形的四分之一）；公共渐近线 $\gseg{\Delta\Gamma H}$ 与 $\gseg{E\Gamma Z}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFifteen
+  \caption{卷 II 命题 15：对置截线两支 $\mathrm{A},\mathrm{B}$ 共享两条直线 $\gseg{\Delta\Gamma H},\gseg{E\Gamma Z}$ 作为公共渐近线（Heiberg I, p.\,219 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一对对置截线 $\mathrm{A},\mathrm{B}$，其直径为 $\gseg{AB}$，中心为 $\Gamma$。我要证明：截线 $\mathrm{A},\mathrm{B}$ 有公共的渐近线。
+
+过点 $\mathrm{A},\mathrm{B}$ 分别作两支截线的切线 $\gseg{\Delta AE}$ 与 $\gseg{ZBH}$；由于两切线都平行于纵坐标线，所以彼此平行\apollref{II.5}。在两切线上分别截取 $\gseg{\Delta A},\gseg{AE},\gseg{ZB},\gseg{BH}$，使它们各自的平方都等于就横直径 $\gseg{AB}$ 所作特征图形的四分之一；于是
+\begin{equation*}
+  \gseg{\Delta A} = \gseg{AE} = \gseg{ZB} = \gseg{BH}.
+\end{equation*}
+连接 $\gseg{\Gamma\Delta},\gseg{\Gamma E},\gseg{\Gamma Z},\gseg{\Gamma H}$。由平行且相等线段所构成的平行四边形性质\euclidref{I.33, I.29}显然可知，$\gseg{\Delta\Gamma},\gseg{\Gamma H}$ 在同一直线上，$\gseg{\Gamma E},\gseg{\Gamma Z}$ 也在同一直线上\heibnote{Heiberg I, p.\,218 校勘注：第 21 行主手稿 V 误将 $\gseg{\Gamma Z}$ 抄作 $\gseg{EZ}$，手稿 p 已校正。}。
+
+因为 $\mathrm{A}$ 是一支以 $\gseg{AB}$ 为直径、$\gseg{\Delta E}$ 为切线的双曲线，且 $\gsq{\Delta A},\gsq{AE}$ 均等于就 $\gseg{AB}$ 所作特征图形的四分之一，所以 $\gseg{\Delta\Gamma},\gseg{\Gamma E}$ 是截线 $\mathrm{A}$ 的渐近线\apollref{II.1}。出于完全相同的理由，$\gseg{Z\Gamma},\gseg{\Gamma H}$ 是截线 $\mathrm{B}$ 的渐近线。因此，这对对置截线拥有公共的渐近线。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop15}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 从单支双曲线拓展至对置双支]
+卷 II 命题 1--14 全程针对单支双曲线立论；从命题 II.15 起，阿波罗尼奥斯正式将渐近线理论拓展至双支对置截线（II.15--16）与四支共轭对置截线（II.17--23）。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.16
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.16}{截割渐近线邻补角两边的直线交对置截线两支各一点且外截段相等}{Heiberg I, 220--221}
+\heibergpage{I, 220--221}%
+
+\begin{protasis}
+如果在对置截线中引一条直线，截割构成与包含两支截线的角相邻互补的角的两条射线，那么它必与两支对置截线各自仅交于一点，而且该直线上被两支截线与渐近线所截出的两外段相等。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$，中心 $\Gamma$，公共渐近线 $\gseg{\Delta\Gamma H},\gseg{E\Gamma Z}$；截割 $\gseg{\Delta\Gamma},\gseg{\Gamma Z}$ 两射线的直线 $\gseg{\Theta K}$（向两端延长分别交两支于 $\Lambda,\mathrm{M}$）；过中心 $\Gamma$ 平行于 $\gseg{\Lambda M}$ 的直径 $\gseg{A\Gamma B}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropSixteen
+  \caption{卷 II 命题 16：直线 $\gseg{\Lambda\Theta KM}$ 交对置两支 $\mathrm{A},\mathrm{B}$ 于 $\Lambda,\mathrm{M}$，且 $\gseg{\Lambda\Theta}=\gseg{KM}$（Heiberg I, p.\,221 点标）}
+\end{figure}
+
+\begin{apollproof}
+设对置截线为 $\mathrm{A},\mathrm{B}$，中心为 $\Gamma$，公共渐近线为 $\gseg{\Delta\Gamma H},\gseg{E\Gamma Z}$\apollref{II.15}；引直线 $\gseg{\Theta K}$ 截割 $\gseg{\Delta\Gamma}$ 与 $\gseg{\Gamma Z}$ 两射线。我要证明：它向两端延长后与两支截线各自仅交于一点，且两外截段相等。
+
+因为截线 $\mathrm{A}$ 的渐近线是 $\gseg{\Delta\Gamma},\gseg{\Gamma E}$，而直线 $\gseg{\Theta K}$ 截割构成邻补角 $\gang{\Delta\Gamma Z}$ 的两条射线，所以根据命题 11\apollref{II.11}，$\gseg{K\Theta}$ 延长后必与截线 $\mathrm{A}$ 仅交于一点。同理，$\gseg{\Theta K}$ 向另一端延长也必与截线 $\mathrm{B}$ 仅交于一点。
+
+设交点为 $\Lambda,\mathrm{M}$。过中心 $\Gamma$ 作 $\gseg{A\Gamma B} \parallel \gseg{\Lambda M}$；于是根据命题 11\apollref{II.11}，分别对两支有
+\begin{equation*}
+  \grect{K\Lambda}{\Lambda\Theta} = \gsq{A\Gamma}, \qquad \grect{\Theta M}{MK} = \gsq{\Gamma B}.
+\end{equation*}
+但由对置截线中心对称性\apollref{I.30}可知 $\gseg{A\Gamma}=\gseg{\Gamma B}$，因此 $\grect{K\Lambda}{\Lambda\Theta} = \grect{\Theta M}{MK}$。因为 $\gseg{K\Lambda} = \gseg{K\Theta}+\gseg{\Theta\Lambda}$ 而 $\gseg{\Theta M} = \gseg{\Theta K}+\gseg{KM}$，所以必有 $\gseg{\Lambda\Theta} = \gseg{KM}$。\transnote{如果设 $c = \gseg{\Theta K}$，$x = \gseg{\Lambda\Theta}$，$y = \gseg{KM}$，那么 $(c+x)x = (c+y)y$ 且 $x,y>0$ 立即推出 $x = y$（按古典几何：如果 $x>y$，那么 $c+x>c+y$，从而 $(c+x)x>(c+y)y$，矛盾）。}
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop16}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 与命题 II.8 的完美对称]
+命题 II.8 讨论的是与\textbf{同一支}双曲线交于两点的割线，命题 II.16 讨论的是横跨\textbf{对置两支}双曲线各交一点的割线——两者的核心结论完全一致：割线在两支曲线与两渐近线之间截出的两段外截段总是相等（$\gseg{\Lambda\Theta} = \gseg{KM}$）！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.17
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.17}{共轭对置截线共享同一对渐近线}{Heiberg I, 220--223}
+\heibergpage{I, 220--223}%
+
+\begin{protasis}
+两对共轭对置截线有公共的渐近线。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线四支 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，共轭直径 $\gseg{AB},\gseg{\Gamma\Delta}$，中心 $\mathrm{E}$；过四顶点切线围成的平行四边形 $\mathrm{ZH\Theta K}$；对角线 $\gseg{ZE\Theta}$ 与 $\gseg{KEH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropSeventeen
+  \caption{卷 II 命题 17：四支共轭对置截线顶点切线围成平行四边形 $\mathrm{ZH\Theta K}$，其两条对角线 $\gseg{ZE\Theta},\gseg{KEH}$ 即为四支公共渐近线（Heiberg I, p.\,223 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一组共轭对置截线，其共轭直径为 $\gseg{AB},\gseg{\Gamma\Delta}$，中心为 $\mathrm{E}$。我要证明：这四支截线拥有公共的渐近线。
+
+\heibergpage{I, 222--223}%
+过四个顶点 $\mathrm{A},\mathrm{B},\Gamma,\Delta$ 分别作各支截线的切线 $\gseg{ZAH},\gseg{H\Delta\Theta},\gseg{\Theta BK},\gseg{K\Gamma Z}$；由于 $\gseg{AB},\gseg{\Gamma\Delta}$ 互为共轭直径，各切线分别平行于另一条直径\apollref{II.5}，所以 $\mathrm{ZH\Theta K}$ 是一个平行四边形。连接 $\gseg{ZE\Theta}$ 与 $\gseg{KEH}$；它们都是直线且为该平行四边形的对角线，所有四条线段（两直径与两对角线）都在中心 $\mathrm{E}$ 处互相平分\apollref{II.15}。
+
+因为就横直径 $\gseg{AB}$ 所作的特征图形等于 $\gsq{\Gamma\Delta}$\apollref{I.60}\heibnote{Heiberg I, p.\,223、227、231、233 拉丁译文此处及后续命题 II.20、II.21、II.22 中均误将共轭对置截线定义题号印作 \texttt{[I, 56]}，实际应为卷 I 命题 60（\texttt{I, 60}）。}，而 $\gseg{\Gamma E} = \gseg{E\Delta}$（因此也等于 $\gseg{ZA}$、$\gseg{AH}$、$\gseg{KB}$、$\gseg{B\Theta}$），所以 $\gsq{ZA}$、$\gsq{AH}$、$\gsq{KB}$、$\gsq{B\Theta}$ 中的每一个都等于就 $\gseg{AB}$ 所作特征图形的四分之一\heibnote{Heiberg I, p.\,222 校勘注：第 8 行主手稿 V 误将 \greek{ἀπό}（正方形）抄作 \greek{ὑπό}（矩形），Memus 已校订。}。因此，$\gseg{ZE\Theta}$ 与 $\gseg{KEH}$ 是对置截线 $\mathrm{A},\mathrm{B}$ 的渐近线\apollref{II.1, II.15}。完全同理可证，这两条直线也是对置截线 $\Gamma,\Delta$ 的渐近线。由此，共轭对置截线共享同一对渐近线。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop17}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 渐近线平行四边形]
+四支共轭双曲线 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=\pm 1$ 在任意一对共轭直径的四顶点处所作的切线恰好围成面积恒定（$= 4ab\sin\theta$）的外接平行四边形 $\mathrm{ZH\Theta K}$，而它的两条对角线正是共享的两条渐近线！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.18
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.18}{交共轭截线一支且两端落外的直线必交相邻两支各一点}{Heiberg I, 222--225}
+\heibergpage{I, 222--225}%
+
+\begin{protasis}
+如果一条直线与共轭对置截线中的一支相交，且向两端延长后都落在该支截线外部，那么它必与相邻的两支截线各自仅交于一点。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$；公共渐近线 $\gseg{H\Theta},\gseg{K\Lambda}$；与支 $\Gamma$ 相交且两端落外的直线 $\gseg{EZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropEighteen
+  \caption{卷 II 命题 18：交支 $\Gamma$ 且两端落外的直线 $\gseg{EZ}$ 必交两渐近线 $\gseg{H\Theta},\gseg{K\Lambda}$，从而交相邻两支 $\mathrm{A},\mathrm{B}$ 各一点（Heiberg I, p.\,222 点标）}
+\end{figure}
+
+\begin{apollproof}
+设共轭对置截线为 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，直线 $\gseg{EZ}$ 与支 $\Gamma$ 相交，且向两端延长后都落在支 $\Gamma$ 的外部（即既可能是支 $\Gamma$ 的切线，也可能是与支 $\Gamma$ 交于两点的割线）。我要证明：$\gseg{EZ}$ 与相邻两支 $\mathrm{A},\mathrm{B}$ 各自仅交于一点。
+
+\heibergpage{I, 224--225}%
+设四支截线的公共渐近线为 $\gseg{H\Theta},\gseg{K\Lambda}$\apollref{II.17}。因为直线 $\gseg{EZ}$ 与支 $\Gamma$ 相切或交于两点，根据命题 3 与命题 8\apollref{II.3, II.8}，$\gseg{EZ}$ 必与两条渐近线 $\gseg{H\Theta},\gseg{K\Lambda}$ 都相交（所截的正是两支 $\mathrm{A},\mathrm{B}$ 所处夹角的邻补角两边）。由此根据命题 16\apollref{II.16}显而易见，它必与 $\mathrm{A},\mathrm{B}$ 两支截线各自仅交于一点。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop18}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 涵盖切线与双点割线的统一表述]
+注意阿波罗尼奥斯用“与一支相交且向两端延长都落在截线外部（\greek{συμπίπτουσα εὐθεῖα ἐκβαλλομένη ἐφ' ἑκάτερα ἐκτὸς πίπτῃ τῆς τομῆς}）”这一精巧措辞，同时囊括了“与支 $\Gamma$ 相切”（II.3）与“与支 $\Gamma$ 交于两点”（II.8）两类直线，仅排除了平行于直径或平行于渐近线的单点割线！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.19
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.19}{共轭截线一支的切线交相邻两支并在切点处被平分}{Heiberg I, 224--225}
+\heibergpage{I, 224--225}%
+
+\begin{protasis}
+如果在共轭对置截线中引一条直线与其中任意一支相切，那么它必与相邻两支截线相交，并且在切点处被平分。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$；公共渐近线 $\gseg{K\Lambda},\gseg{MN}$；支 $\Gamma$ 处的切线 $\gseg{E\Gamma Z}$（交渐近线于 $\mathrm{E},\mathrm{Z}$，延长交相邻两支 $\mathrm{A},\mathrm{B}$ 于 $\mathrm{H},\Theta$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropNineteen
+  \caption{卷 II 命题 19：切支 $\Gamma$ 于 $\Gamma$ 的直线延长交相邻两支 $\mathrm{A},\mathrm{B}$ 于 $\mathrm{H},\Theta$，且 $\gseg{\Gamma H}=\gseg{\Gamma\Theta}$（Heiberg I, p.\,224 点标）}
+\end{figure}
+
+\begin{apollproof}
+设共轭对置截线为 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，直线 $\gseg{E\Gamma Z}$\heibnote{Heiberg I, p.\,224 校勘注：第 12 行主手稿 V 与手稿 p 写作 \greek{ΓΕΖ}，Heiberg 按点序校订为 \greek{ΕΓΖ}。}在点 $\Gamma$ 处与支 $\Gamma$ 相切。我要证明：它延长后必与相邻两支 $\mathrm{A},\mathrm{B}$ 相交，并在切点 $\Gamma$ 处被平分。
+
+由前题\apollref{II.18}显然可知，该切线必与 $\mathrm{A},\mathrm{B}$ 两支截线相交；设交点为 $\mathrm{H},\Theta$。我要证明：$\gseg{\Gamma H} = \gseg{\Gamma\Theta}$。
+
+作四支截线的公共渐近线 $\gseg{K\Lambda},\gseg{MN}$（与切线交于 $\mathrm{E},\mathrm{Z}$）。根据命题 16\apollref{II.16}，有 $\gseg{EH} = \gseg{Z\Theta}$；又根据命题 3\apollref{II.3}，有 $\gseg{\Gamma E} = \gseg{\Gamma Z}$。两式相加，立即得到全段 $\gseg{\Gamma H} = \gseg{\Gamma\Theta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop19}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 切线在相邻共轭支间成比例平分]
+命题 II.19 是 II.3 与 II.16 的直接合璧：支 $\Gamma$ 的切线不仅在两渐近线间被切点平分（$\gseg{\Gamma E}=\gseg{\Gamma Z} = a'$），延长至相邻两支 $\mathrm{A},\mathrm{B}$ 时也被切点平分（$\gseg{\Gamma H}=\gseg{\Gamma\Theta} = \sqrt{2}\,a'$）！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.20
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.20}{共轭对置截线的新共轭直径及其切线平行定理}{Heiberg I, 224--231}
+\heibergpage{I, 224--231}%
+
+\begin{protasis}
+如果一条直线与共轭对置截线中的一支相切，过中心引两条直线，其中一条经过切点、另一条平行于该切线直至与相邻的一支截线相交，那么在后一交点处与该截线相切的直线必平行于过切点与中心的直线；而且这两条经过切点与中心的直线必是这组共轭对置截线的共轭直径。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，原共轭直径 $\gseg{AB},\gseg{\Gamma\Delta}$，中心 $\mathrm{X}$，原直边 $\gseg{AM},\gseg{\Gamma N}$；支 $\mathrm{A}$ 在 $\mathrm{E}$ 处的切线 $\gseg{EZT}$（交 $\gseg{AB}$ 于 $\mathrm{Z}$、交 $\gseg{\Gamma X}$ 于 $\mathrm{T}$）；过中心直线 $\gseg{EX\Xi}$ 及平行线 $\gseg{XH}\parallel\gseg{EZ}$（延为 $\gseg{HXO}$）；支 $\Gamma$ 在 $\mathrm{H}$ 处的切线 $\gseg{\Theta H}$（交 $\gseg{\Gamma\Delta}$ 于 $\Theta$）；纵坐标线 $\gseg{KE},\gseg{H\Lambda}$ 及顶点切线 $\gseg{\Gamma P\Pi}$；辅助线段 $\Sigma$（使 $\gseg{\Pi H}:\gseg{HP}=\gseg{\Theta H}:\Sigma$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwenty
+  \caption{卷 II 命题 20：设 $\gseg{XH}\parallel\gseg{EZ}$，那么支 $\Gamma$ 在 $\mathrm{H}$ 处的切线满足 $\gseg{H\Theta}\parallel\gseg{XE}$，且 $\gseg{E\Xi},\gseg{HO}$ 互为新共轭直径（Heiberg I, p.\,227 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 226--227}%
+设有一组共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，其共轭直径为 $\gseg{AB},\gseg{\Gamma\Delta}$，中心为 $\mathrm{X}$。作直线 $\gseg{EZ}$ 在点 $\mathrm{E}$ 处与支 $\mathrm{A}$ 相切，延长交 $\gseg{\Gamma X}$ 于 $\mathrm{T}$；连接 $\gseg{EX}$ 并延长至 $\Xi$（交支 $\mathrm{B}$ 于 $\Xi$）；过中心 $\mathrm{X}$ 作 $\gseg{XH} \parallel \gseg{EZ}$（交支 $\Gamma$ 于 $\mathrm{H}$，反向延长交支 $\Delta$ 于 $\mathrm{O}$）；再过 $\mathrm{H}$ 作支 $\Gamma$ 的切线 $\gseg{\Theta H}$（交 $\gseg{\Gamma\Delta}$ 于 $\Theta$）。我要证明：$\gseg{\Theta H} \parallel \gseg{XE}$，且 $\gseg{HO}$ 与 $\gseg{E\Xi}$ 互为共轭直径。
+
+按序作纵坐标线 $\gseg{KE},\gseg{H\Lambda}$ 以及过 $\Gamma$ 的切线 $\gseg{\Gamma P\Pi}$（交 $\gseg{H\Theta}$ 于 $\mathrm{P}$、交 $\gseg{XH}$ 于 $\Pi$）；又设 $\gseg{AM},\gseg{\Gamma N}$ 分别为直径 $\gseg{AB},\gseg{\Gamma\Delta}$ 对应的直边。由共轭对置截线定义\apollref{I.60}可知 $\grect{BA}{AM} = \gsq{\Gamma\Delta}$ 且 $\grect{\Gamma\Delta}{\Gamma N} = \gsq{AB}$，由此立即得到 $\gseg{BA}:\gseg{AM} = \gseg{N\Gamma}:\gseg{\Gamma\Delta}$。然而，根据卷 I 命题 37\apollref{I.37}，分别在支 $\mathrm{A}$ 与支 $\Gamma$ 上有
+\begin{equation*}
+  \gseg{BA} : \gseg{AM} = \grect{XK}{KZ} : \gsq{KE}, \qquad \gseg{N\Gamma} : \gseg{\Gamma\Delta} = \gsq{H\Lambda} : \grect{X\Lambda}{\Lambda\Theta},
+\end{equation*}
+因此 $\grect{XK}{KZ} : \gsq{EK} = \gsq{H\Lambda} : \grect{X\Lambda}{\Lambda\Theta}$。将两端拆为复合比：
+\begin{equation*}
+  (\gseg{XK} : \gseg{KE}) \gcomp (\gseg{ZK} : \gseg{KE}) = (\gseg{H\Lambda} : \gseg{\Lambda X}) \gcomp (\gseg{H\Lambda} : \gseg{\Lambda\Theta}).
+\end{equation*}
+但在这两组比中，$\gseg{EK},\gseg{KZ},\gseg{ZE}$ 三边分别平行于 $\gseg{X\Lambda},\gseg{\Lambda H},\gseg{HX}$ 三边\apollref{I.Def6}，所以由相似三角形\euclidref{I.29, VI.4}已有 $\gseg{ZK} : \gseg{KE} = \gseg{H\Lambda} : \gseg{\Lambda X}$。消去这一公共比，就得到其余两比相等：
+\begin{equation*}
+  \gseg{XK} : \gseg{KE} = \gseg{H\Lambda} : \gseg{\Lambda\Theta}.
+\end{equation*}
+\heibergpage{I, 228--229}又因为 $\gang{EKX} = \gang{H\Lambda\Theta}$（两组平行纵坐标方向夹角相等），夹这两等角的对应边成比例，所以 $\gtri{EKX} \sim \gtri{H\Theta\Lambda}$\euclidref{VI.6}，从而 $\gang{EXK} = \gang{\Lambda H\Theta}$。又由平行线内错角相等\euclidref{I.29}有 $\gang{KXH} = \gang{\Lambda HX}$，两角相减得到 $\gang{EXH} = \gang{\Theta HX}$。因此 $\gseg{EX} \parallel \gseg{H\Theta}$\euclidref{I.27}。
+
+接下来求证 $\gseg{E\Xi}$ 与 $\gseg{HO}$ 互为共轭直径。构造线段 $\Sigma$，使其满足
+\begin{equation*}
+  \gseg{\Pi H} : \gseg{HP} = \gseg{\Theta H} : \Sigma.
+\end{equation*}
+根据卷 I 命题 51\apollref{I.51}，$\Sigma$ 恰好是对置截线 $\Gamma,\Delta$ 关于新直径 $\gseg{HO}$ 的\textbf{半直边}（即直边的一半）。另一方面，因为 $\gseg{\Gamma\Delta}$ 是对置截线 $\mathrm{A},\mathrm{B}$ 的第二直径\apollref{I.60}，且切线 $\gseg{ET}$ 与其相交于 $\mathrm{T}$，所以
+\begin{equation*}
+  \grect{TX}{EK} = \gsq{\Gamma X}
+\end{equation*}
+（因为如果从 $\mathrm{E}$ 引平行于 $\gseg{KX}$ 的线段至 $\gseg{\Gamma\Delta}$，那么它所截线段与 $\gseg{TX}$ 围成的矩形等于 $\gsq{\Gamma X}$\apollref{I.38}，而该截段等于 $\gseg{EK}$）。由此推得 $\gseg{TX} : \gseg{EK} = \gsq{TX} : \gsq{X\Gamma}$\euclidref{VI.17, V.Def9}。但由相似三角形与等高三角形面积比\euclidref{VI.4, VI.1}有
+\begin{equation*}
+  \gseg{TX} : \gseg{EK} = \gseg{TZ} : \gseg{ZE} = \gtri{TXZ} : \gtri{EZX},
+\end{equation*}
+而由相似三角形面积比等于对应边平方比\euclidref{VI.19}及卷 I 命题 50 面积定理\apollref{I.43, I.50}\transnote{由卷 I 命题 43（切线与纵坐标线所截三角形面积关系）应用于支 $\Gamma$ 的切线 $\gseg{\Gamma\Pi}$ 与 $\gseg{H\Theta}$，易知 $\gtri{X\Gamma\Pi} = \gtri{H\Theta X}$！Heiberg 在此括注 \texttt{[I, 56]} 或 \texttt{[I, 43]}，实为卷 I 命题 43 的推论。}又有
+\begin{equation*}
+  \gsq{TX} : \gsq{\Gamma X} = \gtri{XTZ} : \gtri{X\Gamma\Pi} = \gtri{XTZ} : \gtri{H\Theta X}.
+\end{equation*}
+因此 $\gtri{TXZ} : \gtri{EZX} = \gtri{TZX} : \gtri{XH\Theta}$，所以 $\gtri{H\Theta X} = \gtri{XEZ}$\euclidref{V.9}。又因为 $\gseg{EX}\parallel\gseg{H\Theta}$ 且 $\gseg{EZ}\parallel\gseg{HX}$，所以 $\gang{\Theta HX} = \gang{XEZ}$\euclidref{I.29}。面积相等且有一对内角相等的两个三角形，夹等角的两边成反比\euclidref{VI.15}，即 $\gseg{H\Theta} : \gseg{EX} = \gseg{EZ} : \gseg{HX}$，从而
+\begin{equation*}
+  \grect{\Theta H}{HX} = \grect{XE}{EZ}\euclidref{VI.16}.
+\end{equation*}
+
+\heibergpage{I, 230--231}%
+此外，因为 $\Sigma : \gseg{\Theta H} = \gseg{PH} : \gseg{H\Pi}$，而由平行线相似三角形\euclidref{VI.4}有 $\gseg{PH} : \gseg{H\Pi} = \gseg{XE} : \gseg{EZ}$，所以 $\Sigma : \gseg{\Theta H} = \gseg{XE} : \gseg{EZ}$。分别以 $\gseg{XH}$ 与 $\gseg{XE}$ 为公高化作矩形比：
+\begin{equation*}
+  \grect{\Sigma}{XH} : \grect{\Theta H}{HX} = \Sigma : \gseg{\Theta H} = \gseg{XE} : \gseg{EZ} = \gsq{XE} : \grect{XE}{EZ}.
+\end{equation*}
+取更比\euclidref{V.16}，得到 $\grect{\Sigma}{XH} : \gsq{EX} = \grect{\Theta H}{HX} : \grect{ZE}{EX}$。既然前文已证 $\grect{\Theta H}{HX} = \grect{XE}{EZ}$，就立即得到\euclidref{V.14}
+\begin{equation*}
+  \grect{\Sigma}{HX} = \gsq{EX}.
+\end{equation*}
+然而，$\grect{\Sigma}{HX}$ 正是就直径 $\gseg{HO}$ 所作特征图形的四分之一（因为 $\gseg{HX}=\tfrac{1}{2}\gseg{HO}$\apollref{I.30} 且 $\Sigma$ 为直边的一半），而 $\gsq{EX} = \tfrac{1}{4}\gsq{E\Xi}$（因为 $\gseg{EX}=\gseg{X\Xi}$\apollref{I.30}）！由此推出：$\gsq{E\Xi}$ 等于就直径 $\gseg{HO}$ 所作的特征图形。完全同理可证，$\gsq{HO}$ 也等于就直径 $\gseg{E\Xi}$ 所作的特征图形。因此，$\gseg{E\Xi}$ 与 $\gseg{HO}$ 正是对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$ 的一对共轭直径\apollref{I.60}。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop20}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 共轭直径对称性与双曲旋转不变性]
+命题 II.20 是全卷理论深度最高的核心定理之一：设 $\mathrm{E}=(-a\cosh t, b\sinh t)$ 在左支双曲线上，那么过中心平行于 $\mathrm{E}$ 处切线的射线交共轭上支于 $\mathrm{H}=(-a\sinh t, b\cosh t)$。命题 II.20 纯综合地证明了两件大事：
+\begin{enumerate}
+  \item \textbf{互为平行切线}：$\mathrm{H}$ 处的切线反过来严格平行于 $\gseg{XE}$；
+  \item \textbf{新半直径长度恒等式}：以 $\gseg{E\Xi}=2a'$、$\gseg{HO}=2b'$ 为新坐标轴时，新直边恰好满足 $2a'\cdot p'_1 = (2b')^2$ 与 $2b'\cdot p'_2 = (2a')^2$，即共轭关系具有完全的\textbf{双曲洛伦兹旋转不变性}！
+\end{enumerate}
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.21
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.21}{共轭直径端点的两条切线交点落在一条渐近线上}{Heiberg I, 230--233}
+\heibergpage{I, 230--233}%
+
+\begin{protasis}
+在与前题相同的条件下，证明两条切线的交点落在其中一条渐近线上。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线，共轭直径 $\gseg{AB},\gseg{\Gamma\Delta}$，中心 $\mathrm{X}$；顶点切线 $\gseg{AE}$ 与 $\gseg{E\Gamma}$（交于 $\mathrm{E}$）；连线 $\gseg{EX}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwentyOne
+  \caption{卷 II 命题 21：共轭直径端点 $\mathrm{A},\Gamma$ 处两切线交点 $\mathrm{E}$ 必落在渐近线 $\gseg{EX}$ 上（Heiberg I, p.\,231 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一组共轭对置截线，其共轭直径为 $\gseg{AB},\gseg{\Gamma\Delta}$，中心为 $\mathrm{X}$；过 $\mathrm{A},\Gamma$ 作两切线 $\gseg{AE},\gseg{E\Gamma}$ 相交于 $\mathrm{E}$。我要证明：点 $\mathrm{E}$ 落在一条渐近线上。
+
+\heibergpage{I, 232--233}%
+因为 $\gsq{\Gamma X}$ 等于就直径 $\gseg{AB}$ 所作特征图形的四分之一\apollref{I.60}，而在平行四边形 $\mathrm{AEX\Gamma}$ 中 $\gseg{\Gamma X} = \gseg{AE}$，所以 $\gsq{AE} = \gsq{\Gamma X}$ 同样等于就 $\gseg{AB}$ 所作特征图形的四分之一。连接 $\gseg{EX}$；根据命题 1\apollref{II.1}，$\gseg{EX}$ 必是一条渐近线。因此交点 $\mathrm{E}$ 落在渐近线上。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop21}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 渐近线即共轭切线交点的轨迹]
+结合 II.20 与 II.21 可知：无论怎样沿着四支共轭双曲线滑动一对共轭直径 $\gseg{E\Xi},\gseg{HO}$，其外切平行四边形的四个顶点始终沿着同一对渐近线滑动！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.22
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.22}{共轭截线中平行于半径的割线截距矩形等于半径的平方}{Heiberg I, 232--235}
+\heibergpage{I, 232--235}%
+
+\begin{protasis}
+如果在共轭对置截线中，从中心向任意一支截线引一条线段（半径），又平行于该线段引一条直线与相邻的一支截线及两条渐近线相交，那么由所引直线夹在截线与两渐近线之间的两段所围成的矩形，等于那条从中心所引半径的平方。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，中心 $\mathrm{X}$，渐近线 $\gseg{XEZ},\gseg{XH\Theta}$；过中心半径 $\gseg{X\Gamma}$（延为 $\gseg{\Gamma X\Delta}$）；平行割线 $\gseg{E K M \Lambda \Theta} \parallel \gseg{X\Gamma}$（交渐近线于 $\mathrm{E},\Theta$，交支 $\mathrm{A}$ 于 $\mathrm{K},\Lambda$，中点 $\mathrm{M}$）；共轭直径 $\gseg{AB}$（经 $\gseg{MX}$ 延长）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwentyTwo
+  \caption{卷 II 命题 22：平行于半径 $\gseg{X\Gamma}$ 的割线 $\gseg{E\Theta}$ 交相邻支 $\mathrm{A}$ 于 $\mathrm{K},\Lambda$，满足 $\grect{EK}{K\Theta}=\gsq{\Gamma X}$（Heiberg I, p.\,233 点标）}
+\end{figure}
+
+\begin{apollproof}
+设共轭对置截线为 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，其中心为 $\mathrm{X}$，渐近线为 $\gseg{XEZ},\gseg{XH\Theta}$\heibnote{Heiberg I, p.\,232 校勘注：第 17 行手稿 p、Commandino 与 Halley 改写为 \greek{ΕΧΖ, ΗΧΘ}；Heiberg 保留主手稿 V 原序 \greek{ΧΕΖ, ΧΗΘ}（以中心 $\mathrm{X}$ 起笔，呼应下一行“从中心 $\mathrm{X}$ 引 $\gseg{X\Gamma}$”）。}；从中心 $\mathrm{X}$ 引直线 $\gseg{X\Gamma}$（反向延长交支 $\Delta$ 于 $\Delta$），并作 $\gseg{\Theta E} \parallel \gseg{X\Gamma}$，割切相邻支 $\mathrm{A}$（于 $\mathrm{K},\Lambda$）及两渐近线（于 $\mathrm{E},\Theta$）。我要证明：
+\begin{equation*}
+  \grect{EK}{K\Theta} = \gsq{\Gamma X}.
+\end{equation*}
+
+平分弦 $\gseg{K\Lambda}$ 于 $\mathrm{M}$，连接 $\gseg{MX}$ 并延长，交支 $\mathrm{A},\mathrm{B}$ 于 $\mathrm{A},\mathrm{B}$；于是 $\gseg{AB}$ 是对置截线 $\mathrm{A},\mathrm{B}$ 的一条直径\apollref{I.51 推论}。因为 $\mathrm{A}$ 处的切线平行于 $\gseg{E\Theta}$\apollref{II.5}，所以 $\gseg{E\Theta}$ 按纵坐标方向引向直径 $\gseg{AB}$；又因 $\mathrm{X}$ 是中心且 $\gseg{\Gamma X\Delta}\parallel\gseg{E\Theta}$，所以 $\gseg{AB}$ 与 $\gseg{\Gamma\Delta}$ 互为共轭直径\apollref{I.Def6, II.20}。
+
+\heibergpage{I, 234--235}%
+由此可知，$\gsq{\Gamma X}$ 等于就直径 $\gseg{AB}$ 所作特征图形的四分之一\apollref{I.60}。而根据命题 10\apollref{II.10}，矩形 $\grect{\Theta K}{KE}$ 也等于就直径 $\gseg{AB}$ 所作特征图形的四分之一！因此必有
+\begin{equation*}
+  \grect{\Theta K}{KE} = \gsq{\Gamma X}.
+\end{equation*}
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop22}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 命题 II.10 的共轭双曲线诠释]
+在单一双曲线中，命题 II.10 只能把割线截距乘积表述为抽象的“特征图形的四分之一”；一旦引入共轭双曲线（I.60），这一“四分之一特征图形”就获得了极其直观的几何实长——它正是平行于该割线的\textbf{共轭半直径（半径）$\gseg{\Gamma X}$ 的平方}！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.23（附欧托基奥斯古注）
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.23}{割相邻三支共轭截线的直线截距矩形等于平行半径平方的两倍}{Heiberg I, 234--235}
+\heibergpage{I, 234--235}%
+
+\begin{protasis}
+如果在共轭对置截线中，从中心向任意一支截线引一条线段（半径），又平行于该线段引一条直线同时与相邻的三支截线相交，那么由所引直线夹在这三支截线之间的两段所围成的矩形，等于那条从中心所引半径的平方的两倍。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，中心 $\mathrm{X}$，渐近线 $\gseg{EZ},\gseg{H\Theta}$；半径 $\gseg{\Gamma X}$；平行割线 $\gseg{K\Lambda}\parallel\gseg{\Gamma X}$（依次交支 $\Gamma$ 于 $\mathrm{K}$、交渐近线于 $\mathrm{E}$、交支 $\mathrm{A}$ 于 $\mathrm{M},\mathrm{N}$、交另一渐近线于 $\Theta$、交支 $\Delta$ 于 $\Lambda$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwentyThree
+  \caption{卷 II 命题 23：平行于半径 $\gseg{\Gamma X}$ 的直线 $\gseg{K\Lambda}$ 依次割相邻三支 $\Gamma,\mathrm{A},\Delta$ 于 $\mathrm{K},\mathrm{M},\mathrm{N},\Lambda$，且 $\grect{KM}{M\Lambda}=2\gsq{\Gamma X}$（Heiberg I, p.\,235 点标）}
+\end{figure}
+
+\begin{apollproof}
+设共轭对置截线为 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，其中心为 $\mathrm{X}$；从中心 $\mathrm{X}$ 向任意一支截线引半径 $\gseg{\Gamma X}$，并作 $\gseg{K\Lambda} \parallel \gseg{\Gamma X}$ 截割相邻三支截线（交支 $\Gamma$ 于 $\mathrm{K}$、交支 $\mathrm{A}$ 于 $\mathrm{M},\mathrm{N}$、交支 $\Delta$ 于 $\Lambda$）。我要证明：
+\begin{equation*}
+  \grect{KM}{M\Lambda} = 2\gsq{\Gamma X}.
+\end{equation*}
+
+作四支截线的公共渐近线 $\gseg{EZ},\gseg{H\Theta}$（与割线 $\gseg{K\Lambda}$ 交于 $\mathrm{E},\Theta$）。根据命题 22\apollref{II.22}（应用于支 $\mathrm{A}$ 上的点 $\mathrm{M}$）与命题 11\apollref{II.11}（应用于支 $\Gamma$ 上的点 $\mathrm{K}$），同时有
+\begin{equation*}
+  \gsq{\Gamma X} = \grect{\Theta M}{ME}, \qquad \gsq{\Gamma X} = \grect{\Theta K}{KE}.
+\end{equation*}
+然而，因为割线两端截段分别相等（即 $\gseg{KE}=\gseg{\Theta\Lambda}$\apollref{II.16} 且 $\gseg{EM}=\gseg{N\Theta}$\apollref{II.8}），所以有线段矩形恒等式（详证见下方欧托基奥斯古注）：
+\begin{equation*}
+  \grect{\Theta M}{ME} + \grect{\Theta K}{KE} = \grect{\Lambda M}{MK}.
+\end{equation*}
+因此必有\heibnote{Heiberg I, p.\,235 校勘注：Heiberg 拉丁对译末行误漏系数 $2$（印作 $\Lambda M \times MK = \Gamma X^2$）；古希腊原文 p.\,234 第 19--20 行明作“\greek{διπλάσιόν ἐστι τοῦ ἀπὸ ΓΧ}”（等于 $\gsq{\Gamma X}$ 的两倍）。}
+\begin{equation*}
+  \grect{\Lambda M}{MK} = 2\gsq{\Gamma X}.
+\end{equation*}
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop23}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 23 线段矩形恒等式的两种证法（{\sffamily Heib.\,II,\,302--305}）\boxid{Eut.II.23}]
+\heibtag{II, 302--305}\textbf{对原文“因为两外端相等，所以 $\grect{\Theta M}{ME} + \grect{\Theta K}{KE} = \grect{\Lambda M}{MK}$”（Heib.\,I,\,234, 18--19）的补证}：
+
+\begin{center}
+  \figEutociusBookTwoPropTwentyThree
+\end{center}
+
+\textbf{证法一（矩形拼补法）}：设直线段 $\gseg{\Lambda K}$ 上有各分点，满足 $\gseg{\Lambda\Theta} = \gseg{EK}$ 且 $\gseg{\Theta N} = \gseg{EM}$。从 $\mathrm{M},\mathrm{K}$ 分别作垂线 $\gseg{M\Xi},\gseg{KO}$，使 $\gseg{M\Xi} = \gseg{MK}$ 且 $\gseg{KO} = \gseg{KE}$，并补全矩形 $\Xi\Theta$ 与 $\Theta\mathrm{A}$（设过 $\mathrm{O}$ 平行于 $\gseg{K\Lambda}$ 的直线交 $\gseg{M\Xi}$ 于 $\Pi$，过 $\Theta$ 平行于 $\gseg{M\Xi}$ 的直线交 $\gseg{\Xi A}$ 于 $\mathrm{P}$）。因为 $\gseg{MK} = \gseg{M\Xi} = \gseg{P\Theta}$\heibnote{Heiberg II, p.\,303 脚注 1：手稿原文此处误作 $\gseg{\Pi O}$，应为 $\gseg{P\Theta}$。又 p.\,304 第 4 行括删的“\greek{[τουτέστιν ὑπὸ ΠΞΡ]}”在 Commandino 与 Halley 本中略去。}，同时又有 $\gseg{\Lambda\Theta} = \gseg{EK} = \gseg{KO}$，所以矩形 $\Theta\mathrm{A} = \text{矩形 }\mathrm{MO}$。两边各加上公共矩形 $\Xi\Theta$，得到整个矩形 $\Lambda\Xi = \text{矩形 }\Xi\Theta + \text{矩形 }\mathrm{MO} = \text{矩形 }\Theta\mathrm{O} + \text{矩形 }\Pi\mathrm{P}$。而整个矩形 $\Lambda\Xi = \grect{\Lambda M}{MK}$，矩形 $\Theta\mathrm{O} = \grect{\Theta K}{KE}$，矩形 $\Pi\mathrm{P} = \grect{\Pi\Xi}{\Xi P} = \grect{\Theta M}{ME}$！由此得证。
+
+\medskip
+\textbf{证法二（中点对称法）}：也可另证如下：平分 $\gseg{MN}$ 于 $\Sigma$。显然 $\gseg{\Lambda K}$ 也在 $\Sigma$ 处被平分，且 $\grect{\Theta K}{KE} = \grect{\Lambda E}{EK}$（因为 $\gseg{\Theta K} = \gseg{\Lambda E}$）。既然 $\gseg{\Lambda K}$ 在 $\Sigma$ 处平分、在 $\mathrm{E}$ 处分成不等两段，根据《几何原本》II.5\euclidref{II.5}有
+\begin{equation*}
+  \grect{\Lambda E}{EK} + \gsq{\Sigma E} = \gsq{K\Sigma}.
+\end{equation*}
+但线段 $\gseg{MN}$ 在 $\Sigma$ 处平分并向外延长至 $\mathrm{E}$（其中 $\gseg{\Theta N}=\gseg{EM}$，所以 $\gseg{\Theta M} = \gseg{NE}$），根据《几何原本》II.6\euclidref{II.6}又有 $\gsq{\Sigma E} = \grect{\Theta M}{ME} + \gsq{\Sigma M}$。代入上式得到
+\begin{equation*}
+  \gsq{\Sigma K} = \grect{\Theta K}{KE} + \grect{\Theta M}{ME} + \gsq{\Sigma M}.
+\end{equation*}
+另一方面，对分点 $\mathrm{M}$ 同样施以《几何原本》II.5\euclidref{II.5}，又有 $\gsq{\Sigma K} = \grect{\Lambda M}{MK} + \gsq{\Sigma M}$。两式消去公共项 $\gsq{\Sigma M}$，就得到 $\grect{\Theta K}{KE} + \grect{\Theta M}{ME} = \grect{\Lambda M}{MK}$！
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 对称直线上的双曲截距和恒等式]
+设直线 $x = x_0$（$|x_0| > a$）与左支双曲线 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ 交于 $y = \pm y_1$（点 $\mathrm{M},\mathrm{N}$），与上下两共轭支 $\frac{y^2}{b^2}-\frac{x^2}{a^2}=1$ 交于 $y = \pm y_2$（点 $\mathrm{K},\Lambda$），那么 $y_2^2 - y_1^2 = b^2\left(\frac{x_0^2}{a^2}+1\right) - b^2\left(\frac{x_0^2}{a^2}-1\right) = 2b^2$！因此
+\begin{equation*}
+  \grect{KM}{M\Lambda} = (y_2 - y_1)(y_2 + y_1) = y_2^2 - y_1^2 = 2b^2 = 2\gsq{\Gamma X}!
+\end{equation*}
+在无坐标的综合几何中，阿波罗尼奥斯居然用对称截段恒等式直接把支 $\mathrm{A}$ 的 $+b^2$（II.22）和支 $\Gamma$ 的 $+b^2$（II.11）优雅地相加成了 $2b^2$！
+\end{modernnote}
+\end{apollprop}

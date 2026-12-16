@@ -1,0 +1,386 @@
+% =============================================================================
+% book/macros/apollstyle.tex
+% 阿波罗尼奥斯《圆锥曲线论》（Conica / Κωνικά）排版样式与三友好结构化语义宏
+% 遵循 ROADMAP.md 规范，适配 XeLaTeX + ctexbook (fontset=none)
+% =============================================================================
+
+% ---- 版面与字体配置（与 Descartes 工程保持完全一致的零告警 Windows 字体栈） ----
+\usepackage[
+  a4paper,
+  top=2.4cm,
+  bottom=2.4cm,
+  left=2.5cm,
+  right=2.9cm,
+  headheight=15pt,
+  marginparwidth=1.95cm,
+  marginparsep=0.25cm
+]{geometry}
+
+\setCJKmainfont{SimSun}[
+  BoldFont=SimHei,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKsansfont{SimHei}[
+  AutoFakeBold=1.5,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKmonofont{FangSong}[
+  BoldFont=SimHei,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKfamilyfont{zhsong}{SimSun}[BoldFont=SimHei]
+\setCJKfamilyfont{zhhei}{SimHei}[AutoFakeBold=1.5]
+\setCJKfamilyfont{zhkai}{KaiTi}[BoldFont=SimHei]
+\setCJKfamilyfont{zhfs}{FangSong}[BoldFont=SimHei]
+
+\newcommand{\songti}{\CJKfamily{zhsong}}
+\newcommand{\heiti}{\CJKfamily{zhhei}}
+\newcommand{\kaishu}{\CJKfamily{zhkai}}
+\newcommand{\fangsong}{\CJKfamily{zhfs}}
+
+% 多调古希腊文字体（供 Heiberg 原文术语与引文使用）
+\newfontfamily\greekfont{Times New Roman}
+\newcommand{\greek}[1]{{\greekfont #1}}
+% 古希腊额外字母（阿波罗尼奥斯 II.53 与欧托基奥斯 III.29 用尽 24 字母后使用的古体 koppa、stigma 与 sampi）
+\newcommand{\gkoppa}{\text{\greekfont ϙ}}
+\newcommand{\gstigma}{\text{\greekfont ϛ}}
+\newcommand{\gsampi}{\text{\greekfont ϡ}}
+
+% ---- 核心数学、表格、框体、绘图与超链接宏包 ----
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{booktabs, array, multirow, longtable}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{calc, intersections, angles, quotes, arrows.meta, decorations.markings, patterns, positioning}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{chngcntr}
+\usepackage[most]{tcolorbox}
+\usepackage[
+  unicode,
+  hidelinks,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=2,
+  pdfauthor={阿波罗尼奥斯 (Apollonius of Perga)},
+  pdftitle={圆锥曲线论（Conica / Κωνικά）}
+]{hyperref}
+
+\allowdisplaybreaks[2]
+\emergencystretch=1.8em
+\let\cleardoublepage\clearpage
+
+% ---- 色彩定义（古典典雅、黑白打印亦清晰） ----
+\definecolor{marggray}{gray}{0.45}
+\definecolor{accentink}{RGB}{32, 62, 95}
+\definecolor{eutframe}{RGB}{120, 88, 52}
+\definecolor{eutbg}{RGB}{252, 249, 242}
+\definecolor{modframe}{RGB}{52, 92, 122}
+\definecolor{modbg}{RGB}{244, 248, 252}
+\definecolor{privframe}{RGB}{138, 60, 60}
+\definecolor{privbg}{RGB}{253, 246, 246}
+\definecolor{erratacolor}{RGB}{145, 72, 20}
+
+% ---- 图表标题与列表样式 ----
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=quad,
+  justification=centering
+}
+\setlist[enumerate]{itemsep=0.25em, topsep=0.35em, parsep=0pt}
+\setlist[itemize]{itemsep=0.25em, topsep=0.35em, parsep=0pt}
+
+% ---- TikZ 经典几何作图统一样式 ----
+\tikzset{
+  geom/.style={line cap=round, line join=round, >=Stealth},
+  coneedge/.style={line width=0.8pt, black},
+  conebase/.style={line width=0.75pt, black},
+  coneback/.style={line width=0.6pt, dashed, black!55},
+  conic/.style={line width=1.15pt, accentink},
+  mainline/.style={line width=0.85pt, black},
+  auxline/.style={line width=0.55pt, dashed, black!65},
+  thinaux/.style={line width=0.55pt, black!75},
+  rectfill/.style={fill=accentink!10, draw=accentink!85, line width=0.7pt},
+  excessfill/.style={fill=eutframe!14, draw=eutframe!85, line width=0.7pt},
+  pt/.style={fill=black, circle, inner sep=1.1pt},
+  lbl/.style={font=\small}
+}
+
+% ---- 章节层级与编号 ----
+\renewcommand{\theHchapter}{\arabic{chapter}}
+\renewcommand{\theHsection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\theHsubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+
+\ctexset{
+  chapter = {
+    name = {第, 卷},
+    number = \chinese{chapter},
+    format = \centering\heiti\LARGE\bfseries,
+    aftername = \quad,
+    beforeskip = 0.8\baselineskip,
+    afterskip = 0.7\baselineskip
+  },
+  section = {
+    name = {},
+    number = {},
+    format = \raggedright\heiti\large\bfseries,
+    aftername = {},
+    beforeskip = 1.0\baselineskip,
+    afterskip = 0.45\baselineskip
+  },
+  subsection = {
+    name = {},
+    number = {},
+    format = \raggedright\heiti\normalsize\bfseries,
+    aftername = {},
+    beforeskip = 0.7\baselineskip,
+    afterskip = 0.3\baselineskip
+  }
+}
+
+\newcommand{\booksubtitle}[1]{%
+  \vspace{-0.35\baselineskip}%
+  {\centering\kaishu\large #1\par}%
+  \vspace{0.8\baselineskip}%
+}
+
+\newcommand{\enterappendixstyle}{%
+  \ctexset{
+    chapter = {
+      name = {附录, },
+      number = \chinese{chapter},
+      format = \centering\heiti\LARGE\bfseries,
+      aftername = \quad,
+      beforeskip = 0.8\baselineskip,
+      afterskip = 0.7\baselineskip
+    }
+  }%
+  \setcounter{chapter}{0}%
+  \renewcommand{\theHchapter}{A.\arabic{chapter}}%
+  \renewcommand{\theHsection}{A.\arabic{chapter}.\arabic{section}}%
+}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{1}
+
+% ---- 页眉页脚 ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\kaishu\leftmark}
+\fancyhead[R]{\small\kaishu\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{\CTEXthechapter\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---- 原典页码边注宏（Heiberg 1891/1893, Halley 1710, Marsh 667） ----
+% 外层正文使用标准 \marginpar；tcolorbox 框体内部使用行内轻量锚点 \heibtag 避免浮动冲突
+\newcommand{\heibergpage}[1]{%
+  \marginpar{\raggedright\scriptsize\color{marggray}\sffamily [Heib.\,#1]}%
+  \ignorespaces
+}
+\newcommand{\heibtag}[1]{%
+  {\scriptsize\sffamily\color{marggray}[Heib.\,#1]}\hspace{0.35em}\ignorespaces
+}
+\newcommand{\halleypage}[1]{%
+  \marginpar{\raggedright\scriptsize\color{marggray}\sffamily [Hall.\,#1]}%
+  \ignorespaces
+}
+\newcommand{\halleytag}[1]{%
+  {\scriptsize\sffamily\color{marggray}[Hall.\,#1]}\hspace{0.35em}\ignorespaces
+}
+\newcommand{\marshfolio}[1]{%
+  \marginpar{\raggedright\scriptsize\color{marggray}\sffamily [Marsh\,#1]}%
+  \ignorespaces
+}
+
+% =============================================================================
+% ROADMAP 规范：面向“人读 + 图形复现 + Lean 4 解析”三友好的语义宏体系
+% =============================================================================
+
+% 1. 唯一规范锚点与双标对照号
+%    用法：\apollid{I.11} 或 \apollid[Heath Prop. 1]{I.11}
+\newcommand{\apollid}[2][]{%
+  \phantomsection\label{apoll:#2}%
+  {\sffamily\footnotesize\color{accentink}\textbf{[#2]}%
+   \ifstrempty{#1}{}{\,\color{marggray}(#1)}}%
+}
+% 供深底白字 tcolorbox 标题栏内使用的锚点宏
+\newcommand{\boxid}[1]{%
+  \phantomsection\label{apoll:#1}%
+  \hfill{\sffamily\scriptsize\color{white!88!black}[#1]}%
+}
+
+% 2. 跨书逻辑依赖标签（衔接《几何原本》、《已知数》与前文《圆锥曲线论》命题；兼容正文与数学模式）
+\newcommand{\euclidref}[1]{%
+  \ifmmode\text{\hspace{0.15em}\footnotesize\sffamily\color{accentink}[《原本》#1]}%
+  \else\hspace{0.15em}{\footnotesize\sffamily\color{accentink}[《原本》#1]}\fi
+}
+\newcommand{\dataref}[1]{%
+  \ifmmode\text{\hspace{0.15em}\footnotesize\sffamily\color{accentink}[《已知数》#1]}%
+  \else\hspace{0.15em}{\footnotesize\sffamily\color{accentink}[《已知数》#1]}\fi
+}
+\newcommand{\apollref}[1]{%
+  \ifmmode\text{\hspace{0.15em}\footnotesize\sffamily\color{accentink}[本书/#1]}%
+  \else\hspace{0.15em}{\footnotesize\sffamily\color{accentink}[本书/#1]}\fi
+}
+
+% 3. 古典综合几何语义记号（保留无代数面积/比例本体，便于第三阶段 Lean AST 解析）
+%    \gseg{AB}        -> 线段 AB（直立希腊-拉丁大写点标）
+%    \gsq{K\Lambda}   -> 以 KΛ 为边的正方形
+%    \grect{BA}{A\Gamma} -> 以 BA, AΓ 为邻边所围矩形
+%    \gcomp           -> 复合比算子
+%    \gang{AB\Gamma}  -> 角 ABΓ
+%    \gtri{AB\Gamma}  -> 三角形 ABΓ
+\newcommand{\gseg}[1]{\mathrm{#1}}
+\newcommand{\gsq}[1]{\mathrm{#1}^{2}}
+\newcommand{\grect}[2]{\mathrm{#1}\times\mathrm{#2}}
+\newcommand{\gcomp}{\mathbin{\otimes}}
+\newcommand{\gang}[1]{\angle\mathrm{#1}}
+\newcommand{\gtri}[1]{\triangle\mathrm{#1}}
+
+% 4. 命题结构化环境（标明唯一 ID、题名、可选对照号）
+%    用法：\begin{apollprop}{I.11}{抛物线的生成与特征关系}{Heath Prop. 1 / Heiberg I, 36--43}
+\newenvironment{apollprop}[3]{%
+  \par\needspace{7\baselineskip}\addvspace{1.1\baselineskip}%
+  \phantomsection\label{prop:#1}%
+  \addcontentsline{toc}{subsection}{命题 #1\ #2}%
+  \noindent{\heiti\large\color{accentink}命题 #1\quad #2}%
+  \hfill{\scriptsize\sffamily\color{marggray}[#1\ifstrempty{#3}{}{ $\cdot$ #3}]}%
+  \par\nopagebreak\vspace{0.25\baselineskip}%
+  \noindent\textcolor{accentink!45}{\rule{\linewidth}{0.7pt}}%
+  \par\nopagebreak\vspace{0.35\baselineskip}%
+}{%
+  \par\addvspace{0.6\baselineskip}%
+}
+
+% 题述（Protasis / Enunciation）
+\newenvironment{protasis}{%
+  \noindent\textbf{【题述】}\kaishu\ignorespaces
+}{\par\addvspace{0.45\baselineskip}}
+
+% 限定条件 / 判别（Diorismos）
+\newenvironment{diorismos}{%
+  \noindent\textbf{【限定与分类条件（\greek{διορισμός}）】}\ignorespaces
+}{\par\addvspace{0.4\baselineskip}}
+
+% 几何对象与点标清单（直通第三阶段 Lean 构造参数）
+\newenvironment{geomobjects}{%
+  \noindent\textbf{【几何对象与点标】}\small\ignorespaces
+}{\par\addvspace{0.45\baselineskip}}
+
+% 古典论证正文（Ekthesis + Kataskeue + Apodeixis）
+% 可选参数默认“证毕”（定理 ὅπερ ἔδει δεῖξαι），作图题可传 [作毕]（ὅπερ ἔδει ποιῆσαι）
+\newenvironment{apollproof}[1][证毕]{%
+  \def\apollproofend{#1}%
+  \noindent\textbf{【原著论证】}\ignorespaces
+}{%
+  \unskip\nobreak\hspace{0.6em plus 1fill}\mbox{\footnotesize\kaishu（\apollproofend）}\par\addvspace{0.5\baselineskip}%
+}
+
+% 5. 现代几何与解析旁注盒（不混入古本直译正文）
+\newtcolorbox{modernnote}[1][现代几何与解析旁注]{%
+  breakable,
+  enhanced,
+  colback=modbg,
+  colframe=modframe,
+  coltitle=white,
+  fonttitle=\heiti\small\bfseries,
+  fontupper=\small,
+  before upper=\captionsetup{hypcap=false},
+  title={#1},
+  boxrule=0.6pt,
+  leftrule=2.2pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=6pt, after skip=8pt
+}
+
+% 6. 欧托基奥斯古注盒（100% 公有领域古注，随文挂接）
+\newtcolorbox{eutociuscomment}[1][欧托基奥斯古注]{%
+  breakable,
+  enhanced,
+  colback=eutbg,
+  colframe=eutframe,
+  coltitle=white,
+  fonttitle=\heiti\small\bfseries,
+  fontupper=\small,
+  before upper=\captionsetup{hypcap=false},
+  title={#1},
+  boxrule=0.6pt,
+  leftrule=2.2pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=6pt, after skip=8pt
+}
+
+% 7. 受版权现代校勘对读笔记盒（仅限个人研究专册，绝不进入人类公有版）
+\newtcolorbox{privatenote}[1][现代版权校勘对读笔记（仅本地研究）]{%
+  breakable,
+  enhanced,
+  colback=privbg,
+  colframe=privframe,
+  coltitle=white,
+  fonttitle=\heiti\small\bfseries,
+  fontupper=\small,
+  before upper=\captionsetup{hypcap=false},
+  title={#1},
+  boxrule=0.6pt,
+  leftrule=2.2pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=6pt, after skip=8pt
+}
+
+% 8. 学术脚注宏（纯公有底本校勘注与译者注，严格遵循 ZH-10“——译者注”标注规范）
+\newcommand{\heibnote}[1]{\footnote{【Heiberg 校勘注】#1}}
+\newcommand{\halleynote}[1]{\footnote{【Halley 1710 / 抄本校勘注】#1}}
+\newcommand{\transnote}[1]{\footnote{#1——译者注}}
+
+% 9. 待核勘误钩子（第一阶段轻量标记，第三阶段交由 Lean 机器终裁）
+\newif\ifshowerrata
+\showerratatrue
+\newcommand{\erratanote}[1]{%
+  \ifshowerrata
+    \footnote{\textcolor{erratacolor}{【待 Lean 复核】}#1}%
+  \fi
+}
+
+% 10. 静默 Lean 4 形式化接口（第一、二阶段隐藏，第三阶段 \showformaltrue 激活）
+\newif\ifshowformal
+\showformalfalse
+\newcommand{\leanref}[1]{%
+  \ifshowformal
+    {\scriptsize\ttfamily\color{modframe}[Lean: #1]}%
+  \fi
+}
+\newenvironment{formalcomment}{%
+  \ifshowformal
+    \par\noindent\textbf{【Lean 4 机器核验附注】}\small\ignorespaces
+  \else
+    \setbox0=\vbox\bgroup
+  \fi
+}{%
+  \ifshowformal
+    \par\addvspace{0.4\baselineskip}
+  \else
+    \egroup
+  \fi
+}

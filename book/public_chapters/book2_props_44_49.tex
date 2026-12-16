@@ -1,0 +1,396 @@
+% =============================================================================
+% book/public_chapters/book2_props_44_49.tex
+% 第二卷：命题 44--49（直径、中心、轴与过已知点切线的分析—综合作图问题）暨欧托基奥斯古注
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 264--287 & 1893 Vol. 2 pp. 310--313）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{直径、中心、轴与过定点切线的作图问题（命题 44--49）}
+
+% -----------------------------------------------------------------------------
+% 命题 II.44
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.44}{作图题：求作给定圆锥截线的直径}{Heiberg I, 264--267}
+\heibergpage{I, 264--267}%
+
+\begin{protasis}
+求作给定圆锥截线的直径。
+\end{protasis}
+
+\begin{geomobjects}
+给定圆锥截线（其上有点 $\mathrm{A},\mathrm{B},\Gamma,\Delta,\mathrm{E}$）；两条平行弦 $\gseg{B\Delta}\parallel\gseg{EA}$（中点分别为 $\mathrm{Z},\Theta$）；中点连线 $\gseg{\Theta Z\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFortyFour
+  \caption{卷 II 命题 44：作两平行弦 $\gseg{B\Delta},\gseg{EA}$ 并连接其中点 $\mathrm{Z},\Theta$，就得到直径 $\gseg{\Gamma Z\Theta}$（Heiberg I, p.\,265 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定圆锥截线上有点 $\mathrm{A},\mathrm{B},\Gamma,\Delta,\mathrm{E}$。要求作出它的一条直径。
+
+\textbf{【分析】}假定已经作出，设为 $\gseg{\Gamma\Theta}$。按序引纵坐标线 $\gseg{\Delta Z},\gseg{E\Theta}$ 并向另一侧延长交截线于 $\mathrm{B},\mathrm{A}$，于是必有 $\gseg{\Delta Z}=\gseg{ZB}$ 且 $\gseg{E\Theta}=\gseg{\Theta A}$\apollref{I.Def4}。因此，如果我们任意确定两条彼此平行的弦 $\gseg{B\Delta},\gseg{EA}$ 的位置，它们的中点 $\Theta,\mathrm{Z}$ 就成为已知点，从而直线 $\gseg{\Theta Z\Gamma}$ 的位置也就随之确定。
+
+\heibergpage{I, 266--267}%
+\textbf{【综合】}作法如下：在给定圆锥截线上任作两条彼此平行的弦 $\gseg{B\Delta},\gseg{AE}$，分别平分于 $\mathrm{Z},\Theta$，连接 $\gseg{Z\Theta}$ 并延长。根据命题 28\apollref{II.28}，直线 $\gseg{Z\Theta}$ 必是该截线的一条直径。用同样的方法，还可以找出无穷多条直径。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop44}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 古希腊“分析—综合”双段作图范式]
+从命题 II.44 开始，阿波罗尼奥斯正式采用古希腊几何最高典范的\textbf{“分析（\greek{ἀνάλυσις}）—综合（\greek{σύνθεσις}）”}体例：先假定所求图形已经作出（\greek{γεγονέτω}），借助欧几里得《已知数》（\greek{Δεδομένα}）反推出待定元素的位置或大小，再反向写出尺规作图步骤并证明其正确性。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.45
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.45}{作图题：求作给定椭圆或双曲线的中心}{Heiberg I, 266--267}
+\heibergpage{I, 266--267}%
+
+\begin{protasis}
+求作给定椭圆或双曲线的中心。
+\end{protasis}
+
+\begin{geomobjects}
+给定双曲线或椭圆；按命题 II.44 所作的两条不同直径 $\gseg{AB},\gseg{\Gamma\Delta}$ 及其交点 $\mathrm{E}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFortyFive
+  \caption{卷 II 命题 45：任作两条直径 $\gseg{AB},\gseg{\Gamma\Delta}$，其交点 $\mathrm{E}$ 即为双曲线（左）或椭圆（右）的中心（Heiberg I, p.\,267 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+这一点是显而易见的：按前题\apollref{II.44}作出该椭圆或双曲线的两条不同直径 $\gseg{AB},\gseg{\Gamma\Delta}$，它们彼此相交的交点 $\mathrm{E}$ 就是截线的中心\apollref{第二组定义 1}，如图所示。\heibnote{Heiberg I, p.\,267 校勘注：主手稿 V 将命题 45 的双图排在了命题 44 处，并在命题 45 页边由第一手注明“图形已绘于上方（\greek{ἐγράφη τὸ σχῆμα ἄνω}）”。}
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop45}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 两对平行弦确定中心]
+结合 II.44 与 II.45：在平面内只要任取两组不同方向的平行弦，连出两条直径，其交点即是椭圆或双曲线的唯一中心。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.46
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.46}{作图题：求作给定抛物线的轴（并证轴的唯一性）}{Heiberg I, 266--269}
+\heibergpage{I, 266--269}%
+
+\begin{protasis}
+求作给定圆锥截线的轴（先处理抛物线）。
+\end{protasis}
+
+\begin{geomobjects}
+给定抛物线（其上有点 $\mathrm{Z},\Gamma,\mathrm{E},\mathrm{A}$）；按 II.44 所作任意直径 $\gseg{AB}$；垂直于 $\gseg{AB}$ 的弦 $\gseg{EBZ}$（中点 $\Delta$）；过 $\Delta$ 平行于 $\gseg{AB}$ 的轴 $\gseg{\Gamma\Delta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFortySix
+  \caption{卷 II 命题 46：作任意直径 $\gseg{AB}$ 的垂弦 $\gseg{EZ}$，过其中点 $\Delta$ 作 $\gseg{\Gamma\Delta}\parallel\gseg{AB}$ 就得到抛物线的唯一轴（Heiberg I, p.\,268 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+先设给定的圆锥截线是一条抛物线，其上有点 $\mathrm{Z},\Gamma,\mathrm{E}$。要求作出它的轴。
+
+\textbf{【分析】}先按命题 44\apollref{II.44}作出它的一条直径 $\gseg{AB}$。如果 $\gseg{AB}$ 本身就是轴，那么所求已经完成；否则，假定轴已作出并设为 $\gseg{\Gamma\Delta}$。于是轴 $\gseg{\Gamma\Delta}$ 必平行于直径 $\gseg{AB}$\apollref{I.51 推论}，并且垂直平分一切垂直于它的弦\apollref{I.Def7}。但垂直于 $\gseg{\Gamma\Delta}$ 的直线同样垂直于 $\gseg{AB}$，所以 $\gseg{\Gamma\Delta}$ 垂直平分一切垂直于 $\gseg{AB}$ 的弦。因此，只要作一条垂直于 $\gseg{AB}$ 的位置已知的弦 $\gseg{EZ}$\dataref{30}，它必在 $\Delta$ 处被 $\gseg{\Gamma\Delta}$ 平分（$\gseg{E\Delta}=\gseg{\Delta Z}$），所以中点 $\Delta$ 已知；过已知点 $\Delta$ 平行于位置已知直线 $\gseg{AB}$ 的直线 $\gseg{\Gamma\Delta}$ 也就位置已知\dataref{28}。
+
+\heibergpage{I, 268--269}%
+\textbf{【综合】}作法如下：设给定抛物线上有点 $\mathrm{Z},\mathrm{E},\mathrm{A}$，先作其任意一条直径 $\gseg{AB}$\apollref{II.44}；从 $\gseg{AB}$ 上一点 $\mathrm{B}$ 作垂线 $\gseg{BE}$ 并向另一侧延长交截线于 $\mathrm{Z}$。如果恰好有 $\gseg{EB}=\gseg{BZ}$，那么 $\gseg{AB}$ 本身显然就是轴\apollref{I.Def7}；如果不相等，那么平分 $\gseg{EZ}$ 于 $\Delta$，并过 $\Delta$ 作 $\gseg{\Gamma\Delta} \parallel \gseg{AB}$。
+
+显然，$\gseg{\Gamma\Delta}$ 正是该抛物线的轴：因为它平行于直径 $\gseg{AB}$，所以本身就是直径\apollref{I.51 推论}，且垂直平分弦 $\gseg{EZ}$\apollref{I.Def7}。这样就求出了给定抛物线的轴 $\gseg{\Gamma\Delta}$。
+
+\textbf{【唯一性】}由此也显而易见，抛物线\textbf{只有唯一一条轴}。如果还有另一条轴（如 $\gseg{AB}$），那么它必平行于 $\gseg{\Gamma\Delta}$\apollref{I.51 推论}，且与 $\gseg{EZ}$ 相交并垂直平分它\apollref{I.Def4, I.Def7}，从而推出 $\gseg{BE}=\gseg{BZ}$，与 $\gseg{E\Delta}=\gseg{\Delta Z}$ 矛盾！
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop46}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 抛物线对称轴的一步尺规法]
+由于抛物线所有直径都平行于对称轴，只要任取一条直径并作其垂弦，该垂弦的中垂线就是抛物线的唯一对称轴——构图极为简练。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.47
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.47}{作图题：求作给定双曲线或椭圆的轴}{Heiberg I, 268--271}
+\heibergpage{I, 268--271}%
+
+\begin{protasis}
+求作给定双曲线或椭圆的轴。
+\end{protasis}
+
+\begin{geomobjects}
+给定双曲线或椭圆 $\mathrm{AB}\Gamma$，中心 $\mathrm{K}$；曲线上任取点 $\Gamma$；以 $\mathrm{K}$ 为圆心、$\gseg{K\Gamma}$ 为半径的圆弧 $\Gamma\mathrm{EA}$（再交截线于 $\mathrm{A}$）；弦 $\gseg{\Gamma A}$（中点 $\Delta$）；主轴 $\gseg{K\Delta B}$ 与共轭轴 $\gseg{MKN}\parallel\gseg{\Gamma A}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFortySeven
+  \caption{卷 II 命题 47：以中心 $\mathrm{K}$ 为圆心作同心圆交曲线于 $\Gamma,\mathrm{A}$，弦 $\gseg{\Gamma A}$ 的中垂线 $\gseg{K\Delta B}$ 及其平行过心线 $\gseg{MKN}$ 即为共轭轴（Heiberg I, pp.\,270--271 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设 $\mathrm{AB}\Gamma$ 是给定的双曲线或椭圆。要求作出它的轴。
+
+\textbf{【分析】}假定轴已经求出，设为 $\gseg{K\Delta}$，并设截线中心为 $\mathrm{K}$\apollref{II.45}；于是 $\gseg{K\Delta}$ 垂直平分所有引向它的纵坐标线\apollref{I.Def7}。作一条垂直于 $\gseg{K\Delta}$ 的弦 $\gseg{\Gamma\Delta A}$，并连接 $\gseg{KA},\gseg{K\Gamma}$。因为 $\gseg{\Gamma\Delta} = \gseg{\Delta A}$ 且 $\gseg{K\Delta} \perp \gseg{\Gamma A}$，由全等三角形\euclidref{I.4}可知 $\gseg{\Gamma K} = \gseg{KA}$。
+
+\heibergpage{I, 270--271}%
+因此，如果在截线上任取一点 $\Gamma$ 作为已知点，那么半径 $\gseg{\Gamma K}$ 已知\dataref{26}；于是以 $\mathrm{K}$ 为圆心、$\gseg{K\Gamma}$ 为半径所作的圆必也经过点 $\mathrm{A}$，且该圆的位置已知\dataref{定义 6}。因为截线 $\mathrm{AB}\Gamma$ 位置也已知，所以圆与截线的另一交点 $\mathrm{A}$ 已知\dataref{25}；从而弦 $\gseg{\Gamma A}$ 位置已知\dataref{26}，其中点 $\Delta$ 已知\dataref{7}，进而连线 $\gseg{\Delta K}$ 位置已知\dataref{26}。
+
+\textbf{【综合】}作法如下：设给定双曲线或椭圆为 $\mathrm{AB}\Gamma$，先求出其中心 $\mathrm{K}$\apollref{II.45}；在截线上任取一点 $\Gamma$\transnote{注意对于椭圆须选取非顶点（非极值半径）的点 $\Gamma$，或保证圆周确实与椭圆交于异于对径点的另一点 $\mathrm{A}$（如果恰好选在轴顶点，那么以 $\mathrm{K}$ 为圆心、$\gseg{K\Gamma}$ 为半径的圆仅与椭圆相切于 $\Gamma$ 及对径点，此时 $\gseg{K\Gamma}$ 本身就已经是轴！）；对于双曲线只要 $\Gamma$ 不是主顶点，半径 $\gseg{K\Gamma}$ 严格大于半实轴，所以圆必再交同一支于对称点 $\mathrm{A}$。}，以 $\mathrm{K}$ 为圆心、$\gseg{K\Gamma}$ 为半径作圆 $\Gamma\mathrm{EA}$（再交截线于 $\mathrm{A}$）；连接 $\gseg{\Gamma A}$ 并平分于 $\Delta$；连接 $\gseg{K\Gamma},\gseg{K\Delta},\gseg{KA}$，并延长 $\gseg{K\Delta}$ 交截线于 $\mathrm{B}$。
+
+因为 $\gseg{A\Delta}=\gseg{\Delta\Gamma}$，$\gseg{\Delta K}$ 为公共边，且两半径 $\gseg{KA}=\gseg{K\Gamma}$，所以 $\gtri{\Gamma\Delta K} \cong \gtri{A\Delta K}$\euclidref{I.8}\heibnote{Heiberg I, p.\,271 拉丁译文此处括注 \texttt{[Eucl. I, 4]}（边角边），实系边边边全等 \texttt{[Eucl. I, 8]} 推得两邻补角相等因而为直角。}，从而 $\gseg{KB\Delta}$ 垂直平分弦 $\gseg{A\Delta\Gamma}$。因此 $\gseg{K\Delta}$（即 $\gseg{KB}$）是该截线的一条轴\apollref{I.Def7}。
+
+再过中心 $\mathrm{K}$ 作 $\gseg{MKN} \parallel \gseg{\Gamma A}$；于是 $\gseg{MN}$ 是截线与 $\gseg{BK}$ 共轭的另一条轴\apollref{I.Def8}。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop47}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 同心圆定位主轴的绝妙构想]
+命题 II.47 的尺规作法构思极其轻盈：圆与中心对称的椭圆或双曲线同心相交时，交点必关于主轴成镜像对称！只需画一个以中心 $\mathrm{K}$ 为圆心的同心圆，找到同一侧的两个交点 $\Gamma,\mathrm{A}$，弦 $\gseg{\Gamma A}$ 的垂直平分线立即锁定主轴，过 $\mathrm{K}$ 作 $\gseg{\Gamma A}$ 的平行线就得到共轭副轴！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.48（附欧托基奥斯古注）
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.48}{双曲线与椭圆除一对共轭轴外不存在其他轴}{Heiberg I, 270--275}
+\heibergpage{I, 270--275}%
+
+\begin{protasis}
+已经证明上述命题之后，接下来证明：双曲线与椭圆不再有其他轴。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 II.47 的双曲线或椭圆（中心 $\mathrm{K}$，共轭轴 $\gseg{KB},\gseg{MN}$，同心圆弧 $\mathrm{AE}\Gamma$）；反证假设另一轴 $\gseg{KH}$；垂弦 $\gseg{A\Theta\Lambda}\perp\gseg{KH}$（交截线于 $\Lambda$）；椭圆情形下从 $\Gamma,\Lambda$ 向共轭轴 $\gseg{MN}$ 所作垂线 $\gseg{\Gamma P},\gseg{\Lambda\Sigma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFortyEight
+  \caption{卷 II 命题 48：如果存在另一轴 $\gseg{KH}$，那么同心圆 $\mathrm{AE}\Gamma$ 必与截线另交于 $\Lambda$，在椭圆中导出截线退化为圆的矛盾（Heiberg I, p.\,273 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 272--273}%
+如果可能，设双曲线或椭圆除了共轭轴 $\gseg{KB},\gseg{MN}$ 之外，还有另一条轴 $\gseg{KH}$。仿照前题，从圆周交点 $\mathrm{A}$ 向 $\gseg{KH}$ 作垂弦 $\gseg{A\Theta\Lambda}$（垂足 $\Theta$，另一端交截线于 $\Lambda$），于是 $\gseg{A\Theta} = \gseg{\Theta\Lambda}$\apollref{I.Def7}，从而由全等三角形\euclidref{I.4}得到 $\gseg{AK} = \gseg{K\Lambda}$。但前题已有 $\gseg{AK} = \gseg{K\Gamma}$，所以 $\gseg{K\Lambda} = \gseg{K\Gamma}$——也就是说，以 $\mathrm{K}$ 为圆心、$\gseg{K\Gamma}$ 为半径的圆 $\mathrm{AE}\Gamma$ 除了 $\mathrm{A},\Gamma$ 之外，还在 $\mathrm{A},\mathrm{B},\Gamma$ 之间的另一点 $\Lambda$ 处与截线相交！
+
+在\textbf{双曲线}中，圆 $\mathrm{AE}\Gamma$ 在 $\mathrm{A},\mathrm{B},\Gamma$ 之间绝不会再与截线交于另一点，这一点是显而易见的\erratanote{双曲线同心圆交点唯一性：在双曲线 $x^2/a^2 - y^2/b^2 = 1$ 上，$r^2 = x^2 + y^2 = (1 + b^2/a^2)x^2 - b^2$ 随 $|x|$ 严格递增，所以同一象限内至多只有一个点与中心距离等于定长 $\gseg{K\Gamma}$。原著对此以“显而易见”带过，第三阶段 Lean 4 形式化时可由直角坐标或仿椭圆法直接严密补证。}。
+
+在\textbf{椭圆}中，证明该圆不会再交于另一点 $\Lambda$ 如下：从 $\Gamma,\Lambda$ 分别向轴 $\gseg{MN}$ 作垂线 $\gseg{\Gamma P},\gseg{\Lambda\Sigma}$。因为 $\gseg{K\Gamma} = \gseg{K\Lambda}$（同为圆的半径），所以 $\gsq{\Gamma K} = \gsq{K\Lambda}$。根据《几何原本》卷 I 命题 47（直角三角形斜边上的正方形等于两直角边上的正方形之和）\euclidref{I.47}，有
+\begin{equation*}
+  \gsq{\Gamma P} + \gsq{PK} = \gsq{\Gamma K} = \gsq{K\Lambda} = \gsq{\Lambda\Sigma} + \gsq{\Sigma K}.
+\end{equation*}
+由此可知，$\gsq{\Gamma P}$ 与 $\gsq{\Lambda\Sigma}$ 之差，恰好等于 $\gsq{\Sigma K}$ 与 $\gsq{KP}$ 之差（见下方欧托基奥斯古注）。
+
+另一方面，因 $\gseg{MN}$ 在中心 $\mathrm{K}$ 处平分，由《几何原本》II.5\euclidref{II.5}同时有
+\begin{equation*}
+  \grect{MP}{PN} + \gsq{PK} = \gsq{KM} = \grect{M\Sigma}{\Sigma N} + \gsq{\Sigma K}.
+\end{equation*}
+由此可知，$\gsq{\Sigma K}$ 与 $\gsq{KP}$ 之差，同样等于 $\grect{MP}{PN}$ 与 $\grect{M\Sigma}{\Sigma N}$ 之差！等量代换得到
+\begin{equation*}
+  \gsq{\Gamma P} - \gsq{\Lambda\Sigma} = \grect{MP}{PN} - \grect{M\Sigma}{\Sigma N}.
+\end{equation*}
+然而，因为 $\gseg{\Gamma P},\gseg{\Lambda\Sigma}$ 都是引向轴 $\gseg{MN}$ 的纵坐标线，根据卷 I 命题 21\apollref{I.21}，它们满足比例式
+\begin{equation*}
+  \gsq{\Gamma P} : \grect{MP}{PN} = \gsq{\Lambda\Sigma} : \grect{M\Sigma}{\Sigma N}.
+\end{equation*}
+\heibergpage{I, 274--275}既然两个相等的比中，前项之差恰好等于后项之差（$\gsq{\Gamma P}-\gsq{\Lambda\Sigma} = \grect{MP}{PN}-\grect{M\Sigma}{\Sigma N} \neq 0$），取更比与分比\euclidref{V.16, V.17, V.9}必然得到
+\begin{equation*}
+  \gsq{\Gamma P} = \grect{MP}{PN}, \qquad \gsq{\Lambda\Sigma} = \grect{M\Sigma}{\Sigma N}.
+\end{equation*}
+这意味着椭圆 $\Lambda\Gamma\mathrm{M}$ 实际上是一个\textbf{圆}（见卷 I 命题 5 古注）！这与已知它是椭圆相矛盾！因此，双曲线与椭圆绝无其他轴。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop48}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 48 等和与等差量引理（{\sffamily Heib.\,II,\,310--313}）\boxid{Eut.II.48}]
+\heibtag{II, 310--313}\textbf{引理一}：设两等量 $\gseg{AB}=\gseg{\Gamma\Delta}$ 分别被点 $\mathrm{E},\mathrm{Z}$ 分成不等两段\heibnote{Heiberg II, p.\,311 校勘注：手稿 W 与 p 标题误作“注第 50 题（\greek{νʹ}）”，Commandino 正确归入命题 48（对应 Heib.\,I,\,272, 13--15）。又 Heiberg 拉丁译文此处误将古希腊文 \greek{εἰς ἄνισα}（“分成不等两段”）印作 \textit{in partes aequales}。}。我要证明：$\gseg{\Gamma Z} - \gseg{AE} = \gseg{EB} - \gseg{Z\Delta}$。
+
+\begin{center}
+  \figEutociusBookTwoPropFortyEight
+\end{center}
+
+截取 $\gseg{AH}=\gseg{\Gamma Z}$；于是 $\gseg{EH} = \gseg{AH} - \gseg{AE} = \gseg{\Gamma Z} - \gseg{AE}$。但已知 $\gseg{AB} = \gseg{\Gamma\Delta}$，两式相减得到余段 $\gseg{HB} = \gseg{Z\Delta}$。因此 $\gseg{EH} = \gseg{EB} - \gseg{BH} = \gseg{EB} - \gseg{Z\Delta}$。
+
+\smallskip
+\textbf{引理二（逆命题）}：再设四个量 $\gseg{AE},\gseg{EB},\gseg{\Gamma Z},\gseg{Z\Delta}$ 满足 $\gseg{\Gamma Z} - \gseg{AE} = \gseg{EB} - \gseg{Z\Delta}$。我要证明：$\gseg{AE}+\gseg{EB} = \gseg{\Gamma Z}+\gseg{Z\Delta}$。
+
+仍取 $\gseg{AH}=\gseg{\Gamma Z}$，所以 $\gseg{EH} = \gseg{\Gamma Z} - \gseg{AE} = \gseg{EB} - \gseg{Z\Delta}$，从而 $\gseg{HB} = \gseg{Z\Delta}$；与 $\gseg{AH}=\gseg{\Gamma Z}$ 相加就得到 $\gseg{AB} = \gseg{\Gamma\Delta}$。
+
+\smallskip
+\textbf{附记（算术比例与几何比例的区别）}：由此显而易见，如果第一量超出第二量之差等于第三量超出第四量之差，那么在所谓\textbf{算术中项（等差比例）}中，第一量与第四量之和等于第二量与第三量之和。如果在此前提下还有第一量比第三量等于第二量比第四量，那么第一量必等于第三量、第二量必等于第四量——因为这在一般（几何比例）情形下本不成立：欧几里得《几何原本》第五卷命题 25\euclidref{V.25}已证明，如果四个量成几何比例，那么最大项与最小项之和严格大于其余两项之和。\heibnote{Heiberg II, p.\,311 脚注 1 与 p.\,313 脚注 1：此处古希腊文句衔接略有讹损，Heiberg 注明“此段文意似欲辨明算术比例与几何比例之异，但整处传本文字恐已非原貌（\textit{sed totus locus uix sanus est}）”。本译文据希腊原文忠实传译并保留原意脉络。}
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 椭圆对称轴唯一性的纯综合辉煌]
+如果用现代线性代数来看，命题 II.48 证明的是：非圆椭圆对应实对称正定二次型具有两个\textbf{互异特征值}，因此正交特征主轴唯一！而在纯综合几何中，阿波罗尼奥斯用“两等比如果前项差等于后项差，那么比值必为 $1$”的精妙比例论证，一步导出椭圆将退化为圆的矛盾——不仅证出了轴的唯一性，还顺带证明了“与椭圆同心的圆在一个象限内至多只有一个交点”！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.49
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.49}{作图题：过不在截线内部的给定点作圆锥截线的切线}{Heiberg I, 274--287}
+\heibergpage{I, 274--287}%
+
+\begin{protasis}
+给定一条圆锥截线以及一个不在该截线内部的点，要求从该点引一条直线，使它在一个点上与该截线相切。
+\end{protasis}
+
+\begin{diorismos}
+按截线种类与给定点所处位置穷举全部分类：
+\begin{itemize}
+  \item \textbf{抛物线}（3 种位置）：点在曲线上、点在轴上（含顶点）、点在其余外部区域（都可作）；
+  \item \textbf{双曲线}（6 种位置）：点在曲线上、点在轴上（中心与顶点间）、点在渐近线夹角内部、点在包含截线的渐近线上、点在邻补角区域内（以上 5 种都可作），以及点在包含截线的角的\textbf{对顶角}区域内（\textbf{不可作，无解}）；
+  \item \textbf{椭圆}（2 种位置）：点在曲线上、点在椭圆外部（都可作）。
+\end{itemize}
+\end{diorismos}
+
+\begin{geomobjects}
+（甲）抛物线轴 $\gseg{B\Delta}$（顶点 $\mathrm{B}$），点 $\mathrm{A},\mathrm{E},\Gamma$，垂足 $\Delta$，平行直径 $\gseg{\Gamma HZ}$；（乙）双曲线轴 $\gseg{\Delta B\Gamma}$（横边 $\gseg{B\Gamma}$、中心 $\Theta$、渐近线 $\gseg{\Theta E},\gseg{\Theta Z}$），各点 $\mathrm{A},\mathrm{H},\mathrm{K},\mathrm{Z}$ 及辅助共轭直径 $\gseg{BH},\gseg{K\Theta}$；（丙）椭圆轴 $\gseg{B\Gamma}$（中心 $\Theta$），点 $\mathrm{A},\mathrm{K}$ 及过心直径 $\gseg{K\Lambda\Theta N}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFortyNineA
+  \caption{卷 II 命题 49（一）：抛物线过曲线上点 $\mathrm{A}$、轴上点 $\mathrm{E}$ 及外部点 $\Gamma$ 作切线（Heiberg I, p.\,274 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{第一大类：抛物线}（Heiberg I, 274--277）
+
+设给定圆锥截线先为抛物线，其轴为 $\gseg{B\Delta}$（顶点 $\mathrm{B}$）。给定点不落在抛物线内部，所以必位于：（1）曲线本身上；（2）轴上；或（3）其余外部区域中。
+
+\smallskip
+\textbf{（1）点在曲线上（点 $\mathrm{A}$）}：
+\begin{itemize}
+  \item \textbf{分析}：假定切线 $\gseg{AE}$ 已作出（交轴于 $\mathrm{E}$），作垂线 $\gseg{A\Delta} \perp \gseg{B\Delta}$，于是 $\gseg{A\Delta}$ 位置已知\dataref{30}。根据卷 I 命题 35\apollref{I.35}，有 $\gseg{BE} = \gseg{B\Delta}$；因 $\gseg{B\Delta}$ 与点 $\mathrm{B}$ 已知，所以 $\gseg{BE}$ 与点 $\mathrm{E}$ 已知\dataref{27}，从而切线 $\gseg{AE}$ 位置已知\dataref{26}。
+  \item \textbf{综合}：从 $\mathrm{A}$ 向轴作垂线 $\gseg{A\Delta}$，在轴延长线上截取 $\gseg{BE} = \gseg{B\Delta}$，连接 $\gseg{AE}$。由卷 I 命题 35\apollref{I.35}，显然 $\gseg{AE}$ 在 $\mathrm{A}$ 处与抛物线相切。
+\end{itemize}
+
+\smallskip
+\textbf{（2）点在轴上（点 $\mathrm{E}$）}：
+\begin{itemize}
+  \item \textbf{分析}：假定切线 $\gseg{AE}$ 已作出，作垂线 $\gseg{A\Delta} \perp \gseg{B\Delta}$。同理有 $\gseg{BE}=\gseg{B\Delta}$\apollref{I.35}，因 $\gseg{BE}$ 已知，所以 $\gseg{B\Delta}$ 及垂足 $\Delta$ 已知\dataref{27}；在 $\Delta$ 处作垂线 $\gseg{\Delta A}$ 位置已知\dataref{29}，\heibergpage{I, 276--277}与抛物线交点 $\mathrm{A}$ 已知\dataref{25}，所以 $\gseg{AE}$ 位置已知\dataref{26}。
+  \item \textbf{综合}：在轴上取 $\gseg{B\Delta} = \gseg{BE}$，在 $\Delta$ 处作垂线 $\gseg{\Delta A} \perp \gseg{E\Delta}$ 交截线于 $\mathrm{A}$，连接 $\gseg{AE}$；显然 $\gseg{AE}$ 与截线相切\apollref{I.35}。另外，如果给定点恰好与顶点 $\mathrm{B}$ 重合，那么过 $\mathrm{B}$ 作轴的垂线本身就与抛物线相切\apollref{I.17}。
+\end{itemize}
+
+\smallskip
+\textbf{（3）点在其余外部区域（点 $\Gamma$）}：
+\begin{itemize}
+  \item \textbf{分析}：假定切线 $\gseg{\Gamma A}$ 已作出；过 $\Gamma$ 平行于轴 $\gseg{B\Delta}$ 作直径 $\gseg{\Gamma HZ}$（交抛物线于 $\mathrm{H}$），其位置已知\dataref{28}；再从 $\mathrm{A}$ 向直径 $\gseg{\Gamma Z}$ 按序引纵坐标线 $\gseg{AZ}$。由卷 I 命题 35\apollref{I.35}必有 $\gseg{\Gamma H} = \gseg{ZH}$；因 $\mathrm{H}$ 已知，所以 $\mathrm{Z}$ 已知\dataref{27}；而纵坐标线 $\gseg{ZA}$ 平行于 $\mathrm{H}$ 处的切线（已由情形 1 可作！），所以 $\gseg{ZA}$ 位置已知\dataref{28}，从而切点 $\mathrm{A}$ 与切线 $\gseg{\Gamma A}$ 都已知。
+  \item \textbf{综合}：过 $\Gamma$ 作 $\gseg{\Gamma HZ} \parallel \gseg{B\Delta}$（交曲线于 $\mathrm{H}$），在 $\gseg{\Gamma H}$ 延长线上截取 $\gseg{ZH} = \gseg{\Gamma H}$，过 $\mathrm{Z}$ 作直线 $\gseg{ZA}$ 平行于 $\mathrm{H}$ 处的切线（交曲线于 $\mathrm{A}$），连接 $\gseg{A\Gamma}$。由卷 I 命题 35\apollref{I.35}可知，$\gseg{A\Gamma}$ 就合乎所求（同理，$\gseg{ZA}$ 向另一侧延长交截线于另一点，可得过 $\Gamma$ 的第二条切线）。
+\end{itemize}
+
+\medskip
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFortyNineB
+  \caption{卷 II 命题 49（二）：双曲线过曲线/轴/角内点（甲）、渐近线上点（乙）与邻补角内点（丙）作切线（Heiberg I, pp.\,278, 281, 283 点标）}
+\end{figure}
+
+\noindent\textbf{第二大类：双曲线}（Heiberg I, 276--285）
+
+设给定圆锥截线为双曲线，其轴为 $\gseg{\Delta B\Gamma}$（横边 $\gseg{B\Gamma}$），中心为 $\Theta$，渐近线为 $\gseg{\Theta E},\gseg{\Theta Z}$。给定点必落在以下六种位置之一：（1）截线上；（2）轴上（顶点 $\mathrm{B}$ 与中心 $\Theta$ 之间）；（3）角 $\gang{E\Theta Z}$ 内部；（4）包含截线的其中一条渐近线上；（5）与角 $\gang{E\Theta Z}$ 相邻互补的角域内；（6）角 $\gang{Z\Theta E}$ 的对顶角区域内。
+
+\smallskip
+\textbf{（1）点在截线上（点 $\mathrm{A}$）}：
+\begin{itemize}
+  \item \heibergpage{I, 278--279}\textbf{分析}：假定切线 $\gseg{AH}$ 已作出（交轴于 $\mathrm{H}$），作垂线 $\gseg{A\Delta} \perp \gseg{B\Gamma}$。由卷 I 命题 36\apollref{I.36}必有 $\gseg{\Gamma\Delta} : \gseg{\Delta B} = \gseg{\Gamma H} : \gseg{HB}$。因 $\gseg{\Gamma\Delta},\gseg{\Delta B}$ 已知，所以比值 $\gseg{\Gamma H} : \gseg{HB}$ 已知\dataref{1}；又横边 $\gseg{B\Gamma}$ 已知，所以分点 $\mathrm{H}$ 已知\dataref{7}，从而切线 $\gseg{AH}$ 位置已知\dataref{26}。
+  \item \textbf{综合}：从 $\mathrm{A}$ 作垂线 $\gseg{A\Delta}$，在 $\gseg{B\Gamma}$ 上取点 $\mathrm{H}$ 使 $\gseg{\Gamma H}:\gseg{HB} = \gseg{\Gamma\Delta}:\gseg{\Delta B}$，连接 $\gseg{AH}$。由卷 I 命题 34\apollref{I.34}可知，$\gseg{AH}$ 与双曲线相切。
+\end{itemize}
+
+\smallskip
+\textbf{（2）点在轴上（点 $\mathrm{H}$，位于 $\Theta$ 与 $\mathrm{B}$ 之间）}：
+\begin{itemize}
+  \item \textbf{分析}：假定切线 $\gseg{AH}$ 已作出，作垂线 $\gseg{A\Delta}$。同理由 $\gseg{\Gamma H}:\gseg{HB} = \gseg{\Gamma\Delta}:\gseg{\Delta B}$\apollref{I.36} 确定点 $\Delta$，作垂线 $\gseg{\Delta A}$ 交双曲线于 $\mathrm{A}$，从而确定 $\gseg{AH}$。
+  \item \textbf{综合}：在 $\gseg{\Gamma B}$ 延长线上取点 $\Delta$ 使 $\gseg{\Gamma\Delta}:\gseg{\Delta B} = \gseg{\Gamma H}:\gseg{HB}$，作垂线 $\gseg{\Delta A}$ 交曲线于 $\mathrm{A}$，连接 $\gseg{AH}$。由卷 I 命题 34\apollref{I.34}可知，$\gseg{AH}$ 合乎所求，且在轴的另一侧同理可从 $\mathrm{H}$ 引出第二条切线。
+\end{itemize}
+
+\smallskip
+\textbf{（3）点在渐近线夹角 $\gang{E\Theta Z}$ 内部（点 $\mathrm{K}$）}：
+\begin{itemize}
+  \item \heibergpage{I, 280--281}\textbf{分析}：假定切线 $\gseg{KA}$ 已作出。连接 $\gseg{K\Theta}$ 并向两端延长，向前交截线于 $\Lambda$，向后截取 $\gseg{\Theta N} = \gseg{\Lambda\Theta}$，于是横直径 $\gseg{\Lambda N}$ 位置与大小都已知。从 $\mathrm{A}$ 向直径 $\gseg{\Lambda N}$ 按序引纵坐标线 $\gseg{AM}$；由卷 I 命题 36\apollref{I.36}有 $\gseg{NK}:\gseg{K\Lambda} = \gseg{MN}:\gseg{M\Lambda}$。因为比值 $\gseg{NK}:\gseg{K\Lambda}$ 与点 $\Lambda,\mathrm{N}$ 都已知，所以垂足 $\mathrm{M}$ 已知\dataref{27}；又 $\gseg{MA}$ 平行于 $\Lambda$ 处的切线\heibnote{Heiberg I, p.\,280 校勘注：第 11 行手稿原有副词 \greek{παρατεταγμένως}，Heiberg 括删；第 17 行综合部分“\greek{καὶ τῇ ΘΛ ἴση κείσθω}”为主手稿 V 脱文，Heiberg 据 Memus 与 Halley 补入。}（由情形 1 可作），所以 $\gseg{MA}$ 位置已知\dataref{28}，交双曲线得到切点 $\mathrm{A}$，从而切线 $\gseg{KA}$ 位置已知。
+  \item \textbf{综合}：连接 $\gseg{K\Theta}$ 延长交截线于 $\Lambda$，反向截取 $\gseg{\Theta N}=\gseg{\Theta\Lambda}$，在 $\gseg{N\Lambda}$ 延长线上取点 $\mathrm{M}$ 使 $\gseg{NM}:\gseg{M\Lambda} = \gseg{NK}:\gseg{K\Lambda}$，过 $\mathrm{M}$ 作直线 $\gseg{MA}$ 平行于 $\Lambda$ 处的切线（交截线于 $\mathrm{A}$），连接 $\gseg{KA}$。由卷 I 命题 34\apollref{I.34}可知 $\gseg{KA}$ 与截线相切，且在另一侧同样可作第二条切线。
+\end{itemize}
+
+\smallskip
+\textbf{（4）点在包含截线的其中一条渐近线上（点 $\mathrm{Z}$）}：
+\begin{itemize}
+  \item \heibergpage{I, 282--283}\textbf{分析}：假定切线 $\gseg{ZAE}$ 已作出（切于 $\mathrm{A}$，交另一渐近线于 $\mathrm{E}$），过 $\mathrm{A}$ 作 $\gseg{A\Delta} \parallel \gseg{E\Theta}$ 交 $\gseg{Z\Theta}$ 于 $\Delta$。因根据命题 3\apollref{II.3}有 $\gseg{ZA}=\gseg{AE}$，所以必有 $\gseg{\Delta\Theta}=\gseg{\Delta Z}$\euclidref{VI.2}；因 $\gseg{Z\Theta}$ 已知，所以其中点 $\Delta$ 已知，从而过 $\Delta$ 平行于 $\gseg{E\Theta}$ 的直线 $\gseg{\Delta A}$ 已知，交双曲线于 $\mathrm{A}$ 就确定切线 $\gseg{ZAE}$。
+  \item \textbf{综合}：平分 $\gseg{Z\Theta}$ 于 $\Delta$，过 $\Delta$ 作 $\gseg{\Delta A} \parallel \gseg{\Theta E}$ 交截线于 $\mathrm{A}$\apollref{II.13}，连接 $\gseg{ZA}$ 并延长交 $\gseg{\Theta E}$ 于 $\mathrm{E}$。由 $\gseg{Z\Delta}=\gseg{\Delta\Theta}$ 得到 $\gseg{ZA}=\gseg{AE}$\euclidref{VI.2}，所以由命题 9\apollref{II.9}可知 $\gseg{ZAE}$ 与截线相切（且仅有这一条）。
+\end{itemize}
+
+\smallskip
+\textbf{（5）点在邻补角区域内（点 $\mathrm{K}$）}：
+\begin{itemize}
+  \item \textbf{分析}：假定切线 $\gseg{KA}$ 已作出。连接 $\gseg{K\Theta}$ 并延长，其位置已知\dataref{26}。在截线上任取已知点 $\Gamma$，过 $\Gamma$ 作弦 $\gseg{\Gamma\Delta} \parallel \gseg{K\Theta}$，平分 $\gseg{\Gamma\Delta}$ 于 $\mathrm{E}$，连接 $\gseg{\Theta E}$ 并向两端延长（交曲线于 $\mathrm{B}$，反向截 $\gseg{\Theta H}=\gseg{B\Theta}$），于是横直径 $\gseg{BH}$ 与直直径（第二直径）$\gseg{K\Theta}$ 互为共轭直径\apollref{I.Def6}，且都位置已知。过 $\mathrm{A}$ 作 $\gseg{A\Lambda} \parallel \gseg{B\Theta}$ 交 $\gseg{K\Theta}$ 延长线于 $\Lambda$；根据卷 I 命题 38 与第二组定义 3\apollref{I.38, 第二组定义 3}，矩形 $\grect{K\Theta}{\Theta\Lambda}$ 等于就横直径 $\gseg{BH}$ 所作特征图形的四分之一\heibergpage{I, 284--285}（所以面积已知）。因为 $\gseg{K\Theta}$ 已知，所以 $\gseg{\Theta\Lambda}$ 及点 $\Lambda$ 已知\dataref{57, 27}；过 $\Lambda$ 作 $\gseg{\Lambda A} \parallel \gseg{BH}$ 交曲线于 $\mathrm{A}$，从而切线 $\gseg{AK}$ 已知。
+  \item \textbf{综合}：连接 $\gseg{K\Theta}$ 并延长，在曲线上任取点 $\Gamma$ 作 $\gseg{\Gamma\Delta} \parallel \gseg{K\Theta}$，平分 $\gseg{\Gamma\Delta}$ 于 $\mathrm{E}$，连接 $\gseg{E\Theta}$ 延长交曲线于 $\mathrm{B}$ 并反向截 $\gseg{\Theta H}=\gseg{B\Theta}$（使 $\gseg{HB}$ 与 $\gseg{K\Theta}$ 为共轭直径）；在 $\gseg{K\Theta}$ 延长线上确定点 $\Lambda$，使 $\grect{K\Theta}{\Theta\Lambda}$ 等于就 $\gseg{BH}$ 所作特征图形的四分之一\transnote{就 $\gseg{BH}$ 所作特征图形的四分之一也就是该特征图形半直边与半横边所围矩形，可用已知纵坐标与直径截段按比例求第四比例项尺规作出。}；过 $\Lambda$ 作 $\gseg{\Lambda A} \parallel \gseg{BH}$ 交曲线于 $\mathrm{A}$，连接 $\gseg{KA}$。由卷 I 命题 38 的逆定理\apollref{I.38}可知，$\gseg{KA}$ 与双曲线相切（注意过邻补角内的点 $\mathrm{K}$ 对单支双曲线仅能引出一条切线）。
+\end{itemize}
+
+\smallskip
+\textbf{（6）点在对顶角区域 $\gang{Z\Theta\Pi}$ 内}：
+如果给定点落在 $\gseg{Z\Theta},\gseg{\Theta\Pi}$ 之间（即包含双曲线的角的对顶角区域内），那么\textbf{本题无解（不可能作出）}。因为切线必会截割直径 $\gseg{H\Theta}$（中心 $\Theta$ 远离顶点 $\mathrm{B}$ 的一侧），从而会与两条射线 $\gseg{Z\Theta},\gseg{\Theta\Pi}$ 都相交；而根据第一卷命题 31\apollref{I.31} 与本卷命题 3\apollref{II.3} 所证的定理，这是不可能的。\transnote{由卷 I 命题 31，从中心 $\Theta$ 或其左侧直径射线 $\gseg{\Theta H}$ 上任意点引至双曲线的直线，延长后必落入截线内部而不能相切；又由卷 II 命题 3，切线必与包含截线的两条渐近线正向射线相交，因而不可能穿过对顶角区域 $\gang{Z\Theta\Pi}$（同理，如果给定点恰好是中心 $\Theta$ 或位于渐近线的反向延长线上，对单支双曲线也不存在切线）。}
+
+\medskip
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFortyNineC
+  \caption{卷 II 命题 49（三）：椭圆过曲线上点 $\mathrm{A}$ 与外部点 $\mathrm{K}$ 作切线（Heiberg I, p.\,286 点标）}
+\end{figure}
+
+\noindent\textbf{第三大类：椭圆}（Heiberg I, 284--287）
+
+设给定圆锥截线为椭圆，其轴为 $\gseg{B\Gamma}$，中心为 $\Theta$。
+
+\smallskip
+\textbf{（1）点在椭圆上（点 $\mathrm{A}$）}：
+\begin{itemize}
+  \item \textbf{分析}：假定切线 $\gseg{AH}$ 已作出（交轴延长线于 $\mathrm{H}$），作垂线 $\gseg{A\Delta} \perp \gseg{B\Gamma}$。由卷 I 命题 36\apollref{I.36}有 $\gseg{\Gamma\Delta}:\gseg{\Delta B} = \gseg{\Gamma H}:\gseg{HB}$；\heibergpage{I, 286--287}因 $\gseg{\Gamma\Delta}:\gseg{\Delta B}$ 已知，所以外分点 $\mathrm{H}$ 已知，从而切线 $\gseg{AH}$ 位置已知。
+  \item \textbf{综合}：作垂线 $\gseg{A\Delta}$，在轴延长线上取点 $\mathrm{H}$ 使 $\gseg{\Gamma H}:\gseg{HB} = \gseg{\Gamma\Delta}:\gseg{\Delta B}$，连接 $\gseg{AH}$。与双曲线完全同理，由卷 I 命题 34\apollref{I.34}可知 $\gseg{AH}$ 在 $\mathrm{A}$ 处与椭圆相切。
+\end{itemize}
+
+\smallskip
+\textbf{（2）点在椭圆外部（点 $\mathrm{K}$）}：
+\begin{itemize}
+  \item \textbf{分析}：假定切线 $\gseg{KA}$ 已作出。连接 $\gseg{K\Theta}$ 交椭圆于 $\Lambda,\mathrm{N}$，其位置已知\dataref{26}；从 $\mathrm{A}$ 向直径 $\gseg{\Lambda N}$ 按序引纵坐标线 $\gseg{AM}$。由卷 I 命题 36\apollref{I.36}有 $\gseg{NK}:\gseg{K\Lambda} = \gseg{NM}:\gseg{M\Lambda}$；因比值 $\gseg{KN}:\gseg{K\Lambda}$ 已知，所以内分点 $\mathrm{M}$ 已知\dataref{7}；又 $\gseg{MA}$ 平行于 $\Lambda$ 处的切线（已由情形 1 可作），所以 $\gseg{MA}$ 位置已知，与椭圆交得切点 $\mathrm{A}$，从而切线 $\gseg{KA}$ 位置已知。
+  \item \textbf{综合}：与双曲线情形 3 完全相同（作 $\gseg{K\Lambda\Theta N}$，在 $\gseg{\Lambda N}$ 上内取 $\mathrm{M}$ 使 $\gseg{NM}:\gseg{M\Lambda}=\gseg{NK}:\gseg{K\Lambda}$，过 $\mathrm{M}$ 作 $\gseg{MA}$ 平行于 $\Lambda$ 处的切线交椭圆于两点，连向 $\mathrm{K}$ 就得到两条切线\apollref{I.34}）。
+\end{itemize}
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop49}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 调和分割的统摄威力]
+通览长达 12 页的命题 II.49，会发现阿波罗尼奥斯竟用同一把钥匙打开了所有三种曲线的切线大门——\textbf{调和点列（\greek{ἁρμονικὴ διαίρεσις}）}！
+\begin{itemize}
+  \item 在抛物线中，直径的无穷远点使调和比退化为简单的中点等距 $\gseg{BE}=\gseg{B\Delta}$ 或 $\gseg{\Gamma H}=\gseg{ZH}$；
+  \item 在双曲线与椭圆中，凡已知中心 $\Theta$，过定点 $\mathrm{K}$ 与中心 $\Theta$ 的直径 $\gseg{\Lambda N}$ 上，切点弦中点 $\mathrm{M}$ 与外部点 $\mathrm{K}$ 总是调和共轭于两顶点 $\Lambda,\mathrm{N}$（即 $\gseg{NK}:\gseg{K\Lambda} = \gseg{NM}:\gseg{M\Lambda}$，等价于 $\gseg{\Theta K}\cdot\gseg{\Theta M} = \gsq{\Theta\Lambda}$）；
+  \item 在双曲线邻补角内（直径不交单支曲线），调和共轭自然转为第二直径上的等式 $\grect{K\Theta}{\Theta\Lambda} = b'^2$；
+  \item 在渐近线上（半直径趋于无穷），调和共轭又退化为中点平分 $\gseg{Z\Delta}=\gseg{\Delta\Theta}$！
+\end{itemize}
+全部 11 种子情形浑然一体，宛如一座精密的综合几何大教堂。
+\end{modernnote}
+\end{apollprop}

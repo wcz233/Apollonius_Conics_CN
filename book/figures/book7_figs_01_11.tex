@@ -1,0 +1,911 @@
+% =============================================================================
+% book/figures/book7_figs_01_11.tex
+% 第七卷 命题 1--11（同源线定义与共轭直径基本比例关系）
+% 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Halley (1710) Book VII, pp. 99--106
+% 注意：所有宏名与 PGF 变量名严禁含阿拉伯数字
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 7.1：卷 VII 命题 1 —— 抛物线顶点弦平方与直边延长段（Halley p. 99）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSevenPropOne}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \pgfmathsetmacro{\pp}{1.35}
+  \pgfmathsetmacro{\xG}{1.75}
+  \pgfmathsetmacro{\yB}{sqrt(\pp*\xG)}
+
+  \coordinate (D) at (-\pp, 0);
+  \coordinate (A) at (0, 0);
+  \coordinate (G) at (\xG, 0);
+  \coordinate (B) at (\xG, \yB);
+
+  \draw[conic, domain=-2.15:2.15, samples=80, smooth, variable=\y]
+    plot ({(\y*\y)/\pp}, {\y});
+  \draw[mainline] (D) -- (2.55, 0);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (B) -- (G);
+  % 标示 AΔ = p 的轻标注弧/刻度
+  \draw[auxline] (D) ++(0,-0.08) -- ++(0,0.16);
+
+  \foreach \ptname/\pos/\lab in {
+    D/below/{$\Delta$},
+    A/below right/{$\mathrm{A}$},
+    G/below/{$\Gamma$},
+    B/above/{$\mathrm{B}$}
+  } {
+    \fill[pt] (\ptname) circle (0.85pt);
+    \node[\pos=1.2pt, lbl] at (\ptname) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 7.2：卷 VII 命题 2 —— 双曲线同源线（Halley p. 100，左右两情形）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSevenPropTwo}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  \pgfmathsetmacro{\dd}{2.30}
+  \pgfmathsetmacro{\pp}{1.25}
+  \pgfmathsetmacro{\hh}{\dd*\pp/(\dd+\pp)} % 同源线长 AΘ = dp/(d+p)
+
+  % 左图：顶点 A 为近顶点（双曲线从 A 向左开口），Γ 在右，特征图形 ΓΔ 在下
+  \begin{scope}[shift={(-3.15, 0)}]
+    \pgfmathsetmacro{\eL}{0.78}
+    \pgfmathsetmacro{\yBL}{sqrt(\pp*\eL*(1 + \eL/\dd))}
+    \pgfmathsetmacro{\ezL}{(\pp/\dd)*(\dd + \eL)}
+
+    \coordinate (A) at (0, 0);
+    \coordinate (G) at (\dd, 0);
+    \coordinate (Th) at (\hh, 0);
+    \coordinate (D) at (0, -\pp);
+    \coordinate (Gr) at (\dd, -\pp);
+    \coordinate (E) at (-\eL, 0);
+    \coordinate (B) at (-\eL, \yBL);
+    \coordinate (Z) at (-\eL-\ezL, 0);
+
+    \fill[rectfill] (A) -- (G) -- (Gr) -- (D) -- cycle;
+    \draw[auxline] (A) -- (G) -- (Gr) -- (D) -- cycle;
+    % 双曲线 x = -e, y = ±sqrt(p*e*(1 + e/d))
+    \draw[conic, domain=0:1.18, samples=65, smooth, variable=\t]
+      plot ({-\t}, {sqrt(\pp*\t*(1 + \t/\dd))});
+    \draw[conic, domain=0:0.95, samples=55, smooth, variable=\t]
+      plot ({-\t}, {-sqrt(\pp*\t*(1 + \t/\dd))});
+
+    \draw[mainline] (-\eL-\ezL-0.25, 0) -- (\dd+0.25, 0);
+    \draw[mainline] (B) -- (E);
+    \draw[mainline] (A) -- (B);
+
+    \foreach \ptname/\pos/\lab in {
+      Z/below/{$\mathrm{Z}$},
+      E/below/{$\mathrm{E}$},
+      A/below left/{$\mathrm{A}$},
+      Th/below/{$\Theta$},
+      G/above/{$\Gamma$},
+      D/left/{$\Delta$},
+      B/above/{$\mathrm{B}$}
+    } {
+      \fill[pt] (\ptname) circle (0.82pt);
+      \node[\pos=1.1pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (0.30, -\pp-0.38) {\footnotesize （a）弦从近顶点 $\mathrm{A}$ 引出};
+  \end{scope}
+
+  % 右图：顶点 A 为远顶点（双曲线从 Γ 向左开口），Θ 仍邻近 A
+  \begin{scope}[shift={(2.75, 0)}]
+    \pgfmathsetmacro{\eR}{0.72}
+    \pgfmathsetmacro{\yBR}{sqrt(\pp*\eR*(1 + \eR/\dd))}
+    \pgfmathsetmacro{\ezR}{(\pp/\dd)*\eR}
+
+    \coordinate (G) at (0, 0);
+    \coordinate (A) at (\dd, 0);
+    \coordinate (Th) at (\dd-\hh, 0);
+    \coordinate (D) at (\dd, -\pp);
+    \coordinate (Gl) at (0, -\pp);
+    \coordinate (E) at (-\eR, 0);
+    \coordinate (B) at (-\eR, \yBR);
+    \coordinate (Z) at (-\eR-\ezR, 0);
+
+    \fill[rectfill] (G) -- (A) -- (D) -- (Gl) -- cycle;
+    \draw[auxline] (G) -- (A) -- (D) -- (Gl) -- cycle;
+    \draw[conic, domain=0:1.12, samples=65, smooth, variable=\t]
+      plot ({-\t}, {sqrt(\pp*\t*(1 + \t/\dd))});
+    \draw[conic, domain=0:0.90, samples=55, smooth, variable=\t]
+      plot ({-\t}, {-sqrt(\pp*\t*(1 + \t/\dd))});
+
+    \draw[mainline] (-\eR-\ezR-0.25, 0) -- (\dd+0.25, 0);
+    \draw[mainline] (B) -- (E);
+    \draw[mainline] (A) -- (B);
+
+    \foreach \ptname/\pos/\lab in {
+      Z/below/{$\mathrm{Z}$},
+      E/below/{$\mathrm{E}$},
+      G/below right/{$\Gamma$},
+      Th/below/{$\Theta$},
+      A/above/{$\mathrm{A}$},
+      D/right/{$\Delta$},
+      B/above/{$\mathrm{B}$}
+    } {
+      \fill[pt] (\ptname) circle (0.82pt);
+      \node[\pos=1.1pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (0.65, -\pp-0.38) {\footnotesize （b）弦从远顶点 $\mathrm{A}$ 引出};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 7.3：卷 VII 命题 3 —— 椭圆同源线（Halley p. 101，长轴与短轴两情形）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSevenPropThree}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左图：长轴 AΓ（d > p，Θ 落在 A 外侧，Z 落在 E、Γ 之间）
+  \begin{scope}[shift={(-3.10, 0)}]
+    \pgfmathsetmacro{\aa}{1.65}
+    \pgfmathsetmacro{\bb}{1.02}
+    \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)} % AΘ = dp/(d-p)
+    \pgfmathsetmacro{\tt}{125}
+    \pgfmathsetmacro{\xB}{\aa*cos(\tt)}
+    \pgfmathsetmacro{\yB}{\bb*sin(\tt)}
+    \pgfmathsetmacro{\xZ}{\xB + (\bb*\bb/(\aa*\aa))*(\aa - \xB)} % EZ = (p/d)*EΓ（位于 E、Γ 之间）
+
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (Th) at (-\aa-\hh, 0);
+    \coordinate (E) at (\xB, 0);
+    \coordinate (B) at (\xB, \yB);
+    \coordinate (Z) at (\xZ, 0);
+    \coordinate (D) at (-\aa, -\pp);
+    \coordinate (Gr) at (\aa, -\pp);
+
+    \fill[rectfill] (A) -- (G) -- (Gr) -- (D) -- cycle;
+    \draw[auxline] (A) -- (G) -- (Gr) -- (D) -- cycle;
+    \draw[conic] (0, 0) ellipse ({\aa} and {\bb});
+
+    \draw[mainline] (-\aa-\hh-0.25, 0) -- (\aa+0.30, 0);
+    \draw[mainline] (B) -- (E);
+    \draw[mainline] (A) -- (B);
+
+    \foreach \ptname/\pos/\lab in {
+      Th/below/{$\Theta$},
+      A/below left/{$\mathrm{A}$},
+      E/below/{$\mathrm{E}$},
+      Z/below/{$\mathrm{Z}$},
+      G/above right/{$\Gamma$},
+      D/left/{$\Delta$},
+      B/above/{$\mathrm{B}$}
+    } {
+      \fill[pt] (\ptname) circle (0.82pt);
+      \node[\pos=1.1pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (-0.60, -\pp-0.35) {\footnotesize （a）长轴情形（$\gseg{A\Gamma} > \gseg{A\Delta}$，$\Theta$ 在 $\mathrm{A}$ 外侧）};
+  \end{scope}
+
+  % 右图：短轴 AΓ（d < p，Θ 落在 Γ 外侧，Z 落在 Γ、Θ 之间）
+  \begin{scope}[shift={(2.35, 0)}]
+    \pgfmathsetmacro{\as}{0.60}
+    \pgfmathsetmacro{\bs}{0.82}
+    \pgfmathsetmacro{\ps}{2*\bs*\bs/\as}
+    \pgfmathsetmacro{\hs}{2*\as*\bs*\bs/(\bs*\bs-\as*\as)} % AΘ = dp/(p-d), Θ 在 Γ 外侧
+    \pgfmathsetmacro{\ts}{106}
+    \pgfmathsetmacro{\xBs}{\as*cos(\ts)}
+    \pgfmathsetmacro{\yBs}{\bs*sin(\ts)}
+    \pgfmathsetmacro{\xZs}{\xBs + (\bs*\bs/(\as*\as))*(\as - \xBs)} % EZ = (p/d)*EΓ（位于 Γ 与 Θ 之间）
+
+    \coordinate (A) at (-\as, 0);
+    \coordinate (G) at (\as, 0);
+    \coordinate (Th) at (-\as+\hs, 0);
+    \coordinate (E) at (\xBs, 0);
+    \coordinate (B) at (\xBs, \yBs);
+    \coordinate (Z) at (\xZs, 0);
+    \coordinate (D) at (-\as, -\ps);
+    \coordinate (Gr) at (\as, -\ps);
+
+    \fill[rectfill] (A) -- (G) -- (Gr) -- (D) -- cycle;
+    \draw[auxline] (A) -- (G) -- (Gr) -- (D) -- cycle;
+    \draw[conic] (0, 0) ellipse ({\as} and {\bs});
+
+    \draw[mainline] (-\as-0.25, 0) -- (-\as+\hs+0.25, 0);
+    \draw[mainline] (B) -- (E);
+    \draw[mainline] (A) -- (B);
+
+    \foreach \ptname/\pos/\lab in {
+      A/below left/{$\mathrm{A}$},
+      E/below/{$\mathrm{E}$},
+      G/above right/{$\Gamma$},
+      Z/below/{$\mathrm{Z}$},
+      Th/below/{$\Theta$},
+      D/left/{$\Delta$},
+      B/above/{$\mathrm{B}$}
+    } {
+      \fill[pt] (\ptname) circle (0.82pt);
+      \node[\pos=1.1pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (0.65, -\ps-0.30) {\footnotesize （b）短轴情形（$\gseg{A\Gamma} < \gseg{A\Delta}$，$\Theta$ 在 $\Gamma$ 外侧）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 7.4：卷 VII 命题 4 —— 切线与平行共轭半直径的平方比（Halley pp. 101--102）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSevenPropFour}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左图：双曲线情形
+  \begin{scope}[shift={(-3.15, 0)}]
+    \pgfmathsetmacro{\aa}{1.05}
+    \pgfmathsetmacro{\bb}{0.88}
+    \pgfmathsetmacro{\tt}{0.92}
+    \pgfmathsetmacro{\cT}{cosh(\tt)}
+    \pgfmathsetmacro{\sT}{sinh(\tt)}
+    \pgfmathsetmacro{\xB}{-\aa*\cT}
+    \pgfmathsetmacro{\yB}{\bb*\sT}
+    \pgfmathsetmacro{\xD}{-\aa/\cT}
+    \pgfmathsetmacro{\xH}{-\aa*\sT}
+    \pgfmathsetmacro{\yH}{\bb*\cT}
+    % 直径 BΘZ: y = -(yB/(-xB))*x = (yB/xB)*x
+    \pgfmathsetmacro{\slp}{\yB/\xB}
+    \pgfmathsetmacro{\yL}{\slp*(-\aa)}
+    \pgfmathsetmacro{\yK}{\slp*\xD}
+    \pgfmathsetmacro{\yO}{\bb*(\cT - 1)/\sT} % AΛ 交切线 BΔ 于 O
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (B) at (\xB, \yB);
+    \coordinate (Z) at (-\xB, -\yB);
+    \coordinate (E) at (\xB, 0);
+    \coordinate (D) at (\xD, 0);
+    \coordinate (H) at (\xH, \yH);
+    \coordinate (L) at (-\aa, \yL);
+    \coordinate (O) at (-\aa, \yO);
+    \coordinate (K) at (\xD, \yK);
+
+    % 左右主双曲线支
+    \draw[conic, domain=-1.20:1.22, samples=65, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, domain=-1.15:1.15, samples=60, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    % 上共轭支（示意过 H）
+    \draw[conic, dashed, domain=-1.10:0.45, samples=50, smooth, variable=\u]
+      plot ({\aa*sinh(\u)}, {\bb*cosh(\u)});
+
+    \draw[mainline] (-2.15, 0) -- (1.85, 0);
+    \draw[mainline] (B) -- (Z);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (Th) -- (H);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (A) -- (L);
+    \draw[auxline] (D) -- (K);
+
+    % 辅助线段 M
+    \coordinate (Ma) at (-1.55, -1.65);
+    \coordinate (Mb) at (-0.15, -1.65);
+    \draw[mainline] (Ma) -- (Mb);
+    \fill[pt] (Ma) circle (0.75pt) (Mb) circle (0.75pt);
+    \node[above=1pt, lbl] at (-0.85, -1.65) {$\mathrm{M}$};
+
+    \foreach \ptname/\pos/\lab in {
+      B/above left/{$\mathrm{B}$},
+      E/below left/{$\mathrm{E}$},
+      A/above left/{$\mathrm{A}$},
+      D/below/{$\Delta$},
+      Th/below/{$\Theta$},
+      G/below right/{$\Gamma$},
+      Z/below right/{$\mathrm{Z}$},
+      H/above/{$\mathrm{H}$},
+      L/above/{$\Lambda$},
+      O/below right/{$\mathrm{O}$},
+      K/below right/{$\mathrm{K}$}
+    } {
+      \fill[pt] (\ptname) circle (0.80pt);
+      \node[\pos=1.0pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (-0.20, -2.05) {\footnotesize （a）双曲线情形};
+  \end{scope}
+
+  % 右图：椭圆情形
+  \begin{scope}[shift={(2.95, 0)}]
+    \pgfmathsetmacro{\aa}{1.75}
+    \pgfmathsetmacro{\bb}{1.15}
+    \pgfmathsetmacro{\tt}{52} % B 在左上象限，取 180-52 = 128 度
+    \pgfmathsetmacro{\ang}{128}
+    \pgfmathsetmacro{\xB}{\aa*cos(\ang)}
+    \pgfmathsetmacro{\yB}{\bb*sin(\ang)}
+    \pgfmathsetmacro{\xD}{\aa/cos(\ang)} % 外侧左侧
+    \pgfmathsetmacro{\xH}{\aa*cos(\ang-90)}
+    \pgfmathsetmacro{\yH}{\bb*sin(\ang-90)}
+    \pgfmathsetmacro{\slp}{\yB/\xB}
+    \pgfmathsetmacro{\yL}{\slp*(-\aa)}
+    \pgfmathsetmacro{\yK}{\slp*\xD}
+    \pgfmathsetmacro{\yO}{\bb*(1 - cos(52))/sin(52)} % AΛ 交切线 BΔ 于 O
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (B) at (\xB, \yB);
+    \coordinate (Z) at (-\xB, -\yB);
+    \coordinate (E) at (\xB, 0);
+    \coordinate (D) at (\xD, 0);
+    \coordinate (H) at (\xH, \yH);
+    \coordinate (L) at (-\aa, \yL);
+    \coordinate (O) at (-\aa, \yO);
+    \coordinate (K) at (\xD, \yK);
+
+    \draw[conic] (0, 0) ellipse ({\aa} and {\bb});
+    \draw[mainline] (\xD-0.25, 0) -- (\aa+0.30, 0);
+    \draw[mainline] (K) -- (Z);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (Th) -- (H);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (A) -- (L);
+    \draw[auxline] (D) -- (K);
+
+    % 辅助线段 M
+    \coordinate (Ma) at (-1.50, -1.65);
+    \coordinate (Mb) at (-0.10, -1.65);
+    \draw[mainline] (Ma) -- (Mb);
+    \fill[pt] (Ma) circle (0.75pt) (Mb) circle (0.75pt);
+    \node[above=1pt, lbl] at (-0.80, -1.65) {$\mathrm{M}$};
+
+    \foreach \ptname/\pos/\lab in {
+      D/below/{$\Delta$},
+      A/below left/{$\mathrm{A}$},
+      E/below/{$\mathrm{E}$},
+      Th/below/{$\Theta$},
+      G/below right/{$\Gamma$},
+      B/above/{$\mathrm{B}$},
+      Z/below right/{$\mathrm{Z}$},
+      H/above right/{$\mathrm{H}$},
+      L/above/{$\Lambda$},
+      O/below right/{$\mathrm{O}$},
+      K/above left/{$\mathrm{K}$}
+    } {
+      \fill[pt] (\ptname) circle (0.80pt);
+      \node[\pos=1.0pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (-0.30, -2.05) {\footnotesize （b）椭圆情形};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 7.5：卷 VII 命题 5 —— 抛物线斜直径直边公式 p' = p + 4·AZ（Halley p. 102）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSevenPropFive}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \pgfmathsetmacro{\pp}{1.50}
+  \pgfmathsetmacro{\xZ}{1.05}
+  \pgfmathsetmacro{\yB}{sqrt(\pp*\xZ)}
+  \pgfmathsetmacro{\xD}{-\xZ}
+  \pgfmathsetmacro{\xH}{\xZ + 0.5*\pp} % 次法距 ZH = p/2
+
+  \coordinate (A) at (0, 0);
+  \coordinate (G) at (0, -\pp);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (B) at (\xZ, \yB);
+  \coordinate (D) at (\xD, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (E) at (0, \yB);
+  \coordinate (Th) at (0, 0.5*\yB);
+  \coordinate (I) at (2.85, \yB);
+
+  \draw[conic, domain=-2.15:2.15, samples=80, smooth, variable=\y]
+    plot ({(\y*\y)/\pp}, {\y});
+  \draw[mainline] (\xD-0.35, 0) -- (2.95, 0);
+  \draw[mainline] (A) -- (E);
+  \draw[auxline] (A) -- (G);
+  \draw[mainline] (E) -- (I);
+  \draw[mainline] (D) -- (B);
+  \draw[mainline] (B) -- (H);
+  \draw[auxline] (B) -- (Z);
+  % 直角记号 at B (ΔB ⊥ BH)
+  \draw[auxline] ($(B)!0.18cm!(D)$) -- ($(B)!0.18cm!(D) + (B)!0.18cm!(H) - (B)$) -- ($(B)!0.18cm!(H)$);
+
+  \foreach \ptname/\pos/\lab in {
+    D/below/{$\Delta$},
+    A/below right/{$\mathrm{A}$},
+    G/left/{$\Gamma$},
+    Z/below/{$\mathrm{Z}$},
+    H/below/{$\mathrm{H}$},
+    B/above/{$\mathrm{B}$},
+    E/left/{$\mathrm{E}$},
+    Th/left/{$\Theta$},
+    I/right/{$\mathrm{I}$}
+  } {
+    \fill[pt] (\ptname) circle (0.82pt);
+    \node[\pos=1.1pt, lbl] at (\ptname) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 7.6：卷 VII 命题 6 —— 双曲线共轭直径平方比等于 MΞ : MN（Halley p. 103）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSevenPropSix}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左图：横轴大于直边（a > b），N 与 Ξ 居中心 Θ 两侧
+  \begin{scope}[shift={(-3.25, 0)}]
+    \pgfmathsetmacro{\aa}{1.15}
+    \pgfmathsetmacro{\bb}{0.78}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\tt}{0.76}
+    \pgfmathsetmacro{\cT}{cosh(\tt)}
+    \pgfmathsetmacro{\sT}{sinh(\tt)}
+    \pgfmathsetmacro{\cTT}{cosh(2*\tt)}
+    \pgfmathsetmacro{\sTT}{sinh(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\aa+\hh, 0);
+    \coordinate (Xi) at (\aa-\hh, 0);
+    \coordinate (B) at (-\aa*\cT, \bb*\sT);
+    \coordinate (K) at (\aa*\cT, -\bb*\sT);
+    \coordinate (H) at (-\aa*\sT, \bb*\cT);
+    \coordinate (Z) at (\aa*\sT, -\bb*\cT);
+    \coordinate (E) at (-\aa*\cT, 0);
+    \coordinate (D) at (-\aa/\cT, 0);
+    \coordinate (L) at (-\aa*\cTT, \bb*\sTT);
+    \coordinate (M) at (-\aa*\cTT, 0);
+    \coordinate (O) at (-\aa*\cT*\cT, \bb*\sT*\cT);
+
+    \draw[conic, domain=-1.12:1.45, samples=70, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, domain=-1.18:1.05, samples=65, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-1.05:0.75, samples=55, smooth, variable=\u]
+      plot ({\aa*sinh(\u)}, {\bb*cosh(\u)});
+    \draw[conic, dashed, domain=-0.75:1.05, samples=55, smooth, variable=\u]
+      plot ({\aa*sinh(\u)}, {-\bb*cosh(\u)});
+
+    \draw[mainline] (-\aa*\cTT-0.30, 0) -- (\aa+0.70, 0);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (H) -- (Z);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (G) -- (L);
+    \draw[auxline] (B) -- (D);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (L) -- (M);
+
+    \foreach \ptname/\pos/\lab in {
+      M/below/{$\mathrm{M}$},
+      E/below/{$\mathrm{E}$},
+      A/above left/{$\mathrm{A}$},
+      D/below/{$\Delta$},
+      N/below/{$\mathrm{N}$},
+      Th/above right/{$\Theta$},
+      Xi/below/{$\Xi$},
+      G/above right/{$\Gamma$},
+      L/above/{$\Lambda$},
+      O/below left/{$\mathrm{O}$},
+      B/above right/{$\mathrm{B}$},
+      H/above/{$\mathrm{H}$},
+      Z/below/{$\mathrm{Z}$},
+      K/right/{$\mathrm{K}$}
+    } {
+      \fill[pt] (\ptname) circle (0.76pt);
+      \node[\pos=0.8pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (-0.45, -1.92) {\footnotesize （a）$\gseg{A\Gamma} > p$（$\mathrm{N},\Xi$ 分居中心 $\Theta$ 两侧）};
+  \end{scope}
+
+  % 右图：横轴小于直边（a < b），N 与 Ξ 交叉越过中心 Θ
+  \begin{scope}[shift={(3.05, 0)}]
+    \pgfmathsetmacro{\aa}{0.86}
+    \pgfmathsetmacro{\bb}{1.18}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\tt}{0.76}
+    \pgfmathsetmacro{\cT}{cosh(\tt)}
+    \pgfmathsetmacro{\sT}{sinh(\tt)}
+    \pgfmathsetmacro{\cTT}{cosh(2*\tt)}
+    \pgfmathsetmacro{\sTT}{sinh(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\aa+\hh, 0); % > 0，在 Θ 右侧
+    \coordinate (Xi) at (\aa-\hh, 0); % < 0，在 Θ 左侧
+    \coordinate (B) at (-\aa*\cT, \bb*\sT);
+    \coordinate (K) at (\aa*\cT, -\bb*\sT);
+    \coordinate (H) at (-\aa*\sT, \bb*\cT);
+    \coordinate (Z) at (\aa*\sT, -\bb*\cT);
+    \coordinate (E) at (-\aa*\cT, 0);
+    \coordinate (D) at (-\aa/\cT, 0);
+    \coordinate (L) at (-\aa*\cTT, \bb*\sTT);
+    \coordinate (M) at (-\aa*\cTT, 0);
+    \coordinate (O) at (-\aa*\cT*\cT, \bb*\sT*\cT);
+
+    \draw[conic, domain=-1.02:1.42, samples=70, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, domain=-1.10:0.95, samples=65, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-1.00:0.75, samples=55, smooth, variable=\u]
+      plot ({\aa*sinh(\u)}, {\bb*cosh(\u)});
+    \draw[conic, dashed, domain=-0.75:1.00, samples=55, smooth, variable=\u]
+      plot ({\aa*sinh(\u)}, {-\bb*cosh(\u)});
+
+    \draw[mainline] (-\aa*\cTT-0.25, 0) -- (\aa+0.65, 0);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (H) -- (Z);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (G) -- (L);
+    \draw[auxline] (B) -- (D);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (L) -- (M);
+
+    \foreach \ptname/\pos/\lab in {
+      M/below/{$\mathrm{M}$},
+      E/below/{$\mathrm{E}$},
+      A/above left/{$\mathrm{A}$},
+      D/below/{$\Delta$},
+      Xi/below left/{$\Xi$},
+      Th/above right/{$\Theta$},
+      N/below right/{$\mathrm{N}$},
+      G/above right/{$\Gamma$},
+      L/above/{$\Lambda$},
+      O/below left/{$\mathrm{O}$},
+      B/above right/{$\mathrm{B}$},
+      H/above/{$\mathrm{H}$},
+      Z/below/{$\mathrm{Z}$},
+      K/right/{$\mathrm{K}$}
+    } {
+      \fill[pt] (\ptname) circle (0.76pt);
+      \node[\pos=0.8pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (-0.30, -1.92) {\footnotesize （b）$\gseg{A\Gamma} < p$（$\mathrm{N},\Xi$ 交错越过中心 $\Theta$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 7.7：卷 VII 命题 7 —— 椭圆共轭直径平方比等于 MΞ : MN（Halley p. 104）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSevenPropSeven}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左图：长轴水平（a > b），N 在 A 外侧，Ξ 在 Γ 外侧
+  \begin{scope}[shift={(-3.15, 0)}]
+    \pgfmathsetmacro{\aa}{1.52}
+    \pgfmathsetmacro{\bb}{0.92}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)} % 约 1.76
+    \pgfmathsetmacro{\tt}{42}
+    \pgfmathsetmacro{\cT}{cos(\tt)}
+    \pgfmathsetmacro{\sT}{sin(\tt)}
+    \pgfmathsetmacro{\cTT}{cos(2*\tt)}
+    \pgfmathsetmacro{\sTT}{sin(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\aa-\hh, 0);
+    \coordinate (Xi) at (\aa+\hh, 0);
+    \coordinate (B) at (-\aa*\cT, \bb*\sT);
+    \coordinate (K) at (\aa*\cT, -\bb*\sT);
+    \coordinate (H) at (\aa*\sT, \bb*\cT);
+    \coordinate (Z) at (-\aa*\sT, -\bb*\cT);
+    \coordinate (E) at (-\aa*\cT, 0);
+    \coordinate (D) at (-\aa/\cT, 0);
+    \coordinate (L) at (-\aa*\cTT, \bb*\sTT);
+    \coordinate (M) at (-\aa*\cTT, 0);
+    \coordinate (O) at (-\aa*\cT*\cT, \bb*\sT*\cT);
+
+    \draw[conic] (0, 0) ellipse ({\aa} and {\bb});
+    \draw[mainline] (-\aa-\hh-0.18, 0) -- (\aa+\hh+0.18, 0);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (H) -- (Z);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (G) -- (L);
+    \draw[auxline] (B) -- (D);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (L) -- (M);
+
+    \foreach \ptname/\pos/\lab in {
+      N/below/{$\mathrm{N}$},
+      D/below/{$\Delta$},
+      A/above left/{$\mathrm{A}$},
+      E/below/{$\mathrm{E}$},
+      M/below/{$\mathrm{M}$},
+      Th/below/{$\Theta$},
+      G/below right/{$\Gamma$},
+      Xi/below/{$\Xi$},
+      B/above left/{$\mathrm{B}$},
+      O/below right/{$\mathrm{O}$},
+      L/above/{$\Lambda$},
+      H/above right/{$\mathrm{H}$},
+      Z/below left/{$\mathrm{Z}$},
+      K/below right/{$\mathrm{K}$}
+    } {
+      \fill[pt] (\ptname) circle (0.76pt);
+      \node[\pos=0.8pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (0, -1.45) {\footnotesize （a）长轴情形（$\mathrm{N},\Xi$ 在椭圆外侧）};
+  \end{scope}
+
+  % 右图：短轴水平（a < b），Ξ 在 A 外侧，N 在 Γ 外侧
+  \begin{scope}[shift={(3.35, 0)}]
+    \pgfmathsetmacro{\aa}{0.88}
+    \pgfmathsetmacro{\bb}{1.48}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\bb*\bb-\aa*\aa)} % 约 2.72 -> xN = 1.84, xXi = -1.84
+    \pgfmathsetmacro{\tt}{60}
+    \pgfmathsetmacro{\cT}{cos(\tt)}
+    \pgfmathsetmacro{\sT}{sin(\tt)}
+    \pgfmathsetmacro{\cTT}{cos(2*\tt)}
+    \pgfmathsetmacro{\sTT}{sin(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\aa+\hh, 0); % 在 Γ 外侧
+    \coordinate (Xi) at (\aa-\hh, 0); % 在 A 外侧
+    \coordinate (B) at (-\aa*\cT, \bb*\sT);
+    \coordinate (K) at (\aa*\cT, -\bb*\sT);
+    \coordinate (H) at (\aa*\sT, \bb*\cT);
+    \coordinate (Z) at (-\aa*\sT, -\bb*\cT);
+    \coordinate (E) at (-\aa*\cT, 0);
+    \coordinate (D) at (-\aa/\cT, 0);
+    \coordinate (L) at (-\aa*\cTT, \bb*\sTT);
+    \coordinate (M) at (-\aa*\cTT, 0);
+    \coordinate (O) at (-\aa*\cT*\cT, \bb*\sT*\cT);
+
+    \draw[conic] (0, 0) ellipse ({\aa} and {\bb});
+    \draw[mainline] (\aa-\hh-0.18, 0) -- (-\aa+\hh+0.18, 0);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (H) -- (Z);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (G) -- (L);
+    \draw[auxline] (B) -- (D);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (L) -- (M);
+
+    \foreach \ptname/\pos/\lab in {
+      Xi/below/{$\Xi$},
+      D/below/{$\Delta$},
+      A/above left/{$\mathrm{A}$},
+      E/below/{$\mathrm{E}$},
+      Th/above left/{$\Theta$},
+      M/below/{$\mathrm{M}$},
+      G/below right/{$\Gamma$},
+      N/below/{$\mathrm{N}$},
+      B/above left/{$\mathrm{B}$},
+      O/above right/{$\mathrm{O}$},
+      L/above/{$\Lambda$},
+      H/above right/{$\mathrm{H}$},
+      Z/below left/{$\mathrm{Z}$},
+      K/below right/{$\mathrm{K}$}
+    } {
+      \fill[pt] (\ptname) circle (0.76pt);
+      \node[\pos=0.8pt, lbl] at (\ptname) {\lab};
+    }
+    \node[lbl, below] at (0, -1.75) {\footnotesize （b）短轴情形（$\mathrm{N},\Xi$ 跨轴交错）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 7.8：卷 VII 命题 8--9 及 11 —— 双曲线共轭直径和/差与比例中项 ΞI（Halley p. 105）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSevenPropEightHyp}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 顶部比例中项线段 ΞI（满足 ΞI^2 = MN · MΞ）
+  \coordinate (Xtop) at (-1.50, 2.88);
+  \coordinate (Itop) at (1.50, 2.88);
+  \draw[mainline] (Xtop) -- (Itop);
+  \fill[pt] (Xtop) circle (0.80pt) (Itop) circle (0.80pt);
+  \node[left=1.5pt, lbl] at (Xtop) {$\Xi$};
+  \node[right=1.5pt, lbl] at (Itop) {$\mathrm{I}$};
+  \node[above=1pt, lbl] at (0, 2.88) {\footnotesize $\gsq{\Xi I} = \grect{NM}{M\Xi}$};
+
+  % 左图：a > b
+  \begin{scope}[shift={(-3.20, 0)}]
+    \pgfmathsetmacro{\aa}{1.12}
+    \pgfmathsetmacro{\bb}{0.76}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\tt}{0.76}
+    \pgfmathsetmacro{\cT}{cosh(\tt)}
+    \pgfmathsetmacro{\sT}{sinh(\tt)}
+    \pgfmathsetmacro{\cTT}{cosh(2*\tt)}
+    \pgfmathsetmacro{\sTT}{sinh(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\aa+\hh, 0);
+    \coordinate (Xi) at (\aa-\hh, 0);
+    \coordinate (B) at (-\aa*\cT, \bb*\sT);
+    \coordinate (K) at (\aa*\cT, -\bb*\sT);
+    \coordinate (H) at (-\aa*\sT, \bb*\cT);
+    \coordinate (Z) at (\aa*\sT, -\bb*\cT);
+    \coordinate (E) at (-\aa*\cT, 0);
+    \coordinate (D) at (-\aa/\cT, 0);
+    \coordinate (L) at (-\aa*\cTT, \bb*\sTT);
+    \coordinate (M) at (-\aa*\cTT, 0);
+    \coordinate (O) at (-\aa*\cT*\cT, \bb*\sT*\cT);
+
+    \draw[conic, domain=-1.05:1.42, samples=65, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, domain=-1.10:1.00, samples=60, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-1.00:0.70, samples=50, smooth, variable=\u]
+      plot ({\aa*sinh(\u)}, {\bb*cosh(\u)});
+    \draw[conic, dashed, domain=-0.70:1.00, samples=50, smooth, variable=\u]
+      plot ({\aa*sinh(\u)}, {-\bb*cosh(\u)});
+
+    \draw[mainline] (-\aa*\cTT-0.25, 0) -- (\aa+0.65, 0);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (H) -- (Z);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (G) -- (L);
+    \draw[auxline] (B) -- (D);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (L) -- (M);
+
+    \foreach \ptname/\pos/\lab in {
+      M/below/{$\mathrm{M}$}, E/below/{$\mathrm{E}$}, A/above left/{$\mathrm{A}$},
+      D/below/{$\Delta$}, N/below/{$\mathrm{N}$}, Th/above right/{$\Theta$},
+      Xi/below/{$\Xi$}, G/above right/{$\Gamma$}, L/above/{$\Lambda$},
+      O/below left/{$\mathrm{O}$}, B/above right/{$\mathrm{B}$},
+      H/above/{$\mathrm{H}$}, Z/below/{$\mathrm{Z}$}, K/right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右图：a < b
+  \begin{scope}[shift={(3.00, 0)}]
+    \pgfmathsetmacro{\aa}{0.84}
+    \pgfmathsetmacro{\bb}{1.14}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\tt}{0.76}
+    \pgfmathsetmacro{\cT}{cosh(\tt)}
+    \pgfmathsetmacro{\sT}{sinh(\tt)}
+    \pgfmathsetmacro{\cTT}{cosh(2*\tt)}
+    \pgfmathsetmacro{\sTT}{sinh(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\aa+\hh, 0);
+    \coordinate (Xi) at (\aa-\hh, 0);
+    \coordinate (B) at (-\aa*\cT, \bb*\sT);
+    \coordinate (K) at (\aa*\cT, -\bb*\sT);
+    \coordinate (H) at (-\aa*\sT, \bb*\cT);
+    \coordinate (Z) at (\aa*\sT, -\bb*\cT);
+    \coordinate (E) at (-\aa*\cT, 0);
+    \coordinate (D) at (-\aa/\cT, 0);
+    \coordinate (L) at (-\aa*\cTT, \bb*\sTT);
+    \coordinate (M) at (-\aa*\cTT, 0);
+    \coordinate (O) at (-\aa*\cT*\cT, \bb*\sT*\cT);
+
+    \draw[conic, domain=-1.00:1.40, samples=65, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, domain=-1.05:0.95, samples=60, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-0.95:0.70, samples=50, smooth, variable=\u]
+      plot ({\aa*sinh(\u)}, {\bb*cosh(\u)});
+    \draw[conic, dashed, domain=-0.70:0.95, samples=50, smooth, variable=\u]
+      plot ({\aa*sinh(\u)}, {-\bb*cosh(\u)});
+
+    \draw[mainline] (-\aa*\cTT-0.25, 0) -- (\aa+0.60, 0);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (H) -- (Z);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (G) -- (L);
+    \draw[auxline] (B) -- (D);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (L) -- (M);
+
+    \foreach \ptname/\pos/\lab in {
+      M/below/{$\mathrm{M}$}, E/below/{$\mathrm{E}$}, A/above left/{$\mathrm{A}$},
+      D/below/{$\Delta$}, Xi/below left/{$\Xi$}, Th/above right/{$\Theta$},
+      N/below right/{$\mathrm{N}$}, G/above right/{$\Gamma$}, L/above/{$\Lambda$},
+      O/below left/{$\mathrm{O}$}, B/above right/{$\mathrm{B}$},
+      H/above/{$\mathrm{H}$}, Z/below/{$\mathrm{Z}$}, K/right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 7.10：卷 VII 命题 8--10 —— 椭圆共轭直径积与比例中项 ΞI（Halley p. 106）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSevenPropTenEll}{%
+\begin{tikzpicture}[geom, scale=0.78]
+  % 顶部比例中项线段 ΞI
+  \coordinate (Xtop) at (-1.50, 1.95);
+  \coordinate (Itop) at (1.50, 1.95);
+  \draw[mainline] (Xtop) -- (Itop);
+  \fill[pt] (Xtop) circle (0.80pt) (Itop) circle (0.80pt);
+  \node[left=1.5pt, lbl] at (Xtop) {$\Xi$};
+  \node[right=1.5pt, lbl] at (Itop) {$\mathrm{I}$};
+  \node[above=1pt, lbl] at (0, 1.95) {\footnotesize $\gsq{\Xi I} = \grect{NM}{M\Xi}$};
+
+  % 左图：长轴水平
+  \begin{scope}[shift={(-3.15, 0)}]
+    \pgfmathsetmacro{\aa}{1.48}
+    \pgfmathsetmacro{\bb}{0.90}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)}
+    \pgfmathsetmacro{\tt}{42}
+    \pgfmathsetmacro{\cT}{cos(\tt)}
+    \pgfmathsetmacro{\sT}{sin(\tt)}
+    \pgfmathsetmacro{\cTT}{cos(2*\tt)}
+    \pgfmathsetmacro{\sTT}{sin(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\aa-\hh, 0);
+    \coordinate (Xi) at (\aa+\hh, 0);
+    \coordinate (B) at (-\aa*\cT, \bb*\sT);
+    \coordinate (K) at (\aa*\cT, -\bb*\sT);
+    \coordinate (H) at (\aa*\sT, \bb*\cT);
+    \coordinate (Z) at (-\aa*\sT, -\bb*\cT);
+    \coordinate (E) at (-\aa*\cT, 0);
+    \coordinate (D) at (-\aa/\cT, 0);
+    \coordinate (L) at (-\aa*\cTT, \bb*\sTT);
+    \coordinate (M) at (-\aa*\cTT, 0);
+    \coordinate (O) at (-\aa*\cT*\cT, \bb*\sT*\cT);
+
+    \draw[conic] (0, 0) ellipse ({\aa} and {\bb});
+    \draw[mainline] (-\aa-\hh-0.18, 0) -- (\aa+\hh+0.18, 0);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (H) -- (Z);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (G) -- (L);
+    \draw[auxline] (B) -- (D);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (L) -- (M);
+
+    \foreach \ptname/\pos/\lab in {
+      N/below/{$\mathrm{N}$}, D/below/{$\Delta$}, A/above left/{$\mathrm{A}$},
+      E/below/{$\mathrm{E}$}, M/below/{$\mathrm{M}$}, Th/below/{$\Theta$},
+      G/below right/{$\Gamma$}, Xi/below/{$\Xi$}, B/above left/{$\mathrm{B}$},
+      O/below right/{$\mathrm{O}$}, L/above/{$\Lambda$}, H/above right/{$\mathrm{H}$},
+      Z/below left/{$\mathrm{Z}$}, K/below right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右图：短轴水平
+  \begin{scope}[shift={(3.30, 0)}]
+    \pgfmathsetmacro{\aa}{0.86}
+    \pgfmathsetmacro{\bb}{1.44}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\bb*\bb-\aa*\aa)}
+    \pgfmathsetmacro{\tt}{60}
+    \pgfmathsetmacro{\cT}{cos(\tt)}
+    \pgfmathsetmacro{\sT}{sin(\tt)}
+    \pgfmathsetmacro{\cTT}{cos(2*\tt)}
+    \pgfmathsetmacro{\sTT}{sin(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\aa+\hh, 0);
+    \coordinate (Xi) at (\aa-\hh, 0);
+    \coordinate (B) at (-\aa*\cT, \bb*\sT);
+    \coordinate (K) at (\aa*\cT, -\bb*\sT);
+    \coordinate (H) at (\aa*\sT, \bb*\cT);
+    \coordinate (Z) at (-\aa*\sT, -\bb*\cT);
+    \coordinate (E) at (-\aa*\cT, 0);
+    \coordinate (D) at (-\aa/\cT, 0);
+    \coordinate (L) at (-\aa*\cTT, \bb*\sTT);
+    \coordinate (M) at (-\aa*\cTT, 0);
+    \coordinate (O) at (-\aa*\cT*\cT, \bb*\sT*\cT);
+
+    \draw[conic] (0, 0) ellipse ({\aa} and {\bb});
+    \draw[mainline] (\aa-\hh-0.18, 0) -- (-\aa+\hh+0.18, 0);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (H) -- (Z);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (G) -- (L);
+    \draw[auxline] (B) -- (D);
+    \draw[auxline] (B) -- (E);
+    \draw[auxline] (L) -- (M);
+
+    \foreach \ptname/\pos/\lab in {
+      Xi/below/{$\Xi$}, D/below/{$\Delta$}, A/above left/{$\mathrm{A}$},
+      E/below/{$\mathrm{E}$}, Th/above left/{$\Theta$}, M/below/{$\mathrm{M}$},
+      G/below right/{$\Gamma$}, N/below/{$\mathrm{N}$}, B/above left/{$\mathrm{B}$},
+      O/above right/{$\mathrm{O}$}, L/above/{$\Lambda$}, H/above right/{$\mathrm{H}$},
+      Z/below left/{$\mathrm{Z}$}, K/below right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}

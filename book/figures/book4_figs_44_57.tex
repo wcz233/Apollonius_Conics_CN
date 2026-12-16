@@ -1,0 +1,1055 @@
+% =============================================================================
+% 阿波罗尼奥斯《圆锥曲线论》第四卷 命题 IV.44--57 及欧托基奥斯古注 Eut.IV.51 矢量图形
+% 所有图形均严格基于公有领域原始底本（Heiberg 1893, Vol. II, pp. 67--96, 361）自主参数化重绘
+% 注意：TikZ/TeX 宏名禁止包含阿拉伯数字（避免 TeX 参数解析冲突）
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 4.44：卷 IV 命题 44 —— 双曲线交对置截线一支四点时其另一支不交相对一支（Heiberg II, p. 67）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortyFour}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 左支双曲线交于 A, B, Γ, Δ 四点，右支反证交于 K；割线 AB, ΓΔ 交于 Λ
+  % 极线 ΘΠNPH（切点 Θ, H），割线 KΛ 交左两支于 Z, M 并交极线于 N
+  \coordinate (Lam) at (0.35, -0.05);
+  \coordinate (A)   at (-2.75, 1.85);
+  \coordinate (B)   at (-0.95, 0.75);
+  \coordinate (G)   at (-0.95, -0.82);
+  \coordinate (D)   at (-2.75, -1.78);
+  % 极线 x = -1.65（竖直偏微斜）
+  \coordinate (Th)  at (-1.45, 1.32);
+  \coordinate (Pi)  at (-1.52, 1.09);
+  \coordinate (N)   at (-1.65, -0.45);
+  \coordinate (P)   at (-1.70, -1.16);
+  \coordinate (H)   at (-1.75, -1.48);
+  % 割线 KΛ 经 Λ(0.35,-0.05) 与 N(-1.65,-0.45)，方向 (-2.00, -0.40)
+  % K 取 t = -0.82 => (1.99, 0.28); M 取 t = 0.42 => (-0.49, -0.22); Z 取 t = 0.56 => (-0.77, -0.27)
+  \coordinate (K)   at (1.99, 0.28);
+  \coordinate (M)   at (-0.49, -0.22);
+  \coordinate (Z)   at (-0.77, -0.27);
+  \coordinate (E)   at (2.35, 1.32);
+
+  % 左支曲线 1（经 A, Θ, B, M, Γ, H, Δ）
+  \draw[conic]
+    (A) .. controls (-2.05, 1.72) .. (Th)
+        .. controls (-1.15, 1.05) .. (B)
+        .. controls (-0.45, 0.32) and (-0.42, -0.02) .. (M)
+        .. controls (-0.54, -0.46) .. (G)
+        .. controls (-1.28, -1.12) .. (H)
+        .. controls (-2.15, -1.65) .. (D);
+
+  % 左支曲线 2（经 A, Θ, B, Z, Γ, H, Δ，在 B,Γ 间内收经 Z）
+  \draw[conic]
+    (A) .. controls (-2.12, 1.54) and (-1.68, 1.44) .. (Th)
+        .. controls (-1.18, 0.94) .. (B)
+        .. controls (-0.72, 0.35) and (-0.70, -0.04) .. (Z)
+        .. controls (-0.82, -0.52) .. (G)
+        .. controls (-1.38, -1.24) .. (H)
+        .. controls (-2.10, -1.52) .. (D);
+
+  % 右支 E（开口向右）与右支 K（开口向右，反证交于 K）
+  \draw[conic]
+    (E) .. controls (1.98, 0.88) and (1.88, 0.52) .. (K)
+        .. controls (2.10, -0.10) and (2.32, -0.40) .. (2.68, -0.68);
+  \draw[conic]
+    (2.38, 0.65) .. controls (2.15, 0.45) .. (K)
+                 .. controls (1.76, -0.18) and (1.62, -0.78) .. (1.65, -1.35);
+
+  % 切线 ΛΘ, ΛH，割线 AΠBΛ, ΔPΓΛ，极线 ΘH，割线 KΛMZN
+  \draw[mainline] (Lam) -- (Th);
+  \draw[mainline] (Lam) -- (H);
+  \draw[mainline] (A) -- (Lam);
+  \draw[mainline] (D) -- (Lam);
+  \draw[mainline, accentink] (Th) -- (H);
+  \draw[mainline, accentink] (K) -- (N);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, D/left/{$\Delta$},
+    Th/above/{$\Theta$}, Pi/below left/{$\Pi$},
+    B/below left/{$\mathrm{B}$}, G/above left/{$\Gamma$},
+    P/above left/{$\mathrm{P}$}, H/below/{$\mathrm{H}$},
+    N/left/{$\mathrm{N}$}, Z/above left/{$\mathrm{Z}$},
+    M/below right/{$\mathrm{M}$}, Lam/below right/{$\Lambda$},
+    K/right/{$\mathrm{K}$}, E/left/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.74pt); \node[\pos=1.5pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.45：卷 IV 命题 45 —— 双曲线同凹交对置截线一支两点且交另一支一点时其另一支不交任一支（Heiberg II, p. 68）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortyFive}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 对置截线 AB（左支）与 Γ（右支），双曲线 AΓB 同凹交 AB 于 A, B 并交 Γ 于 Γ，另一支 Δ 在角 EΓZ 内
+  \coordinate (A) at (-1.55, 1.05);
+  \coordinate (B) at (-1.55, -1.05);
+  \coordinate (G) at (1.05, 0);
+  \coordinate (E) at (2.85, 0.72);
+  \coordinate (Z) at (2.85, -0.72);
+
+  % 左支 AB（开口向左）
+  \draw[conic, domain=-1.35:1.35, samples=70, smooth, variable=\y]
+    plot ({-0.95*sqrt(1 + (\y/0.82)^2)}, {\y});
+  % 右支 Γ（开口向右）
+  \draw[conic, domain=-1.05:1.05, samples=70, smooth, variable=\y]
+    plot ({1.05*sqrt(1 + (\y/1.25)^2)}, {\y});
+
+  % 双曲线 AΓB（同凹向左，经 A, Γ, B）
+  \draw[conic, domain=-1.20:1.20, samples=75, smooth, variable=\y]
+    plot ({1.05 - 2.36*\y*\y}, {\y});
+
+  % 对支 Δ（位于角 EΓZ 内部）
+  \draw[conic, domain=-0.45:0.45, samples=60, smooth, variable=\y]
+    plot ({2.12 + 2.8*\y*\y}, {\y});
+  \node[right=1pt, lbl] at (2.22, 0) {$\Delta$};
+
+  % 分离直线 AΓZ 与 BΓE
+  \draw[mainline, accentink] ($(A)!-0.18!(G)$) -- (Z);
+  \draw[mainline, accentink] ($(B)!-0.18!(G)$) -- (E);
+
+  \foreach \p/\pos/\lab in {
+    A/above right/{$\mathrm{A}$}, B/below right/{$\mathrm{B}$},
+    G/below/{$\Gamma$}, E/above/{$\mathrm{E}$},
+    Z/below/{$\mathrm{Z}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=2.2pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.46A：卷 IV 命题 46（情形一：AB || ΔE，Heiberg II, p. 70）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortySixA}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 公共倾斜直径 NHΛMΘ；竖直平行弦 AB (中点 H), ΔE (中点 Θ), ΓNΞO (过 Γ)
+  \coordinate (N)   at (-2.35, -0.22);
+  \coordinate (H)   at (-1.35, -0.07);
+  \coordinate (Lam) at (-1.12, -0.035);
+  \coordinate (M)   at (-0.90, 0.00);
+  \coordinate (Th)  at (2.45, 0.50);
+  % 平行弦方向沿竖直稍右倾 (0.12, 1.0)
+  \coordinate (A)   at (-1.27, 0.60);
+  \coordinate (B)   at (-1.43, -0.74);
+  \coordinate (G)   at (-2.51, -1.56);
+  \coordinate (Xi)  at (-2.23, 0.78);
+  \coordinate (O)   at (-2.19, 1.12);
+  \coordinate (D)   at (2.57, 1.50);
+  \coordinate (E)   at (2.33, -0.50);
+  \coordinate (Z)   at (2.68, -0.78);
+  \coordinate (K)   at (2.75, -1.25);
+
+  % 左曲线 1（AΛB：经 O, A, Λ, B, Γ）
+  \draw[conic]
+    (O) .. controls (-1.75, 0.94) .. (A)
+        .. controls (-1.08, 0.25) .. (Lam)
+        .. controls (-1.15, -0.35) .. (B)
+        .. controls (-1.85, -1.12) .. (G);
+  % 左曲线 2（AMB：经 Ξ, A, M, B, Γ）
+  \draw[conic]
+    (Xi) .. controls (-1.70, 0.72) .. (A)
+         .. controls (-0.86, 0.28) .. (M)
+         .. controls (-0.94, -0.38) .. (B)
+         .. controls (-1.75, -1.28) .. (G);
+
+  % 右对支 ΔEZ 与 ΔEK
+  \draw[conic]
+    (D) .. controls (2.05, 0.95) and (1.98, 0.10) .. (E)
+        .. controls (2.48, -0.62) .. (Z);
+  \draw[conic]
+    (D) .. controls (1.72, 0.85) and (1.72, -0.05) .. (E)
+        .. controls (2.52, -0.90) .. (K);
+
+  \draw[mainline, accentink] (N) -- (Th);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (G) -- (O);
+
+  \foreach \p/\pos/\lab in {
+    O/above left/{$\mathrm{O}$}, Xi/left/{$\Xi$},
+    N/left/{$\mathrm{N}$}, G/left/{$\Gamma$},
+    A/above right/{$\mathrm{A}$}, B/below right/{$\mathrm{B}$},
+    H/below left/{$\mathrm{H}$}, Lam/below/{$\Lambda$},
+    M/below right/{$\mathrm{M}$}, D/above right/{$\Delta$},
+    Th/right/{$\Theta$}, E/right/{$\mathrm{E}$},
+    Z/right/{$\mathrm{Z}$}, K/right/{$\mathrm{K}$}
+  } { \fill[pt] (\p) circle (0.74pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.46B：卷 IV 命题 46（情形二：AB 与 ΔE 交于 Π，Heiberg II, p. 71）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortySixB}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 割线 ABΠ 与 ΔEΠ 交于 Π；过 Γ 作 OΞΓP || AΠ 交 ΔΠ 延长线于 P
+  % 直径 ΘΛM 与 HΣI；切线 IΥT || ΔΠ，ΛT, MΥ || AΠ
+  \coordinate (Pi)  at (0.95, -1.95);
+  \coordinate (P)   at (0.28, -2.85);
+  % 直线 AΠ 方向 (-0.64, 0.77)；直线 ΔΠ 方向 (0.62, 0.78)
+  \coordinate (A)   at (-1.30, 0.75);
+  \coordinate (B)   at (-0.66, -0.02);
+  \coordinate (Th)  at (-0.98, 0.365);
+  \coordinate (D)   at (3.30, 1.05);
+  \coordinate (E)   at (2.38, -0.12);
+  \coordinate (H)   at (2.84, 0.465);
+  % 过 P 平行 AΠ 的直线 PΓΞO
+  \coordinate (G)   at (-1.05, -1.25);
+  \coordinate (Xi)  at (-2.68, 0.71);
+  \coordinate (O)   at (-3.25, 1.40);
+  % 两直径交曲线于 Λ, M (左) 与 I, Σ (右)
+  \coordinate (Lam) at (-0.72, 0.365);
+  \coordinate (M)   at (-0.42, 0.365);
+  \coordinate (I)   at (2.40, 0.465);
+  \coordinate (Sig) at (2.60, 0.465);
+  % 过 I 平行 ΔΠ 的切线 IΥT 与过 Λ, M 平行 AΠ 的切线 ΛT, MΥ
+  % I(2.40, 0.465) 沿 (-0.62, -0.78) => 方程 y - 0.465 = 1.258 (x - 2.40)
+  % 过 Λ(-0.72, 0.365) 沿 (0.64, -0.77) => y - 0.365 = -1.203 (x + 0.72)
+  % 交点 T：(1.258 + 1.203) x = 2.40*1.258 - 0.465 + 0.365 - 0.72*1.203 = 3.019 - 0.100 - 0.866 = 2.053 => x_T = 0.834, y_T = -1.505
+  % 过 M(-0.42, 0.365) 沿 (0.64, -0.77) => 交点 Υ：x_Y = (3.019 - 0.100 - 0.42*1.203)/2.461 = 0.981, y_Y = -1.320
+  \coordinate (T)   at (0.834, -1.505);
+  \coordinate (Ups) at (0.981, -1.320);
+
+  % 左支曲线 1（经 O, A, Λ, B, Γ）
+  \draw[conic]
+    (O) .. controls (-2.18, 1.08) .. (A)
+        .. controls (-0.84, 0.56) .. (Lam)
+        .. controls (-0.66, 0.18) .. (B)
+        .. controls (-0.75, -0.58) .. (G) -- (-1.35, -1.52);
+  % 左支曲线 2（经 Ξ, A, M, B, Γ）
+  \draw[conic]
+    (Xi) .. controls (-1.92, 0.82) .. (A)
+         .. controls (-0.60, 0.58) .. (M)
+         .. controls (-0.42, 0.14) .. (B)
+         .. controls (-0.65, -0.68) .. (G);
+
+  % 右对支曲线 1（经 D, I, E）与曲线 2（经 D, Σ, E）
+  \draw[conic]
+    (D) .. controls (2.68, 0.88) .. (I)
+        .. controls (2.34, 0.15) .. (E)
+        .. controls (2.52, -0.45) .. (2.98, -0.82);
+  \draw[conic]
+    (D) .. controls (2.82, 0.84) .. (Sig)
+        .. controls (2.52, 0.15) .. (E)
+        .. controls (2.42, -0.55) .. (2.92, -1.18);
+
+  \draw[mainline] (A) -- (Pi);
+  \draw[mainline] (D) -- (P);
+  \draw[mainline] (O) -- (P);
+  % 直径线（近似共线平缓水平）
+  \draw[mainline] (Th) -- (H);
+  \draw[mainline] (Lam) -- (D);
+  % 切线 IΥT, ΛT, MΥ
+  \draw[mainline, accentink] (I) -- (T);
+  \draw[mainline, accentink] (Lam) -- (T);
+  \draw[mainline, accentink] (M) -- (Ups);
+
+  \foreach \p/\pos/\lab in {
+    O/above left/{$\mathrm{O}$}, Xi/left/{$\Xi$},
+    A/above/{$\mathrm{A}$}, B/left/{$\mathrm{B}$},
+    G/below left/{$\Gamma$}, Th/below left/{$\Theta$},
+    Lam/below/{$\Lambda$}, M/below right/{$\mathrm{M}$},
+    D/above/{$\Delta$}, H/below right/{$\mathrm{H}$},
+    Sig/above/{$\Sigma$}, I/above left/{$\mathrm{I}$},
+    E/right/{$\mathrm{E}$}, Ups/above/{$\Upsilon$},
+    T/below/{$\mathrm{T}$}, Pi/right/{$\Pi$},
+    P/below/{$\mathrm{P}$}
+  } { \fill[pt] (\p) circle (0.72pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.47：卷 IV 命题 47 —— 双曲线切对置截线一支且交另一支两点时其另一支不交任一支（Heiberg II, p. 73）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortySeven}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  % 对置截线 ABΓ（左支）与 Δ（右支），双曲线 ABΔ 交左支于 A,B 且切右支于 Δ，另一支 ΓE 反证交左支于 Γ
+  \coordinate (A) at (-1.75, 1.55);
+  \coordinate (B) at (-1.05, 0.55);
+  \coordinate (D) at (1.85, 1.48);
+  % AB 方向 (0.70, -1.00)；过 Δ(1.85, 1.48) 切线交 AB 延长线于 Z(-0.42, -0.35)
+  \coordinate (Z) at (-0.42, -0.35);
+  \coordinate (G) at (-1.85, -0.85);
+  \coordinate (E) at (-0.35, -1.55);
+
+  % 左支 ABΓ
+  \draw[conic]
+    (A) .. controls (-1.32, 1.18) and (-1.12, 0.85) .. (B)
+        .. controls (-0.98, 0.05) and (-1.35, -0.45) .. (G);
+  % 右支 Δ（在 Δ 处与 ΔZ 相切）
+  \draw[conic]
+    (D) .. controls (1.28, 0.92) and (1.12, 0.25) .. (1.82, -0.78);
+  % 上双曲线 ABΔ（交 A, B 且在 Δ 处切于 ΔZ）
+  \draw[conic]
+    (A) .. controls (-1.58, 1.05) and (-1.28, 0.72) .. (B)
+        .. controls (-0.32, 0.20) and (0.75, 0.58) .. (D);
+  % 下对支 ΓE（反证交于 Γ）
+  \draw[conic]
+    (G) .. controls (-1.22, -0.72) and (-0.75, -1.02) .. (E);
+
+  \draw[mainline] (A) -- ($(A)!1.15!(Z)$);
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline, accentink] (G) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    A/above left/{$\mathrm{A}$}, B/left/{$\mathrm{B}$},
+    D/above right/{$\Delta$}, Z/above/{$\mathrm{Z}$},
+    G/left/{$\Gamma$}, E/below/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.48：卷 IV 命题 48 —— 双曲线切对置截线一支一点且另交两点时其另一支不交相对一支（Heiberg II, p. 75）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortyEight}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 左支两曲线相切于 A 且交于 B, Γ；右支反证交于 Δ
+  % 公切线 AZ 交割线 ΓB 于 Z；调和点 Λ 在 BΓ 上；AΛ 交两曲线于 N, M；ΔZ 交两曲线于 H, K 并交 AΛ 于 Ξ
+  \coordinate (A)   at (-2.25, 1.45);
+  \coordinate (Z)   at (-0.85, 0.55);
+  \coordinate (B)   at (-1.38, -0.10);
+  \coordinate (Lam) at (-1.80, -0.62);
+  \coordinate (G)   at (-2.65, -1.66);
+  \coordinate (D)   at (2.60, -0.35);
+  \coordinate (E)   at (2.52, -1.28);
+  % 直线 ΔZ：过 D(2.60,-0.35) 与 Z(-0.85,0.55)，方向 (-3.45, 0.90)
+  % 直线 AΛ：过 A(-2.25,1.45) 与 Lam(-1.80,-0.62)，方向 (0.45, -2.07)
+  % 交点 Ξ：-0.85 - 3.45 t = -2.25 + 0.45 s, 0.55 + 0.90 t = 1.45 - 2.07 s
+  % => s = 0.280, t = 0.369 => Ξ = (-2.124, 0.870)
+  \coordinate (Xi)  at (-2.124, 0.870);
+  \coordinate (H)   at (-1.28, 0.662);
+  \coordinate (K)   at (-1.56, 0.735);
+  \coordinate (M)   at (-1.71, -1.03);
+  \coordinate (N)   at (-1.66, -1.25);
+
+  % 左支曲线 1（AHBΓ：经 A, H, B, M, Γ）
+  \draw[conic]
+    (A) .. controls (-1.78, 1.15) .. (H)
+        .. controls (-1.15, 0.40) and (-1.18, 0.14) .. (B)
+        .. controls (-1.50, -0.58) .. (M)
+        .. controls (-2.05, -1.32) .. (G);
+  % 左支曲线 2（AKBΓ：经 A, K, B, N, Γ）
+  \draw[conic]
+    (A) .. controls (-1.85, 1.12) .. (K)
+        .. controls (-1.38, 0.35) and (-1.32, 0.10) .. (B)
+        .. controls (-1.45, -0.62) .. (N)
+        .. controls (-2.05, -1.42) .. (G);
+
+  % 右支 Δ 与 E（反证交于 Δ）
+  \draw[conic]
+    (3.38, 0.62) .. controls (2.85, 0.30) and (2.68, -0.02) .. (D)
+                 .. controls (2.48, -0.78) .. (E);
+  \draw[conic]
+    (3.05, 0.20) .. controls (2.75, -0.05) .. (D)
+                 .. controls (2.75, -0.70) .. (2.98, -1.05);
+
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (G) -- (Z);
+  \draw[mainline, accentink] (A) -- (N);
+  \draw[mainline, accentink] (D) -- (Xi);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$}, Xi/left/{$\Xi$},
+    H/above right/{$\mathrm{H}$}, K/below left/{$\mathrm{K}$},
+    Z/below/{$\mathrm{Z}$}, B/below right/{$\mathrm{B}$},
+    Lam/left/{$\Lambda$}, M/right/{$\mathrm{M}$},
+    N/below right/{$\mathrm{N}$}, G/below left/{$\Gamma$},
+    D/right/{$\Delta$}, E/left/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.74pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.49A：卷 IV 命题 49（情形一：AK || EZ，Heiberg II, p. 76）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortyNineA}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  \coordinate (A)   at (-1.20, 0);
+  \coordinate (Lam) at (-2.05, 0);
+  \coordinate (B)   at (-2.05, 1.35);
+  \coordinate (D)   at (-2.05, 0.96);
+  \coordinate (G)   at (-2.05, -1.35);
+  \coordinate (K)   at (-1.20, -1.35);
+  \coordinate (E)   at (2.25, 1.32);
+  \coordinate (Z)   at (2.25, -1.32);
+  \coordinate (H)   at (2.52, -1.55);
+  \coordinate (Th)  at (2.68, -1.85);
+
+  % 左曲线 1 (ABΓ) 与左曲线 2 (ΔAΓ)，在 A 处相切（竖直切线 AK），交于 Γ
+  \draw[conic]
+    (B) .. controls (-1.52, 0.95) and (-1.20, 0.48) .. (A)
+        .. controls (-1.20, -0.48) and (-1.52, -0.95) .. (G) -- (-2.30, -1.55);
+  \draw[conic]
+    (D) .. controls (-1.55, 0.72) and (-1.20, 0.36) .. (A)
+        .. controls (-1.20, -0.58) and (-1.45, -1.08) .. (G);
+
+  % 右对支 EZH 与 EZΘ（反证交于 E, Z）
+  \draw[conic]
+    (E) .. controls (1.55, 0.78) and (1.55, -0.78) .. (Z) -- (H);
+  \draw[conic]
+    (E) .. controls (1.88, 0.72) and (1.88, -0.72) .. (Z) -- (Th);
+
+  \draw[mainline, accentink] (-2.55, 0) -- (2.25, 0);
+  \draw[mainline] (B) -- (G);
+  \draw[mainline] (-1.20, 0.45) -- (K);
+  \draw[mainline] (E) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    B/above/{$\mathrm{B}$}, D/left/{$\Delta$},
+    Lam/below left/{$\Lambda$}, G/below right/{$\Gamma$},
+    A/above right/{$\mathrm{A}$}, K/right/{$\mathrm{K}$},
+    E/above/{$\mathrm{E}$}, Z/below left/{$\mathrm{Z}$},
+    H/right/{$\mathrm{H}$}, Th/below right/{$\Theta$}
+  } { \fill[pt] (\p) circle (0.74pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.49B：卷 IV 命题 49（情形二：AK 与 EZ 交于 K，Heiberg II, p. 79）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortyNineB}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 竖直切线 AK 与平行割线 BΔΓN；倾斜割线 EZN 交 AK 于 K，交 BΔΓN 于 N
+  % 过 A 的公共直径 AM 交右两支于 Ξ, O；切线 ΞΠ, OP 平行于 EZN 交 AK 于 Π, P
+  \coordinate (A)  at (-1.25, 0.65);
+  \coordinate (B)  at (-1.95, 1.85);
+  \coordinate (D)  at (-1.95, 1.42);
+  \coordinate (G)  at (-1.95, -0.45);
+  \coordinate (E)  at (2.95, 1.72);
+  \coordinate (Z)  at (1.88, 0.42);
+  \coordinate (M)  at (2.415, 1.07);
+  \coordinate (Xi) at (1.58, 0.975);
+  \coordinate (O)  at (1.98, 1.020);
+  \coordinate (H)  at (2.42, -0.10);
+  \coordinate (Th) at (2.48, -0.82);
+  % 直线 EZ 斜率 m = (1.72 - 0.42)/(2.95 - 1.88) = 1.30 / 1.07 = 1.215
+  % 交 x = -1.25 (AK) 于 K：y_K = 0.42 + 1.215*(-1.25 - 1.88) = 0.42 - 3.803 = -3.383
+  % 交 x = -1.95 (BΓN) 于 N：y_N = 0.42 + 1.215*(-1.95 - 1.88) = 0.42 - 4.653 = -4.233
+  % 稍调低斜率让图面紧凑：设 E=(2.90, 1.55), Z=(1.90, 0.45) => m = 1.10
+  \coordinate (E)  at (2.90, 1.55);
+  \coordinate (Z)  at (1.90, 0.45);
+  \coordinate (M)  at (2.40, 1.00);
+  \coordinate (Xi) at (1.60, 0.923);
+  \coordinate (O)  at (1.98, 0.960);
+  % x = -1.25: K = (-1.25, 0.45 - 1.10*3.15) = (-1.25, -3.015)
+  % x = -1.95: N = (-1.95, 0.45 - 1.10*3.85) = (-1.95, -3.785)
+  % Π on x=-1.25 from Ξ(1.60, 0.923) slope 1.10 => (-1.25, 0.923 - 1.10*2.85) = (-1.25, -2.212)
+  % P on x=-1.25 from O(1.98, 0.960) slope 1.10 => (-1.25, 0.960 - 1.10*3.23) = (-1.25, -2.593)
+  \coordinate (K)  at (-1.25, -3.015);
+  \coordinate (N)  at (-1.95, -3.785);
+  \coordinate (Pi) at (-1.25, -2.212);
+  \coordinate (P)  at (-1.25, -2.593);
+
+  % 左支曲线 1 (ABΓ) 与曲线 2 (ΔAΓ)
+  \draw[conic]
+    (B) .. controls (-1.52, 1.48) and (-1.25, 1.08) .. (A)
+        .. controls (-1.25, 0.15) and (-1.55, -0.18) .. (G) -- (-2.35, -0.78);
+  \draw[conic]
+    (D) .. controls (-1.55, 1.18) and (-1.25, 0.92) .. (A)
+        .. controls (-1.25, 0.25) and (-1.50, -0.05) .. (G) -- (-2.65, -0.68);
+
+  % 右支曲线 1 (EΞZH) 与曲线 2 (EOZΘ)
+  \draw[conic]
+    (E) .. controls (2.05, 1.40) and (1.60, 1.18) .. (Xi)
+        .. controls (1.60, 0.68) .. (Z) -- (H);
+  \draw[conic]
+    (E) .. controls (2.28, 1.32) and (1.98, 1.16) .. (O)
+        .. controls (1.98, 0.72) .. (Z) .. controls (1.95, -0.15) .. (Th);
+
+  \draw[mainline] (B) -- (N);
+  \draw[mainline] (-1.25, 1.30) -- (K);
+  \draw[mainline] (E) -- (N);
+  \draw[mainline] (-1.95, 0.58) -- (M);
+  \draw[mainline, accentink] (Xi) -- (Pi);
+  \draw[mainline, accentink] (O) -- (P);
+
+  \foreach \p/\pos/\lab in {
+    B/above/{$\mathrm{B}$}, D/left/{$\Delta$},
+    A/above right/{$\mathrm{A}$}, G/below right/{$\Gamma$},
+    E/right/{$\mathrm{E}$}, M/right/{$\mathrm{M}$},
+    O/below right/{$\mathrm{O}$}, Xi/above left/{$\Xi$},
+    Z/right/{$\mathrm{Z}$}, H/right/{$\mathrm{H}$},
+    Th/right/{$\Theta$}, Pi/left/{$\Pi$},
+    P/left/{$\mathrm{P}$}, K/right/{$\mathrm{K}$},
+    N/below/{$\mathrm{N}$}
+  } { \fill[pt] (\p) circle (0.72pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.50A：卷 IV 命题 50（情形一：AK || ΔE，Heiberg II, p. 81）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFiftyA}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  % 左支相切于 A（切线 AK 竖直微斜）；右支反证交于 Δ, E, Θ
+  % 直径 A M N Λ Ξ 平分 ΔE 于 Λ；过 Θ 平行 ΔE 作 ΘΞZH
+  \coordinate (A)   at (-1.85, -0.25);
+  \coordinate (K)   at (-1.85, -1.65);
+  \coordinate (M)   at (0.48, 0.45);
+  \coordinate (N)   at (0.76, 0.53);
+  \coordinate (Lam) at (1.05, 0.62);
+  \coordinate (Xi)  at (2.25, 0.98);
+  \coordinate (D)   at (1.05, 1.32);
+  \coordinate (E)   at (1.05, -0.08);
+  \coordinate (Th)  at (2.25, -0.62);
+  \coordinate (Z)   at (2.25, 1.56);
+  \coordinate (H)   at (2.25, 2.38);
+
+  % 左支两曲线相切于 A
+  \draw[conic]
+    (-2.65, 0.72) .. controls (-2.12, 0.35) and (-1.85, 0.05) .. (A)
+                  .. controls (-1.85, -0.62) and (-2.15, -1.05) .. (-2.55, -1.32);
+  \draw[conic]
+    (-2.60, 0.55) .. controls (-2.05, 0.22) and (-1.85, 0.00) .. (A)
+                  .. controls (-1.85, -0.45) and (-2.08, -0.78) .. (-2.52, -1.00);
+  \node[left=1pt, lbl] at (-2.48, -0.95) {$\Gamma$};
+  \node[left=1pt, lbl] at (-2.45, -1.32) {$\mathrm{B}$};
+
+  % 右支曲线 1 (EΔZ：经 Z, Δ, M, E, Θ)
+  \draw[conic]
+    (Z) .. controls (1.62, 1.52) .. (D)
+        .. controls (0.62, 1.05) and (0.48, 0.75) .. (M)
+        .. controls (0.48, 0.18) .. (E)
+        .. controls (1.42, -0.42) .. (Th);
+  % 右支曲线 2 (EΔH：经 H, Δ, N, E, Θ)
+  \draw[conic]
+    (H) .. controls (1.65, 1.88) .. (D)
+        .. controls (0.82, 0.95) and (0.76, 0.75) .. (N)
+        .. controls (0.76, 0.22) .. (E)
+        .. controls (1.50, -0.32) .. (Th);
+
+  \draw[mainline] (-1.85, 0.42) -- (K);
+  \draw[mainline] (1.05, 1.50) -- (1.05, -0.82);
+  \draw[mainline] (H) -- (Th);
+  \draw[mainline, accentink] (-2.65, -0.49) -- (Xi);
+
+  \foreach \p/\pos/\lab in {
+    A/right/{$\mathrm{A}$}, K/right/{$\mathrm{K}$},
+    M/below left/{$\mathrm{M}$}, N/above right/{$\mathrm{N}$},
+    Lam/below right/{$\Lambda$}, D/above left/{$\Delta$},
+    E/below left/{$\mathrm{E}$}, Xi/right/{$\Xi$},
+    Th/right/{$\Theta$}, Z/right/{$\mathrm{Z}$},
+    H/left/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.74pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.50B：卷 IV 命题 50（情形二：AK 与 ΔE 交于 K，Heiberg II, p. 80）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFiftyB}{%
+\begin{tikzpicture}[geom, scale=0.82]
+  % 切线 AKP 与平行割线 ΔEK, HZΘP
+  \coordinate (A)  at (-1.35, 0.90);
+  \coordinate (K)  at (-0.25, -1.65);
+  \coordinate (P)  at (0.20, -2.69);
+  % 平行割线方向 (0.58, 1.00)
+  \coordinate (E)  at (1.12, 0.72);
+  \coordinate (D)  at (1.52, 1.41);
+  \coordinate (Th) at (1.52, -0.41);
+  \coordinate (Z)  at (2.42, 1.14);
+  \coordinate (H)  at (3.02, 2.18);
+
+  % 左支两曲线相切于 A
+  \draw[conic]
+    (-1.95, 1.38) .. controls (-1.58, 1.25) .. (A)
+                  .. controls (-1.18, 0.42) and (-1.35, -0.15) .. (-1.85, -0.48);
+  \draw[conic]
+    (-1.82, 1.48) .. controls (-1.52, 1.24) .. (A)
+                  .. controls (-1.26, 0.48) and (-1.45, 0.12) .. (-1.88, -0.12);
+  \node[left=1pt, lbl] at (-1.85, -0.12) {$\Gamma$};
+  \node[left=1pt, lbl] at (-1.82, -0.50) {$\mathrm{B}$};
+
+  % 右支曲线 1 (ZΔEΘ)
+  \draw[conic]
+    (Z) .. controls (1.92, 1.40) .. (D)
+        .. controls (1.05, 1.32) and (1.02, 1.00) .. (E)
+        .. controls (1.22, 0.05) .. (Th) -- (1.82, -0.68);
+  % 右支曲线 2 (HΔEΘ)
+  \draw[conic]
+    (H) .. controls (2.25, 1.88) .. (D)
+        .. controls (1.25, 1.12) .. (E)
+        .. controls (1.08, 0.12) .. (Th);
+
+  \draw[mainline] (-1.62, 1.52) -- (P);
+  \draw[mainline] (K) -- ($(K)!1.15!(D)$);
+  \draw[mainline, accentink] (P) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    A/right/{$\mathrm{A}$}, K/left/{$\mathrm{K}$},
+    P/left/{$\mathrm{P}$}, E/right/{$\mathrm{E}$},
+    D/above left/{$\Delta$}, Th/below right/{$\Theta$},
+    Z/right/{$\mathrm{Z}$}, H/right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.74pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.51：卷 IV 命题 51 —— 双曲线切于对置截线两支时其另一支不交任一支（Heiberg II, p. 83）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFiftyOne}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \coordinate (A) at (-1.55, 1.25);
+  \coordinate (B) at (1.55, 1.25);
+  \coordinate (G) at (0, -0.05);
+  \coordinate (D) at (-1.55, -0.95);
+  \coordinate (E) at (-0.10, -0.92);
+  \coordinate (Z) at (1.35, -0.82);
+
+  % 左支 A（切于 A，反证交于 Δ）
+  \draw[conic]
+    (A) .. controls (-0.82, 0.52) and (-0.82, -0.25) .. (D);
+  % 右支 B（切于 B，下延至 Z）
+  \draw[conic]
+    (B) .. controls (0.82, 0.52) and (0.82, -0.18) .. (Z);
+  % 上双曲线 AB（切于 A, B）
+  \draw[conic]
+    (A) .. controls (-0.65, 0.45) and (0.65, 0.45) .. (B);
+  % 下对支 E（反证交于 Δ）
+  \draw[conic]
+    (D) .. controls (-1.05, -0.70) and (-0.52, -0.74) .. (E);
+
+  % 公切线 AΓ（向右下延）与 BΓΔ
+  \draw[mainline] (A) -- (0.88, -0.80);
+  \draw[mainline] (B) -- (G);
+  \draw[mainline, accentink] (D) -- (G);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$}, B/above/{$\mathrm{B}$},
+    G/above/{$\Gamma$}, D/below/{$\Delta$},
+    E/right/{$\mathrm{E}$}, Z/right/{$\mathrm{Z}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.E51：欧托基奥斯古注 Eut.IV.51（命题 51 切线楔形别证，Heiberg II, p. 361）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourEutFiftyOne}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \coordinate (A) at (-1.55, 1.32);
+  \coordinate (B) at (1.55, 1.32);
+  \coordinate (G) at (0, -0.05);
+  \coordinate (D) at (-1.55, -0.42);
+  \coordinate (H) at (1.35, -0.35);
+
+  % 左支 AΔ
+  \draw[conic]
+    (A) .. controls (-0.92, 0.65) and (-0.98, 0.05) .. (D);
+  % 右支 BH
+  \draw[conic]
+    (B) .. controls (0.92, 0.65) and (0.95, 0.08) .. (H);
+  % 上双曲线 AB（在 A, B 切于两支）
+  \draw[conic]
+    (A) .. controls (-0.65, 0.56) and (0.65, 0.56) .. (B);
+  % 下对支 E（完全位于切线延长角内部）
+  \draw[conic]
+    (-0.78, -1.52) .. controls (-0.30, -1.08) and (0.30, -1.08) .. (0.78, -1.52);
+  \node[below=1pt, lbl] at (0, -1.20) {$\mathrm{E}$};
+
+  % 公切线 AΓ、BΓ 延长交于 Γ 并包夹下支 E
+  \draw[mainline, accentink] (A) -- (0.78, -0.74);
+  \draw[mainline, accentink] (B) -- (-0.78, -0.74);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$}, B/above/{$\mathrm{B}$},
+    G/above/{$\Gamma$}, D/left/{$\Delta$},
+    H/right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.52：卷 IV 命题 52 —— 两对同凹对置截线各在一支相切时不再交于其他点（Heiberg II, p. 85）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFiftyTwo}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \coordinate (A)   at (-2.15, 1.35);
+  \coordinate (D)   at (2.15, 1.35);
+  \coordinate (K)   at (0, 1.35);
+  \coordinate (Th)  at (0, -0.75);
+  \coordinate (Lam) at (0, 0.15);
+  \coordinate (E)   at (1.72, 0.15);
+  \coordinate (B)   at (-1.52, 0.15);
+  \coordinate (G)   at (-1.92, 0.15);
+
+  % 左支两曲线（在 A 处相切于 AΘ，经 B 与 Γ）
+  \draw[conic]
+    (A) .. controls (-1.75, 0.85) and (-1.55, 0.45) .. (B)
+        .. controls (-1.52, -0.25) .. (-1.95, -0.72);
+  \draw[conic]
+    (A) .. controls (-1.95, 0.85) and (-1.92, 0.45) .. (G)
+        .. controls (-1.94, -0.10) .. (-2.18, -0.45);
+
+  % 右支两曲线（在 Δ 处相切于 ΔΘ，反证交于 E）
+  \draw[conic]
+    (D) .. controls (1.82, 0.88) and (1.72, 0.48) .. (E)
+        .. controls (1.72, -0.28) .. (2.15, -0.62);
+  \draw[conic]
+    (D) .. controls (1.92, 0.88) and (1.80, 0.45) .. (E)
+        .. controls (1.66, -0.22) .. (1.74, -0.72);
+
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (A) -- (Th) -- (D);
+  \draw[mainline] (G) -- (E);
+  \draw[mainline, accentink] (K) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    A/above left/{$\mathrm{A}$}, K/above/{$\mathrm{K}$},
+    D/above right/{$\Delta$}, Th/below/{$\Theta$},
+    Lam/above right/{$\Lambda$}, G/below left/{$\Gamma$},
+    B/below right/{$\mathrm{B}$}, E/right/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.53：卷 IV 命题 53 —— 双曲线切对置截线一支于两点时其另一支不交相对一支（Heiberg II, p. 84）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFiftyThree}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \coordinate (A)  at (-2.10, 1.25);
+  \coordinate (B)  at (-2.10, -1.25);
+  \coordinate (Th) at (-2.10, 0);
+  \coordinate (H)  at (0.15, 0);
+  \coordinate (D)  at (-1.38, 0);
+  \coordinate (G)  at (-0.98, 0);
+  \coordinate (E)  at (2.15, 0);
+  \coordinate (Z)  at (2.68, 1.05);
+
+  % 左支曲线 AΔB（切于 A, B）与 AΓB（切于 A, B）
+  \draw[conic]
+    (A) .. controls (-1.62, 0.82) and (-1.38, 0.42) .. (D)
+        .. controls (-1.38, -0.42) and (-1.62, -0.82) .. (B);
+  \draw[conic]
+    (A) .. controls (-1.35, 0.78) and (-0.98, 0.42) .. (G)
+        .. controls (-0.98, -0.42) and (-1.35, -0.78) .. (B);
+
+  % 右支 E 与 Z（反证交于 E）
+  \draw[conic]
+    (Z) .. controls (2.25, 0.55) and (2.15, 0.25) .. (E)
+        .. controls (2.15, -0.35) .. (2.65, -0.95);
+  \draw[conic]
+    (2.65, 0.55) .. controls (2.30, 0.25) .. (E)
+                 .. controls (2.05, -0.45) .. (2.12, -1.05);
+
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (A) -- (H) -- (B);
+  \draw[mainline, accentink] (Th) -- (E);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$}, B/below/{$\mathrm{B}$},
+    Th/left/{$\Theta$}, D/below left/{$\Delta$},
+    G/below right/{$\Gamma$}, H/below/{$\mathrm{H}$},
+    E/right/{$\mathrm{E}$}, Z/above right/{$\mathrm{Z}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.54：卷 IV 命题 54 —— 双曲线相反凸向切对置截线一支时其另一支不交相对一支（Heiberg II, p. 87）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFiftyFour}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \coordinate (A) at (-1.50, 1.30);
+  \coordinate (D) at (0.35, 1.48);
+  \coordinate (G) at (1.52, -1.35);
+
+  % 左支 A（向右凸，切于 A）
+  \draw[conic]
+    (A) .. controls (-0.85, 0.55) and (-0.90, -0.25) .. (-1.58, -0.98);
+  % 右支 B（向左凸）
+  \draw[conic]
+    (1.45, 1.25) .. controls (0.85, 0.45) and (0.85, -0.35) .. (1.45, -1.02);
+  \node[right=1pt, lbl] at (1.02, 0.15) {$\mathrm{B}$};
+  % 上双曲线 AΔ（在 A 处与 A 外切）
+  \draw[conic]
+    (A) .. controls (-0.95, 0.96) and (-0.25, 1.08) .. (D);
+  % 下对支 Z
+  \draw[conic]
+    (-1.35, -1.55) .. controls (-0.80, -0.92) and (-0.10, -0.92) .. (0.45, -1.52);
+  \node[below=1pt, lbl] at (-0.48, -1.12) {$\mathrm{Z}$};
+
+  % 公切线 AΓ（严格分离 B 与 Z）
+  \draw[mainline, accentink] (A) -- (G);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$}, D/above right/{$\Delta$},
+    G/below left/{$\Gamma$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.55：卷 IV 命题 55 —— 两对对置截线至多相交于四点（6 种情形分图，Heiberg II, pp. 86--91）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFiftyFiveA}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图1：相反凸向，ABΓΔ 各交两支于两点 (2+2+0+0)
+  \coordinate (A) at (-1.55, 1.35); \coordinate (B) at (-0.92, 0.48);
+  \coordinate (G) at (0.92, 0.48);  \coordinate (D) at (1.55, 1.35);
+  \draw[conic] (A) .. controls (-1.12, 0.95) .. (B) .. controls (-0.82, -0.12) .. (-1.45, -0.88);
+  \draw[conic] (D) .. controls (1.12, 0.95) .. (G) .. controls (0.82, -0.12) .. (1.45, -0.88);
+  \draw[conic] (A) .. controls (-1.36, 0.80) .. (B) .. controls (-0.35, -0.12) and (0.35, -0.12) .. (G) .. controls (1.36, 0.80) .. (D);
+  \draw[conic] (-0.95, -1.65) .. controls (-0.30, -1.05) and (0.30, -1.05) .. (0.95, -1.65);
+  \node[above left=0.5pt, lbl] at (A) {$\mathrm{A}$};
+  \node[left=1pt, lbl] at (B) {$\mathrm{B}$};
+  \node[right=1pt, lbl] at (G) {$\Gamma$};
+  \node[above right=0.5pt, lbl] at (D) {$\Delta$};
+  \node[left=1pt, lbl] at (-0.95, -1.65) {$\mathrm{E}$};
+  \node[right=1pt, lbl] at (0.95, -1.65) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftyFiveB}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图2：相反凸向，ABΓΔ 交 AB 于两点、交 Γ 于一点 (2+1+1+0)
+  \coordinate (A) at (-1.55, 1.35); \coordinate (B) at (-0.95, 0.48);
+  \coordinate (G) at (1.10, 0.82);  \coordinate (D) at (1.85, 1.25);
+  \draw[conic] (A) .. controls (-1.15, 0.95) .. (B) .. controls (-0.85, -0.12) .. (-1.42, -0.88);
+  \draw[conic] (1.45, 1.35) .. controls (1.22, 1.05) .. (G) .. controls (0.82, 0.25) and (0.88, -0.35) .. (1.45, -0.88);
+  \draw[conic] (A) .. controls (-1.38, 0.82) .. (B) .. controls (-0.25, 0.15) and (0.45, 0.35) .. (G) .. controls (1.48, 1.05) .. (D);
+  \draw[conic] (-1.55, -1.55) .. controls (-1.10, -1.08) and (-0.70, -1.12) .. (-0.35, -1.52);
+  \node[above=0.5pt, lbl] at (A) {$\mathrm{A}$};
+  \node[left=1pt, lbl] at (B) {$\mathrm{B}$};
+  \node[below right=0.5pt, lbl] at (G) {$\Gamma$};
+  \node[right=0.5pt, lbl] at (D) {$\Delta$};
+  \node[below=0.5pt, lbl] at (-1.55, -1.55) {$\mathrm{E}$};
+  \node[below=0.5pt, lbl] at (-0.35, -1.52) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftyFiveC}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图3：相反凸向，ABΓ 交 ABE 于两点，EZ 不交 Δ 而至多交 ABE 于两点 (2+0+2+0)
+  \coordinate (A) at (-1.45, 1.35); \coordinate (B) at (-0.85, 0.48);
+  \coordinate (E) at (-1.05, -0.78);
+  \draw[conic] (A) .. controls (-1.05, 0.95) .. (B) .. controls (-0.70, 0.00) and (-0.80, -0.45) .. (E) -- (-1.45, -1.25);
+  \draw[conic] (1.65, 1.25) .. controls (1.05, 0.45) and (1.05, -0.45) .. (1.65, -1.15);
+  \draw[conic] (A) .. controls (-1.32, 0.82) .. (B) .. controls (-0.22, 0.25) and (0.25, 0.65) .. (0.65, 1.22);
+  \draw[conic] (-2.15, -1.02) .. controls (-1.58, -0.60) .. (E) .. controls (-0.78, -0.98) .. (-0.52, -1.42);
+  \node[above=0.5pt, lbl] at (A) {$\mathrm{A}$};
+  \node[above right=0.5pt, lbl] at (B) {$\mathrm{B}$};
+  \node[right=1pt, lbl] at (0.65, 1.22) {$\Gamma$};
+  \node[right=1pt, lbl] at (1.18, 0.05) {$\Delta$};
+  \node[above left=0.5pt, lbl] at (E) {$\mathrm{E}$};
+  \node[right=1pt, lbl] at (-0.52, -1.42) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftyFiveD}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图4：相反凸向，ABΓΔ 与 EZ 各交两支于一点 (1+1+1+1)
+  \coordinate (B) at (-1.05, 0.68); \coordinate (G) at (1.05, 0.68);
+  \coordinate (E) at (-1.05, -0.68); \coordinate (Z) at (1.05, -0.68);
+  \draw[conic] (-1.50, 1.40) .. controls (-0.72, 0.45) and (-0.72, -0.45) .. (-1.50, -1.40);
+  \draw[conic] (1.50, 1.40) .. controls (0.72, 0.45) and (0.72, -0.45) .. (1.50, -1.40);
+  \draw[conic] (-1.85, 0.95) .. controls (-0.75, 0.45) and (0.75, 0.45) .. (1.85, 0.95);
+  \draw[conic] (-1.85, -0.95) .. controls (-0.75, -0.45) and (0.75, -0.45) .. (1.85, -0.95);
+  \node[left=1pt, lbl] at (-1.85, 0.95) {$\mathrm{A}$};
+  \node[above right=0.5pt, lbl] at (B) {$\mathrm{B}$};
+  \node[above left=0.5pt, lbl] at (G) {$\Gamma$};
+  \node[right=1pt, lbl] at (1.85, 0.95) {$\Delta$};
+  \node[below left=0.5pt, lbl] at (E) {$\mathrm{E}$};
+  \node[below right=0.5pt, lbl] at (Z) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftyFiveE}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图5：同凹向，一支交另一支于四点 A,B,Γ,Δ，对支不相交 (4+0)
+  \coordinate (A) at (-1.95, 1.35); \coordinate (B) at (-0.65, 0.48);
+  \coordinate (G) at (-0.65, -0.48); \coordinate (D) at (-1.95, -1.35);
+  \draw[conic] (A) .. controls (-1.10, 1.15) .. (B) .. controls (-0.50, 0) .. (G) .. controls (-1.10, -1.15) .. (D);
+  \draw[conic] (A) .. controls (-1.25, 0.92) .. (B) .. controls (-0.30, 0) .. (G) .. controls (-1.25, -0.92) .. (D);
+  \draw[conic] (1.45, 1.25) .. controls (0.55, 0.55) and (0.55, -0.55) .. (1.45, -1.25);
+  \draw[conic] (1.68, 0.85) .. controls (0.98, 0.35) and (0.98, -0.35) .. (1.68, -0.85);
+  \node[left=1pt, lbl] at (A) {$\mathrm{A}$};
+  \node[above right=0.5pt, lbl] at (B) {$\mathrm{B}$};
+  \node[below right=0.5pt, lbl] at (G) {$\Gamma$};
+  \node[left=1pt, lbl] at (D) {$\Delta$};
+  \node[right=1pt, lbl] at (1.68, 0.85) {$\mathrm{E}$};
+  \node[right=1pt, lbl] at (1.68, -0.85) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftyFiveF}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图6：同凹向，一支交另一支于三点 A,B,Γ，对支仅交一点 E (3+1)
+  \coordinate (A) at (-1.90, 1.30); \coordinate (B) at (-0.52, 0.15);
+  \coordinate (G) at (-1.55, -1.15); \coordinate (E) at (0.95, -0.05);
+  \draw[conic] (A) .. controls (-0.98, 0.82) .. (B) .. controls (-0.72, -0.52) .. (G) -- (-1.92, -1.48);
+  \draw[conic] (A) .. controls (-0.75, 0.95) and (-0.42, 0.55) .. (B) .. controls (-0.65, -0.35) .. (G) -- (-2.05, -1.35);
+  \draw[conic] (1.48, 1.25) .. controls (0.78, 0.55) and (0.82, 0.18) .. (E) .. controls (1.02, -0.52) .. (1.40, -1.05);
+  \draw[conic] (1.45, 0.65) .. controls (1.08, 0.30) .. (E) .. controls (1.15, -0.25) .. (1.65, -0.52);
+  \node[left=1pt, lbl] at (A) {$\mathrm{A}$};
+  \node[right=1pt, lbl] at (B) {$\mathrm{B}$};
+  \node[above left=0.5pt, lbl] at (G) {$\Gamma$};
+  \node[below left=0.5pt, lbl] at (-1.92, -1.48) {$\Delta$};
+  \node[right=1pt, lbl] at (E) {$\mathrm{E}$};
+  \node[right=1pt, lbl] at (1.65, -0.52) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.56：卷 IV 命题 56 —— 两对对置截线相切于一点时至多另交于两点（6 种情形，Heiberg II, pp. 92--93）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFiftySixA}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图1：相反凸向，B 处相切且 BΓΔ 交右支于 Γ, Δ，EZ 不交任一支
+  \coordinate (B) at (-1.45, 1.25); \coordinate (G) at (0.88, 0.45); \coordinate (D) at (1.60, 1.32);
+  \draw[conic] (B) .. controls (-0.98, 0.45) and (-1.02, -0.25) .. (-1.50, -0.90);
+  \draw[conic] (D) .. controls (1.10, 0.92) .. (G) .. controls (0.85, -0.15) .. (1.42, -0.88);
+  \draw[conic] (B) .. controls (-0.55, 0.10) and (0.30, 0.05) .. (G) .. controls (1.35, 0.82) .. (D);
+  \draw[conic] (-0.75, -1.52) .. controls (-0.25, -0.95) and (0.25, -0.95) .. (0.75, -1.52);
+  \node[above=0.5pt, lbl] at (B) {$\mathrm{B}$};
+  \node[left=1pt, lbl] at (-1.50, -0.90) {$\mathrm{A}$};
+  \node[left=1pt, lbl] at (G) {$\Gamma$};
+  \node[above right=0.5pt, lbl] at (D) {$\Delta$};
+  \node[left=0.5pt, lbl] at (-0.75, -1.52) {$\mathrm{E}$};
+  \node[right=0.5pt, lbl] at (0.75, -1.52) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftySixB}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图2：相反凸向，B 处相切且 BΓ 交右支于一点 Γ，EZ 至多交左支一点
+  \coordinate (B) at (-1.45, 1.25); \coordinate (G) at (1.02, 0.65);
+  \draw[conic] (B) .. controls (-0.95, 0.45) and (-0.98, -0.25) .. (-1.48, -0.92);
+  \draw[conic] (1.38, 1.32) .. controls (1.10, 0.95) .. (G) .. controls (0.88, 0.10) .. (1.42, -0.88);
+  \draw[conic] (B) .. controls (-0.55, 0.28) and (0.35, 0.30) .. (G) .. controls (1.32, 0.88) .. (1.68, 1.15);
+  \draw[conic] (-0.85, -1.52) .. controls (-0.25, -0.95) and (0.35, -0.95) .. (0.85, -1.52);
+  \node[above left=0.5pt, lbl] at (B) {$\mathrm{B}$};
+  \node[left=1pt, lbl] at (-1.48, -0.92) {$\mathrm{A}$};
+  \node[above left=0.5pt, lbl] at (G) {$\Gamma$};
+  \node[above=0.5pt, lbl] at (1.38, 1.32) {$\Delta$};
+  \node[left=0.5pt, lbl] at (-0.85, -1.52) {$\mathrm{E}$};
+  \node[right=0.5pt, lbl] at (0.85, -1.52) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftySixC}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图3：相反凸向，B 处相切且 BΓ 不交 Δ，EZ 至多交 AB 两点
+  \coordinate (B) at (-1.45, 1.25);
+  \draw[conic] (B) .. controls (-0.92, 0.45) and (-0.95, -0.25) .. (-1.45, -0.92);
+  \draw[conic] (1.65, 0.95) .. controls (1.15, 0.25) and (1.15, -0.35) .. (1.65, -0.98);
+  \draw[conic] (B) .. controls (-0.55, 0.30) and (0.35, 0.38) .. (1.15, 1.22);
+  \draw[conic] (-0.85, -1.52) .. controls (-0.25, -0.95) and (0.35, -0.95) .. (0.85, -1.52);
+  \node[above left=0.5pt, lbl] at (B) {$\mathrm{B}$};
+  \node[left=1pt, lbl] at (-1.45, -0.92) {$\mathrm{A}$};
+  \node[above left=0.5pt, lbl] at (1.15, 1.22) {$\Gamma$};
+  \node[right=1pt, lbl] at (1.32, 0.00) {$\Delta$};
+  \node[left=0.5pt, lbl] at (-0.85, -1.52) {$\mathrm{E}$};
+  \node[right=0.5pt, lbl] at (0.85, -1.52) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftySixD}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图4：同凹向，切于 B 且另交同支于 A, Γ（IV.48），对支不相交
+  \coordinate (B) at (-1.85, 1.32); \coordinate (G) at (-0.68, 0.12); \coordinate (A) at (-1.85, -1.25);
+  \draw[conic] (B) .. controls (-0.85, 0.95) and (-0.68, 0.48) .. (G) .. controls (-0.82, -0.45) .. (A);
+  \draw[conic] (B) .. controls (-1.12, 0.85) .. (G) .. controls (-0.52, -0.35) and (-1.05, -0.95) .. (A);
+  \draw[conic] (1.25, 1.05) .. controls (0.55, 0.38) and (0.55, -0.38) .. (1.25, -1.05);
+  \draw[conic] (1.68, 1.12) .. controls (1.10, 0.45) and (1.10, -0.25) .. (1.68, -0.78);
+  \node[left=1pt, lbl] at (B) {$\mathrm{B}$};
+  \node[left=1pt, lbl] at (G) {$\Gamma$};
+  \node[left=1pt, lbl] at (A) {$\mathrm{A}$};
+  \node[left=1pt, lbl] at (1.05, 0.72) {$\Delta$};
+  \node[right=1pt, lbl] at (1.68, 1.12) {$\mathrm{E}$};
+  \node[right=1pt, lbl] at (1.68, -0.78) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftySixE}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图5：同凹向，切于 B 且另交同支于 A（IV.49），对支至多交一点 E
+  \coordinate (B) at (-1.85, 1.25); \coordinate (A) at (-1.18, -0.68); \coordinate (E) at (1.10, -0.05);
+  \draw[conic] (B) .. controls (-0.75, 0.75) and (-0.78, -0.15) .. (A) -- (-1.85, -1.25);
+  \draw[conic] (B) .. controls (-0.98, 0.75) and (-0.95, 0.02) .. (A) -- (-1.92, -0.92);
+  \draw[conic] (1.65, 1.15) .. controls (0.95, 0.48) .. (E) .. controls (1.18, -0.58) .. (1.60, -1.02);
+  \draw[conic] (1.60, 0.65) .. controls (1.20, 0.25) .. (E) .. controls (1.22, -0.35) .. (1.65, -0.68);
+  \node[left=1pt, lbl] at (B) {$\mathrm{B}$};
+  \node[below right=1.5pt, lbl] at (A) {$\mathrm{A}$};
+  \node[right=1pt, lbl] at (-0.82, 0.25) {$\Gamma$};
+  \node[above right=0.5pt, lbl] at (1.58, 1.10) {$\Delta$};
+  \node[left=1pt, lbl] at (E) {$\mathrm{E}$};
+  \node[right=1pt, lbl] at (1.60, -1.02) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftySixF}{%
+\begin{tikzpicture}[geom, scale=0.62]
+  % 图6：同凹向，仅切于 B（IV.50），对支至多交两点 E, Z
+  \coordinate (B) at (-0.95, 0); \coordinate (E) at (1.30, 0.62); \coordinate (Z) at (1.30, -0.62);
+  \draw[conic] (-1.85, 1.15) .. controls (-1.15, 0.62) and (-0.95, 0.25) .. (B) .. controls (-0.95, -0.25) and (-1.15, -0.62) .. (-1.85, -1.15);
+  \draw[conic] (-1.95, 0.80) .. controls (-1.28, 0.45) and (-0.95, 0.20) .. (B) .. controls (-0.95, -0.20) and (-1.28, -0.45) .. (-1.95, -0.80);
+  \draw[conic] (1.85, 1.12) .. controls (1.42, 0.80) .. (E) .. controls (0.68, 0.22) and (0.68, -0.22) .. (Z) .. controls (1.42, -0.80) .. (1.85, -1.12);
+  \draw[conic] (1.60, 1.18) .. controls (1.38, 0.85) .. (E) .. controls (1.12, 0.22) and (1.12, -0.22) .. (Z) .. controls (1.38, -0.85) .. (1.60, -1.18);
+  \node[left=1pt, lbl] at (-1.85, 0.72) {$\mathrm{A}$};
+  \node[right=1pt, lbl] at (B) {$\mathrm{B}$};
+  \node[below=0.5pt, lbl] at (-1.75, -1.12) {$\Gamma$};
+  \node[left=1pt, lbl] at (0.82, 0) {$\Delta$};
+  \node[above left=1.5pt, lbl] at (E) {$\mathrm{E}$};
+  \node[below left=1.5pt, lbl] at (Z) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.57：卷 IV 命题 57 —— 两对对置截线相切于两点时不再交于其他点（4 种情形，Heiberg II, pp. 94--95）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFiftySevenA}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 图1：AΓ 分别外切 AB, ΓΔ 于 A, Γ（IV.51, IV.40）
+  \coordinate (A) at (-1.55, 1.15); \coordinate (G) at (1.55, 1.15);
+  \draw[conic] (A) .. controls (-0.85, 0.45) and (-0.85, -0.28) .. (-1.55, -0.95);
+  \draw[conic] (G) .. controls (0.85, 0.45) and (0.85, -0.28) .. (1.55, -0.95);
+  \draw[conic] (A) .. controls (-0.65, 0.25) and (0.65, 0.25) .. (G);
+  \draw[conic] (-0.80, -1.48) .. controls (-0.25, -0.92) and (0.25, -0.92) .. (0.80, -1.48);
+  \node[left=1pt, lbl] at (A) {$\mathrm{A}$};
+  \node[left=1pt, lbl] at (-1.55, -0.95) {$\mathrm{B}$};
+  \node[right=1pt, lbl] at (G) {$\Gamma$};
+  \node[right=1pt, lbl] at (1.55, -0.95) {$\Delta$};
+  \node[below left=0.5pt, lbl] at (-0.80, -1.48) {$\mathrm{E}$};
+  \node[below right=0.5pt, lbl] at (0.80, -1.48) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftySevenB}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 图2：同凹向一支切于两点 A, B（IV.53, IV.27），对支 ΓΔ 与 EZ 不交
+  \coordinate (A) at (-1.70, 1.10); \coordinate (B) at (-1.70, -1.10);
+  \draw[conic] (A) .. controls (-0.98, 0.65) and (-0.98, -0.65) .. (B);
+  \draw[conic] (A) .. controls (-0.72, 0.60) and (-0.72, -0.60) .. (B);
+  \draw[conic] (1.12, 1.05) .. controls (0.58, 0.35) and (0.58, -0.35) .. (1.12, -1.05);
+  \draw[conic] (1.65, 1.05) .. controls (1.10, 0.35) and (1.10, -0.35) .. (1.65, -1.05);
+  \node[left=1pt, lbl] at (A) {$\mathrm{A}$};
+  \node[left=1pt, lbl] at (B) {$\mathrm{B}$};
+  \node[left=1pt, lbl] at (1.02, 0.92) {$\Gamma$};
+  \node[left=1pt, lbl] at (1.02, -0.92) {$\Delta$};
+  \node[right=1pt, lbl] at (1.65, 1.05) {$\mathrm{E}$};
+  \node[right=1pt, lbl] at (1.65, -1.05) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftySevenC}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 图3：ΓA 相反凸向切 AB 于 A，Δ 切 EZ 于 Z（原典第三图，Commandino 指出根据 IV.54 实不可能）
+  \coordinate (A) at (-1.45, 1.20); \coordinate (Z) at (1.45, -1.20);
+  \draw[conic] (A) .. controls (-0.88, 0.55) and (-0.88, -0.15) .. (-1.45, -0.75);
+  \draw[conic] (1.45, 0.75) .. controls (0.88, 0.15) and (0.88, -0.55) .. (Z);
+  \draw[conic] (A) .. controls (-0.65, 0.42) and (0.45, 0.42) .. (1.20, 1.15);
+  \draw[conic] (-1.20, -1.15) .. controls (-0.45, -0.42) and (0.65, -0.42) .. (Z);
+  \node[above=0.5pt, lbl] at (A) {$\mathrm{A}$};
+  \node[left=1pt, lbl] at (-1.45, -0.75) {$\mathrm{B}$};
+  \node[above=0.5pt, lbl] at (1.20, 1.15) {$\Gamma$};
+  \node[right=1pt, lbl] at (1.45, 0.75) {$\Delta$};
+  \node[below=0.5pt, lbl] at (-1.20, -1.15) {$\mathrm{E}$};
+  \node[below=0.5pt, lbl] at (Z) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}
+\newcommand{\figBookFourPropFiftySevenD}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 图4：同凹向，AΓ 切 AB 于 A，EZ 切 ΓΔ 于 Γ（IV.52, IV.39）
+  \coordinate (A) at (-0.85, 0); \coordinate (G) at (0.85, 0);
+  \draw[conic] (-1.75, 1.05) .. controls (-1.05, 0.55) and (-0.85, 0.25) .. (A) .. controls (-0.85, -0.25) and (-1.05, -0.55) .. (-1.75, -1.05);
+  \draw[conic] (-1.85, 0.68) .. controls (-1.15, 0.35) and (-0.85, 0.18) .. (A) .. controls (-0.85, -0.18) and (-1.15, -0.35) .. (-1.85, -0.68);
+  \draw[conic] (1.75, 1.05) .. controls (1.05, 0.55) and (0.85, 0.25) .. (G) .. controls (0.85, -0.25) and (1.05, -0.55) .. (1.75, -1.05);
+  \draw[conic] (1.85, 0.68) .. controls (1.15, 0.35) and (0.85, 0.18) .. (G) .. controls (0.85, -0.18) and (1.15, -0.35) .. (1.85, -0.68);
+  \node[right=1pt, lbl] at (A) {$\mathrm{A}$};
+  \node[left=1pt, lbl] at (-1.75, -0.62) {$\mathrm{B}$};
+  \node[left=1pt, lbl] at (-1.65, -1.05) {$\Gamma$};
+  \node[right=1pt, lbl] at (G) {$\Gamma$};
+  \node[right=1pt, lbl] at (1.75, 0.95) {$\mathrm{E}$};
+  \node[right=1pt, lbl] at (1.85, -0.62) {$\Delta$};
+  \node[right=1pt, lbl] at (1.75, -1.05) {$\mathrm{Z}$};
+\end{tikzpicture}%
+}

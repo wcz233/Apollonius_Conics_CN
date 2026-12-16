@@ -1,0 +1,519 @@
+% =============================================================================
+% book/public_chapters/book4_preface_01_14.tex
+% 第四卷：致阿塔罗斯序言、欧托基奥斯卷 IV 总序及命题 1--14（单支圆锥曲线与圆周调和分割逆定理组）
+% 100% 纯公有领域直译（主据 Heiberg 1893 Vol. 2 pp. 2--23 & pp. 354--357）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\chapter{圆锥曲线的交点与切点个数}
+\booksubtitle{\greek{Κωνικῶν δ'} \quad $\cdot$ \quad \textit{Conicorum Liber IV}（致阿塔罗斯序与命题 1--57 全本暨欧托基奥斯古注）}
+
+% -----------------------------------------------------------------------------
+% 第四卷序言（致阿塔罗斯书）
+% -----------------------------------------------------------------------------
+\section*{阿波罗尼奥斯致阿塔罗斯序言}
+\addcontentsline{toc}{section}{第四卷序言（致阿塔罗斯书）}
+\markright{第四卷序言（致阿塔罗斯书）}
+\heibergpage{II, 2--5}%
+\apollid{IV.Praef}\quad\textbf{阿波罗尼奥斯向阿塔罗斯（Attalus）致意：}
+
+以前，我曾将自己编撰的八卷《圆锥曲线论》的前三卷撰写并献给帕加马的欧德摩斯（Eudemus）；如今他已经辞世，鉴于你热切渴望研读我的研究成果，我决定将其余各卷写给你，现在先把第四卷寄给你。
+
+本卷论述：两条圆锥截线彼此相交，或一条圆锥截线与圆周相交，只要它们并非完全重合，至多能在多少个点处相遇；此外还论述一条圆锥截线或圆周与对置截线至多能在多少个点处相遇，以及除此之外不少与此相类的问题。\heibnote{Heiberg II, p.\,3 脚注 1：阿波罗尼奥斯下文所列“三类问题”，根据卷 I 序言（Heiberg I, p.\,4）即指：（1）圆锥截线彼此及与圆周的交点个数；（2）圆锥截线与对置截线的交点个数；（3）圆周与对置截线的交点个数（也包含对置截线与对置截线的交点个数；Commandino 与 Halley 曾在第 14 行后补入“以及对置截线与对置截线”一语，Heiberg 认为不必强补）。此外，主手稿 V 卷首题记为 \greek{Ἀπολλωνίου Περγαίου κωνικῶν δ' ἐκδόσεως Εὐτοκίου Ἀσκαλωνίτου εὐτυχῶς}（阿斯卡隆人欧托基奥斯校本）。}
+
+在上述这些问题中，第一项曾由萨摩斯的科农（Conon of Samos）致书色拉绪戴奥斯（Thrasydaeus）加以论述，但他在证明中处置失当，因此昔兰尼的尼科泰勒斯（Nicoteles of Cyrene）有理有据地对他提出了批评。至于第二项，尼科泰勒斯仅在其反驳科农的论著中顺带提及，声称可以证明，但我既未见他本人给出证明，也未见其他任何人证出。至于第三项以及与之同类的其余问题，据我所知，此前完全无人构想过。我在前人著作中未曾见过的所有这些命题，都需要借助许多形形色色、出人意表的定理，其中大部分我已在前三卷中加以阐明，其余则载于本卷。
+
+这些定理一旦通晓，对于几何作图题的综合以及限定条件（\greek{διορισμοί}，即解的存在性与重数判别）都有相当大的用处。虽然尼科泰勒斯因与科农素有争执，竟宣称科农的发现对限定条件毫无用处，但这种说法并不符合事实。因为即使完全不借助这些定理，也确实可以把限定条件完整地写出来，但借助它们却能更便捷地洞察某些关键之处，例如判断某一问题是有多种解法、具体有多少种解法，还是根本无解；这样的预见对数学探究大有助益，而且这些定理对限定条件的分析本身也很有实用价值。此外，即使抛开这类实用价值不论，单就这些证明本身而言，它们也完全值得珍视与接纳——正如在数学中，我们珍视许多其他成果，正是出于这一缘故，而别无其他原因。
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 第四卷总序（致安特米奥斯书，{\sffamily Heib.\,II,\,354--357}）\boxid{Eut.IV.Praef}]
+\heibtag{II, 354--357}亲爱的挚友安特米奥斯（Anthemius）：\transnote{特拉勒斯的安特米奥斯（Anthemius of Tralles，约 474--534）为拜占庭著名数学家、光学家及君士坦丁堡圣索菲亚大教堂的主建筑师，欧托基奥斯将《圆锥曲线论》卷 I--IV 注疏全本献给了他。}第四卷旨在探讨圆锥截线彼此之间以及与圆周之间以相切或相交方式相遇究竟有多少种可能情形。本卷对于读者而言优雅明晰——尤其是在我们的校定本中——甚至无需长篇注疏，因为文中的旁注引标（\greek{παραγραφαί}）已补足了所有省略之处。\heibnote{Heiberg II, p.\,355 脚注 1：此处 \greek{παραγραφαί} 指古代数学抄本中用以标明所引《几何原本》或本著作前文命题号的简短边注引标。}
+
+本卷全部命题都用归谬反证法（\greek{διὰ τῆς εἰς ἀδύνατον ἀπαγωγῆς}）加以证明，正如欧几里得证明关于圆的相交与相切定理所采用的办法\euclidref{III.10, III.13}。这种论证方法在亚里士多德\transnote{参看亚里士多德《前分析篇》（\emph{Analytica Priora}）卷 I 第 7 章对归谬法逻辑有效性的讨论。}与几何学家们——尤其是阿基米德——看来，既极为有效又不可或缺。
+
+你通读这四卷之后，就能凭借圆锥曲线理论对所提出的各类几何问题进行分析和综合。因此阿波罗尼奥斯本人在全书开篇就说：前四卷已足以构成基础纲要（\greek{στοιχειώδης ἀγωγή}，Heiberg I, p.\,4），而其余各卷则更为深入专精。请悉心研读这四卷；如果你也希望由我按照同样体例整理阐发其余各卷，在神明（\greek{θεός}）的引领下，这同样能够实现。\transnote{原文 \greek{θεοῦ ἡγουμένου}（直译“在神的引领下”），是 6 世纪晚期希腊语学术文献（兼具基督教与新柏拉图学派语境）的常见谦敬习语，意近“蒙天佑”或“承蒙神助”。}祝安好。
+\end{eutociuscomment}
+
+% =============================================================================
+\section{单支圆锥截线与圆周的调和分割逆定理（命题 1--14）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 IV.1
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.1}{由一切线与一割线上的调和分点确定另一切线（一般情形）}{Heiberg II, 4--7}
+\heibergpage{II, 4--7}%
+
+\begin{protasis}
+如果在圆锥截线或圆周外部任取一点，从该点向截线引两条直线，其中一条与截线相切，另一条在两点处截割截线，且全割线段对介于该点与曲线之间的外部截段之比，等于内部截段被一分点所分两段之比（且对应线段位于同一点处），那么从切点连向该分点的直线将与曲线再次相交，且从该交点连向外部所取点的直线必与曲线相切。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线或圆周 $\gseg{AB\Gamma}$；曲线外一点 $\Delta$；切线 $\gseg{\Delta B}$（切于 $\mathrm{B}$）；割线 $\gseg{\Delta E\Gamma}$（交曲线于 $\mathrm{E},\Gamma$）；内分点 $\mathrm{Z}$（满足 $\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma Z}:\gseg{ZE}$）；另一切线 $\gseg{\Delta A}$；切点弦 $\gseg{BA}$（反证法设其交 $\gseg{E\Gamma}$ 于 $\mathrm{H}\neq\mathrm{Z}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropOne
+  \caption{卷 IV 命题 1：由调和关系 $\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma Z}:\gseg{ZE}$ 反推 $\gseg{BZ}$ 即切点弦 $\gseg{BA}$（Heiberg II, p.\,7 点标）}
+  \label{fig:IV.1}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为圆锥截线或圆周，在其外部任取一点 $\Delta$；从 $\Delta$ 作切线 $\gseg{\Delta B}$ 切于 $\mathrm{B}$，并作割线 $\gseg{\Delta E\Gamma}$ 交截线于 $\mathrm{E},\Gamma$，使满足
+\[
+\gseg{\Gamma Z}:\gseg{ZE}=\gseg{\Gamma\Delta}:\gseg{\Delta E}.
+\]
+我断言：从 $\mathrm{B}$ 连向 $\mathrm{Z}$ 的直线必与截线再次相交，且从该交点连向 $\Delta$ 的直线必与截线相切。
+
+从 $\Delta$ 作截线的另一切线 $\gseg{\Delta A}$。\heibnote{Heiberg II, pp.\,6--7 脚注 1：手稿 V, p 在此处之前有三行文字“[因为 $\gseg{\Delta\Gamma}$ 交曲线于两点，所以不是直径；于是可以过 $\Delta$ 引直径，从而也可以引切线]”，Heiberg 考证其既与数学事实不符（过曲线外一点的割线未必不能是椭圆的直径），又与紧随其后的 \greek{γάρ} 抵牾，所以加方括号括删。}连接 $\gseg{BA}$，如果可能，设 $\gseg{BA}$ 不经过 $\mathrm{Z}$ 而交 $\gseg{E\Gamma}$ 于另一点 $\mathrm{H}$。既然 $\gseg{B\Delta},\gseg{\Delta A}$ 为切线，$\gseg{BA}$ 为切点弦，而 $\gseg{\Gamma\Delta}$ 交曲线于 $\Gamma,\mathrm{E}$ 并交 $\gseg{AB}$ 于 $\mathrm{H}$，那么根据卷 III 命题 37\apollref{III.37} 有
+\[
+\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma H}:\gseg{HE},
+\]
+这是荒谬的，因为已知 $\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma Z}:\gseg{ZE}$。因此 $\gseg{BA}$ 不可能在异于 $\mathrm{Z}$ 的任何一点截割 $\gseg{\Gamma E}$，所以必交于 $\mathrm{Z}$。
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 卷 IV 前 23 题的统一主旨：极点-极线定理的逆定理]
+卷 III 命题 30--40 证明了极点-极线调和分割的\textbf{正向命题}（极点引割线必被曲线与极线调和分割）；卷 IV 命题 1--23 则以简洁的归谬法系统证明其全部\textbf{逆命题}（从切点或割线上调和共轭点反推极线唯一性）。本命题正是全卷第一块奠基石：给定极点 $\Delta$ 与一条切线 $\gseg{\Delta B}$ 及割线调和点 $\mathrm{Z}$，直线 $\gseg{BZ}$ 必为 $\Delta$ 的极线，其与曲线的另一交点 $\mathrm{A}$ 必给出第二切线 $\gseg{\Delta A}$。
+\end{modernnote}
+
+\leanref{Apollonius.Book4.Prop1}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.2
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.2}{双曲线渐近线夹角内一点且两割点夹住切点时的情形}{Heiberg II, 8--9}
+\heibergpage{II, 8--9}%
+
+\begin{protasis}
+前一命题适用于一切圆锥截线与圆周；而仅就双曲线而言：如果 $\gseg{\Delta B}$ 与双曲线相切，$\gseg{\Delta\Gamma}$ 在两点 $\mathrm{E},\Gamma$ 处截割双曲线，两割点 $\mathrm{E},\Gamma$ 在曲线弧上夹住切点 $\mathrm{B}$，且点 $\Delta$ 位于两渐近线所夹（包含该双曲线支）的角内，那么证明以完全相同的方式完成。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 1（点标沿用图~\ref{fig:IV.1}）：单支双曲线；位于渐近线夹角内的点 $\Delta$；切线 $\gseg{\Delta B}$ 与割线 $\gseg{\Delta E\Gamma}$（$\mathrm{B}$ 位于弧 $\mathrm{E\Gamma}$ 上）；第二切线 $\gseg{\Delta A}$。
+\end{geomobjects}
+
+\begin{apollproof}
+因为点 $\Delta$ 位于包含该双曲线支的两渐近线夹角内，所以从点 $\Delta$ 必定可以向同一支双曲线作另一条切线 $\gseg{\Delta A}$\apollref{II.49}，此后其余步骤都与命题 1\apollref{IV.1} 完全相同。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop2}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.3
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.3}{双曲线渐近线夹角内一点且两割点不夹住切点时的情形}{Heiberg II, 8--9}
+\heibergpage{II, 8--9}%
+
+\begin{protasis}
+沿用前题条件，但设两割点 $\mathrm{E},\Gamma$ 并不在曲线弧上夹住切点 $\mathrm{B}$，而点 $\Delta$ 仍位于两渐近线所夹角内；那么同样可以从 $\Delta$ 作另一条切线 $\gseg{\Delta A}$，并同理完成其余证明。
+\end{protasis}
+
+\begin{geomobjects}
+单支双曲线 $\gseg{BAE\Gamma}$；渐近线夹角内一点 $\Delta$；切线 $\gseg{\Delta B}$；割线 $\gseg{\Delta E\Gamma}$（切点 $\mathrm{B}$ 不在弧 $\mathrm{E\Gamma}$ 内）；调和点 $\mathrm{Z}$；另一切线 $\gseg{\Delta A}$ 及切点弦 $\gseg{BA}$（反证交点 $\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThree
+  \caption{卷 IV 命题 3：双曲线两割点 $\mathrm{E},\Gamma$ 不夹住切点 $\mathrm{B}$ 时的调和逆定理（Heiberg II, p.\,9 点标）}
+  \label{fig:IV.3}
+\end{figure}
+
+\begin{apollproof}
+因为点 $\Delta$ 位于两渐近线所夹角内，所以可以从 $\Delta$ 向该双曲线再作另一条切线 $\gseg{\Delta A}$\apollref{II.49}；连接 $\gseg{BA}$ 并利用卷 III 命题 37\apollref{III.37}，与命题 1\apollref{IV.1} 完全同理可证 $\gseg{BA}$ 必经过分点 $\mathrm{Z}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop3}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.4
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.4}{点在对置截线渐近线邻角内时调和分点连线指向另一支切点}{Heiberg II, 8--11}
+\heibergpage{II, 8--11}%
+
+\begin{protasis}
+沿用前题条件，如果两割点 $\mathrm{E},\Gamma$ 夹住切点 $\mathrm{B}$，而点 $\Delta$ 位于与两渐近线夹角相邻的邻角内，那么从切点 $\mathrm{B}$ 连向分点 $\mathrm{Z}$ 的直线将与对置截线的另一支相交，且从该交点连向 $\Delta$ 的直线必与该另一支截线相切。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{B},\Theta$；渐近线 $\gseg{K\Lambda},\gseg{M\Xi N}$（中心为 $\Xi$）；位于邻角 $\gang{\Lambda\Xi N}$ 内的点 $\Delta$；切于 $\mathrm{B}$ 支的切线 $\gseg{\Delta B}$；割于 $\mathrm{B}$ 支两点 $\mathrm{E},\Gamma$ 的割线 $\gseg{\Delta E\Gamma}$；分点 $\mathrm{Z}$（满足 $\gseg{\Gamma Z}:\gseg{ZE}=\gseg{\Gamma\Delta}:\gseg{\Delta E}$）；切于另一支 $\Theta$ 的切线 $\gseg{\Delta\Theta}$ 及切点弦 $\gseg{\Theta B}$（反证交点 $\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropFour
+  \caption{卷 IV 命题 4：$\Delta$ 位于邻角 $\gang{\Lambda\Xi N}$ 内时，调和分点连线 $\gseg{BZ}$ 必交另一支截线于切点 $\Theta$（Heiberg II, p.\,11 点标）}
+  \label{fig:IV.4}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{B},\Theta$ 为对置截线，渐近线为 $\gseg{K\Lambda},\gseg{M\Xi N}$，点 $\Delta$ 位于邻角 $\gang{\Lambda\Xi N}$ 内；从 $\Delta$ 作切线 $\gseg{\Delta B}$ 与割线 $\gseg{\Delta\Gamma}$，使两割点 $\mathrm{E},\Gamma$ 夹住切点 $\mathrm{B}$，且 $\gseg{\Gamma Z}:\gseg{ZE}=\gseg{\Gamma\Delta}:\gseg{\Delta E}$。需要证明：从 $\mathrm{B}$ 连向 $\mathrm{Z}$ 的直线必与另一支截线 $\Theta$ 相交，且从交点连向 $\Delta$ 的直线必切于另一支截线 $\Theta$。
+
+从 $\Delta$ 作另一支截线 $\Theta$ 的切线 $\gseg{\Delta\Theta}$\apollref{II.49}，连接 $\gseg{\Theta B}$；如果可能，设它不经过 $\mathrm{Z}$ 而经过 $\mathrm{H}$。根据卷 III 命题 37（对置截线情形）\apollref{III.37}，必有
+\[
+\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma H}:\gseg{HE},
+\]
+这是荒谬的，因为已知 $\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma Z}:\gseg{ZE}$。因此 $\gseg{\Theta B}$ 必经过 $\mathrm{Z}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop4}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.5
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.5}{点在渐近线上时切点与调和分点的连线平行于该渐近线}{Heiberg II, 10--13}
+\heibergpage{II, 10--13}%
+
+\begin{protasis}
+沿用前题条件，如果点 $\Delta$ 位于任一条渐近线上，那么从切点 $\mathrm{B}$ 连向分点 $\mathrm{Z}$ 的直线将平行于同一条渐近线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线（双曲线及其另一支 $\Theta$）；渐近线 $\gseg{K\Lambda},\gseg{M\Xi N}$；渐近线 $\gseg{MN}$ 上一点 $\Delta$；切线 $\gseg{\Delta B}$；割线 $\gseg{\Delta E\Gamma}$ 与调和点 $\mathrm{Z}$；反证法中过 $\mathrm{B}$ 平行于 $\gseg{MN}$ 的直线 $\gseg{BH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropFive
+  \caption{卷 IV 命题 5：$\Delta$ 在渐近线 $\gseg{MN}$ 上时，过切点 $\mathrm{B}$ 平行于 $\gseg{MN}$ 的直线必过调和点 $\mathrm{Z}$（Heiberg II, p.\,10 点标）}
+  \label{fig:IV.5}
+\end{figure}
+
+\begin{apollproof}
+沿用前题假设，设点 $\Delta$ 位于渐近线 $\gseg{MN}$ 上。需要证明：过 $\mathrm{B}$ 平行于 $\gseg{MN}$ 所作的直线必落在 $\mathrm{Z}$ 上。
+
+否则，如果可能，设该平行线为 $\gseg{BH}$（$\mathrm{H}\neq\mathrm{Z}$）。根据卷 III 命题 35\apollref{III.35}，必有
+\[
+\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma H}:\gseg{HE},
+\]
+与已知 $\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma Z}:\gseg{ZE}$ 矛盾。因此 $\gseg{BZ}\parallel\gseg{MN}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop5}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.6
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.6}{由一切线与一渐近线平行线的等距延点确定另一切线（夹角内）}{Heiberg II, 12--13}
+\heibergpage{II, 12--13}%
+
+\begin{protasis}
+如果在双曲线外部任取一点，从该点向双曲线引两条直线，其中一条与曲线相切，另一条平行于任一渐近线，并沿该平行线在曲线内部续截一段等于介于曲线与所取点之间的线段，那么从切点连向所得端点的直线必与曲线再次相交，且从该交点连向所取点的直线必与双曲线相切。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AEB}$；位于渐近线夹角内的外部点 $\Delta$；切线 $\gseg{B\Delta}$；平行于一渐近线的直线 $\gseg{\Delta EZ}$（交曲线于 $\mathrm{E}$，截取 $\gseg{EZ}=\gseg{\Delta E}$）；另一切线 $\gseg{\Delta A}$ 及切点弦 $\gseg{BA}$（反证交点 $\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropSix
+  \caption{卷 IV 命题 6：由渐近线平行线等距延点 $\gseg{EZ}=\gseg{\Delta E}$ 反推 $\gseg{BZ}$ 即切点弦 $\gseg{BA}$（Heiberg II, p.\,13 点标）}
+  \label{fig:IV.6}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AEB}$ 为双曲线，在外部取点 $\Delta$；先设 $\Delta$ 位于两渐近线所夹角内，从 $\Delta$ 作切线 $\gseg{B\Delta}$，并作平行于其中一条渐近线的直线 $\gseg{\Delta EZ}$，截取 $\gseg{EZ}=\gseg{\Delta E}$。我断言：从 $\mathrm{B}$ 连向 $\mathrm{Z}$ 的直线必与双曲线再次相交，且从交点连向 $\Delta$ 的直线必与双曲线相切。
+
+从 $\Delta$ 作双曲线另一切线 $\gseg{\Delta A}$，连接 $\gseg{BA}$；如果可能，设 $\gseg{BA}$ 不在 $\mathrm{Z}$ 处而在另一点 $\mathrm{H}$ 处截割 $\gseg{\Delta E}$ 延长线。根据卷 III 命题 30\apollref{III.30}，必有 $\gseg{\Delta E}=\gseg{EH}$，这是荒谬的，因为已知 $\gseg{\Delta E}=\gseg{EZ}$。因此 $\gseg{BA}$ 必经过 $\mathrm{Z}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop6}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.7
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.7}{点在对置截线渐近线邻角内时渐近线平行线等距延点的逆定理}{Heiberg II, 14--15}
+\heibergpage{II, 14--15}%
+
+\begin{protasis}
+沿用前题条件，设点 $\Delta$ 位于与两渐近线夹角相邻的邻角内；我断言：在此情形下同样结论成立（即 $\gseg{BZ}$ 延长必交对置截线的另一支于切点 $\Theta$）。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{B},\Theta$；渐近线 $\gseg{K\Lambda},\gseg{M\Xi N}$；位于邻角 $\gang{\Lambda\Xi N}$ 内的点 $\Delta$；切线 $\gseg{\Delta B}$ 与平行于 $\gseg{K\Lambda}$ 的直线 $\gseg{\Delta EZ}$（$\gseg{EZ}=\gseg{\Delta E}$）；另一支切线 $\gseg{\Delta\Theta}$ 及切点弦 $\gseg{\Theta B}$（反证交点 $\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropSeven
+  \caption{卷 IV 命题 7：$\Delta$ 位于邻角内时，由 $\gseg{EZ}=\gseg{\Delta E}$ 反推 $\gseg{BZ}$ 必交另一支截线于切点 $\Theta$（Heiberg II, p.\,14 点标）}
+  \label{fig:IV.7}
+\end{figure}
+
+\begin{apollproof}
+从 $\Delta$ 作另一支截线的切线 $\gseg{\Delta\Theta}$，连接 $\gseg{\Theta B}$；如果可能，设它不经过 $\mathrm{Z}$ 而经过 $\mathrm{H}$。根据卷 III 命题 31\apollref{III.31}，必有 $\gseg{\Delta E}=\gseg{EH}$，与已知 $\gseg{\Delta E}=\gseg{EZ}$ 矛盾。因此 $\gseg{\Theta B}$ 必经过 $\mathrm{Z}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop7}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.8
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.8}{点在渐近线上时切点与另一渐近线平行线等距延点连线平行该渐近线}{Heiberg II, 14--15}
+\heibergpage{II, 14--15}%
+
+\begin{protasis}
+沿用前题条件，设点 $\Delta$ 位于任一条渐近线上，其余条件不变；我断言：从切点连向所截等距线段端点的直线，必平行于点 $\Delta$ 所在的那条渐近线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线；渐近线 $\gseg{K\Lambda},\gseg{MN}$；$\gseg{MN}$ 上一点 $\Delta$；切线 $\gseg{\Delta B}$；平行于 $\gseg{K\Lambda}$ 的直线 $\gseg{\Delta EZ}$（$\gseg{EZ}=\gseg{\Delta E}$）；反证法中过 $\mathrm{B}$ 平行于 $\gseg{MN}$ 的直线 $\gseg{BH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropEight
+  \caption{卷 IV 命题 8：$\Delta$ 在渐近线 $\gseg{MN}$ 上且 $\gseg{EZ}=\gseg{\Delta E}$，必有 $\gseg{BZ}\parallel\gseg{MN}$（Heiberg II, p.\,15 点标）}
+  \label{fig:IV.8}
+\end{figure}
+
+\begin{apollproof}
+设一切如题述，截取 $\gseg{EZ}=\gseg{\Delta E}$；如果可能，过 $\mathrm{B}$ 平行于 $\gseg{MN}$ 作直线 $\gseg{BH}$（$\mathrm{H}\neq\mathrm{Z}$）。根据卷 III 命题 34\apollref{III.34}，必有 $\gseg{\Delta E}=\gseg{EH}$，与已知 $\gseg{\Delta E}=\gseg{EZ}$ 矛盾。因此 $\gseg{BZ}\parallel\gseg{MN}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop8}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.9
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.9}{过外部一点两割线的调和分点连线必为两切点连线（极线构作定理）}{Heiberg II, 14--17}
+\heibergpage{II, 14--17}%
+
+\begin{protasis}
+如果从同一点引两条直线，各在两点处截割一条圆锥截线或圆周，且按每条全割线段对外部截段之比分别分割其内部截段（使对应线段位于同一点处），那么过这两个分点所作的直线将在两点处与曲线相交，且从这两交点连向该外部点的两条直线必与曲线相切。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线或圆周 $\gseg{AB}$；外部点 $\Delta$；两条割线 $\gseg{\Delta\Theta E},\gseg{\Delta HZ}$；调和内分点 $\Lambda,\mathrm{K}$（满足 $\gseg{\Delta E}:\gseg{\Theta\Delta}=\gseg{E\Lambda}:\gseg{\Lambda\Theta}$ 及 $\gseg{\Delta Z}:\gseg{\Delta H}=\gseg{ZK}:\gseg{KH}$）；两切线 $\gseg{\Delta B},\gseg{\Delta A}$ 及切点弦 $\gseg{BA}$（反证交点 $\mathrm{M}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropNine
+  \caption{卷 IV 命题 9：两割线调和分点 $\Lambda,\mathrm{K}$ 的连线必为切点弦 $\gseg{BA}$（Heiberg II, p.\,17 点标）}
+  \label{fig:IV.9}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为上述曲线之一，从外部一点 $\Delta$ 引两条割线 $\gseg{\Delta E},\gseg{\Delta Z}$，分别交曲线于 $\Theta,\mathrm{E}$ 及 $\mathrm{Z},\mathrm{H}$，且满足
+\[
+\gseg{\Delta E}:\gseg{\Theta\Delta}=\gseg{E\Lambda}:\gseg{\Lambda\Theta},\qquad
+\gseg{\Delta Z}:\gseg{\Delta H}=\gseg{ZK}:\gseg{KH}.
+\]
+我断言：直线 $\gseg{\Lambda K}$ 向两端延长必与截线交于两点，且从这两交点连向 $\Delta$ 的直线必与截线相切。
+
+因为 $\gseg{E\Delta},\gseg{Z\Delta}$ 各自在两点处截割截线，所以可以从 $\Delta$ 引截线的直径，从而也可以向两侧各引切线 $\gseg{\Delta B},\gseg{\Delta A}$\apollref{II.49}。连接 $\gseg{BA}$；如果可能，设它不同时经过 $\Lambda,\mathrm{K}$，而是仅经过其中之一，或者两个都不经过。
+
+先设 $\gseg{BA}$ 仅经过 $\Lambda$，并交 $\gseg{ZH}$ 于 $\mathrm{M}$（$\mathrm{M}\neq\mathrm{K}$）。根据卷 III 命题 37\apollref{III.37}，必有
+\[
+\gseg{Z\Delta}:\gseg{\Delta H}=\gseg{ZM}:\gseg{MH},
+\]
+这是荒谬的，因为已知 $\gseg{Z\Delta}:\gseg{\Delta H}=\gseg{ZK}:\gseg{KH}$。
+
+如果 $\gseg{BA}$ 既不经过 $\Lambda$ 也不经过 $\mathrm{K}$，那么在 $\gseg{\Delta E},\gseg{\Delta Z}$ 两条割线上都会发生同样的荒谬。因此 $\gseg{BA}$ 必同时经过 $\Lambda,\mathrm{K}$。
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 仅用无刻度直尺作极线与切线的射影原理]
+命题 9 实质上确立了射影几何中著名的\textbf{极线唯一性定理}：只要从曲线外一点 $\Delta$ 引任意两条割线并标出调和共轭点 $\Lambda,\mathrm{K}$，连线 $\gseg{\Lambda K}$ 即为 $\Delta$ 的极线，它与圆锥曲线的两交点 $\mathrm{A},\mathrm{B}$ 即为切点！这也正是后面命题 25 等核心交点上界定理反复使用的关键工具——如果两条不同的圆锥曲线竟有 5 个公共点，就可以借助两条割线构造出相矛盾的极线与切点。
+\end{modernnote}
+
+\leanref{Apollonius.Book4.Prop9}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.10
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.10}{双曲线渐近线夹角内一点且一割线交点夹住另一割线交点时的情形}{Heiberg II, 18--19}
+\heibergpage{II, 18--19}%
+
+\begin{protasis}
+前一命题适用于一切曲线；而仅就双曲线而言：如果其余条件不变，其中一条割线的两个交点在曲线弧上夹住另一条割线的两个交点，且点 $\Delta$ 位于两渐近线所夹角内，那么正如命题 2 所说明的那样，与前题完全相同的结论成立。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 9（单支双曲线情形，点 $\Delta$ 在渐近线夹角内，两割线之一在弧上夹住另一割线）。
+\end{geomobjects}
+
+\begin{apollproof}
+因为点 $\Delta$ 位于两渐近线所夹角内，所以可以向同一支双曲线作两条切线 $\gseg{\Delta B},\gseg{\Delta A}$\apollref{II.49}，此后其余步骤与命题 9\apollref{IV.9} 及命题 2\apollref{IV.2} 完全相同。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop10}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.11
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.11}{双曲线两割线交点互不夹住时的情形}{Heiberg II, 18--19}
+\heibergpage{II, 18--19}%
+
+\begin{protasis}
+沿用前题条件，如果一条割线的两个交点并不在曲线弧上夹住另一条割线的两个交点，那么点 $\Delta$ 必位于两渐近线所夹角内，且图形与证明都与命题 9 相同。\heibnote{Heiberg II, p.\,19 脚注 1 曾疑“点 $\Delta$ 必位于渐近线夹角内”一句有误（并记 Commandino 与 Halley 将 \greek{τὸ μὲν Δ σημεῖον \ldots\ ἔσται} 改作条件从句 \greek{τὸ δὲ Δ \ldots\ ᾖ}）。}
+\end{protasis}
+
+\begin{geomobjects}
+同命题 9（单支双曲线情形，两割线弧段互不包含）。
+\end{geomobjects}
+
+\begin{apollproof}
+既然一条割线的两个交点并不夹住另一条割线的两个交点，点 $\Delta$ 就必落在包含该支双曲线的两渐近线夹角内\transnote{试验证阿波罗尼奥斯的原句实属精确：如果 $\Delta$ 落在两渐近线的邻角内或渐近线上，从 $\Delta$ 至该支双曲线仅有一条切线，所有从 $\Delta$ 引出且交该支于两点的割线都位于切线与渐近线方向之间，随着射线转动，两交点沿双曲线向两侧单调外展，因此任意两条割线的交点对必呈嵌套（包含）关系；而在对顶角内则根本不存在交该支于两点的割线。因此当两割线交点互不包含时，$\Delta$ 必处于包含该支的渐近线夹角内！}，从而图形与论证都与命题 9\apollref{IV.9} 完全一致。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop11}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.12
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.12}{点在对置截线渐近线邻角内时两割线调和分点连线交两支于切点}{Heiberg II, 18--21}
+\heibergpage{II, 18--21}%
+
+\begin{protasis}
+沿用前题条件，如果一条割线的两个交点夹住另一条割线的两个交点，且所取点位于与两渐近线夹角相邻的邻角内，那么过两分点所作直线延长后将与对置截线的另一支相交，且从这两支上的交点连向 $\Delta$ 的直线必分别与对置截线相切。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\gseg{EH},\mathrm{M}$；渐近线 $\gseg{N\Xi},\gseg{O\Pi}$（中心为 $\mathrm{P}$）；邻角 $\gang{\Xi P\Pi}$ 内一点 $\Delta$；两条割线 $\gseg{\Delta\Theta E},\gseg{\Delta HZ}$（$\mathrm{E},\Theta$ 被 $\mathrm{Z},\mathrm{H}$ 夹住）；调和分点 $\mathrm{K},\Lambda$；切于两支的切线 $\gseg{\Delta M},\gseg{\Delta\Sigma}$ 及切点弦 $\gseg{M\Sigma}$（反证交点 $\mathrm{X}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwelve
+  \caption{卷 IV 命题 12：$\Delta$ 在邻角 $\gang{\Xi P\Pi}$ 内时，两割线调和分点 $\mathrm{K},\Lambda$ 的连线即跨支切点弦 $\gseg{M\Sigma}$（Heiberg II, p.\,21 点标）}
+  \label{fig:IV.12}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{EH}$ 为双曲线，渐近线为 $\gseg{N\Xi},\gseg{O\Pi}$，中心为 $\mathrm{P}$，点 $\Delta$ 位于邻角 $\gang{\Xi P\Pi}$ 内；引两条割线 $\gseg{\Delta E},\gseg{\Delta Z}$ 各在两点处截割双曲线，使 $\mathrm{E},\Theta$ 被 $\mathrm{Z},\mathrm{H}$ 夹住，且满足
+\[
+\gseg{E\Delta}:\gseg{\Delta\Theta}=\gseg{EK}:\gseg{K\Theta},\qquad
+\gseg{Z\Delta}:\gseg{\Delta H}=\gseg{Z\Lambda}:\gseg{\Lambda H}.
+\]
+需要证明：直线 $\gseg{K\Lambda}$ 既交截线 $\gseg{EZ}$ 又交其另一支截线，且从这两交点连向 $\Delta$ 的直线必分别与两支相切。
+
+设另一支截线为 $\mathrm{M}$，从 $\Delta$ 作两支的切线 $\gseg{\Delta M},\gseg{\Delta\Sigma}$\apollref{II.49}，连接 $\gseg{M\Sigma}$。如果可能，设 $\gseg{M\Sigma}$ 不同时经过 $\mathrm{K},\Lambda$，而仅过其中之一或者两个都不经过。
+
+先设它仅过 $\mathrm{K}$ 并交 $\gseg{ZH}$ 于 $\mathrm{X}$（$\mathrm{X}\neq\Lambda$）。由卷 III 命题 37\apollref{III.37} 得
+\[
+\gseg{Z\Delta}:\gseg{\Delta H}=\gseg{XZ}:\gseg{XH},
+\]
+与已知 $\gseg{Z\Delta}:\gseg{\Delta H}=\gseg{Z\Lambda}:\gseg{\Lambda H}$ 矛盾。如果 $\gseg{M\Sigma}$ 既不经过 $\mathrm{K}$ 也不经过 $\Lambda$，那么在 $\gseg{E\Delta},\gseg{\Delta Z}$ 两条割线上都会产生矛盾。因此 $\gseg{M\Sigma}$ 必同时经过 $\mathrm{K},\Lambda$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop12}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.13
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.13}{点在渐近线上时两割线调和分点连线平行该渐近线且交曲线于切点}{Heiberg II, 20--23}
+\heibergpage{II, 20--23}%
+
+\begin{protasis}
+沿用前题条件，如果点 $\Delta$ 位于任一条渐近线上且其余条件不变，那么过两分点所作直线将平行于点 $\Delta$ 所在的那条渐近线，延长后必与双曲线相交，且从该交点连向 $\Delta$ 的直线必与双曲线相切。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线；渐近线 $\gseg{O\Pi}$（中心为 $\mathrm{P}$）；$\gseg{O\Pi}$ 上一点 $\Delta$；两割线 $\gseg{\Delta\Theta E},\gseg{\Delta HZ}$ 与调和分点 $\mathrm{K},\Lambda$；切线 $\gseg{\Delta B}$；过 $\mathrm{B}$ 平行于 $\gseg{\Pi O}$ 的直线（反证交点 $\mathrm{X}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirteen
+  \caption{卷 IV 命题 13：$\Delta$ 在渐近线 $\gseg{O\Pi}$ 上时，过切点 $\mathrm{B}$ 平行于 $\gseg{O\Pi}$ 的直线必同时过两调和分点 $\mathrm{K},\Lambda$（Heiberg II, p.\,23 点标）}
+  \label{fig:IV.13}
+\end{figure}
+
+\begin{apollproof}
+设双曲线与渐近线如前，在渐近线 $\gseg{\Pi O}$ 上任取一点 $\Delta$，按前题作两割线并取调和分点 $\mathrm{K},\Lambda$；从 $\Delta$ 作切线 $\gseg{\Delta B}$。我断言：从 $\mathrm{B}$ 平行于 $\gseg{\Pi O}$ 所作直线必同时经过 $\mathrm{K},\Lambda$。
+
+否则，它要么仅经过其中之一，要么两个都不经过。设仅经过 $\mathrm{K}$ 并交 $\gseg{ZH}$ 于 $\mathrm{X}$（$\mathrm{X}\neq\Lambda$）；那么根据卷 III 命题 35\apollref{III.35} 有
+\[
+\gseg{Z\Delta}:\gseg{\Delta H}=\gseg{ZX}:\gseg{XH},
+\]
+与已知矛盾。同理，两个都不经过也会产生矛盾；因此该平行线必同时经过 $\mathrm{K},\Lambda$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop13}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.14
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.14}{点在渐近线上时一割线与一渐近线平行线分点连线平行该渐近线}{Heiberg II, 22--24}
+\heibergpage{II, 22--24}%
+
+\begin{protasis}
+沿用前题条件，如果点 $\Delta$ 位于任一条渐近线上，$\gseg{\Delta E}$ 在两点处截割双曲线，而 $\gseg{\Delta H}$ 平行于另一渐近线仅在 $\mathrm{H}$ 处截割双曲线，且使 $\gseg{EK}:\gseg{K\Theta}=\gseg{\Delta E}:\gseg{\Delta\Theta}$ 并沿 $\gseg{\Delta H}$ 延长截取 $\gseg{H\Lambda}=\gseg{\Delta H}$，那么过点 $\mathrm{K},\Lambda$ 所作直线既平行于点 $\Delta$ 所在的渐近线又与双曲线相交，且从该交点连向 $\Delta$ 的直线必与双曲线相切。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线；渐近线 $\gseg{O\Pi}$（中心为 $\mathrm{P}$）；$\gseg{O\Pi}$ 上一点 $\Delta$；割线 $\gseg{\Delta\Theta E}$（调和点 $\mathrm{K}$）；平行于另一渐近线的直线 $\gseg{\Delta H\Lambda}$（$\gseg{H\Lambda}=\gseg{\Delta H}$）；切线 $\gseg{\Delta B}$ 及过 $\mathrm{B}$ 平行于 $\gseg{\Pi O}$ 的直线 $\gseg{BK\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropFourteen
+  \caption{卷 IV 命题 14：$\Delta$ 在渐近线 $\gseg{O\Pi}$ 上时，过切点 $\mathrm{B}$ 平行于 $\gseg{O\Pi}$ 的直线必过 $\mathrm{K}$ 与 $\Lambda$（Heiberg II, p.\,22 点标）}
+  \label{fig:IV.14}
+\end{figure}
+
+\begin{apollproof}
+仿照前题，从 $\Delta$ 作切线 $\gseg{\Delta B}$。我断言：过 $\mathrm{B}$ 平行于渐近线 $\gseg{\Pi O}$ 的直线必同时经过 $\mathrm{K},\Lambda$ 两点。
+
+如果该直线仅经过 $\mathrm{K}$ 而不经过 $\Lambda$，那么根据卷 III 命题 34\apollref{III.34} 必不能有 $\gseg{\Delta H}=\gseg{H\Lambda}$，矛盾；如果仅经过 $\Lambda$ 而不经过 $\mathrm{K}$，那么根据卷 III 命题 35\apollref{III.35} 必不能有 $\gseg{E\Delta}:\gseg{\Delta\Theta}=\gseg{EK}:\gseg{K\Theta}$，矛盾；如果既不经过 $\mathrm{K}$ 也不经过 $\Lambda$，那么两边都会产生矛盾。因此必同时经过 $\mathrm{K},\Lambda$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop14}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

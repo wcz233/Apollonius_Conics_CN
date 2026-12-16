@@ -1,0 +1,661 @@
+% =============================================================================
+% book/figures/book8_figs_11_18.tex
+% 第八卷（哈雷 1710 重构本）命题 11–18 与附注（Scholion）四引理
+% 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Halley (1710) Liber Octavus Restitutus, pp. 145–154
+% 注意：所有宏名与 PGF 变量名严禁含阿拉伯数字，含括号表达式均用花括号包裹
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 8.11：卷 VIII 命题 11 —— 双曲线给定共轭直径之差（同源线法 + 垂直平分线统一捷法，Halley p. 146）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropEleven}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左图：同源线直接求点 P、M
+  \begin{scope}[shift={(-2.75, 0)}]
+    \pgfmathsetmacro{\aa}{1.12}
+    \pgfmathsetmacro{\bb}{0.80}
+    \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\tt}{0.78}
+    \pgfmathsetmacro{\cT}{cosh(\tt)}
+    \pgfmathsetmacro{\sT}{sinh(\tt)}
+    \pgfmathsetmacro{\cTT}{cosh(2*\tt)}
+    \pgfmathsetmacro{\sTT}{sinh(2*\tt)}
+    \pgfmathsetmacro{\xM}{-\aa*\cTT}
+    \pgfmathsetmacro{\xN}{-\aa+\hh}
+    \pgfmathsetmacro{\xXi}{\aa-\hh}
+    % ΘP = ΘM - sqrt(MN*MΞ)（点 P 位于 Θ 左侧、M 右侧）
+    \pgfmathsetmacro{\pm}{sqrt((\xN-\xM)*(\xXi-\xM))}
+    \pgfmathsetmacro{\xP}{\xM + \pm}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (D) at ({-\aa-\pp}, 0);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (Xi) at (\xXi, 0);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (P) at (\xP, 0);
+    \coordinate (L) at (\xM, {\bb*\sTT});
+    \coordinate (B) at ({-\aa*\cT}, {\bb*\sT});
+    \coordinate (K) at ({\aa*\cT}, {-\bb*\sT});
+    \coordinate (H) at ({-\aa*\sT}, {\bb*\cT});
+    \coordinate (Z) at ({\aa*\sT}, {-\bb*\cT});
+
+    \draw[conic, dashed, domain=-0.90:1.58, samples=60, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[mainline] ({-\aa*\cTT-0.30}, 0) -- ({\aa+0.55}, 0);
+    \draw[mainline] (M) -- (L) -- (G);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (H) -- (Z);
+
+    \foreach \ptname/\pos/\lab in {
+      D/below/{$\Delta$}, M/below/{$\mathrm{M}$}, A/above left/{$\mathrm{A}$},
+      N/below/{$\mathrm{N}$}, P/above/{$\mathrm{P}$}, Th/above right/{$\Theta$},
+      Xi/below/{$\Xi$}, G/above right/{$\Gamma$},
+      L/above/{$\Lambda$}, B/above/{$\mathrm{B}$},
+      H/above/{$\mathrm{H}$}, Z/below/{$\mathrm{Z}$}, K/right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (-0.50, -1.65) {\footnotesize （a）同源线由点 $\mathrm{P}$ 定出垂足 $\mathrm{M}$};
+  \end{scope}
+
+  % 右图：命题 9（和 ΠT）与命题 11（差 TP）统一垂直平分线捷法（Halley p. 146）
+  \begin{scope}[shift={(3.05, -0.75)}]
+    \pgfmathsetmacro{\tu}{1.65} % TΥ = sqrt(d^2 - c^2)
+    \pgfmathsetmacro{\tp}{1.05} % TP = 给定差
+    % Σ 在 T 左侧，满足 ΣP = ΣΥ -> (x + tp)^2 = x^2 + tu^2 -> x = (tu^2 - tp^2)/(2*tp)
+    \pgfmathsetmacro{\st}{(\tu*\tu - \tp*\tp)/(2*\tp)}
+    % Π 在 Σ 左侧，使 ΠT = ΣP + ΣT = 2*st + tp（即给定和！）
+    \pgfmathsetmacro{\pit}{2*\st + \tp}
+
+    \coordinate (T) at (0, 0);
+    \coordinate (Up) at (0, \tu);
+    \coordinate (P) at (\tp, 0);
+    \coordinate (Sg) at (-\st, 0);
+    \coordinate (Pi) at (-\pit, 0);
+    \coordinate (Ph) at ({0.5*\tp}, {0.5*\tu}); % PΥ 中点
+    \coordinate (X) at ({-0.5*\pit}, {0.5*\tu}); % ΠΥ 中点
+
+    \draw[mainline] (Pi) -- (P);
+    \draw[mainline] (T) -- (Up);
+    \draw[mainline] (P) -- (Up) -- (Pi);
+    \draw[auxline] (Sg) -- (Up);
+    \draw[auxline] (Sg) -- (Ph);
+    \draw[auxline] (Sg) -- (X);
+
+    \foreach \ptname/\pos/\lab in {
+      Pi/below/{$\Pi$}, Sg/below/{$\Sigma$}, T/below/{$\mathrm{T}$}, P/below/{$\mathrm{P}$},
+      Up/above/{$\Upsilon$}, Ph/above right/{$\Phi$}, X/above left/{$\mathrm{X}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (-0.65, -0.90) {\footnotesize （b）垂直平分线求长捷法（兼解和与差）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.12：卷 VIII 命题 12 —— 椭圆给定共轭直径之差（同源线法 + 希波克拉底月牙双圆捷法，Halley pp. 147–148）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropTwelve}{%
+\begin{tikzpicture}[geom, scale=0.78]
+  % 左图：同源线圆弧定位法
+  \begin{scope}[shift={(-3.15, 0)}]
+    \pgfmathsetmacro{\aa}{1.48}
+    \pgfmathsetmacro{\bb}{0.86}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)} % 约 1.50 -> xXi = 2.98
+    \pgfmathsetmacro{\xxi}{\aa+\hh}
+    \pgfmathsetmacro{\xm}{-0.82}
+    \pgfmathsetmacro{\yl}{\bb*sqrt(1 - (\xm/\aa)^2)}
+    % ΞO = sqrt(xxi^2 - xm^2) -> xO = xxi - ΞO
+    \pgfmathsetmacro{\xio}{sqrt(\xxi*\xxi - \xm*\xm)}
+    \pgfmathsetmacro{\xO}{\xxi - \xio}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\xxi, 0);
+    \coordinate (Xi) at (\xxi, 0);
+    \coordinate (O) at (\xO, 0);
+    \coordinate (X) at (0, \xio);
+    \coordinate (M) at (\xm, 0);
+    \coordinate (mu) at (-\xm, 0);
+    \coordinate (L) at (\xm, \yl);
+
+    \draw[conic, dashed] (0, 0) ellipse ({\aa} and {\bb});
+    \draw[mainline] ({-\xxi-0.20}, 0) -- ({\xxi+0.20}, 0);
+    \draw[mainline] (0, {-\bb-0.25}) -- (0, {\xio+0.25});
+    \draw[mainline] (M) -- (L) -- (G);
+    \draw[mainline] (A) -- (L);
+    % 以 X 为心、ΘΞ 为半径的圆弧，同时交长轴于 M, μ
+    \pgfmathsetmacro{\angL}{atan2(-\xio, \xm)}
+    \pgfmathsetmacro{\angR}{atan2(-\xio, -\xm)}
+    \draw[auxline, thick] (X) ++({\xxi*cos(\angL-7)}, {\xxi*sin(\angL-7)})
+      arc ({\angL-7}:{\angR+7}:{\xxi});
+
+    \foreach \ptname/\pos/\lab in {
+      N/below/{$\mathrm{N}$}, A/below left/{$\mathrm{A}$}, M/below/{$\mathrm{M}$},
+      Th/below left/{$\Theta$}, O/below right/{$\mathrm{O}$}, mu/below/{$\mu$},
+      G/below right/{$\Gamma$}, Xi/below/{$\Xi$},
+      X/above/{$\mathrm{X}$}, L/above left/{$\Lambda$}
+    } { \fill[pt] (\ptname) circle (0.75pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -1.65) {\footnotesize （a）同源线圆弧定位垂足 $\mathrm{M},\mu$};
+  \end{scope}
+
+  % 右图：希波克拉底月牙双圆捷法（兼解命题 10 和与命题 12 差，Halley p. 148）
+  \begin{scope}[shift={(3.20, -0.35)}]
+    \pgfmathsetmacro{\rr}{1.20} % AP = 半轴平方和平方根之半
+    \pgfmathsetmacro{\rBig}{\rr*sqrt(2)} % ΓA = ΔA = rr*sqrt(2)
+    % 选圆 AΓB 上一点 H（角度 118° 使 Θ 显著高于 E，绝不重叠）
+    \pgfmathsetmacro{\angH}{118}
+    \pgfmathsetmacro{\xH}{\rr*cos(\angH)}
+    \pgfmathsetmacro{\yH}{\rr*sin(\angH)}
+    % 延长 BH 与以 Δ(0,-rr) 为心、rBig 为半径的弧交于 Z，与以 Γ(0,+rr) 为心、rBig 为半径的弧交于 Θ！
+    % 直线 BH 参数：B(rr,0) -> H(xH, yH)，方向单位向量 (ux, uy)
+    \pgfmathsetmacro{\dx}{\xH - \rr}
+    \pgfmathsetmacro{\dy}{\yH}
+    \pgfmathsetmacro{\dn}{sqrt(\dx*\dx + \dy*\dy)}
+    \pgfmathsetmacro{\ux}{\dx/\dn}
+    \pgfmathsetmacro{\uy}{\dy/\dn}
+    % BH 长 = dn，AH 长 = sqrt((xH+rr)^2 + yH^2) = lenA
+    \pgfmathsetmacro{\lenA}{sqrt((\xH+\rr)^2 + \yH*\yH)}
+    % 几何上 Z 在 BH 内使 HZ = AH，即距 B 为 dn - lenA；Θ 在 BH 延长线上使 HΘ = AH，即距 B 为 dn + lenA！
+    \pgfmathsetmacro{\xZ}{\rr + (\dn - \lenA)*\ux}
+    \pgfmathsetmacro{\yZ}{(\dn - \lenA)*\uy}
+    \pgfmathsetmacro{\xTh}{\rr + (\dn + \lenA)*\ux}
+    \pgfmathsetmacro{\yTh}{(\dn + \lenA)*\uy}
+
+    \coordinate (P) at (0, 0);
+    \coordinate (A) at (-\rr, 0);
+    \coordinate (B) at (\rr, 0);
+    \coordinate (G) at (0, \rr);
+    \coordinate (D) at (0, -\rr);
+    \coordinate (H) at (\xH, \yH);
+    \coordinate (Z) at (\xZ, \yZ);
+    \coordinate (Th) at (\xTh, \yTh);
+    \coordinate (E) at (-\rBig, \rr);
+    \coordinate (K) at (\rBig, \rr);
+
+    % 阴影标示希波克拉底半月牙（示意）
+    \draw[mainline] (P) circle (\rr);
+    % 以 Δ 为心、rBig 为半径的象限弧 AZB（45°..135°）
+    \draw[auxline] (D) ++({\rBig*cos(45)}, {\rBig*sin(45)}) arc (45:135:{\rBig});
+    % 以 Γ 为心、rBig 为半径的大圆 AΘB（包含 180°..360° 与上半圆）
+    \draw[auxline] (G) circle (\rBig);
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (D) -- (0, {\rr + \rBig});
+    \draw[auxline] (E) -- (K);
+    \draw[mainline, thick] (B) -- (Th);
+    \draw[auxline] (A) -- (H);
+    \draw[auxline] (A) -- (Z);
+    \draw[auxline] (A) -- (Th);
+    \draw[auxline] (A) -- (D) -- (B);
+
+    \foreach \ptname/\pos/\lab in {
+      P/below right/{$\mathrm{P}$}, A/below left/{$\mathrm{A}$}, B/below right/{$\mathrm{B}$},
+      G/above right/{$\Gamma$}, D/below/{$\Delta$},
+      H/above/{$\mathrm{H}$}, Z/above right/{$\mathrm{Z}$}, Th/left/{$\Theta$},
+      E/left/{$\mathrm{E}$}, K/right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -1.55) {\footnotesize （b）双圆捷法（差 $\gseg{ZB}$、和 $\gseg{B\Theta}$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.13：卷 VIII 命题 13 —— 双曲线给定共轭直径乘积矩形（Halley p. 148）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropThirteen}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  \pgfmathsetmacro{\aa}{1.15}
+  \pgfmathsetmacro{\bb}{0.82}
+  \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+  \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+  \pgfmathsetmacro{\tt}{0.76}
+  \pgfmathsetmacro{\xM}{-\aa*cosh(2*\tt)}
+  \pgfmathsetmacro{\xXi}{\aa-\hh}
+  \pgfmathsetmacro{\xN}{-\aa+\hh}
+  \pgfmathsetmacro{\yO}{sqrt(\xM*\xM - \xXi*\xXi)} % ΘO = sqrt(MN*MΞ)
+
+  \coordinate (Th) at (0, 0);
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (D) at ({-\aa-\pp}, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (Xi) at (\xXi, 0);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (L) at (\xM, {\bb*sinh(2*\tt)});
+  \coordinate (O) at (0, \yO);
+  \coordinate (B) at ({-\aa*cosh(\tt)}, {\bb*sinh(\tt)});
+  \coordinate (K) at ({\aa*cosh(\tt)}, {-\bb*sinh(\tt)});
+  \coordinate (H) at ({-\aa*sinh(\tt)}, {\bb*cosh(\tt)});
+  \coordinate (Z) at ({\aa*sinh(\tt)}, {-\bb*cosh(\tt)});
+
+  \draw[conic, dashed, domain=-0.95:1.54, samples=65, smooth, variable=\u]
+    plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+  \draw[conic, dashed, domain=-0.95:0.85, samples=55, smooth, variable=\u]
+    plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+  \draw[mainline] ({\xM-0.30}, 0) -- ({\aa+0.60}, 0);
+  \draw[mainline] (0, -0.35) -- (0, {\yO+0.25});
+  \draw[mainline, thick] (O) -- (Xi);
+  \draw[mainline] (M) -- (L) -- (G);
+  \draw[mainline] (A) -- (L);
+  \draw[mainline] (B) -- (K);
+  \draw[mainline] (H) -- (Z);
+
+  \foreach \ptname/\pos/\lab in {
+    D/below/{$\Delta$}, M/below/{$\mathrm{M}$}, A/above left/{$\mathrm{A}$},
+    N/below/{$\mathrm{N}$}, Th/above right/{$\Theta$}, Xi/below/{$\Xi$}, G/above right/{$\Gamma$},
+    O/above/{$\mathrm{O}$}, L/above/{$\Lambda$}, B/left/{$\mathrm{B}$},
+    H/above left/{$\mathrm{H}$}, Z/below/{$\mathrm{Z}$}, K/right/{$\mathrm{K}$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.14：卷 VIII 命题 14 —— 椭圆给定共轭直径乘积矩形（同源线法 + 半圆捷法，Halley pp. 149–150）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropFourteen}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左图：椭圆同源线圆弧定位法
+  \begin{scope}[shift={(-2.85, 0)}]
+    \pgfmathsetmacro{\aa}{1.50}
+    \pgfmathsetmacro{\bb}{0.88}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)}
+    \pgfmathsetmacro{\xxi}{\aa+\hh}
+    \pgfmathsetmacro{\xm}{-0.85}
+    \pgfmathsetmacro{\yl}{\bb*sqrt(1 - (\xm/\aa)^2)}
+    \pgfmathsetmacro{\yPi}{sqrt(\xxi*\xxi - \xm*\xm)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\xxi, 0);
+    \coordinate (Xi) at (\xxi, 0);
+    \coordinate (Pi) at (0, \yPi);
+    \coordinate (M) at (\xm, 0);
+    \coordinate (mu) at (-\xm, 0);
+    \coordinate (L) at (\xm, \yl);
+
+    \draw[conic, dashed] (0, 0) ellipse ({\aa} and {\bb});
+    \draw[mainline] ({-\xxi-0.20}, 0) -- ({\xxi+0.20}, 0);
+    \draw[mainline] (0, {-\bb-0.20}) -- (0, {\yPi+0.20});
+    \draw[mainline] (M) -- (L) -- (G);
+    \draw[mainline] (A) -- (L);
+    \pgfmathsetmacro{\angL}{atan2(-\yPi, \xm)}
+    \pgfmathsetmacro{\angR}{atan2(-\yPi, -\xm)}
+    \draw[auxline, thick] (Pi) ++({\xxi*cos(\angL-7)}, {\xxi*sin(\angL-7)})
+      arc ({\angL-7}:{\angR+7}:{\xxi});
+
+    \foreach \ptname/\pos/\lab in {
+      N/below/{$\mathrm{N}$}, A/below left/{$\mathrm{A}$}, M/below left/{$\mathrm{M}$},
+      Th/below right/{$\Theta$}, mu/below/{$\mu$}, G/below right/{$\Gamma$}, Xi/below/{$\Xi$},
+      Pi/above/{$\Pi$}, L/above left/{$\Lambda$}
+    } { \fill[pt] (\ptname) circle (0.75pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -1.55) {\footnotesize （a）同源线圆弧定位垂足 $\mathrm{M},\mu$};
+  \end{scope}
+
+  % 右图：和差半圆捷法（Halley p. 150）
+  \begin{scope}[shift={(3.15, -0.75)}]
+    \pgfmathsetmacro{\ab}{2.40} % AB = sqrt(d^2 + c^2)
+    \pgfmathsetmacro{\bg}{1.65} % BΓ = sqrt(2*rect) < AB
+    \pgfmathsetmacro{\ag}{sqrt(\ab*\ab + \bg*\bg)}
+    \pgfmathsetmacro{\ae}{sqrt(\ab*\ab - \bg*\bg)}
+    % 圆 B(ab,0) 半径 bg 与直径 AB 半圆（心 Δ(ab/2,0), 半径 ab/2）交点 E:
+    \pgfmathsetmacro{\xE}{\ae*\ae/\ab}
+    \pgfmathsetmacro{\yE}{\ae*\bg/\ab}
+    % Z 在 AΓ 上使 AZ = AE，H 为 ZΓ 中点
+    \pgfmathsetmacro{\rZ}{\ae/\ag}
+    \pgfmathsetmacro{\rH}{0.5*(1 + \rZ)}
+
+    \coordinate (A) at (0, 0);
+    \coordinate (D) at ({0.5*\ab}, 0);
+    \coordinate (B) at (\ab, 0);
+    \coordinate (G) at (\ab, \bg);
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (Z) at ({\rZ*\ab}, {\rZ*\bg});
+    \coordinate (H) at ({\rH*\ab}, {\rH*\bg});
+
+    \draw[mainline] (A) -- (B) -- (G) -- (A);
+    \draw[mainline] (A) -- (E);
+    % 以 B 为心、BΓ 为半径的弧 ΓE
+    \pgfmathsetmacro{\angE}{atan2(\yE, \xE-\ab)}
+    \draw[auxline] (G) arc (90:{\angE}:{\bg});
+    % 以 Δ 为心、ΔB 为半径的半圆弧过 E
+    \pgfmathsetmacro{\angEd}{atan2(\yE, \xE-0.5*\ab)}
+    \draw[auxline] (D) ++({0.5*\ab*cos(\angEd-18)}, {0.5*\ab*sin(\angEd-18)})
+      arc ({\angEd-18}:{\angEd+18}:{0.5*\ab});
+
+    \foreach \ptname/\pos/\lab in {
+      A/below left/{$\mathrm{A}$}, D/below/{$\Delta$}, B/below right/{$\mathrm{B}$},
+      G/above right/{$\Gamma$}, E/above left/{$\mathrm{E}$},
+      Z/below right/{$\mathrm{Z}$}, H/above left/{$\mathrm{H}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (1.20, -0.80) {\footnotesize （b）由积求长捷法（所求为 $\gseg{AH},\gseg{H\Gamma}$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.15：卷 VIII 命题 15 与 16 —— 双曲线平方和与椭圆平方差直接贴合求 ΘM（Halley pp. 150–151）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropFifteenSixteen}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左图：命题 15（双曲线，由 2·ΘM = (平方和)/(d+p) 直接定位 M）
+  \begin{scope}[shift={(-3.15, 0)}]
+    \pgfmathsetmacro{\aa}{1.10}
+    \pgfmathsetmacro{\bb}{0.80}
+    \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\tt}{0.78}
+    \pgfmathsetmacro{\xM}{-\aa*cosh(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (D) at ({-\aa-\pp}, 0);
+    \coordinate (N) at ({-\aa+\hh}, 0);
+    \coordinate (Xi) at ({\aa-\hh}, 0);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (L) at (\xM, {\bb*sinh(2*\tt)});
+    \coordinate (B) at ({-\aa*cosh(\tt)}, {\bb*sinh(\tt)});
+    \coordinate (K) at ({\aa*cosh(\tt)}, {-\bb*sinh(\tt)});
+    \coordinate (Z) at ({-\aa*sinh(\tt)}, {\bb*cosh(\tt)});
+    \coordinate (H) at ({\aa*sinh(\tt)}, {-\bb*cosh(\tt)});
+
+    \draw[conic, dashed, domain=-0.90:1.58, samples=60, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-0.90:0.80, samples=55, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[mainline] ({\xM-0.25}, 0) -- ({\aa+0.55}, 0);
+    \draw[mainline] (M) -- (L) -- (G);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (Z) -- (H);
+
+    \foreach \ptname/\pos/\lab in {
+      D/below/{$\Delta$}, M/below/{$\mathrm{M}$}, A/above left/{$\mathrm{A}$},
+      N/below/{$\mathrm{N}$}, Th/above right/{$\Theta$}, Xi/below/{$\Xi$}, G/above right/{$\Gamma$},
+      L/above/{$\Lambda$}, B/left/{$\mathrm{B}$},
+      Z/above/{$\mathrm{Z}$}, H/below/{$\mathrm{H}$}, K/right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (-0.45, -1.65) {\footnotesize （a）命题 15（双曲线给定平方和）};
+  \end{scope}
+
+  % 右图：命题 16（椭圆，由 2·ΘM = (平方差)/(d-p) 直接定位 M）
+  \begin{scope}[shift={(3.10, 0)}]
+    \pgfmathsetmacro{\aa}{1.48}
+    \pgfmathsetmacro{\bb}{0.92}
+    \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)}
+    \pgfmathsetmacro{\tt}{31}
+    \pgfmathsetmacro{\xM}{-\aa*cos(2*\tt)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at ({-\aa-\hh}, 0);
+    \coordinate (Xi) at ({\aa+\hh}, 0);
+    \coordinate (dl) at ({-\aa+\pp}, 0);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (L) at (\xM, {\bb*sin(2*\tt)});
+    \coordinate (B) at ({-\aa*cos(\tt)}, {\bb*sin(\tt)});
+    \coordinate (K) at ({\aa*cos(\tt)}, {-\bb*sin(\tt)});
+    \coordinate (Z) at ({\aa*sin(\tt)}, {\bb*cos(\tt)});
+    \coordinate (H) at ({-\aa*sin(\tt)}, {-\bb*cos(\tt)});
+
+    \draw[conic, dashed] (0, 0) ellipse ({\aa} and {\bb});
+    \draw[mainline] ({-\aa-\hh-0.18}, 0) -- ({\aa+\hh+0.18}, 0);
+    \draw[mainline] (M) -- (L) -- (G);
+    \draw[mainline] (A) -- (L);
+    \draw[mainline] (B) -- (K);
+    \draw[mainline] (Z) -- (H);
+
+    \foreach \ptname/\pos/\lab in {
+      N/below/{$\mathrm{N}$}, A/above left/{$\mathrm{A}$}, M/below left/{$\mathrm{M}$},
+      dl/above/{$\delta$}, Th/below right/{$\Theta$}, G/below right/{$\Gamma$}, Xi/below/{$\Xi$},
+      L/above/{$\Lambda$}, B/above left/{$\mathrm{B}$}, Z/above right/{$\mathrm{Z}$},
+      H/below left/{$\mathrm{H}$}, K/below right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -1.65) {\footnotesize （b）命题 16（椭圆给定平方差）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.17：卷 VIII 命题 17 与 18 —— 双曲线与椭圆给定共轭直径夹角作图（Halley pp. 151–152）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropSeventeenEighteen}{%
+\begin{tikzpicture}[geom, scale=0.78]
+  % 左图：命题 17（双曲线给定夹角 ∠AΘΠ）
+  \begin{scope}[shift={(-3.25, 0)}]
+    \pgfmathsetmacro{\aa}{1.12}
+    \pgfmathsetmacro{\bb}{0.80}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\tt}{0.66}
+    \pgfmathsetmacro{\xM}{-\aa*cosh(2*\tt)}
+    \pgfmathsetmacro{\xXi}{\aa-\hh}
+    \pgfmathsetmacro{\xN}{-\aa+\hh}
+    % ΘX = sqrt(xM^2 - xXi^2) 置于竖轴，∠AΘΠ = 给定夹角 ω
+    % sin(ω) = a*b / (a'*b')；直接计算精确 ω：
+    \pgfmathsetmacro{\aP}{sqrt((\aa*cosh(\tt))^2 + (\bb*sinh(\tt))^2)}
+    \pgfmathsetmacro{\bP}{sqrt((\aa*sinh(\tt))^2 + (\bb*cosh(\tt))^2)}
+    \pgfmathsetmacro{\sinW}{(\aa*\bb)/(\aP*\bP)}
+    \pgfmathsetmacro{\angW}{asin(\sinW)} % 夹角 ω（度数）
+    \pgfmathsetmacro{\yX}{sqrt(\xM*\xM - \xXi*\xXi)}
+    % ΘP = ΘX * sinW，位于与负 x 轴成 angW 的射线上（即角度 180 - angW）
+    \pgfmathsetmacro{\rP}{\yX*\sinW}
+    \pgfmathsetmacro{\xP}{-\rP*cos(\angW)}
+    \pgfmathsetmacro{\yP}{\rP*sin(\angW)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (Xi) at (\xXi, 0);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (L) at (\xM, {\bb*sinh(2*\tt)});
+    \coordinate (X) at (0, \yX);
+    \coordinate (P) at (\xP, \yP);
+    \coordinate (Pi) at ({1.32*\xP}, {1.32*\yP});
+    \coordinate (B) at ({-\aa*cosh(\tt)}, {\bb*sinh(\tt)});
+    \coordinate (K) at ({\aa*cosh(\tt)}, {-\bb*sinh(\tt)});
+    \coordinate (Z) at ({-\aa*sinh(\tt)}, {\bb*cosh(\tt)});
+    \coordinate (H) at ({\aa*sinh(\tt)}, {-\bb*cosh(\tt)});
+
+    \draw[conic, dashed, domain=-0.90:1.40, samples=60, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-0.90:0.80, samples=55, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[mainline] ({\xM-0.25}, 0) -- ({\aa+0.55}, 0);
+    \draw[mainline] (0, -0.35) -- (0, {\yX+0.25});
+    \draw[mainline] (Th) -- (Pi);
+    \draw[mainline, thick] (P) -- (X) -- (Xi);
+    \draw[auxline] (M) -- (L) -- (G);
+    \draw[auxline] (B) -- (K);
+    \draw[auxline] (Z) -- (H);
+
+    \foreach \ptname/\pos/\lab in {
+      M/below/{$\mathrm{M}$}, A/below left/{$\mathrm{A}$}, N/below/{$\mathrm{N}$},
+      Th/above right/{$\Theta$}, Xi/below/{$\Xi$}, G/above right/{$\Gamma$},
+      L/above/{$\Lambda$}, P/above left/{$\mathrm{P}$}, Pi/left/{$\Pi$},
+      X/above/{$\mathrm{X}$}, B/left/{$\mathrm{B}$}, K/right/{$\mathrm{K}$},
+      Z/above right/{$\mathrm{Z}$}, H/below/{$\mathrm{H}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (-0.45, -1.70) {\footnotesize （a）命题 17（双曲线给定夹角 $\angle\mathrm{A\Theta\Pi}$）};
+  \end{scope}
+
+  % 右图：命题 18（椭圆给定夹角 ∠AΘP）
+  \begin{scope}[shift={(3.25, 0)}]
+    \pgfmathsetmacro{\aa}{1.48}
+    \pgfmathsetmacro{\bb}{0.88}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)}
+    \pgfmathsetmacro{\xxi}{\aa+\hh}
+    \pgfmathsetmacro{\tt}{34}
+    \pgfmathsetmacro{\xm}{-\aa*cos(2*\tt)}
+    \pgfmathsetmacro{\yl}{\bb*sin(2*\tt)}
+    \pgfmathsetmacro{\aP}{sqrt((\aa*cos(\tt))^2 + (\bb*sin(\tt))^2)}
+    \pgfmathsetmacro{\bP}{sqrt((\aa*sin(\tt))^2 + (\bb*cos(\tt))^2)}
+    \pgfmathsetmacro{\sinW}{(\aa*\bb)/(\aP*\bP)}
+    \pgfmathsetmacro{\angW}{asin(\sinW)}
+    \pgfmathsetmacro{\yPi}{sqrt(\xxi*\xxi - \xm*\xm)}
+    \pgfmathsetmacro{\rP}{\yPi*\sinW}
+    \pgfmathsetmacro{\xP}{-\rP*cos(\angW)}
+    \pgfmathsetmacro{\yP}{\rP*sin(\angW)}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (-\xxi, 0);
+    \coordinate (Xi) at (\xxi, 0);
+    \coordinate (Pi) at (0, \yPi);
+    \coordinate (P) at (\xP, \yP);
+    \coordinate (M) at (\xm, 0);
+    \coordinate (mu) at (-\xm, 0);
+    \coordinate (L) at (\xm, \yl);
+
+    \draw[conic, dashed] (0, 0) ellipse ({\aa} and {\bb});
+    \draw[mainline] ({-\xxi-0.18}, 0) -- ({\xxi+0.18}, 0);
+    \draw[mainline] (0, {-\bb-0.20}) -- (0, {\yPi+0.20});
+    \draw[mainline, thick] (Th) -- (P) -- (Pi);
+    \draw[auxline] (M) -- (L) -- (G);
+    \pgfmathsetmacro{\angL}{atan2(-\yPi, \xm)}
+    \pgfmathsetmacro{\angR}{atan2(-\yPi, -\xm)}
+    \draw[auxline, thick] (Pi) ++({\xxi*cos(\angL-7)}, {\xxi*sin(\angL-7)})
+      arc ({\angL-7}:{\angR+7}:{\xxi});
+
+    \foreach \ptname/\pos/\lab in {
+      N/below/{$\mathrm{N}$}, A/below left/{$\mathrm{A}$}, M/below left/{$\mathrm{M}$},
+      Th/below right/{$\Theta$}, mu/below/{$\mu$}, G/below right/{$\Gamma$}, Xi/below/{$\Xi$},
+      P/left/{$\mathrm{P}$}, Pi/above/{$\Pi$}, L/above left/{$\Lambda$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -1.70) {\footnotesize （b）命题 18（椭圆给定夹角 $\angle\mathrm{A\Theta P}$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.18b：哈雷附注（Scholion）—— 四大平面二次面积贴合引理（Halley pp. 153–154）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightScholion}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 引理 1：贴合正方形超出正方形（AΓ·ΓB = AZ·ZB = ΔE^2）
+  \begin{scope}[shift={(-3.55, 2.05)}]
+    \pgfmathsetmacro{\da}{1.05}
+    \pgfmathsetmacro{\de}{1.15}
+    \pgfmathsetmacro{\rr}{sqrt(\da*\da + \de*\de)}
+    \coordinate (D) at (0, 0);
+    \coordinate (A) at (-\da, 0);
+    \coordinate (B) at (\da, 0);
+    \coordinate (E) at (0, \de);
+    \coordinate (G) at (-\rr, 0);
+    \coordinate (Z) at (\rr, 0);
+
+    \draw[mainline] ({-\rr-0.25}, 0) -- ({\rr+0.25}, 0);
+    \draw[mainline] (D) -- (E) -- (A);
+    \draw[auxline] (D) ++({\rr}, 0) arc (0:180:{\rr});
+
+    \foreach \ptname/\pos/\lab in {
+      G/below/{$\Gamma$}, A/below/{$\mathrm{A}$}, D/below/{$\Delta$},
+      B/below/{$\mathrm{B}$}, Z/below/{$\mathrm{Z}$}, E/above/{$\mathrm{E}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -0.58) {\footnotesize （1）正方形超出正方形};
+  \end{scope}
+
+  % 引理 2：贴合正方形亏缺正方形（AΓ·ΓB = AZ·ZB = ΔE^2，ΔE <= ΔA）
+  \begin{scope}[shift={(3.35, 2.05)}]
+    \pgfmathsetmacro{\da}{1.65}
+    \pgfmathsetmacro{\de}{1.22}
+    \pgfmathsetmacro{\dg}{sqrt(\da*\da - \de*\de)}
+    \coordinate (D) at (0, 0);
+    \coordinate (A) at (-\da, 0);
+    \coordinate (B) at (\da, 0);
+    \coordinate (E) at (0, \de);
+    \coordinate (G) at (-\dg, 0);
+    \coordinate (Z) at (\dg, 0);
+
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (D) -- (E);
+    \draw[auxline] (E) -- (G);
+    \pgfmathsetmacro{\angL}{atan2(-\de, -\dg)}
+    \pgfmathsetmacro{\angR}{atan2(-\de, \dg)}
+    \draw[auxline] (E) ++({\da*cos(\angL-10)}, {\da*sin(\angL-10)})
+      arc ({\angL-10}:{\angR+10}:{\da});
+
+    \foreach \ptname/\pos/\lab in {
+      A/below left/{$\mathrm{A}$}, G/below/{$\Gamma$}, D/below/{$\Delta$},
+      Z/below/{$\mathrm{Z}$}, B/below right/{$\mathrm{B}$}, E/above/{$\mathrm{E}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -0.58) {\footnotesize （2）正方形亏缺正方形};
+  \end{scope}
+
+  % 引理 3：贴合矩形超出正方形（AH·HB = AΘ·ΘB = AΓ·BE，AΓ 与 BE 置异侧）
+  \begin{scope}[shift={(-3.55, -1.65)}]
+    \pgfmathsetmacro{\da}{1.05}
+    \pgfmathsetmacro{\ga}{1.45}
+    \pgfmathsetmacro{\be}{0.75}
+    % A(-da,0), B(+da,0), Γ(-da,+ga), E(+da,-be); 圆心 Z(0, (ga-be)/2)
+    \pgfmathsetmacro{\zy}{0.5*(\ga - \be)}
+    \pgfmathsetmacro{\rr}{sqrt(\da*\da + (0.5*(\ga + \be))^2)}
+    \pgfmathsetmacro{\dh}{sqrt(\rr*\rr - \zy*\zy)}
+
+    \coordinate (D) at (0, 0);
+    \coordinate (A) at (-\da, 0);
+    \coordinate (B) at (\da, 0);
+    \coordinate (G) at (-\da, \ga);
+    \coordinate (E) at (\da, -\be);
+    \coordinate (Z) at (0, \zy);
+    \coordinate (H) at (-\dh, 0);
+    \coordinate (Th) at (\dh, 0);
+    \coordinate (L) at (-\da, -\be);
+
+    \draw[mainline] ({-\dh-0.25}, 0) -- ({\dh+0.25}, 0);
+    \draw[mainline] (G) -- (A) -- (L);
+    \draw[mainline] (B) -- (E);
+    \draw[auxline] (G) -- (E);
+    \draw[auxline] (Z) -- (D);
+    \draw[auxline] (Z) circle (\rr);
+
+    \foreach \ptname/\pos/\lab in {
+      H/below left/{$\mathrm{H}$}, A/below left/{$\mathrm{A}$}, D/below/{$\Delta$},
+      B/above right/{$\mathrm{B}$}, Th/below right/{$\Theta$},
+      G/above left/{$\Gamma$}, E/below right/{$\mathrm{E}$}, Z/above right/{$\mathrm{Z}$},
+      L/below left/{$\Lambda$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -1.78) {\footnotesize （3）矩形超出正方形（$\gseg{A\Gamma},\gseg{BE}$ 异侧）};
+  \end{scope}
+
+  % 引理 4：贴合矩形亏缺正方形（AH·HB = AΘ·ΘB = AΓ·BE，AΓ 与 BE 置同侧）
+  \begin{scope}[shift={(3.35, -1.65)}]
+    \pgfmathsetmacro{\da}{1.55}
+    \pgfmathsetmacro{\ga}{1.45}
+    \pgfmathsetmacro{\be}{1.02}
+    \pgfmathsetmacro{\zy}{0.5*(\ga + \be)}
+    \pgfmathsetmacro{\rr}{sqrt(\da*\da + (0.5*(\ga - \be))^2)}
+    \pgfmathsetmacro{\dh}{sqrt(\rr*\rr - \zy*\zy)}
+
+    \coordinate (D) at (0, 0);
+    \coordinate (A) at (-\da, 0);
+    \coordinate (B) at (\da, 0);
+    \coordinate (G) at (-\da, \ga);
+    \coordinate (E) at (\da, \be);
+    \coordinate (Z) at (0, \zy);
+    \coordinate (H) at (-\dh, 0);
+    \coordinate (Th) at (\dh, 0);
+
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (E);
+    \draw[auxline] (G) -- (E);
+    \draw[auxline] (Z) -- (D);
+    \draw[auxline] (Z) circle (\rr);
+
+    \foreach \ptname/\pos/\lab in {
+      A/below left/{$\mathrm{A}$}, H/below right/{$\mathrm{H}$}, D/below/{$\Delta$},
+      Th/below left/{$\Theta$}, B/below right/{$\mathrm{B}$},
+      G/above left/{$\Gamma$}, E/above right/{$\mathrm{E}$}, Z/above/{$\mathrm{Z}$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -1.78) {\footnotesize （4）矩形亏缺正方形（$\gseg{A\Gamma},\gseg{BE}$ 同侧）};
+  \end{scope}
+\end{tikzpicture}%
+}

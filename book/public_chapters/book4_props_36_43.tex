@@ -1,0 +1,297 @@
+% =============================================================================
+% book/public_chapters/book4_props_36_43.tex
+% 第四卷：命题 36--43（单支圆锥截线或圆周与对置截线的交切关系；两对对置截线的交切开端，含 Eut.IV.43）
+% 100% 纯公有领域直译（主据 Heiberg 1893, Vol. II, pp. 54--65, 358--359）
+% 现代学术书面汉语风格
+% =============================================================================
+
+\section{单支圆锥截线或圆周与对置截线的交切关系（命题 36--40）}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.36
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.36}{同凹向交于对置截线一支两点时延长后不交另一支}{Heiberg II, 54--57}
+\heibergpage{II, 54--57}%
+
+\begin{protasis}
+如果一条圆锥截线或圆周与对置截线的一支相交于两点，且位于两交点之间的两段曲线的凹侧朝向同一方向，那么该曲线经两交点延长后必不与另一支截线相交。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\Delta$ 与 $\gseg{AE\Gamma Z}$；与 $\gseg{AE\Gamma Z}$ 交于 $\mathrm{A},\mathrm{Z}$ 且在两交点间凹向相同的圆锥截线或圆周 $\gseg{ABZ}$；连接两交点的分离直线 $\gseg{AZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirtySix
+  \caption{卷 IV 命题 36：同凹向交于对置截线一支两点时不交另一支（Heiberg II, p.\,56 点标）}
+  \label{fig:IV.36}
+\end{figure}
+
+\begin{apollproof}
+设 $\Delta$ 与 $\gseg{AE\Gamma Z}$ 为对置截线，并设圆锥截线或圆周 $\gseg{ABZ}$ 与其中一支相交于两点 $\mathrm{A},\mathrm{Z}$，且两段截线 $\gseg{ABZ},\gseg{A\Gamma Z}$ 的凹侧朝向同一方向。我断言：曲线 $\gseg{ABZ}$ 延长后不与 $\Delta$ 相交。
+
+连接 $\gseg{AZ}$。因为 $\Delta$ 与 $\gseg{A\Gamma Z}$ 为对置截线，而直线 $\gseg{AZ}$ 在两点处截割双曲线 $\gseg{A\Gamma Z}$，所以直线 $\gseg{AZ}$ 延长后必不与另一支截线 $\Delta$ 相交\apollref{II.33}。因此曲线 $\gseg{ABZ}$ 也必不与 $\Delta$ 相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop36}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.37
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.37}{与对置截线一支相交时与另一支至多交于两点}{Heiberg II, 56--57}
+\heibergpage{II, 56--57}%
+
+\begin{protasis}
+如果一条圆锥截线或圆周与对置截线的一支相交，那么它与另一支相交不多于两点。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；与支 $\mathrm{A}$ 相交且截支 $\mathrm{B}$ 于 $\mathrm{B},\Gamma$ 的圆锥截线或圆周 $\gseg{AB\Gamma}$；反证法所设第三交点 $\Delta$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirtySeven
+  \caption{卷 IV 命题 37：与对置截线一支相交时与另一支至多交于两点（Heiberg II, p.\,57 点标）}
+  \label{fig:IV.37}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B}$ 为对置截线，圆锥截线或圆周 $\gseg{AB\Gamma}$ 与 $\mathrm{A}$ 相交，且在 $\mathrm{B},\Gamma$ 两点截割另一支截线 $\mathrm{B}$。我断言：它不在任何其他点处与 $\gseg{B\Gamma}$ 相交。
+
+如果可能，设它另交于 $\Delta$。于是曲线 $\gseg{B\Gamma\Delta}$ 与截线 $\gseg{B\Gamma}$ 相交于多于两个点，而根据前题（\apollref{IV.36}）两者的凹侧并不朝向同一方向；这根据命题 35（\apollref{IV.35}）是不可能的。
+
+同理可证，当曲线 $\gseg{AB\Gamma}$ 与另一支截线相切时，结论同样成立。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop37}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.38
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.38}{单支圆锥截线或圆周与对置截线至多相交于四点}{Heiberg II, 58--59}
+\heibergpage{II, 58--59}%
+
+\begin{protasis}
+一条圆锥截线或圆周与对置截线相交，交点不多于四个。
+\end{protasis}
+
+\begin{geomobjects}
+任一单支圆锥截线或圆周与一对对置截线（直接承接命题 IV.37，原典未另附图）。
+\end{geomobjects}
+
+\begin{apollproof}
+这一点由前一命题（\apollref{IV.37}）显而易见：凡是与对置截线的一支相交的曲线，与另一支相交不多于两点（反之同样如此，所以总交点不多于四个）。
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 完整双曲线的交点上界]
+在命题 \apollref{IV.25} 证得任意两条单支圆锥截线至多交于 4 点之后，命题 \apollref{IV.38} 随即将其推广至包含两支的完整双曲线（对置截线）：如果单支圆锥截线或圆周只交其中一支，那么由 \apollref{IV.25} 至多 4 点；如果同时交于两支，那么由 \apollref{IV.37} 每支至多 2 点，总计仍不超过 4 点。
+\end{modernnote}
+
+\leanref{Apollonius.Book4.Prop38}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.39
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.39}{圆锥截线从凹侧切于对置截线一支时不交另一支}{Heiberg II, 58--59}
+\heibergpage{II, 58--59}%
+
+\begin{protasis}
+如果一条圆锥截线或圆周以其凹侧切于对置截线的一支，那么它必不与另一支截线相交。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；以凹侧切于支 $\mathrm{A}$ 于 $\mathrm{A}$ 点的曲线 $\gseg{\Gamma A\Delta}$；公切线 $\gseg{EAZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirtyNine
+  \caption{卷 IV 命题 39：圆锥截线以凹侧切于对置截线一支时不交另一支（Heiberg II, p.\,59 点标）}
+  \label{fig:IV.39}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B}$ 为对置截线，曲线 $\gseg{\Gamma A\Delta}$ 以凹侧切于截线 $\mathrm{A}$。我断言：$\gseg{\Gamma A\Delta}$ 不与 $\mathrm{B}$ 相交。
+
+过 $\mathrm{A}$ 作切线 $\gseg{EAZ}$。该直线在 $\mathrm{A}$ 点同时切于两条曲线，所以根据卷 II 命题 33\apollref{II.33} 不与 $\mathrm{B}$ 相交。因此曲线 $\gseg{\Gamma A\Delta}$ 也不与 $\mathrm{B}$ 相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop39}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.40
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.40}{圆锥截线分别在一点切于对置截线两支时不再交于其他点}{Heiberg II, 58--61}
+\heibergpage{II, 58--61}%
+
+\begin{protasis}
+如果一条圆锥截线或圆周与对置截线的两支分别各在一点处相切，那么它不在任何其他点处与该对置截线相交。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；分别在 $\mathrm{A},\mathrm{B}$ 点切于两支的圆锥截线或圆周 $\gseg{AB\Gamma}$；两支的切线 $\gseg{A\Delta}$（向下延至 $\mathrm{H}$）与 $\gseg{BE}$；反证法所设割线 $\gseg{AZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropForty
+  \caption{卷 IV 命题 40：圆锥截线分别在一点切于对置截线两支时不再另交（Heiberg II, p.\,61 点标）}
+  \label{fig:IV.40}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B}$ 为对置截线，圆锥截线或圆周 $\gseg{AB\Gamma}$ 分别在 $\mathrm{A},\mathrm{B}$ 处切于两支 $\mathrm{A},\mathrm{B}$。我断言：曲线 $\gseg{AB\Gamma}$ 不在任何其他点处与截线 $\mathrm{A},\mathrm{B}$ 相交。
+
+因为曲线 $\gseg{AB\Gamma}$ 切于截线 $\mathrm{A}$ 且同时在一点处与 $\mathrm{B}$ 相交，所以根据前题（\apollref{IV.39}），它必不以凹侧切于截线 $\mathrm{A}$；同理可证，它也不以凹侧切于截线 $\mathrm{B}$。现在作截线 $\mathrm{A},\mathrm{B}$ 的切线 $\gseg{A\Delta},\gseg{BE}$，那么这两条直线也必切于曲线 $\gseg{AB\Gamma}$。如果可能，设其中之一（设为 $\gseg{AZ}$）截割 $\gseg{AB\Gamma}$；\heibnote{Heiberg II, p.\,60 校勘注：手抄本 V、p 在此处夹入了一段说明“如果 $\gseg{\Gamma A\Delta}$ 也交于 $\mathrm{B}$，那么它不以凹侧切于 $\mathrm{A}$”的冗余文字，Commandino 与 Heiberg 都予以删去，Halley 则移置篇末。}于是切线 $\gseg{AZ}$ 与截线 $\mathrm{A}$ 之间将落入直线 $\gseg{AH}$，这根据卷 I 命题 36\apollref{I.36} 是不可能的。因此 $\gseg{A\Delta},\gseg{BE}$ 都切于 $\gseg{AB\Gamma}$，从而显而易见，曲线 $\gseg{AB\Gamma}$ 不在任何其他点处与对置截线 $\mathrm{A},\mathrm{B}$ 相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop40}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+\section{两对对置截线的交切关系（命题 41--57）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 IV.41
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.41}{双曲线以相反凸向交对置截线一支两点时其另一支不交相对一支}{Heiberg II, 60--63}
+\heibergpage{II, 60--63}%
+
+\begin{protasis}
+如果一条双曲线与对置截线的一支相交于两点，且两者的凸侧朝向相反方向，那么与该双曲线相对的另一支必不与原对置截线的另一支相交。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\gseg{AB\Delta}$ 与 $\mathrm{Z}$；与 $\gseg{AB\Delta}$ 以相反凸向交于 $\mathrm{A},\mathrm{B}$ 的双曲线 $\gseg{AB\Gamma}$ 及其另一支 $\mathrm{E}$；分离直线 $\gseg{ABH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropFortyOne
+  \caption{卷 IV 命题 41：双曲线以相反凸向交对置截线一支两点时，其另一支不交相对一支（Heiberg II, p.\,60 点标）}
+  \label{fig:IV.41}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Delta},\mathrm{Z}$ 为对置截线，双曲线 $\gseg{AB\Gamma}$ 在 $\mathrm{A},\mathrm{B}$ 两点与 $\gseg{AB\Delta}$ 相交，且其凸侧与凹侧彼此相反；又设 $\mathrm{E}$ 为 $\gseg{AB\Gamma}$ 的另一支截线。我断言：$\mathrm{E}$ 不与 $\mathrm{Z}$ 相交。
+
+连接 $\gseg{AB}$ 并延长至 $\mathrm{H}$。因为直线 $\gseg{ABH}$ 截割双曲线 $\gseg{AB\Delta}$，且向两端延长后落在截线外部，所以根据卷 II 命题 33\apollref{II.33} 它不与截线 $\mathrm{Z}$ 相交。同理，就双曲线 $\gseg{AB\Gamma}$ 而言，直线 $\gseg{ABH}$ 也不与其另一支截线 $\mathrm{E}$ 相交。因此 $\mathrm{E}$ 必不与 $\mathrm{Z}$ 相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop41}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.42
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.42}{双曲线交对置截线两支时其另一支不能与任一支交于两点或相切}{Heiberg II, 62--63}
+\heibergpage{II, 62--63}%
+
+\begin{protasis}
+如果一条双曲线与一对对置截线的两支都相交，那么与该双曲线相对的另一支不可能与原对置截线的任一支相交于两点（也不可能与其相切）。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；同时交于两支的双曲线 $\gseg{A\Gamma B}$ 及其另一支 $\gseg{\Delta E}$；反证法所设两交点 $\Delta,\mathrm{E}$ 与割线（或公切线）$\gseg{\Delta E\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropFortyTwo
+  \caption{卷 IV 命题 42：双曲线交对置截线两支时，其另一支不能交任一支于两点或相切（Heiberg II, p.\,63 点标）}
+  \label{fig:IV.42}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B}$ 为对置截线，双曲线 $\gseg{A\Gamma B}$ 与 $\mathrm{A},\mathrm{B}$ 两支都相交。我断言：与 $\gseg{A\Gamma B}$ 相对的截线不可能与截线 $\mathrm{A},\mathrm{B}$ 在两点处相交。
+
+如果可能，设它与 $\mathrm{A}$ 交于 $\Delta,\mathrm{E}$ 两点；连接 $\gseg{\Delta E}$ 并延长。于是，就截线 $\gseg{\Delta E}$ 而言，直线 $\gseg{\Delta E}$ 必不与截线 $\gseg{AB}$ 相交\apollref{II.33}；就截线 $\gseg{AE\Delta}$ 而言，它也必不与 $\mathrm{B}$ 相交，否则该直线将穿过卷 II 命题 33\apollref{II.33} 所述的全部三个区域，这是不可能的。同理可证，它也不可能与截线 $\mathrm{B}$ 相交于两点。
+
+基于同样的理由，它也不可能与两支中的任一支相切。因为如果过切点 $\mathrm{E}$ 作公切线 $\gseg{\Theta E}$，那么 $\gseg{\Theta E}$ 同时切于两条截线；\heibnote{Heiberg II, p.\,63 脚注 1：此处希腊原文存在明显的句法破格（\greek{ἀγαγόντες \ldots\ ἐφάπτεται μέν}）以及冗余的 \greek{μέν}，表明该处传抄文本有所扰动。}于是就截线 $\gseg{\Delta E}$ 而言，它不与 $\gseg{A\Gamma}$ 相交，而就截线 $\gseg{AE}$ 而言，它也不与 $\mathrm{B}$ 相交\apollref{II.33}。由此推得 $\gseg{A\Gamma}$ 也不能与 $\mathrm{B}$ 相交，这与已知条件矛盾。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop42}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.43
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.43}{双曲线相反凸向各交对置截线两支于两点时其另一支不交任一支}{Heiberg II, 62--65}
+\heibergpage{II, 62--65}%
+
+\begin{protasis}
+如果一条双曲线以与两支都相反的凸向，分别在两点处截割对置截线的每一支，那么与该双曲线相对的另一支必不与原对置截线的任一支相交。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；以相反凸向分别交 $\mathrm{A}$ 于 $\Gamma,\mathrm{A}$、交 $\mathrm{B}$ 于 $\mathrm{B},\Delta$ 的双曲线 $\gseg{\Gamma AB\Delta}$ 及其另一支 $\gseg{EZ}$；割线 $\gseg{\Gamma A},\gseg{\Delta B}$ 延长交点 $\Theta$；反证法所设交点 $\mathrm{E}$ 及连线 $\gseg{E\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropFortyThree
+  \caption{卷 IV 命题 43：双曲线相反凸向各交对置截线两支于两点时，其另一支不交任一支（Heiberg II, p.\,64 点标）}
+  \label{fig:IV.43}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B}$ 为对置截线，双曲线 $\gseg{\Gamma AB\Delta}$ 以相反的凸向在各两点处分别截割 $\mathrm{A},\mathrm{B}$ 两支。我断言：与它相对的截线 $\gseg{EZ}$ 必不与 $\mathrm{A},\mathrm{B}$ 中的任一支相交。
+
+如果可能，设它与 $\mathrm{A}$ 相交于 $\mathrm{E}$。连接 $\gseg{\Gamma A},\gseg{\Delta B}$ 并延长，那么它们必彼此相交\apollref{II.25}。设交于 $\Theta$；于是 $\Theta$ 必位于截线 $\gseg{\Gamma AB\Delta}$ 的两条渐近线所围成的角内部\apollref{II.25}。而 $\gseg{EZ}$ 是它的另一支截线，所以从 $\mathrm{E}$ 连向 $\Theta$ 的直线必落入由 $\gseg{A\Theta},\gseg{\Theta B}$ 所围成的角（的对顶角）内部。
+
+再者，因为 $\gseg{\Gamma AE}$ 为双曲线，直线 $\gseg{\Gamma A\Theta}$ 与 $\gseg{\Theta E}$ 相交，且交点 $\Gamma,\mathrm{A}$ 不夹住 $\mathrm{E}$，所以点 $\Theta$ 必位于截线 $\gseg{\Gamma AE}$ 的两条渐近线之间。\heibnote{Heiberg II, p.\,65 脚注 1：此处传本证明存在实质性逻辑瑕疵！根据 \apollref{II.25}，只有先确立 $\gseg{\Theta E}$ 与截线 $\gseg{\Gamma AE}$ 相切或交于两点，才能推出 $\Theta$ 位于其渐近线之间，而此处尚未证明这一点；此外下文还未经证明就暗中假定 $\mathrm{E},\Theta,\mathrm{B}$ 三点共线（梵蒂冈抄本 V 的插图也如此绘制）。因此 Heiberg 指出这段传本证明应整体视为有误，而不应如 Commandino 与 Halley 那样仅强行改写其结尾。下文所附欧托基奥斯古注 \apollref{Eut.IV.43} 则给出了完全严谨的渐近线别证。}而 $\gseg{B\Delta}$ 是它的另一支截线，所以从 $\mathrm{B}$ 连向 $\Theta$ 的直线必落入 $\gang{\Gamma\Theta E}$ 内部；这是荒谬的，因为该直线已经构成 $\gang{A\Theta B}$ 的一边。因此 $\gseg{EZ}$ 必不与 $\mathrm{A},\mathrm{B}$ 中的任一支相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop43}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 命题 43 的严谨渐近线别证（{\sffamily Heib.\,II,\,358--359}）\boxid{Eut.IV.43}]
+\heibtag{II, 358--359}\textbf{【命题 IV.43 别证（\greek{Ἄλλως τὸ μγ΄}）】}设 $\mathrm{A},\mathrm{B}$ 为对置截线，双曲线 $\gseg{\Gamma AB\Delta}$ 分别在 $\Gamma,\mathrm{A}$ 与 $\mathrm{B},\Delta$ 处截割两支对置截线，其另一支截线为 $\gseg{EZ}$。我断言：$\gseg{EZ}$ 必不与原对置截线的任一支相交。
+
+连接 $\gseg{\Delta B},\gseg{\Gamma A}$ 并延长，使彼此相交于 $\Theta$；于是点 $\Theta$ 位于截线 $\gseg{\Gamma AB\Delta}$ 的两条渐近线之间\apollref{II.25}。设 $\gseg{KH\Lambda},\gseg{MHN}$ 为截线 $\gseg{\Gamma AB\Delta}$ 的两条渐近线；显然 $\gseg{NH},\gseg{H\Lambda}$ 围住其另一支截线 $\gseg{EZ}$\apollref{II.15}。
+
+\begin{center}
+  \figBookFourEutFortyThree
+  \captionof{figure}{欧托基奥斯古注 Eut.IV.43：借渐近线楔形包夹法给出的命题 43 严谨别证（Heiberg II, p.\,359）}
+  \label{fig:Eut.IV.43}
+\end{center}
+
+又因为 $\gseg{\Gamma A}$ 在两点 $\Gamma,\mathrm{A}$ 处截割截线 $\gseg{\Gamma A\Xi}$，所以向两端延长后必不与另一支截线 $\gseg{\Delta BO}$ 相交\apollref{II.33}，而是落在截线 $\gseg{BO}$ 与射线 $\gseg{H\Lambda}$ 之间。同理，直线 $\gseg{\Delta B\Theta}$ 也必不与 $\gseg{\Gamma A\Xi}$ 相交，而是落在 $\gseg{A\Xi}$ 与射线 $\gseg{HN}$ 之间。
+
+既然直线 $\gseg{\Theta\Pi}$ 与 $\gseg{\Theta P}$ 都不与截线 $\mathrm{A},\mathrm{B}$ 相交，却完整围住了两条渐近线 $\gseg{NH},\gseg{H\Lambda}$，从而更严格地围住了截线 $\gseg{EZ}$，所以 $\gseg{EZ}$ 必不与原对置截线的任一支相交。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 传本瑕疵与欧托基奥斯的救正]
+命题 \apollref{IV.43} 是《圆锥曲线论》前四卷中极少数留有传本证明瑕疵的命题之一（详见上文 Heiberg 校勘注）。欧托基奥斯在 \apollref{Eut.IV.43} 中提供的别证堪称古典综合几何的典范：他完全避开了反证假设点 $\mathrm{E}$，直接用两条已知割线 $\gseg{\Gamma A\Theta\Pi}$ 与 $\gseg{\Delta B\Theta P}$ 构造出一个严格分离的楔形边界——该楔形既完全包住另一支截线 $\gseg{EZ}$ 所在的渐近线区域 $\gang{NH\Lambda}$，又根据 \apollref{II.33} 绝不触及原对置截线的两支 $\mathrm{A},\mathrm{B}$，一步彻底堵死了全部逻辑漏洞。
+\end{modernnote}
+\end{apollprop}

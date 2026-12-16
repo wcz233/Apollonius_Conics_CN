@@ -1,0 +1,575 @@
+% =============================================================================
+% book/public_chapters/book7_props_38_51.tex
+% 第七卷：命题 38--51（特征图形两边之和、面积、平方和与平方差的极值及限定条件）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book VII, pp. 122--136）
+% =============================================================================
+
+\needspace{14\baselineskip}
+\section{特征图形两边之和、面积与平方和差的限定条件（命题 38--51）}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.38
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.38}{双曲线横轴不小于其直边三分之一时，特征图形两边之和在横轴处最小（情形一：横轴不小于直边）}{Halley 1710, p.\,122}
+\halleypage{122}%
+
+\begin{protasis}
+在双曲线中，如果建在横轴上的特征图形的横边（横轴）不小于其直边的三分之一（$\gseg{A\Gamma} \ge \tfrac{1}{3}p$），那么建在除横轴外任意其他直径上的特征图形的两边之和，都大于横轴特征图形的两边之和；并且，较靠近横轴的直径的特征图形两边之和，小于较远离横轴的直径的特征图形两边之和。
+\end{protasis}
+
+\begin{apollproof}
+设双曲线的横轴为 $\gseg{A\Gamma}$（不小于其直边的三分之一），任意另两条斜直径为 $\gseg{KB},\gseg{\xi T}$（其中 $\gseg{KB}$ 较靠近横轴，可参看图~\ref{fig:VII.33}）。我断言：
+\[
+\gseg{A\Gamma} + p_{\gseg{A\Gamma}} < \gseg{KB} + p_{\gseg{KB}} < \gseg{\xi T} + p_{\gseg{\xi T}}.
+\]
+
+首先证明横轴不小于其直边（$\gseg{A\Gamma} \ge p_{\gseg{A\Gamma}}$）的情形：直径本身随远离横轴而严格递增，即 $\gseg{A\Gamma} < \gseg{KB} < \gseg{\xi T}$；同时由本卷命题 33\apollref{VII.33} 可知，各自的直边也严格递增，即 $p_{\gseg{A\Gamma}} < p_{\gseg{KB}} < p_{\gseg{\xi T}}$。将这两组同向不等式分别相加，立即得到
+\[
+\gseg{A\Gamma} + p_{\gseg{A\Gamma}} < \gseg{KB} + p_{\gseg{KB}} < \gseg{\xi T} + p_{\gseg{\xi T}}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.39
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.39}{续前题（情形二：双曲线横轴小于直边但不小于其三分之一）}{Halley 1710, p.\,123}
+\halleypage{123}%
+
+\begin{protasis}
+如果双曲线的横轴 $\gseg{A\Gamma}$ 小于其直边，但不小于其直边的三分之一（即 $\tfrac{1}{3}p \le \gseg{A\Gamma} < p$），那么特征图形两边之和仍在横轴处最小，并随直径远离横轴而严格递增。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线横轴 $\gseg{A\Gamma}$（$\tfrac{1}{3}p \le \gseg{A\Gamma} < p$）、中心 $\Theta$；两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$；两条斜直径 $\gseg{KB},\gseg{\xi T}$；平行弦 $\gseg{\Gamma\Lambda}\parallel\gseg{KB}$、$\gseg{\Gamma\Delta}\parallel\gseg{\xi T}$ 及垂线 $\gseg{\Lambda M},\gseg{\Delta E}\perp\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropThirtyNine
+  \caption{卷 VII 命题 39、42 及 45：双曲线中斜直径 $\gseg{KB},\gseg{\xi T}$ 的特征图形两边之和、面积与平方和（Halley pp.\,123, 126, 128 点标）}
+  \label{fig:VII.39}
+\end{figure}
+
+\begin{apollproof}
+在横轴 $\gseg{A\Gamma}$ 上取两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$ 使 $\gseg{\Gamma N}:\gseg{NA} = \gseg{A\Xi}:\gseg{\Xi\Gamma} = \gseg{A\Gamma}:p$；过 $\Gamma$ 作 $\gseg{\Gamma\Lambda}\parallel\gseg{KB}$ 与 $\gseg{\Gamma\Delta}\parallel\gseg{\xi T}$，并作垂线 $\gseg{\Lambda M},\gseg{\Delta E}\perp\gseg{A\Gamma}$。
+
+因为 $\gseg{A\Gamma} \ge \tfrac{1}{3}p$，所以 $\gseg{A\Xi} \ge \tfrac{1}{3}\gseg{AN}$，从而 $\gseg{A\Xi} \ge \tfrac{1}{4}(\gseg{AN}+\gseg{A\Xi})$。由此得
+\[
+4(\gseg{NA} + \gseg{A\Xi})\cdot\gseg{A\Xi} \ge (\gseg{NA} + \gseg{A\Xi})^2.
+\]
+于是以 $4(\gseg{NA}+\gseg{A\Xi})\cdot\gseg{AM}$ 为共同前项，得
+\[
+\gseg{AM} : \gseg{A\Xi} = \frac{4(\gseg{NA}+\gseg{A\Xi})\cdot\gseg{AM}}{4(\gseg{NA}+\gseg{A\Xi})\cdot\gseg{A\Xi}} \le \frac{4(\gseg{NA}+\gseg{A\Xi})\cdot\gseg{AM}}{(\gseg{NA}+\gseg{A\Xi})^2}.
+\]
+由合比定理，就有
+\[
+\gseg{M\Xi} : \gseg{\Xi A} \le \frac{4(\gseg{NA}+\gseg{A\Xi})\cdot\gseg{AM} + (\gseg{NA}+\gseg{A\Xi})^2}{(\gseg{NA}+\gseg{A\Xi})^2}.
+\]
+然而根据阿卜杜勒-马利克引理 I\transnote{Halley 1710 p.\,123 在此括注“\textit{[per Lemm. I. Abdol.]}”。验证如下：令 $S_0 = \gseg{NA}+\gseg{A\Xi}$，那么 $\gseg{MN}+\gseg{M\Xi} = S_0 + 2\gseg{AM}$，因此 $(\gseg{MN}+\gseg{M\Xi})^2 = S_0^2 + 4S_0\gseg{AM} + 4\gsq{AM} > S_0^2 + 4S_0\gseg{AM}$。命题 40 中引理 I 的精确等式形式为 $(\gseg{MN}+\gseg{M\Xi})^2 = (\gseg{N\omega}+\gseg{\omega\Xi})^2 + 4(\gseg{MN}+\gseg{\omega\Xi})\cdot\gseg{M\omega}$。}，右端分子严格小于 $(\gseg{MN}+\gseg{M\Xi})^2$。因此得到严格不等式
+\[
+\gseg{M\Xi} : \gseg{\Xi A} < (\gseg{MN} + \gseg{M\Xi})^2 : (\gseg{NA} + \gseg{A\Xi})^2.
+\]
+左端同乘 $\gseg{\Gamma N}$ 并更比，就得到
+\[
+\grect{\Gamma N}{M\Xi} : (\gseg{MN} + \gseg{M\Xi})^2 < \grect{\Gamma N}{\Xi A} : (\gseg{NA} + \gseg{A\Xi})^2.
+\]
+根据本卷命题 17\apollref{VII.17}，这正是 $\gsq{A\Gamma} : (\gseg{KB}+p_{\gseg{KB}})^2 < \gsq{A\Gamma} : (\gseg{A\Gamma}+p_{\gseg{A\Gamma}})^2$，从而
+\[
+\gseg{A\Gamma} + p_{\gseg{A\Gamma}} < \gseg{KB} + p_{\gseg{KB}}.
+\]
+
+其次，因为 $\gseg{M\Xi} = \gseg{A\Xi} + \gseg{MA} > \tfrac{1}{4}(\gseg{MN} + \gseg{M\Xi})$，所以 $4(\gseg{MN}+\gseg{M\Xi})\cdot\gseg{M\Xi} > (\gseg{MN}+\gseg{M\Xi})^2$。以完全相同的推理，就得到
+\[
+\grect{\Gamma N}{\Xi E} : (\gseg{NE} + \gseg{E\Xi})^2 < \grect{\Gamma N}{M\Xi} : (\gseg{MN} + \gseg{M\Xi})^2,
+\]
+再由本卷命题 17\apollref{VII.17} 就得到 $\gseg{KB} + p_{\gseg{KB}} < \gseg{\xi T} + p_{\gseg{\xi T}}$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.40
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.40}{双曲线横轴小于其直边三分之一时，在横轴两侧各存在一条特征图形两边之和最小的斜直径}{Halley 1710, pp.\,123--125}
+\halleypage{123--125}%
+
+\begin{protasis}
+如果双曲线的横轴小于其直边的三分之一（$\gseg{A\Gamma} < \tfrac{1}{3}p$），那么在横轴的每一侧都存在唯一一条直径，它恰好等于自身直边的三分之一（$d' = \tfrac{1}{3}p'$）；该直径特征图形的两边之和小于同侧任意其他直径的特征图形两边之和；并且，在它两旁，较靠近它的直径的特征图形两边之和小于较远离它的直径的特征图形两边之和。
+\end{protasis}
+
+\begin{apollproof}
+沿用本卷命题 35 的双曲线图形（见图~\ref{fig:VII.35}）：此时 $\gseg{A\Xi} < \tfrac{1}{3}\gseg{AN}$，从而 $\gseg{A\Xi} < \tfrac{1}{2}\gseg{\Xi N}$。在横轴延长线上（顶点 $\mathrm{A}$ 之外）取点 $\mathrm{M}$ 使 $\gseg{M\Xi} = \tfrac{1}{2}\gseg{\Xi N}$，过 $\mathrm{M}$ 作垂线 $\gseg{M\Lambda}\perp\gseg{A\Gamma}$ 交截线于 $\Lambda$，连接 $\gseg{\Gamma\Lambda}$ 并作平行直径 $\gseg{KB}\parallel\gseg{\Gamma\Lambda}$。根据本卷命题 6\apollref{VII.6}，
+\[
+\gseg{KB} : p_{\gseg{KB}} = \gseg{M\Xi} : \gseg{MN} = 1 : 3,
+\]
+因此 $\gseg{KB}$ 恰好等于其直边的三分之一。
+
+先考察介于 $\mathrm{A},\mathrm{B}$ 之间的两条直径 $\gseg{\Delta E},\gseg{\xi T}$（对应平行弦 $\gseg{\Gamma X},\gseg{\Gamma O}$ 与垂足 $\omega,\Pi$，满足 $\mathrm{A}<\Pi<\omega<\mathrm{M}$）。由于 $\gseg{M\Xi} = \tfrac{1}{4}(\gseg{MN}+\gseg{M\Xi})$，所以 $(\gseg{MN}+\gseg{M\Xi})^2 = 4(\gseg{MN}+\gseg{M\Xi})\cdot\gseg{M\Xi} > 4(\gseg{MN}+\gseg{\Xi\omega})\cdot\gseg{M\Xi}$。两边同减去公共项 $4(\gseg{MN}+\gseg{\Xi\omega})\cdot\gseg{M\omega}$，并应用阿卜杜勒-马利克引理 I（$(\gseg{MN}+\gseg{M\Xi})^2 - 4(\gseg{MN}+\gseg{\Xi\omega})\cdot\gseg{M\omega} = (\gseg{N\omega}+\gseg{\omega\Xi})^2$），立即得到
+\[
+(\gseg{N\omega} + \gseg{\omega\Xi})^2 > 4(\gseg{MN} + \gseg{\Xi\omega})\cdot\gseg{\Xi\omega}.
+\]
+以 $4(\gseg{MN}+\gseg{\Xi\omega})\cdot\gseg{M\omega}$ 为共同前项，得
+\[
+\gseg{M\omega} : \gseg{\omega\Xi} = \frac{4(\gseg{MN}+\gseg{\Xi\omega})\cdot\gseg{M\omega}}{4(\gseg{MN}+\gseg{\Xi\omega})\cdot\gseg{\omega\Xi}} > \frac{4(\gseg{MN}+\gseg{\Xi\omega})\cdot\gseg{M\omega}}{(\gseg{N\omega}+\gseg{\omega\Xi})^2}.
+\]
+由合比定理并再次应用阿卜杜勒-马利克引理 I，得
+\[
+\gseg{M\Xi} : \gseg{\Xi\omega} > (\gseg{NM} + \gseg{M\Xi})^2 : (\gseg{N\omega} + \gseg{\omega\Xi})^2.
+\]
+同乘 $\gseg{\Gamma N}$ 并更比，结合本卷命题 17\apollref{VII.17} 就得到
+\[
+\grect{\Gamma N}{M\Xi} : (\gseg{MN} + \gseg{M\Xi})^2 > \grect{\Gamma N}{\Xi\omega} : (\gseg{N\omega} + \gseg{\omega\Xi})^2 \implies \gseg{KB} + p_{\gseg{KB}} < \gseg{\Delta E} + p_{\gseg{\Delta E}}.
+\]
+同理，由 $(\gseg{N\Pi}+\gseg{\Pi\Xi})^2 > 4(\gseg{N\omega}+\gseg{\Xi\Pi})\cdot\gseg{\Xi\Pi}$ 与 $(\gseg{NA}+\gseg{A\Xi})^2 > 4(\gseg{N\Pi}+\gseg{\Xi A})\cdot\gseg{A\Xi}$，依次证得
+\[
+\gseg{KB} + p_{\gseg{KB}} < \gseg{\Delta E} + p_{\gseg{\Delta E}} < \gseg{\xi T} + p_{\gseg{\xi T}} < \gseg{A\Gamma} + p_{\gseg{A\Gamma}}.
+\]
+
+再考察较 $\gseg{KB}$ 更远离横轴的两条直径 $\gseg{ZH},\gseg{\Upsilon\Psi}$（对应平行弦 $\gseg{\Gamma\Sigma},\gseg{\Gamma\Phi}$ 与垂足 $\mathrm{P},\sigma$，满足 $\mathrm{M}<\mathrm{P}<\sigma$）。此时 $4(\gseg{PN}+\gseg{M\Xi})\cdot\gseg{M\Xi} > (\gseg{MN}+\gseg{M\Xi})^2$；两边同加 $4(\gseg{PN}+\gseg{M\Xi})\cdot\gseg{PM}$ 并用引理 I 得 $4(\gseg{PN}+\gseg{M\Xi})\cdot\gseg{P\Xi} > (\gseg{NP}+\gseg{P\Xi})^2$，不等号反转。依同法就得到 $\gseg{KB}+p_{\gseg{KB}} < \gseg{ZH}+p_{\gseg{ZH}}$；又由 $4(\gseg{\sigma N}+\gseg{P\Xi})\cdot\gseg{P\Xi} > (\gseg{PN}+\gseg{\Xi P})^2$ 同理得 $\gseg{ZH}+p_{\gseg{ZH}} < \gseg{\Upsilon\Psi}+p_{\gseg{\Upsilon\Psi}}$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.41
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.41}{椭圆特征图形两边之和在长轴处最小、在短轴处最大}{Halley 1710, pp.\,125--126}
+\halleypage{125--126}%
+
+\begin{protasis}
+在任意椭圆中，长轴特征图形的两边之和小于任意其他直径特征图形的两边之和；较靠近长轴的直径的特征图形两边之和，小于较远离长轴的直径的特征图形两边之和；而短轴特征图形的两边之和，大于建在任意其他直径上的特征图形的两边之和。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆长轴 $\gseg{A\Gamma}$、短轴 $\gseg{\Delta E}$、中心 $\Theta$；两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$；两条斜直径 $\gseg{KB}$（较靠近长轴）与 $\gseg{ZH}$（较远离长轴）；平行弦 $\gseg{\Gamma\Lambda}\parallel\gseg{KB}$、$\gseg{\Gamma I}\parallel\gseg{ZH}$ 及垂线 $\gseg{\Lambda M},\gseg{IO}\perp\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropFortyOne
+  \caption{卷 VII 命题 41、43 及 47：椭圆中特征图形两边之和、面积与平方和的单调性（Halley pp.\,125--126, 130 点标）}
+  \label{fig:VII.41}
+\end{figure}
+
+\begin{apollproof}
+设椭圆长轴为 $\gseg{A\Gamma}$、短轴为 $\gseg{\Delta E}$，两条斜直径为 $\gseg{KB},\gseg{ZH}$（$\gseg{KB}$ 更近长轴）；作平行弦 $\gseg{\Gamma\Lambda}\parallel\gseg{KB}$、$\gseg{\Gamma I}\parallel\gseg{ZH}$，作垂线 $\gseg{\Lambda M},\gseg{IO}\perp\gseg{A\Gamma}$；并作两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$ 使 $\gseg{\Gamma N}:\gseg{NA}=\gseg{A\Xi}:\gseg{\Xi\Gamma}=\gseg{A\Gamma}:p_{\gseg{A\Gamma}}$。
+
+先表示两主轴的特征图形两边之和：对长轴 $\gseg{A\Gamma}$，因为 $\gseg{N\Gamma}=\gseg{A\Xi}$ 且 $\gseg{NA}+\gseg{A\Xi}=\gseg{N\Xi}$，所以
+\[
+\gsq{A\Gamma} : (\gseg{A\Gamma} + p_{\gseg{A\Gamma}})^2 = \grect{N\Gamma}{A\Xi} : \gsq{N\Xi}.
+\]
+对短轴 $\gseg{\Delta E}$，根据卷 I 命题 15\apollref{I.15}，$\gsq{A\Gamma}:\gsq{\Delta E} = \gseg{A\Gamma}:p_{\gseg{A\Gamma}} = \gseg{N\Gamma}:\gseg{\Gamma\Xi} = \grect{N\Gamma}{\Gamma\Xi}:\gsq{\Gamma\Xi}$；同时由卷 I 命题 15 有 $\gseg{\Delta E}:p_{\gseg{\Delta E}} = \gseg{\Gamma\Xi}:\gseg{N\Gamma}$，合比平方得 $\gsq{\Delta E}:(\gseg{\Delta E}+p_{\gseg{\Delta E}})^2 = \gsq{\Gamma\Xi}:\gsq{N\Xi}$。首末比得
+\[
+\gsq{A\Gamma} : (\gseg{\Delta E} + p_{\gseg{\Delta E}})^2 = \grect{N\Gamma}{\Gamma\Xi} : \gsq{N\Xi}.
+\]
+
+再对两条斜直径 $\gseg{KB},\gseg{ZH}$，根据本卷命题 17\apollref{VII.17} 并注意到垂足 $\mathrm{M},\mathrm{O}$ 都在线段 $\gseg{N\Xi}$ 内部（因此 $\gseg{MN}+\gseg{M\Xi}=\gseg{ON}+\gseg{O\Xi}=\gseg{N\Xi}$ 始终为定长），立即得到
+\[
+\gsq{A\Gamma} : (\gseg{KB} + p_{\gseg{KB}})^2 = \grect{N\Gamma}{M\Xi} : \gsq{N\Xi}, \qquad
+\gsq{A\Gamma} : (\gseg{ZH} + p_{\gseg{ZH}})^2 = \grect{N\Gamma}{O\Xi} : \gsq{N\Xi}.
+\]
+因为同分母 $\gsq{N\Xi}$ 保持不变，而分子按严格递减链 $\gseg{A\Xi} > \gseg{M\Xi} > \gseg{O\Xi} > \gseg{\Gamma\Xi}$ 递减，所以四个后项（两边之和的平方）必然严格递增，开方就得到
+\[
+\gseg{A\Gamma} + p_{\gseg{A\Gamma}} < \gseg{KB} + p_{\gseg{KB}} < \gseg{ZH} + p_{\gseg{ZH}} < \gseg{\Delta E} + p_{\gseg{\Delta E}}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.42
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.42}{双曲线横轴上的特征图形最小，并随直径远离横轴而严格递增}{Halley 1710, p.\,126}
+\halleypage{126}%
+
+\begin{protasis}
+在双曲线中，建在横轴上的特征图形小于建在任意其他直径上的特征图形；并且，较靠近横轴的直径的特征图形小于较远离横轴的直径的特征图形。
+\end{protasis}
+
+\begin{apollproof}
+沿用图~\ref{fig:VII.39}：设双曲线横轴为 $\gseg{A\Gamma}$，另两条斜直径为 $\gseg{KB},\gseg{\xi T}$（$\gseg{KB}$ 更近横轴）；作平行弦 $\gseg{\Gamma\Lambda}\parallel\gseg{KB}$、$\gseg{\Gamma\Delta}\parallel\gseg{\xi T}$ 及垂线 $\gseg{\Lambda M},\gseg{\Delta E}\perp\gseg{A\Gamma}$；并取同源线 $\gseg{AN}$ 使 $\gseg{\Gamma N}:\gseg{NA}=\gseg{A\Gamma}:p_{\gseg{A\Gamma}}$。
+
+由特征图形定义，$\gsq{A\Gamma} : \text{特征图形}(\gseg{A\Gamma}) = \gseg{\Gamma N} : \gseg{NA}$；而根据本卷命题 18\apollref{VII.18}，
+\[
+\gsq{A\Gamma} : \text{特征图形}(\gseg{KB}) = \gseg{\Gamma N} : \gseg{NM}, \qquad
+\gsq{A\Gamma} : \text{特征图形}(\gseg{\xi T}) = \gseg{\Gamma N} : \gseg{NE}.
+\]
+因为 $\gseg{NA} < \gseg{NM} < \gseg{NE}$，所以比值严格递减：$\gseg{\Gamma N}:\gseg{NA} > \gseg{\Gamma N}:\gseg{NM} > \gseg{\Gamma N}:\gseg{NE}$。前项都是 $\gsq{A\Gamma}$，因此后项严格递增：\transnote{Halley 1710 p.\,126 倒数第二行手民误植为“\textit{figura super KB facta major est facta super $\xi$T}”（将 \textit{minor} 误排为 \textit{major}）；依其前句证明及题干陈述，此处显然应为“小于”，译文直接校正。}
+\[
+\text{特征图形}(\gseg{A\Gamma}) < \text{特征图形}(\gseg{KB}) < \text{特征图形}(\gseg{\xi T}).
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.43
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.43}{椭圆长轴上的特征图形最小、短轴上的特征图形最大}{Halley 1710, pp.\,126--127}
+\halleypage{126--127}%
+
+\begin{protasis}
+在椭圆中，建在长轴上的特征图形小于建在任意其他直径上的特征图形；建在短轴上的特征图形最大；并且，较靠近长轴的直径的特征图形小于较远离长轴的直径的特征图形。
+\end{protasis}
+
+\begin{apollproof}
+沿用图~\ref{fig:VII.41}：设椭圆长轴为 $\gseg{A\Gamma}$、短轴为 $\gseg{\Delta E}$，斜直径为 $\gseg{KB},\gseg{ZH}$，平行弦 $\gseg{\Gamma\Lambda},\gseg{\Gamma I}$ 垂足为 $\mathrm{M},\mathrm{O}$，同源线为 $\gseg{AN}$。
+
+对长轴，有 $\gsq{A\Gamma} : \text{特征图形}(\gseg{A\Gamma}) = \gseg{\Gamma N} : \gseg{NA}$；对两条斜直径，由本卷命题 18\apollref{VII.18} 有
+\[
+\gsq{A\Gamma} : \text{特征图形}(\gseg{KB}) = \gseg{\Gamma N} : \gseg{NM}, \qquad
+\gsq{A\Gamma} : \text{特征图形}(\gseg{ZH}) = \gseg{\Gamma N} : \gseg{NO};
+\]
+而对短轴 $\gseg{\Delta E}$，根据卷 I 命题 15\apollref{I.15}，建在短轴上的特征图形恰好等于 $\gsq{A\Gamma}$，所以 $\gsq{A\Gamma} : \text{特征图形}(\gseg{\Delta E}) = \gseg{\Gamma N} : \gseg{N\Gamma}$。由于 $\gseg{AN} < \gseg{NM} < \gseg{NO} < \gseg{N\Gamma}$，立即得到
+\[
+\text{特征图形}(\gseg{A\Gamma}) < \text{特征图形}(\gseg{KB}) < \text{特征图形}(\gseg{ZH}) < \text{特征图形}(\gseg{\Delta E}).
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.44
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.44}{双曲线特征图形两边平方和在横轴处最小的条件（情形一：横轴不小于直边）}{Halley 1710, p.\,127}
+\halleypage{127}%
+
+\begin{protasis}
+在双曲线中，如果横轴不小于其直边，或者虽小于其直边但其平方不小于“横轴与其直边之差”的平方的一半（即 $\gsq{A\Gamma} \ge \tfrac{1}{2}(p - \gseg{A\Gamma})^2$），那么建在横轴上的特征图形两边的平方和，小于建在任意其他直径上的特征图形两边的平方和；且较靠近横轴的直径小于较远离横轴的直径。
+\end{protasis}
+
+\begin{apollproof}
+设双曲线横轴为 $\gseg{A\Gamma}$，另两条斜直径为 $\gseg{KB},\gseg{\xi T}$（$\gseg{KB}$ 更近横轴，参看图~\ref{fig:VII.33}）。首先证明横轴不小于其直边（$\gseg{A\Gamma} \ge p_{\gseg{A\Gamma}}$）的情形：因为 $\gseg{A\Gamma} < \gseg{KB} < \gseg{\xi T}$，且由本卷命题 33\apollref{VII.33} 可知 $p_{\gseg{A\Gamma}} < p_{\gseg{KB}} < p_{\gseg{\xi T}}$，将两边各自平方后相加，立即得到
+\[
+\gsq{A\Gamma} + p_{\gseg{A\Gamma}}^2 < \gsq{KB} + p_{\gseg{KB}}^2 < \gsq{\xi T} + p_{\gseg{\xi T}}^2.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.45
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.45}{续前题（情形二：双曲线横轴小于直边但横轴平方不小于边差平方的一半）}{Halley 1710, pp.\,127--128}
+\halleypage{127--128}%
+
+\begin{protasis}
+如果双曲线的横轴 $\gseg{A\Gamma}$ 小于其直边，但横轴的平方不小于横轴与其直边之差的平方的一半（即 $\gsq{A\Gamma} \ge \tfrac{1}{2}(p-\gseg{A\Gamma})^2$），那么前题所述结论依然成立，特征图形两边的平方和在横轴处最小，并随直径远离横轴而严格递增。
+\end{protasis}
+
+\begin{apollproof}
+沿用图~\ref{fig:VII.39}：在横轴 $\gseg{A\Gamma}$ 上取两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$，作平行弦 $\gseg{\Gamma\Lambda}\parallel\gseg{KB}$、$\gseg{\Gamma\Delta}\parallel\gseg{\xi T}$ 及垂线 $\gseg{\Lambda M},\gseg{\Delta E}\perp\gseg{A\Gamma}$。因为 $\gseg{A\Gamma}:p = \gseg{A\Xi}:\gseg{\Xi\Gamma} = \gseg{A\Xi}:\gseg{AN}$，且 $|\gseg{AN}-\gseg{A\Xi}|=\gseg{N\Xi}$，所以条件 $\gsq{A\Gamma} \ge \tfrac{1}{2}(p-\gseg{A\Gamma})^2$ 等价于
+\[
+2\gsq{A\Xi} \ge \gsq{N\Xi}.
+\]
+又因为 $\gseg{M\Xi} > \gseg{A\Xi}$，立即得到 $2\grect{M\Xi}{A\Xi} > \gsq{N\Xi}$。两边同加 $2\grect{NA}{A\Xi}$：左端因 $\gseg{M\Xi}+\gseg{NA}=\gseg{MN}+\gseg{A\Xi}$ 而化为 $2(\gseg{MN}+\gseg{A\Xi})\cdot\gseg{A\Xi}$，右端根据《几何原本》卷 II 命题 7\euclidref{II.7} 化为 $\gsq{NA}+\gsq{A\Xi}$。因此
+\[
+2(\gseg{MN} + \gseg{A\Xi})\cdot\gseg{A\Xi} > \gsq{NA} + \gsq{A\Xi}.
+\]
+以 $2(\gseg{NM}+\gseg{A\Xi})\cdot\gseg{MA}$ 为共同前项，得
+\[
+\gseg{AM} : \gseg{A\Xi} = \frac{2(\gseg{MN}+\gseg{A\Xi})\cdot\gseg{AM}}{2(\gseg{MN}+\gseg{A\Xi})\cdot\gseg{A\Xi}} < \frac{2(\gseg{MN}+\gseg{A\Xi})\cdot\gseg{MA}}{\gsq{NA}+\gsq{A\Xi}}.
+\]
+由合比定理，并应用阿卜杜勒-马利克引理 II（$\gsq{NA}+\gsq{A\Xi}+2(\gseg{NM}+\gseg{A\Xi})\cdot\gseg{AM} = \gsq{NM}+\gsq{M\Xi}$）\transnote{Halley 1710 p.\,128 在此括注“\textit{[per Lemma II. Abdolm.]}”。验证如下：因为 $\gseg{NM}=\gseg{NA}+\gseg{AM}$、$\gseg{M\Xi}=\gseg{A\Xi}+\gseg{AM}$，所以 $(\gsq{NM}+\gsq{M\Xi})-(\gsq{NA}+\gsq{A\Xi}) = \gseg{AM}(\gseg{NM}+\gseg{NA}+\gseg{M\Xi}+\gseg{A\Xi}) = 2\gseg{AM}(\gseg{NM}+\gseg{A\Xi})$，其中用到了 $\gseg{NA}+\gseg{M\Xi}=\gseg{NM}+\gseg{A\Xi}$。}，就有
+\[
+\gseg{M\Xi} : \gseg{\Xi A} < (\gsq{NM} + \gsq{M\Xi}) : (\gsq{NA} + \gsq{A\Xi}).
+\]
+左端同乘 $\gseg{\Gamma N}$ 并更比，得
+\[
+\grect{\Gamma N}{M\Xi} : (\gsq{NM} + \gsq{M\Xi}) < \grect{\Gamma N}{A\Xi} : (\gsq{NA} + \gsq{A\Xi}).
+\]
+根据本卷命题 19\apollref{VII.19}，这就是 $\gsq{A\Gamma}:(\gsq{KB}+p_{\gseg{KB}}^2) < \gsq{A\Gamma}:(\gsq{A\Gamma}+p_{\gseg{A\Gamma}}^2)$，因此 $\gsq{A\Gamma}+p_{\gseg{A\Gamma}}^2 < \gsq{KB}+p_{\gseg{KB}}^2$。
+
+同理，因为 $2\gsq{M\Xi} > \gsq{\Xi N}$ 推出 $2\grect{E\Xi}{\Xi M} > \gsq{N\Xi}$，以完全相同的推证就得到 $\gsq{KB}+p_{\gseg{KB}}^2 < \gsq{\xi T}+p_{\gseg{\xi T}}^2$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.46
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.46}{双曲线横轴平方小于边差平方的一半时，在横轴两侧各存在一条特征图形两边平方和最小的斜直径}{Halley 1710, pp.\,128--129}
+\halleypage{128--129}%
+
+\begin{protasis}
+如果双曲线横轴上的正方形小于“横轴与其直边之差”的平方的一半（即 $\gsq{A\Gamma} < \tfrac{1}{2}(p-\gseg{A\Gamma})^2$），那么在横轴的每一侧都存在一条斜直径，其平方恰好等于“该直径与其直边之差”的平方的一半（$d'^2 = \tfrac{1}{2}(p'-d')^2$）；该直径特征图形两边的平方和，小于同侧任意其他直径的特征图形两边平方和；且在它两旁，较靠近它的直径的特征图形两边平方和小于较远离它的直径的特征图形两边平方和。
+\end{protasis}
+
+\begin{apollproof}
+沿用图~\ref{fig:VII.35}：由条件知 $2\gsq{A\Xi} < \gsq{N\Xi}$，所以可在横轴延长线上（顶点 $\mathrm{A}$ 之外）取点 $\mathrm{M}$ 使 $2\gsq{M\Xi} = \gsq{N\Xi}$；过 $\mathrm{M}$ 作垂线 $\gseg{M\Lambda}$ 交截线于 $\Lambda$，连接 $\gseg{\Gamma\Lambda}$ 并作平行直径 $\gseg{K\Theta B}\parallel\gseg{\Gamma\Lambda}$。根据本卷命题 6\apollref{VII.6}，$\gseg{KB}:p_{\gseg{KB}}=\gseg{M\Xi}:\gseg{MN}$，从而 $\gsq{KB} = \tfrac{1}{2}(p_{\gseg{KB}}-\gseg{KB})^2$。
+
+先取介于 $\mathrm{A},\mathrm{B}$ 之间的两条直径 $\gseg{\Delta E},\gseg{\xi T}$（对应平行弦 $\gseg{\Gamma X},\gseg{\Gamma O}$ 及垂足 $\omega,\Pi$）。因为 $2\gsq{M\Xi}=\gsq{\Xi N}$ 而 $\gseg{\Xi\omega}<\gseg{M\Xi}$，所以 $2\grect{M\Xi}{\Xi\omega} < \gsq{\Xi N}$。两边同加 $2\grect{\omega N}{\Xi\omega}$ 并应用《几何原本》卷 II 命题 7\euclidref{II.7}，得
+\[
+2(\gseg{MN} + \gseg{\Xi\omega})\cdot\gseg{\Xi\omega} < \gsq{\omega N} + \gsq{\Xi\omega}.
+\]
+沿用前题完全相同的合比与阿卜杜勒-马利克引理 II，立即得到
+\[
+\grect{\Gamma N}{M\Xi} : (\gsq{MN} + \gsq{M\Xi}) > \grect{\Gamma N}{\Xi\omega} : (\gsq{\omega N} + \gsq{\Xi\omega}),
+\]
+根据本卷命题 19\apollref{VII.19} 就得到 $\gsq{KB}+p_{\gseg{KB}}^2 < \gsq{\Delta E}+p_{\gseg{\Delta E}}^2$。同理，由 $2\grect{\omega\Xi}{\Xi\Pi}<\gsq{\Xi N}$ 与 $2\grect{\Pi\Xi}{\Xi A}<\gsq{\Xi N}$，依次推出
+\[
+\gsq{KB}+p_{\gseg{KB}}^2 < \gsq{\Delta E}+p_{\gseg{\Delta E}}^2 < \gsq{\xi T}+p_{\gseg{\xi T}}^2 < \gsq{A\Gamma}+p_{\gseg{A\Gamma}}^2.
+\]
+
+再取较 $\gseg{KB}$ 更远离横轴的两条直径 $\gseg{ZH},\gseg{\Upsilon\Psi}$（对应平行弦 $\gseg{\Gamma\Sigma},\gseg{\Gamma\Phi}$ 及垂足 $\mathrm{P},\sigma$）。此时 $2\grect{P\Xi}{\Xi M} > \gsq{\Xi N}$ 且 $2\grect{\sigma\Xi}{\Xi P} > \gsq{\Xi N}$，不等号反转，依同法立即证得
+\[
+\gsq{KB}+p_{\gseg{KB}}^2 < \gsq{ZH}+p_{\gseg{ZH}}^2 < \gsq{\Upsilon\Psi}+p_{\gseg{\Upsilon\Psi}}^2.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.47
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.47}{椭圆长轴平方不大于长轴特征图形边和平方的一半时，特征图形两边平方和在长轴最小、短轴最大}{Halley 1710, pp.\,129--131}
+\halleypage{129--131}%
+
+\begin{protasis}
+在椭圆中，如果建在长轴上的特征图形横边（长轴）的平方，不大于该特征图形两边之和的平方的一半（即 $\gsq{A\Gamma} \le \tfrac{1}{2}(\gseg{A\Gamma}+p_{\gseg{A\Gamma}})^2$），那么长轴特征图形两边的平方和小于任意其他直径特征图形两边的平方和；较靠近长轴的直径的该平方和小于较远离长轴的直径；而短轴特征图形两边的平方和为最大。
+\end{protasis}
+
+\begin{apollproof}
+沿用图~\ref{fig:VII.41}（取椭圆长轴 $\gseg{A\Gamma}$、短轴 $\gseg{\Delta E}$，两条斜直径 $\gseg{KB},\gseg{\xi T}$ 替代图中 $\gseg{KB},\gseg{ZH}$，对应平行弦 $\gseg{\Gamma\Lambda},\gseg{\Gamma I}$ 及垂足 $\mathrm{M},\mathrm{O}$，同源线 $\gseg{AN},\gseg{\Gamma\Xi}$）。
+
+首先导出两主轴的对应比例式：对长轴 $\gseg{A\Gamma}$，因为 $\gseg{N\Gamma}=\gseg{A\Xi}$ 且 $\gseg{AN}=\gseg{\Gamma\Xi}$，有
+\[
+\gsq{A\Gamma} : (\gsq{A\Gamma} + p_{\gseg{A\Gamma}}^2) = \grect{N\Gamma}{A\Xi} : (\gsq{N\Gamma} + \gsq{\Gamma\Xi}).
+\]
+对短轴 $\gseg{\Delta E}$，根据卷 I 命题 15\apollref{I.15}，$p_{\gseg{\Delta E}}:\gseg{\Delta E}=\gseg{A\Gamma}:p_{\gseg{A\Gamma}}=\gseg{\Gamma N}:\gseg{\Gamma\Xi}$ 且 $\gsq{A\Gamma}:\gsq{\Delta E}=\gseg{N\Gamma}:\gseg{\Gamma\Xi}=\grect{N\Gamma}{\Gamma\Xi}:\gsq{\Gamma\Xi}$；又 $\gsq{\Delta E}:(\gsq{\Delta E}+p_{\gseg{\Delta E}}^2)=\gsq{\Gamma\Xi}:(\gsq{N\Gamma}+\gsq{\Gamma\Xi})$，首末比得
+\[
+\gsq{A\Gamma} : (\gsq{\Delta E} + p_{\gseg{\Delta E}}^2) = \grect{N\Gamma}{\Gamma\Xi} : (\gsq{N\Gamma} + \gsq{\Gamma\Xi}).
+\]
+
+第一步，比较长轴 $\gseg{A\Gamma}$ 与斜直径 $\gseg{KB}$：条件 $\gsq{A\Gamma} \le \tfrac{1}{2}(\gseg{A\Gamma}+p_{\gseg{A\Gamma}})^2$ 换算到同源线即 $2\grect{N\Gamma}{A\Xi} \le \gsq{N\Xi}$。因为 $\gseg{M\Xi}<\gseg{A\Xi}$，所以 $2\grect{N\Gamma}{M\Xi} < \gsq{N\Xi}$；两边同减去 $2\grect{NM}{M\Xi}$：左端化为 $2\grect{M\Gamma}{M\Xi}$，右端因 $\gseg{NM}+\gseg{M\Xi}=\gseg{N\Xi}$ 化为 $\gsq{NM}+\gsq{M\Xi}$，即
+\[
+2\grect{M\Gamma}{M\Xi} < \gsq{NM} + \gsq{M\Xi}.
+\]
+于是以 $2\grect{AM}{M\Gamma}$ 为共同前项，得
+\[
+\gseg{AM} : \gseg{M\Xi} = \frac{2\grect{AM}{M\Gamma}}{2\grect{M\Gamma}{M\Xi}} > \frac{2\grect{AM}{M\Gamma}}{\gsq{NM} + \gsq{M\Xi}}.
+\]
+由合比定理并应用阿卜杜勒-马利克引理 III（因为 $\gseg{AN}=\gseg{\Gamma\Xi}$，所以 $2\grect{AM}{M\Gamma}+\gsq{NM}+\gsq{M\Xi} = \gsq{N\Gamma}+\gsq{\Gamma\Xi}$）\transnote{Halley 1710 p.\,130 在此括注“\textit{[per Lemma III. Abdolm.]}”与“\textit{[per Lemma IV. Abdolm.]}”。验证如下：记中心 $\Theta$ 到 $\mathrm{N},\Xi$ 的距离为 $R$，对线段 $\gseg{N\Xi}$ 上任意点 $\mathrm{P}$ 有 $\gsq{NP}+\gsq{P\Xi}=2R^2+2\gsq{\Theta P}$；因此 $(\gsq{N\Gamma}+\gsq{\Gamma\Xi})-(\gsq{NM}+\gsq{M\Xi}) = 2(\gsq{\Theta\Gamma}-\gsq{\Theta M}) = 2\grect{AM}{M\Gamma}$（引理 III）；对两点 $\mathrm{M},\mathrm{O}$ 有 $(\gsq{NM}+\gsq{M\Xi})-(\gsq{NO}+\gsq{O\Xi}) = 2(\gsq{\Theta M}-\gsq{\Theta O}) = 2\gseg{MO}\cdot(\gseg{O\Xi}-\gseg{MN})$（引理 IV）。}，得
+\[
+\gseg{A\Xi} : \gseg{\Xi M} > (\gsq{N\Gamma} + \gsq{\Gamma\Xi}) : (\gsq{NM} + \gsq{M\Xi}).
+\]
+左端同乘 $\gseg{N\Gamma}$ 并更比，结合本卷命题 19\apollref{VII.19} 就得到
+\[
+\grect{N\Gamma}{A\Xi} : (\gsq{N\Gamma} + \gsq{\Gamma\Xi}) > \grect{N\Gamma}{M\Xi} : (\gsq{NM} + \gsq{M\Xi}) \implies \gsq{A\Gamma} + p_{\gseg{A\Gamma}}^2 < \gsq{KB} + p_{\gseg{KB}}^2.
+\]
+
+第二步，比较两条斜直径 $\gseg{KB}$ 与 $\gseg{\xi T}$（垂足 $\mathrm{M},\mathrm{O}$，$\gseg{MN}<\gseg{NO}$）：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item 如果 $\gseg{MN} < \gseg{O\Xi}$，那么 $\gsq{MN}+\gsq{M\Xi} > \gsq{NO}+\gsq{O\Xi}$，且 $\gsq{NO}+\gsq{O\Xi} > 2\gseg{O\Xi}\cdot(\gseg{O\Xi}-\gseg{MN})$（因为 $(\gsq{NO}+\gsq{O\Xi}) - 2\gseg{O\Xi}\cdot(\gseg{O\Xi}-\gseg{MN}) = \gsq{N\Xi} - 2\grect{O\Xi}{M\Xi} > \gsq{N\Xi} - 2\gsq{A\Xi} \ge 0$）。以 $2\gseg{MO}\cdot(\gseg{O\Xi}-\gseg{MN})$ 为前项并合比，再根据阿卜杜勒-马利克引理 IV（$2\gseg{MO}\cdot(\gseg{O\Xi}-\gseg{MN})+\gsq{NO}+\gsq{O\Xi}=\gsq{MN}+\gsq{M\Xi}$），得 $\gseg{M\Xi}:\gseg{\Xi O} > (\gsq{MN}+\gsq{M\Xi}):(\gsq{NO}+\gsq{O\Xi})$，乘 $\gseg{\Gamma N}$ 更比并根据本卷命题 19\apollref{VII.19} 就得到 $\gsq{KB}+p_{\gseg{KB}}^2 < \gsq{\xi T}+p_{\gseg{\xi T}}^2$。
+  \item 如果 $\gseg{MN} \ge \gseg{O\Xi}$，那么 $\gsq{MN}+\gsq{M\Xi} \le \gsq{NO}+\gsq{O\Xi}$，而分子 $\grect{N\Gamma}{M\Xi} > \grect{N\Gamma}{O\Xi}$，分母更小而分子更大，立即得到 $\grect{N\Gamma}{M\Xi}:(\gsq{NM}+\gsq{M\Xi}) > \grect{N\Gamma}{O\Xi}:(\gsq{NO}+\gsq{O\Xi})$，同样得出 $\gsq{KB}+p_{\gseg{KB}}^2 < \gsq{\xi T}+p_{\gseg{\xi T}}^2$。
+\end{itemize}
+最后，将点 $\mathrm{O}$ 与短轴对应端点 $\Gamma$ 相比（此时 $\gseg{N\Gamma}>\gseg{NO}$ 且 $\gseg{O\Xi}>\gseg{\Gamma\Xi}$），同法就得到 $\gsq{\xi T}+p_{\gseg{\xi T}}^2 < \gsq{\Delta E}+p_{\gseg{\Delta E}}^2$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.48
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.48}{椭圆长轴平方大于长轴特征图形边和平方的一半时，每象限内存在一条特征图形两边平方和最小的斜直径}{Halley 1710, pp.\,131--132}
+\halleypage{131--132}%
+
+\begin{protasis}
+如果椭圆长轴上的正方形大于该长轴特征图形两边之和的平方的一半（即 $\gsq{A\Gamma} > \tfrac{1}{2}(\gseg{A\Gamma}+p_{\gseg{A\Gamma}})^2$），那么在长轴的每一侧都存在一条斜直径，其平方恰好等于其自身特征图形两边之和的平方的一半（$d'^2 = \tfrac{1}{2}(d'+p')^2$）；该直径特征图形两边的平方和，小于同一象限内任意其他直径的特征图形两边平方和；在它两旁，较靠近它的直径的该平方和小于较远离它的直径；而短轴特征图形两边的平方和仍是全椭圆中的最大值。
+\end{protasis}
+
+\begin{geomobjects}
+较扁椭圆（长轴 $\gseg{A\Gamma}$、短轴 $\gseg{\Sigma\vartheta}$、中心 $\Theta$，满足 $2\gsq{A\Xi}>\gsq{N\Xi}$）；两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$；在 $\mathrm{A},\Theta$ 间取临界垂足 $\mathrm{M}$ 使 $2\gsq{M\Xi}=\gsq{N\Xi}$，作垂线 $\gseg{\Lambda M}$、作平行临界直径 $\gseg{KB}\parallel\gseg{\Gamma\Lambda}$；介于 $\mathrm{A},\mathrm{B}$ 间的两条直径 $\gseg{\Delta E},\gseg{\xi T}$（对应平行弦 $\gseg{\Gamma O},\gseg{\Gamma\Upsilon}$ 及垂足 $\omega,\Pi$）与远离长轴的两条直径 $\gseg{ZH},\gseg{\Phi\Psi}$（对应平行弦 $\gseg{\Gamma X},\gseg{\Gamma\delta}$ 及垂足 $\mathrm{P},\sigma$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropFortyEight
+  \caption{卷 VII 命题 48：当 $\gsq{A\Gamma} > \tfrac{1}{2}(\gseg{A\Gamma}+p)^2$ 时，椭圆临界直径 $\gseg{KB}$（$2\gsq{M\Xi}=\gsq{N\Xi}$）取得极小边平方和（Halley p.\,132 点标）}
+  \label{fig:VII.48}
+\end{figure}
+
+\begin{apollproof}
+沿用与前题相同的同源线构造，由条件知 $2\gsq{A\Xi} > \gsq{N\Xi}$。在 $\mathrm{A},\Theta$ 之间取点 $\mathrm{M}$ 使 $2\gsq{M\Xi} = \gsq{N\Xi}$；在点 $\mathrm{M}$ 处作垂线 $\gseg{\Lambda M}$ 交椭圆于 $\Lambda$，连接 $\gseg{\Gamma\Lambda}$ 并作平行直径 $\gseg{KB}\parallel\gseg{\Gamma\Lambda}$。根据本卷命题 7\apollref{VII.7}，$\gseg{KB}:(\gseg{KB}+p_{\gseg{KB}}) = \gseg{M\Xi}:(\gseg{M\Xi}+\gseg{MN}) = \gseg{M\Xi}:\gseg{N\Xi}$，两边平方就得到 $\gsq{KB} = \tfrac{1}{2}(\gseg{KB}+p_{\gseg{KB}})^2$。
+
+先取介于 $\mathrm{A},\mathrm{B}$ 间的两条直径 $\gseg{\Delta E},\gseg{\xi T}$（对应平行弦 $\gseg{\Gamma O},\gseg{\Gamma\Upsilon}$ 及垂足 $\omega,\Pi$，顺次为 $\mathrm{A}<\Pi<\omega<\mathrm{M}<\Theta$）。因为 $\gsq{M\Xi} = \tfrac{1}{2}\gsq{\Xi N}$ 而 $\grect{N\Xi}{\Xi\Theta} = \tfrac{1}{2}\gsq{\Xi N}$（因为 $\Theta$ 为 $\gseg{N\Xi}$ 中点），所以 $\grect{N\Xi}{\Xi\Theta} = \gsq{M\Xi}$，即 $\gseg{N\Xi}:\gseg{M\Xi} = \gseg{M\Xi}:\gseg{\Xi\Theta}$。由分比（前项减后项）得 $\gseg{MN}:\gseg{M\Theta} = \gseg{N\Xi}:\gseg{M\Xi}$，因此
+\[
+\grect{N\Xi}{M\Theta} = \grect{MN}{M\Xi}.
+\]
+因为 $\gseg{N\omega}<\gseg{MN}$，所以 $\grect{N\Xi}{M\Theta} > \grect{N\omega}{M\Xi}$；两边同乘以 $2$（注意到 $\gseg{N\Xi}=2\gseg{\Theta\Xi}$），就得到
+\[
+4\grect{M\Theta}{\Theta\Xi} > 2\grect{N\omega}{M\Xi}.
+\]
+两边同加 $2\grect{M\omega}{M\Xi}$ 与 $4\gsq{\Theta M}$：右端由 $\gseg{N\omega}+\gseg{M\omega}=\gseg{NM}$ 化为 $2\grect{NM}{M\Xi}+4\gsq{\Theta M}$，根据阿卜杜勒-马利克引理 VI 恰好等于 $\gsq{NM}+\gsq{M\Xi}$；左端根据阿卜杜勒-马利克引理 V 恰好等于 $2(\gseg{\Theta\omega}+\gseg{\Theta M})\cdot\gseg{M\Xi}$。\transnote{Halley 1710 p.\,132 在此括注“\textit{[per Lemma V. \& VI. Abdolm.]}”。验证如下：设 $R=\gseg{\Theta\Xi},\;m=\gseg{M\Theta},\;w=\gseg{\omega\Theta}>m$，那么引理 V 左端为 $4mR + 2(w-m)(R+m) + 4m^2 = 2(w+m)(R+m) = 2(\gseg{\Theta\omega}+\gseg{\Theta M})\cdot\gseg{M\Xi}$；引理 VI 因为 $\gseg{M\Xi}-\gseg{NM}=2m$，所以 $2\grect{NM}{M\Xi}+4m^2 = \gsq{NM}+\gsq{M\Xi}$。}因此
+\[
+2(\gseg{\Theta\omega} + \gseg{\Theta M})\cdot\gseg{M\Xi} > \gsq{NM} + \gsq{M\Xi}.
+\]
+以 $2(\gseg{\Theta\omega}+\gseg{\Theta M})\cdot\gseg{M\omega}$ 为共同前项，合比并根据引理 IV（$\gsq{N\omega}+\gsq{\omega\Xi} = \gsq{NM}+\gsq{M\Xi}+2(\gseg{\Theta\omega}+\gseg{\Theta M})\cdot\gseg{M\omega}$），立即得到
+\[
+\gseg{\omega\Xi} : \gseg{M\Xi} < (\gsq{N\omega} + \gsq{\omega\Xi}) : (\gsq{MN} + \gsq{M\Xi}).
+\]
+左端同乘 $\gseg{\Gamma N}$ 更比并根据本卷命题 19\apollref{VII.19}，就得到 $\gsq{KB}+p_{\gseg{KB}}^2 < \gsq{\Delta E}+p_{\gseg{\Delta E}}^2$。同理，由 $2\grect{N\Xi}{\omega\Theta} > 2\grect{N\Pi}{\omega\Xi}$ 与 $2\grect{N\Xi}{\Pi\Theta} > 2\grect{NA}{\Pi\Xi}$，依次得出
+\[
+\gsq{KB}+p_{\gseg{KB}}^2 < \gsq{\Delta E}+p_{\gseg{\Delta E}}^2 < \gsq{\xi T}+p_{\gseg{\xi T}}^2 < \gsq{A\Gamma}+p_{\gseg{A\Gamma}}^2.
+\]
+
+再在同一象限内取较 $\gseg{KB}$ 更远离长轴的两条直径 $\gseg{ZH},\gseg{\Phi\Psi}$（对应平行弦 $\gseg{\Gamma X},\gseg{\Gamma\delta}$ 及垂足 $\mathrm{P},\sigma$）。无论 $\mathrm{P},\sigma$ 都落在 $\mathrm{M},\Theta$ 之间，或其一落在 $\Theta$、另一落在 $\mathrm{M},\Theta$ 之间或 $\Theta,\Gamma$ 之间，或二者都落在 $\Theta,\Gamma$ 之间，依前题（命题 47）第二步的完全相同推证都得到
+\[
+\gsq{KB}+p_{\gseg{KB}}^2 < \gsq{ZH}+p_{\gseg{ZH}}^2 < \gsq{\Phi\Psi}+p_{\gseg{\Phi\Psi}}^2 < \gsq{\Sigma\vartheta}+p_{\gseg{\Sigma\vartheta}}^2.
+\]
+由此可见，临界直径 $\gseg{KB}$ 的特征图形两边平方和为象限内最小，在其两侧严格递增，而短轴 $\gseg{\Sigma\vartheta}$ 处取全局最大。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.49
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.49}{双曲线横轴大于其直边时，特征图形两边平方差的单调性与上下界}{Halley 1710, pp.\,132--133}
+\halleypage{132--133}%
+
+\begin{protasis}
+在双曲线中，如果建在横轴上的特征图形的横边（横轴）大于其直边（$\gseg{A\Gamma}>p$），那么横轴特征图形两边的平方差，小于任意其他直径特征图形两边的平方差；较靠近横轴的直径的该平方差小于较远离横轴的直径；并且，除横轴外任意直径的特征图形两边平方差，都严格大于“横轴平方与横轴特征图形之差”，但严格小于该差值的两倍。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线横轴 $\gseg{A\Gamma}$、中心 $\Theta$（图（a）为 $\gseg{A\Gamma}>p$，图（b）为 $\gseg{A\Gamma}<p$）；两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$；斜直径 $\gseg{KB},\gseg{\xi T}$ 及平行弦 $\gseg{\Gamma\Lambda},\gseg{\Gamma\Delta}$、垂足 $\mathrm{M},\mathrm{E}$；在直径 $\gseg{BK}$（或其延长线）上截出线段 $\gseg{BO}$ 等于直径 $\gseg{KB}$ 的直边。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropFortyNine
+  \caption{卷 VII 命题 49 与 50：双曲线特征图形两边平方差的单调性与精确界（Halley pp.\,133--134 点标）}
+  \label{fig:VII.49}
+\end{figure}
+
+\begin{apollproof}
+设双曲线横轴为 $\gseg{A\Gamma}$（图（a），$\gseg{A\Gamma}>p$），中心为 $\Theta$，两条同源线为 $\gseg{AN},\gseg{\Gamma\Xi}$，斜直径为 $\gseg{KB},\gseg{\xi T}$；作平行弦 $\gseg{\Gamma\Lambda}\parallel\gseg{KB}$、$\gseg{\Gamma\Delta}\parallel\gseg{\xi T}$ 及垂线 $\gseg{\Lambda M},\gseg{\Delta E}\perp\gseg{A\Gamma}$。
+
+因为 $\gseg{A\Xi} > \gseg{AN}$，对分子分母同加 $\gseg{AM}$ 减小比值，所以 $\gseg{M\Xi}:\gseg{\Xi A} < \gseg{MN}:\gseg{NA}$；由此将两比的前项与后项分别相加，得
+\[
+\gseg{M\Xi} : \gseg{\Xi A} < (\gseg{M\Xi} + \gseg{MN}) : (\gseg{\Xi A} + \gseg{AN}).
+\]
+左端同乘 $\gseg{\Gamma N}$，右端同乘定长 $\gseg{\Xi N}$，并由《几何原本》卷 II 命题 6\euclidref{II.6} 注意到 $(\gseg{\Xi M}+\gseg{MN})\cdot\gseg{\Xi N}=\gsq{\Xi M}-\gsq{MN}$ 及 $(\gseg{\Xi A}+\gseg{AN})\cdot\gseg{\Xi N}=\gsq{\Xi A}-\gsq{AN}$，更比就得到
+\[
+\grect{\Gamma N}{M\Xi} : (\gsq{\Xi M} - \gsq{MN}) < \grect{\Gamma N}{\Xi A} : (\gsq{\Xi A} - \gsq{AN}).
+\]
+根据本卷命题 20\apollref{VII.20}，这就是 $\gsq{A\Gamma}:(\gsq{KB}-p_{\gseg{KB}}^2) < \gsq{A\Gamma}:(\gsq{A\Gamma}-p_{\gseg{A\Gamma}}^2)$，从而
+\[
+\gsq{A\Gamma} - p_{\gseg{A\Gamma}}^2 < \gsq{KB} - p_{\gseg{KB}}^2.
+\]
+同理，由 $\gseg{E\Xi}:\gseg{\Xi M} < \gseg{EN}:\gseg{NM}$ 推得 $\gsq{KB}-p_{\gseg{KB}}^2 < \gsq{\xi T}-p_{\gseg{\xi T}}^2$。
+
+最后证上下界：在 $\gseg{BK}$ 内部截取 $\gseg{BO} = p_{\gseg{KB}} < \gseg{BK}$。于是
+\[
+\gsq{BK} - \gsq{BO} = 2\grect{BO}{OK} + \gsq{OK} = \grect{BK}{KO} + \grect{BO}{OK}.
+\]
+因为 $0 < \gseg{BO} < \gseg{BK}$，所以 $\grect{BK}{KO} < \gsq{BK}-\gsq{BO} < 2\grect{BK}{KO}$。然而 $\grect{BK}{KO} = \gsq{BK} - \grect{BK}{BO} = \gsq{BK} - \text{特征图形}(\gseg{BK})$，而根据本卷命题 29\apollref{VII.29}，这始终等于 $\gsq{A\Gamma} - \text{特征图形}(\gseg{A\Gamma})$。因此，对任意斜直径 $\gseg{BK}$ 都有
+\[
+\gsq{A\Gamma} - \text{特征图形}(\gseg{A\Gamma}) < \gsq{BK} - p_{\gseg{BK}}^2 < 2\bigl(\gsq{A\Gamma} - \text{特征图形}(\gseg{A\Gamma})\bigr).
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.50
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.50}{双曲线横轴小于其直边时，特征图形两边平方差的单调性与下界}{Halley 1710, p.\,134}
+\halleypage{134}%
+
+\begin{protasis}
+如果双曲线建在横轴上的特征图形的横边（横轴）小于其直边（$\gseg{A\Gamma}<p$），那么横轴特征图形两边的平方差，大于任意其他直径特征图形两边的平方差；较靠近横轴的直径的该平方差大于较远离横轴的直径；并且，任意直径的特征图形两边平方差，都严格大于“横轴特征图形与横轴平方之差”的两倍。
+\end{protasis}
+
+\begin{apollproof}
+沿用图~\ref{fig:VII.49}（b）（此时 $\gseg{A\Gamma}<p$，因此 $\gseg{A\Xi}<\gseg{AN}$）。因为 $\gseg{A\Xi}<\gseg{AN}$，同加 $\gseg{AM}$ 增大比值，所以 $\gseg{M\Xi}:\gseg{\Xi A} > \gseg{MN}:\gseg{NA}$，从而
+\[
+\gseg{M\Xi} : \gseg{\Xi A} > (\gseg{M\Xi} + \gseg{MN}) : (\gseg{\Xi A} + \gseg{AN}).
+\]
+左端同乘 $\gseg{\Gamma N}$、右端同乘定长 $\gseg{N\Xi}$，再由 $(\gseg{M\Xi}+\gseg{MN})\cdot\gseg{N\Xi}=\gsq{MN}-\gsq{M\Xi}$ 与 $(\gseg{\Xi A}+\gseg{AN})\cdot\gseg{N\Xi}=\gsq{AN}-\gsq{A\Xi}$\euclidref{II.6}，更比并根据本卷命题 20\apollref{VII.20}，就得到
+\[
+p_{\gseg{A\Gamma}}^2 - \gsq{A\Gamma} > p_{\gseg{KB}}^2 - \gsq{KB} > p_{\gseg{\xi T}}^2 - \gsq{\xi T}.
+\]
+
+最后证下界：延长 $\gseg{BK}$ 至 $\mathrm{O}$ 使 $\gseg{BO} = p_{\gseg{KB}} > \gseg{BK}$。于是 $\grect{BK}{KO} = \grect{BK}{BO}-\gsq{BK} = \text{特征图形}(\gseg{BK})-\gsq{BK}$，根据本卷命题 29\apollref{VII.29} 始终等于 $\text{特征图形}(\gseg{A\Gamma})-\gsq{A\Gamma}$。又因为
+\[
+\gsq{BO} - \gsq{BK} = 2\grect{BK}{KO} + \gsq{KO} > 2\grect{BK}{KO},
+\]
+所以对任意直径 $\gseg{KB}$ 都有
+\[
+p_{\gseg{KB}}^2 - \gsq{KB} > 2\bigl(\text{特征图形}(\gseg{A\Gamma}) - \gsq{A\Gamma}\bigr).
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.51
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.51}{椭圆特征图形两边平方差的分段单调性与两主轴极大值}{Halley 1710, pp.\,134--136}
+\halleypage{134--136}%
+
+\begin{protasis}
+在椭圆中，长轴特征图形两边的平方差，大于任意其他“大于各自直边的直径”的特征图形两边平方差，且越靠近长轴该平方差越大；短轴特征图形两边的平方差，大于任意其他“小于各自直边的直径”的特征图形两边平方差，且越靠近短轴该平方差越大。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆长轴 $\gseg{A\Gamma}$、短轴 $\gseg{\Delta E}$、中心 $\Theta$，两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$，等共轭直径 $\gseg{\xi T}$；在 $\mathrm{A},\xi$ 间（直径大于直边）取两条直径 $\gseg{KB},\gseg{\Lambda M}$，作平行弦 $\gseg{\Gamma\Pi},\gseg{\Gamma X}$ 及垂足 $\gamma,\omega$；在 $\xi,\Delta$ 间（直径小于直边）取两条直径 $\gseg{\Upsilon P},\gseg{\sigma\Phi}$，作平行弦 $\gseg{\Gamma H},\gseg{\Gamma O}$ 及垂足 $\upsilon,\Sigma$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropFiftyOne
+  \caption{卷 VII 命题 51：椭圆特征图形两边平方差 $|d'^2-p'^2|$ 以等共轭直径 $\gseg{\xi T}$ 为界向两主轴单调递增（Halley pp.\,135--136 点标）}
+  \label{fig:VII.51}
+\end{figure}
+
+\begin{apollproof}
+设椭圆长轴为 $\gseg{A\Gamma}$、短轴为 $\gseg{\Delta E}$，中心为 $\Theta$，一条等共轭直径为 $\gseg{\xi T}$，两条同源线为 $\gseg{AN},\gseg{\Gamma\Xi}$。
+
+第一，在弧 $\mathrm{A}\xi$ 上取两条大于各自直边的直径 $\gseg{KB},\gseg{\Lambda M}$（$\gseg{KB}$ 更近长轴），过 $\Gamma$ 作平行弦 $\gseg{\Gamma\Pi}\parallel\gseg{KB}$、$\gseg{\Gamma X}\parallel\gseg{\Lambda M}$，向长轴作垂线 $\gseg{\Pi\gamma},\gseg{X\omega}$（垂足顺次为 $\mathrm{A}<\gamma<\omega<\Theta$）。因为 $\gseg{A\Theta}>\gseg{\gamma\Theta}$ 而 $\gseg{A\Xi}=\gseg{A\Theta}+\gseg{\Theta\Xi}$、$\gseg{\gamma\Xi}=\gseg{\gamma\Theta}+\gseg{\Theta\Xi}$，所以
+\[
+\gseg{A\Xi} : \gseg{\Xi\gamma} < \gseg{A\Theta} : \gseg{\Theta\gamma},
+\]
+即
+\[
+\grect{\Gamma N}{A\Xi} : \grect{\Gamma N}{\Xi\gamma} < 2\grect{\Xi N}{A\Theta} : 2\grect{\Xi N}{\Theta\gamma}.
+\]
+根据阿卜杜勒-马利克引理 VII\transnote{Halley 1710 p.\,135 在此括注“\textit{[per Lem. VII. Abd.]}”。验证如下：因为 $\Theta$ 是线段 $\gseg{N\Xi}$ 的中点，对 $\gseg{N\Xi}$ 上任意点 $\mathrm{P}$ 有 $|\gseg{P\Xi}-\gseg{PN}|=2\gseg{P\Theta}$ 与 $\gseg{P\Xi}+\gseg{PN}=\gseg{\Xi N}$，两式相乘立即得到 $|\gsq{P\Xi}-\gsq{PN}|=2\grect{\Xi N}{P\Theta}$。}，$2\grect{\Xi N}{A\Theta} = \gsq{\Xi A}-\gsq{AN}$ 且 $2\grect{\Xi N}{\Theta\gamma} = \gsq{\Xi\gamma}-\gsq{\gamma N}$。代入并更比，得
+\[
+\grect{\Gamma N}{\Xi A} : (\gsq{\Xi A} - \gsq{AN}) < \grect{\Gamma N}{\Xi\gamma} : (\gsq{\Xi\gamma} - \gsq{\gamma N}).
+\]
+根据本卷命题 20\apollref{VII.20}，这就是 $\gsq{A\Gamma}:(\gsq{A\Gamma}-p_{\gseg{A\Gamma}}^2) < \gsq{A\Gamma}:(\gsq{KB}-p_{\gseg{KB}}^2)$，因此
+\[
+\gsq{A\Gamma} - p_{\gseg{A\Gamma}}^2 > \gsq{KB} - p_{\gseg{KB}}^2.
+\]
+同理，由 $\gseg{\Xi\gamma}:\gseg{\Xi\omega} < \gseg{\Theta\gamma}:\gseg{\Theta\omega}$ 就得到 $\gsq{KB}-p_{\gseg{KB}}^2 > \gsq{\Lambda M}-p_{\gseg{\Lambda M}}^2$。
+
+第二，在弧 $\xi\Delta$ 上取两条小于各自直边的直径 $\gseg{\Upsilon P},\gseg{\sigma\Phi}$（$\gseg{\sigma\Phi}$ 更近短轴 $\gseg{\Delta E}$），过 $\Gamma$ 作平行弦 $\gseg{\Gamma H}\parallel\gseg{\Upsilon P}$、$\gseg{\Gamma O}\parallel\gseg{\sigma\Phi}$，向长轴作垂线 $\gseg{H\upsilon},\gseg{O\Sigma}$（垂足顺次为 $\Theta<\upsilon<\Sigma<\Gamma$）。此时 $\gseg{\Xi\upsilon} > \gseg{\Xi\Sigma}$ 而 $\gseg{\upsilon\Theta} < \gseg{\Theta\Sigma}$，所以
+\[
+\grect{\Gamma N}{\Xi\upsilon} : \grect{\Gamma N}{\Xi\Sigma} = \gseg{\Xi\upsilon} : \gseg{\Xi\Sigma} > \gseg{\upsilon\Theta} : \gseg{\Theta\Sigma} = 2\grect{N\Xi}{\upsilon\Theta} : 2\grect{N\Xi}{\Theta\Sigma}.
+\]
+再次应用阿卜杜勒-马利克引理 VII（$2\grect{N\Xi}{\upsilon\Theta}=\gsq{N\upsilon}-\gsq{\upsilon\Xi}$ 与 $2\grect{N\Xi}{\Theta\Sigma}=\gsq{N\Sigma}-\gsq{\Sigma\Xi}$），更比并根据本卷命题 20\apollref{VII.20}，就得到
+\[
+p_{\gseg{\sigma\Phi}}^2 - \gsq{\sigma\Phi} > p_{\gseg{\Upsilon P}}^2 - \gsq{\Upsilon P}.
+\]
+最后，因为 $\gseg{\Xi\Sigma}>\gseg{\Xi\Gamma}$ 而 $\gseg{\Sigma\Theta}<\gseg{\Theta\Gamma}$，所以 $\grect{\Gamma N}{\Xi\Sigma}:\grect{\Gamma N}{\Xi\Gamma} > 2\grect{N\Xi}{\Sigma\Theta}:2\grect{N\Xi}{\Theta\Gamma}$，同理推出
+\[
+p_{\gseg{\Delta E}}^2 - \gsq{\Delta E} > p_{\gseg{\sigma\Phi}}^2 - \gsq{\sigma\Phi}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+\begin{modernnote}[全书收官总览 · 第七卷限定条件（\textit{Diorismoi}）全景与现存七卷原著里程碑]
+随着命题 VII.51 证毕，阿波罗尼奥斯《圆锥曲线论》现存全部七卷原著（卷 I--IV 希腊文存世 226 题 + 卷 V--VII 阿拉伯文存世 161 题，总计 \textbf{387 题}）已完整呈现。下表汇集第七卷为失传第八卷所奠定的全部极值与限定条件（设双曲线或椭圆主轴长 $d=2a$、共轭轴 $c=2b$、直边 $p=2b^2/a$［现代解析几何称通径，主轴情形也称正焦弦］，记 $\Delta = |d^2 - dp| = |d^2 - c^2|$，斜共轭直径 $(d',c')=(2a',2b')$、斜直径直边 $p'=c'^2/d'$）：
+
+\smallskip
+\noindent{\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{5.1cm}@{}}
+\toprule
+\textbf{考察几何量} & \textbf{双曲线（随斜直径远离横轴）}& \textbf{椭圆（从长轴经等共轭直径至短轴）}\\
+\midrule
+平方和 / 差（12--13）& $|d'^2 - c'^2| = \Delta$ 恒定 & $d'^2 + c'^2 = d^2 + c^2$ 恒定 \\
+外切平行四边形（31）& $d'c'\sin\omega = dc$ 恒定 & $d'c'\sin\omega = dc$ 恒定 \\
+共轭直径和 $d'+c'$（25--26）& 主轴最小，单调递增 & 主轴最小，等共轭直径最大 \\
+共轭直径差 $|d'-c'|$（27）& 主轴最大，单调递减 & 主轴最大，至等共轭直径归零 \\
+共轭直径积 $d'c'$（28）& 主轴最小，单调递增 & 主轴最小，等共轭直径最大 \\
+斜直径直边 $p'$（32--35）& $d\ge\frac{1}{2}p$ 单调递增；$d<\frac{1}{2}p$ 在 $p'=2d'$ 处取极小 & 从长轴到短轴单调递增（抛物线也单调递增）\\
+特征图形边差 $|d'-p'|$（36--37）& 横轴最大，单调递减 & 两主轴为局部极大（短轴 $>$ 长轴），等共轭直径处归零 \\
+特征图形边和 $d'+p'$（38--41）& $d\ge\frac{1}{3}p$ 单调递增；$d<\frac{1}{3}p$ 在 $d'=\frac{1}{3}p'$ 处取极小 & 长轴最小，单调递增，短轴最大 \\
+特征图形面积 $d'p'$（42--43）& 横轴最小，单调递增 & 长轴最小，单调递增，短轴最大 \\
+边平方和 $d'^2+p'^2$（44--48）& $d^2\ge\frac{1}{2}(p-d)^2$ 单调递增；否则在 $d'^2=\frac{1}{2}(p'-d')^2$ 处取极小 & $d^2\le\frac{1}{2}(d+p)^2$ 单调递增；否则象限内在 $d'^2=\frac{1}{2}(d'+p')^2$ 处取极小，短轴仍最大 \\
+边平方差 $|d'^2-p'^2|$（49--51）& $d>p$ 在 $(\Delta, 2\Delta)$ 内单调递增；$d<p$ 单调递减且 $>2\Delta$ & 两主轴极大，向等共轭直径单调递减归零 \\
+\bottomrule
+\end{tabular}}
+\end{modernnote}

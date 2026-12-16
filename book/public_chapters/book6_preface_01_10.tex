@@ -1,0 +1,414 @@
+% =============================================================================
+% book/public_chapters/book6_preface_01_10.tex
+% 第六卷：致阿塔罗斯序言、定义（10 条）及命题 1--10（圆锥截线与截段的相等/全等理论）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book VI, pp. 65--71，
+% 直译自牛津 Bodleian MS. Marsh 667 阿拉伯文抄本）
+% 现代学术书面汉语风格，遵循 la-to-zh / grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\chapter{圆锥截线的相等与相似}
+\booksubtitle{\textit{Conicorum Liber VI} \quad $\cdot$ \quad \textit{De Aequalibus et Similibus}（致阿塔罗斯序、定义与命题 1--33 全本）}
+
+% -----------------------------------------------------------------------------
+% 第六卷序言（致阿塔罗斯书）
+% -----------------------------------------------------------------------------
+\section*{阿波罗尼奥斯致阿塔罗斯序言}
+\addcontentsline{toc}{section}{第六卷序言（致阿塔罗斯书）}
+\markright{第六卷序言（致阿塔罗斯书）}
+\halleypage{65}%
+\apollid{VI.Praef}\quad\textbf{阿波罗尼奥斯向阿塔罗斯（Attalus）致意：}
+
+现在我把《圆锥曲线论》第六卷寄给你。本卷包含关于全等与不全等、相似与不相似的圆锥截线及其截段的各命题，并补充了若干前人遗漏的内容。具体来说，你在本卷中将看到：如何在给定的直圆锥上截出一条全等于给定圆锥截线的截线，以及如何求作一个相似于给定直圆锥、且包含给定圆锥截线的直圆锥。对这些课题，我们的论述比此前撰写过相关著作的人更加详尽，也更加明晰。祝安好。
+
+% -----------------------------------------------------------------------------
+% 第六卷定义（10 条）
+% -----------------------------------------------------------------------------
+\section{第六卷定义}
+\halleypage{65--66}%
+\begin{enumerate}[label=\textbf{定义 VI.\arabic*}., leftmargin=*, align=left]
+  \item \apollid{VI.Def1} 如果两条圆锥截线可以把其中一条叠合在另一条上，使二者处处吻合而不相交割，那么称这两条圆锥截线\textbf{相等}（即\textbf{全等}，\textit{aequales}）；否则称它们为\textbf{不相等}（\textit{inaequales}）。\transnote{Halley 1710 依牛津阿拉伯抄本将“全等与不全等”合列为定义 I，共编 10 条定义；部分后世版本（如将“不相等”或“相似圆锥”单列的版本）作 11 条。本译本严格沿用 Halley 1710 的 10 条编号。}
+  \item \apollid{VI.Def2} 如果在两条圆锥截线中，各自向主轴所作的纵坐标线与其从顶点起在主轴上所截出的截段分别成相同比例——也就是说，两截线的主轴被这些纵坐标线分成数目相等、且彼此保持相同比例的各段——那么称这两条截线\textbf{相似}（\textit{similes}）；不具备上述性质的截线称为\textbf{不相似}（\textit{dissimiles}）。
+  \item \apollid{VI.Def3} 截割圆周或圆锥截线某一段的弦直线，称为该截段的\textbf{底}（\textit{basis segmenti}）。
+  \item \apollid{VI.Def4} 凡是与平行于截段底的所有弦相交并将其全部平分的直线，称为该截段的\textbf{直径}（\textit{diameter segmenti}）。
+  \item \apollid{VI.Def5} 截段直径与截线相交的点，称为该截段的\textbf{顶点}（\textit{vertex segmenti}）。
+  \item \apollid{VI.Def6} 如果两个截段的底相等，并且可以把其中一个叠合在另一个上，使二者处处吻合而不相交割，那么称这两个截段\textbf{相等}（即\textbf{全等}）；否则称为\textbf{不相等}。
+  \item \apollid{VI.Def7} 如果两个截段的底与各自的直径所成的角相等，并且在两截段内各自作数目相等、平行于底的弦，使这些平行弦（以及两底本身）与各自直径从顶点起所截出的截段分别成相同比例（即两直径被这些平行弦分成彼此对应成比例的各段），那么称这两个截段\textbf{相似}。
+  \item \apollid{VI.Def8} 一条圆锥截线被称为\textbf{置于圆锥之上}（Halley 1710 拉丁译本也写作\textbf{圆锥被该圆锥截线所包含}，几何实义指该圆锥包含该截线，即截线位于圆锥面上），是指下列三种情形之一：整条截线都包含在圆锥顶点与底面之间的圆锥面上；或者当该圆锥面越过底面向下延伸时，整条截线落在底面下方的那部分圆锥面上；或者一部分落在前者、另一部分落在后者。\halleynote{Halley 1710（p.\,66）拉丁原文为 \textit{Dicitur Sectio Conica in Cono poni, vel Conus a Sectione Conica contineri}，直译即“称圆锥截线置于圆锥上，或称圆锥被圆锥截线所包含”；其后命题 VI.31--33 也沿用“圆锥被给定截线所包含”（\textit{Conus ... a Parabola/Hyperbola/Ellipsi data contineatur}）的措辞。这显然源于阿拉伯译本传抄或拉丁直译中的主客倒置：对照本卷序言（Halley p.\,65），拉丁文仍正常写作 \textit{Conus rectus ... qui contineat datam Sectionem Conicam}（“包含给定圆锥截线的直圆锥”），且本条定义紧接的下文也明确写道 \textit{tota sectio comprehensa fuerit in superficie Conica}（“整条截线包含在圆锥面上”）；Balsam 1861（p.\,222）则直接按几何实义意译为“圆锥截线包含在圆锥中”。本译本既忠实交代 Halley 1710 底本用语，也明确提醒读者：卷 VI 中所谓“圆锥被某截线所包含”，其真实几何含义一律指\textbf{该圆锥包含该截线}（即二维截线位于三维圆锥面上），切勿误解为三维圆锥被二维曲线所包含。}
+  \item \apollid{VI.Def9} 如果两个直圆锥的轴与各自底圆直径之比相等，那么称这两个直圆锥\textbf{相似}。
+  \item \apollid{VI.Def10} 由圆锥截线的某条轴（或直径）与该轴（或直径）对应的直边所围成的矩形，称为该截线\textbf{建在该轴（或直径）上的特征图形}（\textit{figura sectionis}）。
+\end{enumerate}
+
+\begin{modernnote}[现代几何导览 · 第六卷的三大核心主题]
+第六卷共 33 题，结构极其紧凑清晰：
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+  \item \textbf{全等与局部刚性（命题 1--10）}：证明圆锥截线由其直边（现代解析几何常称通径 $p$，主轴情形也称正焦弦）与特征图形（特征矩形）唯一决定（至多相差一个刚体运动），并建立著名的\textbf{局部刚性 / 解析延拓定理（命题 6）}——任意两条圆锥曲线只要在任意一小段弧上重合，整条曲线就必然完全重合；
+  \item \textbf{相似性与相似截段（命题 11--27）}：证明\textbf{一切抛物线彼此相似（命题 11）}，而双曲线或椭圆彼此相似当且仅当它们的特征图形相似（即离心率相等，命题 12--13），并刻画任意斜截段相似的充要条件；
+  \item \textbf{三维圆锥截入与寻找包含直圆锥（命题 28--33）}：回到三维立体几何，解决两大古典构造难题——在给定直圆锥上截出全等于给定抛物线、双曲线或椭圆的截面（命题 28--30），以及反过来过给定的圆锥曲线构造相似于给定直圆锥的直圆锥（命题 31--33）。
+\end{enumerate}
+\end{modernnote}
+
+% =============================================================================
+\section{圆锥截线与截段的全等理论（命题 1--10）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 VI.1
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.1}{两抛物线全等当且仅当其直边相等}{Halley 1710, p.\,66}
+\halleypage{66}%
+
+\begin{protasis}
+如果两条抛物线的直边相等，那么这两条截线相等（全等）；反之，如果两条抛物线相等，那么它们的直边也相等。
+\end{protasis}
+
+\begin{geomobjects}
+两条抛物线 $\gseg{AB}$、$\gseg{ZH}$，主轴分别为 $\gseg{A\Delta}$、$\gseg{Z\Theta}$；直边 $\gseg{AE}$、$\gseg{ZM}$；等长轴截段 $\gseg{AK}=\gseg{Z\Lambda}$；纵坐标垂线 $\gseg{BK}$、$\gseg{H\Lambda}$ 及所围矩形 $\gseg{KE}$、$\gseg{\Lambda M}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropOne
+  \caption{卷 VI 命题 1：两抛物线全等当且仅当直边 $\gseg{AE}=\gseg{ZM}$（Halley p.\,66 点标）}
+  \label{fig:VI.1}
+\end{figure}
+
+\begin{apollproof}
+设两条抛物线的主轴分别为 $\gseg{A\Delta}$、$\gseg{Z\Theta}$，它们的直边 $\gseg{AE}$、$\gseg{ZM}$ 相等。我断言：这两条截线全等。
+
+将主轴 $\gseg{A\Delta}$ 叠合在主轴 $\gseg{Z\Theta}$ 上（使顶点 $\mathrm{A}$ 落在 $\mathrm{Z}$ 上），那么截线 $\gseg{AB}$ 必然与截线 $\gseg{ZH}$ 处处重合。否则，假设 $\gseg{AB}$ 上有一部分不与 $\gseg{ZH}$ 重合，在这一部分上任取一点 $\mathrm{B}$，向主轴作垂线 $\gseg{BK}$ 并补全矩形 $\gseg{KE}$；又在主轴 $\gseg{Z\Theta}$ 上截取 $\gseg{Z\Lambda}=\gseg{AK}$，在点 $\Lambda$ 处作主轴的垂线 $\gseg{H\Lambda}$ 交曲线于 $\mathrm{H}$，并补全矩形 $\gseg{\Lambda M}$。因为边 $\gseg{KA}$、$\gseg{AE}$ 分别等于边 $\gseg{\Lambda Z}$、$\gseg{ZM}$，所以矩形 $\gseg{KE}$ 与矩形 $\gseg{\Lambda M}$ 全等且面积相等。然而根据卷 I 命题 11\apollref{I.11}，$\gsq{KB}=\text{矩形 }\gseg{KE}$ 且 $\gsq{\Lambda H}=\text{矩形 }\gseg{\Lambda M}$，因此 $\gseg{KB}=\gseg{\Lambda H}$。于是当两主轴叠合（$\gseg{AK}$ 落在 $\gseg{\Lambda Z}$ 上）时，垂线 $\gseg{BK}$ 必然落在 $\gseg{\Lambda H}$ 上，点 $\mathrm{B}$ 必然落在点 $\mathrm{H}$ 上——这与假设“点 $\mathrm{B}$ 不与截线 $\gseg{ZH}$ 重合”相矛盾！由此可见，这两条截线不可能不全等。
+
+反之，设两条抛物线 $\gseg{AB}$、$\gseg{ZH}$ 全等。在两主轴上取 $\gseg{AK}=\gseg{Z\Lambda}$，在点 $\mathrm{K}$、$\Lambda$ 处分别作垂线 $\gseg{BK}$、$\gseg{H\Lambda}$，并补全矩形 $\gseg{KE}$、$\gseg{\Lambda M}$。当截线 $\gseg{AB}$ 叠合在 $\gseg{ZH}$ 上时，主轴 $\gseg{AK}$ 必然与主轴 $\gseg{Z\Lambda}$ 重合，否则抛物线 $\gseg{ZH}$ 就会有两条主轴，这是不可能的\apollref{II.48}。由于 $\gseg{AK}=\gseg{Z\Lambda}$，点 $\mathrm{K}$ 必然落在点 $\Lambda$ 上，从而两条垂线重合、点 $\mathrm{B}$ 落在点 $\mathrm{H}$ 上，得到 $\gseg{BK}=\gseg{\Lambda H}$。按卷 I 命题 11\apollref{I.11}，矩形 $\gseg{KE}$ 等于矩形 $\gseg{\Lambda M}$；又因为这两个矩形的一边相等（$\gseg{AK}=\gseg{Z\Lambda}$），所以它们的另一边（直边）也必然相等：$\gseg{AE}=\gseg{ZM}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop1}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.2
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.2}{双曲线或椭圆全等当且仅当其横轴特征图形全等且相似}{Halley 1710, pp.\,67--68}
+\halleypage{67--68}%
+
+\begin{protasis}
+如果两条双曲线或两条椭圆建在横轴上的特征图形彼此全等且相似（相似放置），那么这两条截线全等；反之，如果这两条截线全等，那么它们建在横轴上的特征图形也彼此全等、相似且相似放置。
+\end{protasis}
+
+\begin{geomobjects}
+两条双曲线或两条椭圆 $\gseg{AB}$、$\gseg{\Gamma H}$，横轴分别为 $\gseg{\Delta A}$、$\gseg{N\Gamma}$，直边分别为 $\gseg{AE}$、$\gseg{\Gamma\Lambda}$，建在横轴上的特征图形分别为矩形 $\gseg{\Delta E}$、$\gseg{N\Lambda}$；等长截距 $\gseg{AK}=\gseg{\Gamma\Theta}$ 及纵坐标线 $\gseg{BK}$、$\gseg{H\Theta}$；贴合矩形 $\gseg{AZ}$、$\gseg{\Gamma M}$（其中 $\mathrm{Z}$、$\mathrm{M}$ 落在对角线 $\gseg{\Delta E}$、$\gseg{N\Lambda}$ 所在直线上）；另一组等长截距 $\gseg{A\Xi}=\gseg{\Gamma\Pi}$ 及对角线交点 $\Sigma$、$\Upsilon$ 与辅助交点 $\mathrm{P}$、$\mathrm{T}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwoHyp
+  \par\smallskip{\small （a）双曲线情形}
+  \par\medskip
+  \figBookSixPropTwoEll
+  \par\smallskip{\small （b）椭圆情形}
+  \caption{卷 VI 命题 2：双曲线与椭圆全等当且仅当横轴特征图形 $\gseg{\Delta E}$、$\gseg{N\Lambda}$ 全等且相似（Halley p.\,67 点标）}
+  \label{fig:VI.2}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$、$\gseg{\Gamma H}$ 为两条双曲线或两条椭圆，它们的轴为 $\gseg{AK}$、$\gseg{\Gamma\Theta}$（横轴为 $\gseg{\Delta A}$、$\gseg{N\Gamma}$），且建在横轴上的特征图形 $\gseg{\Delta E}$、$\gseg{N\Lambda}$ 彼此全等且相似（即横轴 $\gseg{\Delta A}=\gseg{N\Gamma}$ 且直边 $\gseg{AE}=\gseg{\Gamma\Lambda}$）。我断言：截线 $\gseg{AB}$ 与 $\gseg{\Gamma H}$ 全等。
+
+将主轴 $\gseg{AK}$ 叠合在主轴 $\gseg{\Gamma\Theta}$ 上（使顶点 $\mathrm{A}$ 落在 $\Gamma$ 上），那么两条截线必然处处重合。否则，假设 $\gseg{AB}$ 有一段落在 $\gseg{\Gamma H}$ 之外，在这一段上任取一点 $\mathrm{B}$，向轴作垂线 $\gseg{BK}$ 并按卷 I 命题 12--13\apollref{I.12, I.13} 补全贴合矩形 $\gseg{AZ}$；在另一条轴上截取 $\gseg{\Gamma\Theta}=\gseg{AK}$，在点 $\Theta$ 处作垂线 $\gseg{H\Theta M}$ 并补全贴合矩形 $\gseg{\Gamma M}$。因为 $\gseg{AE}=\gseg{\Gamma\Lambda}$ 且 $\gseg{AK}=\gseg{\Gamma\Theta}$，所以矩形 $\gseg{KE}$ 与矩形 $\gseg{\Theta\Lambda}$ 全等。又因为超出的（在椭圆中为亏缺的）矩形 $\gseg{EZ}$ 与 $\gseg{\Lambda M}$ 分别相似于相似矩形 $\gseg{\Delta E}$ 与 $\gseg{N\Lambda}$ 且相似放置，同时对应边 $\gseg{AK}=\gseg{\Gamma\Theta}$，所以矩形 $\gseg{EZ}$ 与 $\gseg{\Lambda M}$ 也全等。将这两对相等的矩形相加（双曲线情形）或相减（椭圆情形），就得到整个贴合矩形 $\gseg{AZ}$ 等于矩形 $\gseg{\Gamma M}$。然而根据卷 I 命题 12 与命题 13\apollref{I.12, I.13}，纵坐标线 $\gseg{BK}$、$\gseg{H\Theta}$ 的平方分别等于矩形 $\gseg{AZ}$、$\gseg{\Gamma M}$，因此 $\gseg{BK}=\gseg{\Theta H}$。于是叠合两轴时，$\gseg{BK}$ 落在 $\gseg{\Theta H}$ 上，点 $\mathrm{B}$ 必然落在点 $\mathrm{H}$ 上，这与假设“点 $\mathrm{B}$ 落在 $\gseg{\Gamma H}$ 之外”相矛盾！因此，整条截线 $\gseg{AB}$ 必然与 $\gseg{\Gamma H}$ 完全重合。
+
+反之，设两条截线 $\gseg{AB}$、$\gseg{\Gamma H}$ 全等。截取 $\gseg{AK}=\gseg{\Gamma\Theta}$，作垂线 $\gseg{KB}$、$\gseg{\Theta H}$，补全特征图形 $\gseg{\Delta E}$、$\gseg{N\Lambda}$ 与贴合矩形 $\gseg{AZ}$、$\gseg{\Gamma M}$。将截线 $\gseg{AB}$ 叠合在 $\gseg{\Gamma H}$ 上，主轴 $\gseg{AK}$ 必然落在主轴 $\gseg{\Gamma\Theta}$ 上（否则双曲线就会有两条主轴，而椭圆就会有三条主轴，这都不可能\apollref{II.48}）。因为 $\gseg{AK}=\gseg{\Gamma\Theta}$，点 $\mathrm{K}$ 落在 $\Theta$ 上，点 $\mathrm{B}$ 落在 $\mathrm{H}$ 上，所以 $\gseg{KB}=\gseg{\Theta H}$；再由卷 I 命题 12--13\apollref{I.12, I.13} 可知矩形 $\gseg{AZ}$ 等于矩形 $\gseg{\Gamma M}$。又因为 $\gseg{AK}=\gseg{\Gamma\Theta}$，所以两矩形的另一边也相等：$\gseg{KZ}=\gseg{\Theta M}$。
+
+同理，在两轴上再取另一组等长截距 $\gseg{A\Xi}=\gseg{\Gamma\Pi}$，可以证明对应高度 $\gseg{\Xi\Sigma}=\gseg{\Pi\Upsilon}$；作差得到 $\gseg{PZ}=\gseg{MT}$ 且 $\gseg{P\Sigma}=\gseg{T\Upsilon}$。于是两个小矩形 $\gseg{Z\Sigma}$、$\gseg{M\Upsilon}$ 全等且相似；因为它们位于大矩形 $\gseg{\Delta Z}$、$\gseg{NM}$ 的对角线上，根据《几何原本》卷 VI 命题 24\euclidref{VI.24}，矩形 $\gseg{\Delta Z}$ 与矩形 $\gseg{NM}$ 也彼此相似。但前面已经证得它们的高相等（$\gseg{KZ}=\gseg{\Theta M}$），所以这两个相似矩形的底也相等：$\gseg{\Delta K}=\gseg{N\Theta}$。加上或减去等段 $\gseg{AK}=\gseg{\Gamma\Theta}$，就得到横轴相等：$\gseg{\Delta A}=\gseg{\Gamma N}$。最后，因为特征图形 $\gseg{\Delta E}$、$\gseg{N\Lambda}$ 与 $\gseg{\Delta Z}$、$\gseg{NM}$ 同对角线因而彼此相似，且横轴 $\gseg{\Delta A}=\gseg{\Gamma N}$，所以直边也相等：$\gseg{AE}=\gseg{\Gamma\Lambda}$。因此，两个特征图形 $\gseg{\Delta E}$、$\gseg{N\Lambda}$ 彼此相似且全等。
+
+\medskip\noindent\textbf{附推论（一般斜直径情形）：}同样地，对于两条抛物线，如果纵坐标线与各自某条直径所成的角相等，并且这两条直径对应的直边相等，那么这两条抛物线全等；对于两条双曲线或两条椭圆，如果纵坐标线与各自某条直径所成的角相等，并且建在这两条直径上的特征图形彼此全等且相似，那么这两条截线也全等。其证法与上述主轴情形完全相同。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop2}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.3
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.3}{不同种类的圆锥截线不可能彼此全等}{Halley 1710, p.\,68}
+\halleypage{68}%
+
+\begin{protasis}
+显然，椭圆不可能全等于其余两种截线，因为椭圆是封闭有界的，而抛物线与双曲线都无限延伸。我进一步断言：任何抛物线也不可能全等于任何双曲线。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB\Gamma}$（主轴 $\gseg{BZ}$）与双曲线 $\gseg{HIKN}$（主轴 $\gseg{KM}$、横直径 $\gseg{K\Theta}$）；等长截距 $\gseg{BE}=\gseg{K\Lambda}$ 与 $\gseg{BZ}=\gseg{KM}$；纵坐标垂线 $\gseg{AE}$、$\gseg{\Delta Z}$ 与 $\gseg{I\Lambda}$、$\gseg{HM}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropThree
+  \caption{卷 VI 命题 3：抛物线 $\gseg{AB\Gamma}$ 不可能与双曲线 $\gseg{HIKN}$ 全等（Halley p.\,68 点标）}
+  \label{fig:VI.3}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为抛物线，其主轴为 $\gseg{BZ}$；$\gseg{HIKN}$ 为双曲线，其主轴为 $\gseg{KM}$、横直径为 $\gseg{K\Theta}$。如果可能，假设二者全等。截取 $\gseg{BE}=\gseg{K\Lambda}$ 与 $\gseg{BZ}=\gseg{KM}$，并向各自的主轴作纵坐标垂线 $\gseg{AE}$、$\gseg{\Delta Z}$ 与 $\gseg{I\Lambda}$、$\gseg{HM}$。
+
+既然两条截线全等，就可以将一条叠合在另一条上（两主轴也必然重合），使点 $\mathrm{E}$、$\mathrm{Z}$、$\mathrm{A}$、$\Delta$ 分别落在点 $\Lambda$、$\mathrm{M}$、$\mathrm{I}$、$\mathrm{H}$ 上。然而在抛物线中，根据卷 I 命题 20\apollref{I.20}，有
+\[
+\gseg{ZB}:\gseg{BE}=\gsq{\Delta Z}:\gsq{EA};
+\]
+由此叠合就应当推得
+\[
+\gseg{MK}:\gseg{K\Lambda}=\gsq{MH}:\gsq{\Lambda I}.
+\]
+但这是不可能的！因为在双曲线中，根据卷 I 命题 21\apollref{I.21}，有
+\[
+\gsq{MH}:\gsq{I\Lambda}=\grect{\Theta M}{MK}:\grect{\Theta\Lambda}{\Lambda K},
+\]
+而 $\gseg{\Theta M}\neq\gseg{\Theta\Lambda}$，所以该比值不等于 $\gseg{MK}:\gseg{K\Lambda}$。因此，抛物线绝不可能全等于双曲线。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop3}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.4
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.4}{椭圆的轴将其周界与面积平分为全等的两半}{Halley 1710, p.\,68}
+\halleypage{68}%
+
+\begin{protasis}
+如果在椭圆中过中心引任意一条两端终止于截线的直线（即直径），那么该直线将截线分成全等的两部分，并且它所围成的面积也被平分。（本命题先证明该直线为轴的情形。）
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，中心 $\Theta$；过中心的轴 $\gseg{AB}$；假设不重合处的曲线点 $\Gamma$，向轴所作垂线 $\gseg{\Gamma\Delta}$ 延长交对侧曲线于 $\mathrm{E}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropFour
+  \caption{卷 VI 命题 4：椭圆的轴 $\gseg{AB}$ 将其周界与面积平分为全等的两半（Halley p.\,68 点标）}
+  \label{fig:VI.4}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其中心为 $\Theta$，先设过中心所引的直径 $\gseg{AB}$ 是椭圆的一条轴。我断言：曲线 $\gseg{A\Gamma B}$ 可以叠合在曲线 $\gseg{AEB}$ 上，使整个区域 $\gseg{A\Gamma B}$ 与整个区域 $\gseg{AEB}$ 处处重合。
+
+否则，假设曲线 $\gseg{A\Gamma B}$ 不能与曲线 $\gseg{AEB}$ 处处重合，在不重合处任取一点 $\Gamma$，从 $\Gamma$ 向轴 $\gseg{AB}$ 作垂线 $\gseg{\Gamma\Delta}$ 并延长至对侧曲线上的点 $\mathrm{E}$。将一侧沿轴 $\gseg{AB}$ 翻折叠合到另一侧时，因为 $\Delta$ 处的两个角都是直角，线段 $\gseg{\Gamma\Delta}$ 必然落在 $\gseg{\Delta E}$ 所在直线上；又因为轴平分垂直弦（$\gseg{\Gamma\Delta}=\gseg{\Delta E}$），点 $\Gamma$ 必然落在点 $\mathrm{E}$ 上，这与假设“点 $\Gamma$ 不落在曲线 $\gseg{AEB}$ 上”相矛盾！因此曲线 $\gseg{A\Gamma B}$ 与曲线 $\gseg{AEB}$ 处处重合，区域 $\gseg{A\Gamma B}$ 也与区域 $\gseg{AEB}$ 处处重合；从而周界相等，面积也相等。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop4}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.5
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.5}{椭圆的任意非轴直径也将其周界与面积平分为全等的两半}{Halley 1710, pp.\,68--69}
+\halleypage{68--69}%
+
+\begin{protasis}
+如果过椭圆中心所引的直线 $\gseg{AB}$ 不是椭圆的两条轴之一，它同样将椭圆的周界与面积平分为全等的两部分。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{A\Gamma B\Delta}$，两条轴 $\gseg{\Gamma\Delta}$、$\gseg{K\Lambda}$（交于中心 $\Theta$）；非轴直径 $\gseg{AB}$；垂线 $\gseg{AE}$ 延长交椭圆于 $\mathrm{Z}$；垂线 $\gseg{BH}\perp\gseg{\Gamma\Delta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropFive
+  \caption{卷 VI 命题 5：椭圆非轴直径 $\gseg{AB}$ 借助双轴反射与中心对称平分周界与面积（Halley p.\,69 点标）}
+  \label{fig:VI.5}
+\end{figure}
+
+\begin{apollproof}
+设椭圆的两条轴为 $\gseg{\Gamma\Delta}$、$\gseg{K\Lambda}$，从直径 $\gseg{AB}$ 的两端点向轴 $\gseg{\Gamma\Delta}$ 作垂线 $\gseg{AE}$（延长交曲线于 $\mathrm{Z}$）与 $\gseg{BH}$。按前一条命题 4\apollref{VI.4} 将上半弧 $\gseg{\Gamma A\Delta}$ 沿轴 $\gseg{\Gamma\Delta}$ 翻折叠合在下半弧 $\gseg{\Gamma Z\Delta}$ 上，点 $\mathrm{A}$ 落在点 $\mathrm{Z}$ 上，曲边区域 $\gseg{A\Gamma E}$ 叠合在区域 $\gseg{\Gamma ZE}$ 上。再沿另一条轴 $\gseg{K\Lambda}$ 将右半弧 $\gseg{K\Gamma\Lambda}$ 翻折叠合在左半弧 $\gseg{K\Delta\Lambda}$ 上，因为 $\gseg{E\Theta}=\gseg{\Theta H}$ 且 $\gseg{EZ}=\gseg{AE}=\gseg{BH}$，所以 $\gseg{E\Theta}$ 落在 $\gseg{\Theta H}$ 上，垂线 $\gseg{EZ}$ 落在 $\gseg{BH}$ 上，从而区域 $\gseg{\Gamma EZ}$ 叠合在区域 $\gseg{\Delta HB}$ 上。由此传递可知：区域 $\gseg{A\Gamma E}$ 与区域 $\gseg{B\Delta H}$ 全等，弧 $\gseg{A\Gamma}$ 与弧 $\gseg{\Delta B}$ 相等。
+
+又因为直角三角形 $\triangle\mathrm{AE\Theta}$ 与 $\triangle\mathrm{BH\Theta}$ 全等，两者分别相加，就得到扇形区域 $\gseg{A\Gamma\Theta}$ 等于扇形区域 $\gseg{B\Delta\Theta}$。从而余下的区域 $\gseg{A\Theta K}$ 等于余下的区域 $\gseg{B\Theta\Lambda}$，弧 $\gseg{AK}$ 也等于弧 $\gseg{B\Lambda}$。最后分别加上全等象限（弧 $\gseg{K\Delta}=\text{弧 }\gseg{\Gamma\Lambda}$、区域 $\gseg{K\Theta\Delta}=\text{区域 }\gseg{\Gamma\Theta\Lambda}$），就得到半周弧 $\gseg{AK\Delta B}$ 全等于半周弧 $\gseg{A\Gamma\Lambda B}$，而且整个面积 $\gseg{AK\Delta B}$ 等于整个面积 $\gseg{A\Gamma\Lambda B}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop5}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.6
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.6}{圆锥截线的局部刚性定理：两截线只要有一段弧重合，就必整体全等}{Halley 1710, p.\,69}
+\halleypage{69}%
+
+\begin{protasis}
+如果一条圆锥截线的任意一小段叠合在另一条圆锥截线的某一段上并处处重合，那么整条截线必然与另一条整条截线全等。
+\end{protasis}
+
+\begin{geomobjects}
+两条圆锥截线 $\gseg{HAB}$ 与 $\gseg{\Gamma\Delta E}$，其中一段弧 $\gseg{AB}$ 叠合后与弧 $\gseg{\Gamma\Delta}$ 重合；反证假想的分叉曲线 $\gseg{\Delta\Gamma M}$ 与 $\gseg{\Delta\Gamma N}$；在分叉枝 $\gseg{\Gamma M}$ 上所取的点 $\Theta$，连接弦 $\gseg{\Delta\Theta}$（交另一分叉枝于 $\mathrm{H}$）；截线 $\gseg{\Gamma\Delta E}$ 中平分弦 $\gseg{\Delta\Theta}$ 于 $\Lambda$ 的直径 $\gseg{K\Lambda}$（顶点 $\mathrm{K}$ 落在公共重合弧 $\gseg{\Gamma\Delta}$ 内）；过 $\Gamma$ 平行于 $\gseg{\Delta\Theta}$ 的公共弦 $\gseg{\Gamma Z}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropSix
+  \caption{卷 VI 命题 6：圆锥截线的局部刚性——如果弧 $\gseg{AB}$ 与 $\gseg{\Gamma\Delta}$ 重合而在 $\Gamma$ 外分叉为 $\gseg{\Gamma M}$、$\gseg{\Gamma N}$，那么公共直径 $\gseg{K\Lambda}$ 将在同一点 $\Lambda$ 同时平分不等弦 $\gseg{\Delta\Theta}$ 与 $\gseg{\Delta H}$（Halley p.\,69 点标）}
+  \label{fig:VI.6}
+\end{figure}
+
+\begin{apollproof}
+设截线 $\gseg{HAB}$ 的一段弧 $\gseg{AB}$ 叠合在截线 $\gseg{\Gamma\Delta E}$ 的一段弧 $\gseg{\Gamma\Delta}$ 上并处处重合。我断言：整条截线 $\gseg{HAB}$ 全等于整条截线 $\gseg{\Gamma\Delta E}$。
+
+否则，假设弧 $\gseg{AB}$ 与 $\gseg{\Gamma\Delta}$ 重合，而其余部分 $\gseg{AH}$ 与 $\gseg{\Gamma M}$ 不重合——记这两条从公共弧 $\gseg{\Delta\Gamma}$ 分叉开来的截线分别为 $\gseg{\Delta\Gamma M}$ 与 $\gseg{\Delta\Gamma N}$。在分叉枝 $\gseg{\Gamma M}$ 上任取一点 $\Theta$，连接弦 $\gseg{\Delta\Theta}$（设它交另一条分叉枝 $\gseg{\Gamma N}$ 于点 $\mathrm{H}$），并在截线 $\gseg{\Delta\Gamma M}$ 中作平分弦 $\gseg{\Delta\Theta}$ 于中点 $\Lambda$ 的直径 $\gseg{K\Lambda}$（取 $\Theta$ 充分靠近 $\Gamma$，使顶点 $\mathrm{K}$ 落在重合弧 $\gseg{\Gamma\Delta}$ 内）。于是过点 $\mathrm{K}$ 切截线 $\gseg{\Delta\Gamma M}$ 的切线必然平行于弦 $\gseg{\Delta\Theta}$。又因为直径 $\gseg{K\Lambda}$ 平分一切平行于 $\gseg{\Delta\Theta}$ 的弦，所以过 $\Gamma$ 作 $\gseg{\Gamma Z}\parallel\gseg{\Delta\Theta}$（落在公共重合弧 $\gseg{\Gamma\Delta}$ 内），$\gseg{K\Lambda}$ 也必然平分 $\gseg{\Gamma Z}$，且 $\gseg{\Gamma Z}$ 平行于 $\mathrm{K}$ 点处的切线。
+
+然而，既然两条截线在弧 $\gseg{\Gamma\Delta}$ 上完全重合，过点 $\mathrm{K}$ 的同一条直线也必然相切于截线 $\gseg{\Delta\Gamma N}$，并且弦 $\gseg{\Gamma Z}$ 也是截线 $\gseg{\Delta\Gamma N}$ 中平行于该切线的弦、被 $\gseg{K\Lambda}$ 所平分；因此根据卷 II 命题 7\apollref{II.7}\halleynote{Halley 1710（p.\,69）引作“per 7\textsuperscript{am} secundi”（阿拉伯本旧标号，对应 Heiberg 卷 I 命题 46--47 与卷 II 命题 5--7 关于直径由平行弦与切线唯一确定的性质）：凡是过切点且平分一条平行于切线的弦的直线，必然是该圆锥截线对应于该切线方向的直径。}，直线 $\gseg{K\Lambda}$ 同时也是截线 $\gseg{\Delta\Gamma N}$ 平分平行于 $\gseg{\Gamma Z}$ 各弦的直径。由此推得：$\gseg{K\Lambda}$ 必然在点 $\Lambda$ 平分截线 $\gseg{\Delta\Gamma N}$ 的弦 $\gseg{\Delta H}$（$\gseg{\Delta\Lambda}=\gseg{\Lambda H}$）。但是 $\gseg{K\Lambda}$ 已经在同一点 $\Lambda$ 平分了更长的弦 $\gseg{\Delta\Theta}$（$\gseg{\Delta\Lambda}=\gseg{\Lambda\Theta}$），这是荒谬的！因此两曲线不可能分叉，整条截线 $\gseg{BAH}$ 叠合在整条截线 $\gseg{\Delta\Gamma M}$ 上必然处处重合且全等。
+\end{apollproof}
+
+\begin{modernnote}[现代分析与代数几何视角 · 圆锥曲线的“解析延拓 / 唯一确定性”]
+命题 6 是古典综合几何中最具现代分析精神的定理之一：在代数几何与复分析中，任意不可约代数曲线（此处为二次曲线 $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$）只要在任意小的连续弧段上重合（甚至只要在 5 个一般位置点上重合），整条曲线就全局唯一确定。阿波罗尼奥斯的证明极为精妙：他无需待定系数法，仅凭\textbf{重合弧内的切线与平行弦中点连线确定了同一条直径}，便迫使重合弧之外的任意弦都被同一点平分，从而瞬间堵死了一切分叉可能。
+\end{modernnote}
+
+\leanref{Apollonius.Book6.Prop6}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.7
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.7}{抛物线或双曲线中轴对称两截段全等且不与曲线其余任何截段重合}{Halley 1710, pp.\,69--70}
+\halleypage{69--70}%
+
+\begin{protasis}
+在抛物线或双曲线中，如果向主轴所作的纵坐标线延长至截线的另一侧，那么在主轴两侧所截出的截段相互叠合必然彼此重合；但如果把其中任一截段叠合在同一截线的任何其他部分上，则绝不重合。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线或双曲线 $\gseg{AB\Gamma}$，主轴 $\gseg{\Gamma H}$（顶点 $\Gamma$）；截段 $\gseg{BA}$；从 $\mathrm{B}$、$\mathrm{A}$ 向主轴作纵坐标线并延长至对侧得双纵坐标弦 $\gseg{BZ\Delta}$、$\gseg{AHE}$；两侧截段 $\gseg{B\Gamma\Delta}$、$\gseg{A\Gamma E}$ 与对应弧段 $\gseg{BA}$、$\gseg{\Delta E}$；另取不是由这两条垂线截出的任意截段 $\gseg{\Theta K}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropSeven
+  \caption{卷 VI 命题 7：抛物线（左）与双曲线（右）的轴对称弧段 $\gseg{BA}$、$\gseg{\Delta E}$ 唯一重合，不与其余任何弧段 $\gseg{\Theta K}$ 重合（Halley pp.\,69--70 点标）}
+  \label{fig:VI.7}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为抛物线或双曲线，其主轴为 $\gseg{\Gamma H}$；在曲线一侧任取弧段 $\gseg{BA}$，向主轴作纵坐标线并延长至另一侧得 $\gseg{BZ\Delta}$、$\gseg{AHE}$，从而截出截段 $\gseg{B\Gamma\Delta}$、$\gseg{A\Gamma E}$。我断言：弧 $\gseg{B\Gamma}$ 与弧 $\gseg{\Gamma\Delta}$ 重合，弧 $\gseg{BA}$ 与弧 $\gseg{\Delta E}$ 重合，区域 $\gseg{A\Gamma H}$ 与区域 $\gseg{H\Gamma E}$ 重合，并且截段 $\gseg{AB\Gamma}$ 与截段 $\gseg{E\Delta\Gamma}$ 重合。
+
+这一点仿照前文各命题不难说明：因为从弧 $\gseg{AB\Gamma}$ 向主轴 $\gseg{\Gamma H}$ 所作的一切纵坐标线，其平方都等于从弧 $\gseg{\Gamma\Delta E}$ 向同一轴段所作对应纵坐标线的平方所等于的同一矩形\apollref{I.11, I.12}；于是沿各垂线都有 $\gseg{BZ}=\gseg{Z\Delta}$、$\gseg{AH}=\gseg{EH}$，且 $\mathrm{Z}$、$\mathrm{H}$ 处都是直角。因此沿轴 $\gseg{\Gamma H}$ 翻折叠合时，弧 $\gseg{\Gamma B}$ 必然与弧 $\gseg{\Gamma\Delta}$ 重合，弧 $\gseg{AB}$ 必然与弧 $\gseg{\Delta E}$ 重合，对应区域也处处重合。
+
+现在另取一条并非由上述两条垂线截出的任意弧段 $\gseg{\Theta K}$。我断言：如果把弧 $\gseg{\Delta E}$ 叠合在 $\gseg{\Theta K}$ 上，二者绝不能重合。否则，如果二者能够重合，那么根据前一条命题 6\apollref{VI.6}，整条曲线 $\gseg{\Gamma\Delta E}$ 必然与包含弧 $\gseg{\Theta K}$ 的整条曲线处处重合；但因为弧 $\gseg{K\Theta\Gamma}$ 与弧 $\gseg{\Gamma\Delta E}$ 不相等，顶点 $\Gamma$ 在此次叠合下必然落在曲线另一不同位置，从而主轴 $\gseg{H\Gamma}$ 将叠合在另一不同位置，导致该抛物线或双曲线拥有多于一条的主轴——按卷 II 命题 48\apollref{II.48}，这是荒谬的！因此弧 $\gseg{\Delta E}$ 不可能与弧 $\gseg{\Theta K}$ 重合。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop7}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.8
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.8}{椭圆中四重对称弧段彼此全等且不与椭圆其余任何弧段重合}{Halley 1710, p.\,70}
+\halleypage{70}%
+
+\begin{protasis}
+如果在椭圆中向某条轴所作的垂线延长至截线的另一侧，那么在轴两侧所截出的截段相互叠合必然彼此重合；如果把它们叠合在中心另一侧、距中心等距的垂线所截出的两个截段上，也都重合；但绝不能与该椭圆的任何其他截段重合。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma\Delta}$，两条轴 $\gseg{AB}$、$\gseg{K\Lambda}$；中心一侧两条垂直于轴 $\gseg{AB}$ 的全弦 $\gseg{\Gamma E}$、$\gseg{\Delta Z}$，中心另一侧距中心等距的两条全弦 $\gseg{M\Xi}$、$\gseg{N\Theta}$；由此截出的四个对称弧段 $\gseg{\Gamma\Delta}$、$\gseg{EZ}$、$\gseg{MN}$、$\gseg{\Xi\Theta}$；其余任意不同位置的弧段 $\gseg{TX}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropEight
+  \caption{卷 VI 命题 8：椭圆的四重对称弧段 $\gseg{\Gamma\Delta}$、$\gseg{EZ}$、$\gseg{MN}$、$\gseg{\Xi\Theta}$ 彼此全等，且不与其余任意弧段 $\gseg{TX}$ 重合（Halley p.\,70 点标）}
+  \label{fig:VI.8}
+\end{figure}
+
+\begin{apollproof}
+设椭圆 $\gseg{AB\Gamma\Delta}$ 的两条轴为 $\gseg{AB}$、$\gseg{K\Lambda}$，向轴 $\gseg{AB}$ 作两端终止于截线的两条垂线 $\gseg{\Gamma E}$、$\gseg{\Delta Z}$，又在中心另一侧距中心相同距离处作两条垂线 $\gseg{M\Xi}$、$\gseg{N\Theta}$。依照前一条命题 7\apollref{VI.7} 的相同论证立即知道：弧段 $\gseg{\Gamma\Delta}$ 叠合在 $\gseg{EZ}$ 上彼此重合，弧段 $\gseg{MN}$ 也与 $\gseg{\Xi\Theta}$ 重合。
+
+又根据本卷命题 4\apollref{VI.4}，将左半椭圆区域 $\gseg{KA\Lambda}$ 沿轴 $\gseg{K\Lambda}$ 翻折叠合在右半椭圆区域 $\gseg{KB\Lambda}$ 上，因为距中心距离相等，直线 $\gseg{\Gamma E}$ 必然落在 $\gseg{N\Theta}$ 上、$\gseg{\Delta Z}$ 必然落在 $\gseg{M\Xi}$ 上，从而弧段 $\gseg{\Gamma\Delta}$ 叠合在 $\gseg{MN}$ 上；又因为 $\gseg{MN}$ 与 $\gseg{\Xi\Theta}$ 重合，所以 $\gseg{\Gamma\Delta}$ 也与 $\gseg{\Xi\Theta}$ 重合。对弧段 $\gseg{EZ}$ 也是如此。
+
+现在假设在这四个弧段之外另取椭圆的任意弧段 $\gseg{TX}$。我断言它不能与上述任一弧段重合。否则，如果 $\gseg{TX}$ 能与 $\gseg{MN}$ 重合，那么仿照前一条命题 7（结合命题 6\apollref{VI.6}）就会推得该椭圆拥有多于两条的轴——按卷 II 命题 48\apollref{II.48}，这是不可能的！因此弧段 $\gseg{MN}$ 不可能与 $\gseg{TX}$ 重合。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop8}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.9
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.9}{两全等截线中距顶点等距的弧段重合，不等距的弧段绝不重合}{Halley 1710, p.\,71}
+\halleypage{71}%
+
+\begin{protasis}
+在两条全等的圆锥截线中，距各自顶点（或中心）等距的截段叠合后彼此重合；而不等距的截段则不重合。
+\end{protasis}
+
+\begin{geomobjects}
+两条全等的圆锥截线，主轴分别为 $\gseg{\Gamma\Delta}$、$\gseg{K\Lambda}$；第一条曲线上的弧段 $\gseg{AB}$ 与第二条曲线上距顶点等距的弧段 $\gseg{EH}$；第二条曲线上距顶点不等距的任意弧段 $\gseg{Z\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropNine
+  \caption{卷 VI 命题 9：两全等截线中等距弧段 $\gseg{AB}$、$\gseg{EH}$ 重合，而不等距弧段 $\gseg{AB}$、$\gseg{Z\Theta}$ 绝不重合（Halley p.\,71 点标）}
+  \label{fig:VI.9}
+\end{figure}
+
+\begin{apollproof}
+设两条全等圆锥截线的主轴为 $\gseg{\Gamma\Delta}$、$\gseg{K\Lambda}$，且第一条截线上弧段 $\gseg{AB}$ 距顶点 $\Gamma$ 的距离等于第二条截线上弧段 $\gseg{EH}$ 距顶点 $\mathrm{K}$ 的距离。我断言：$\gseg{AB}$ 与 $\gseg{EH}$ 重合。将第一条截线 $\gseg{\Gamma A}$ 叠合在第二条截线 $\gseg{KE}$ 上，由于距顶点的距离相等，点 $\mathrm{B}$ 必然落在点 $\mathrm{H}$ 上、点 $\mathrm{A}$ 必然落在点 $\mathrm{E}$ 上，所以弧段 $\gseg{AB}$ 与弧段 $\gseg{EH}$ 重合。
+
+我进一步断言：如果把 $\gseg{AB}$ 叠合在第二条截线的任何其他不等距弧段（如 $\gseg{Z\Theta}$）上，二者绝不重合。因为如果 $\gseg{AB}$ 能与 $\gseg{Z\Theta}$ 重合，结合已证的 $\gseg{AB}$ 与 $\gseg{EH}$ 重合，就会推得同一截线上的两弧段 $\gseg{Z\Theta}$ 与 $\gseg{EH}$ 重合！然而 $\gseg{Z\Theta}$ 与 $\gseg{EH}$ 既不是由同一对垂直于主轴的弦所截，也不位于距中心等距的对称位置；按前两条命题 7 与命题 8\apollref{VI.7, VI.8}，这是不可能的。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop9}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.10
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.10}{两不全等圆锥截线的任意局部弧段绝不重合}{Halley 1710, p.\,71}
+\halleypage{71}%
+
+\begin{protasis}
+如果两条圆锥截线不全等，那么其中一条截线的任何一部分绝不可能与另一条截线的任何一部分重合。
+\end{protasis}
+
+\begin{geomobjects}
+两条不全等的圆锥截线 $\gseg{AB\Gamma}$ 与 $\gseg{\Delta EZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTen
+  \caption{卷 VI 命题 10：两不全等圆锥截线 $\gseg{AB\Gamma}$、$\gseg{\Delta EZ}$ 不存在任何重合弧段（Halley p.\,71 点标）}
+  \label{fig:VI.10}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$、$\gseg{\Delta EZ}$ 为两条不全等的圆锥截线。我断言：前者的任何一部分都不能与后者的任何一部分重合。否则，假设弧段 $\gseg{AB}$ 能与弧段 $\gseg{\Delta E}$ 重合，那么根据本卷命题 6\apollref{VI.6}，整条截线 $\gseg{AB\Gamma}$ 必然与整条截线 $\gseg{\Delta EZ}$ 重合并全等，这与两截线不全等的假设相矛盾！因此，截线 $\gseg{AB\Gamma}$ 的任何一部分都不能与 $\gseg{\Delta EZ}$ 的任何一部分重合。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop10}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

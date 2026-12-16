@@ -1,0 +1,375 @@
+% =============================================================================
+% book/public_chapters/book8_props_19_26.tex
+% 第八卷（已佚 · 哈雷 1710 重构本）：命题 19--26（直边、比、边长差与和作图）
+% 100% 纯公有领域直译（主据 Halley 1710 Liber Octavus Restitutus, pp. 154--163）
+% =============================================================================
+
+\section{直边及特征图形边长比、差、和作图（命题 19--26）}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.19
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.19}{作图题：已知双曲线横轴与直边，求作直边等于给定线段的直径}{Halley 1710, pp.\,154--156}
+\halleypage{154--156}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作一条直径，使其直边等于给定的直线段。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$、横轴 $\gseg{A\Gamma}$、给定直边 $\xi$ 及第三比例线段 $\phi$；轴点 $\mathrm{E}$（满足 $\gseg{NE}=\tfrac{1}{2}\phi$）、垂线 $\gseg{EX}=\gseg{N\Xi}$ 及以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径的圆弧，交横轴于 $\mathrm{M}$（或双垂足 $\mathrm{M},\mu$），由此定出所求直径 $\gseg{BK}$（及第二解 $\gseg{ZH}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropNineteen
+  \caption{卷 VIII 命题 19：双曲线由给定直边 $\xi$ 求作直径（a）$d>p$ 唯一解及（b）$p>2d$ 双解情形（Halley pp.\,154--156 点标）}
+  \label{fig:VIII.19}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{情形一（横轴大于其直边，$d > p$，图（a））}：沿用双曲线前图，设给定线段为 $\xi$。由卷 VII 命题 15\apollref{VII.15} 及 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\Delta}$（其中 $\gseg{\Gamma\Delta}=d+p$）可知，
+\[
+\gseg{\Gamma\Delta} : \gseg{M\Xi} = \gsq{\xi} : \gsq{MN}.
+\]
+作第三比例线段 $\phi$ 满足 $(d+p):\xi=\xi:\phi$，那么 $\phi$ 已知且 $\grect{M\Xi}{\phi}=\gsq{MN}$，即 $\gseg{M\Xi}:\gseg{MN}=\gseg{MN}:\phi$。因为横轴大于其直边，所以 $\gseg{M\Xi}>\gseg{MN}>\phi$。应用转比得 $\gseg{M\Xi}:\gseg{\Xi N}=\gseg{MN}:(\gseg{MN}-\phi)$，更比得 $\gseg{M\Xi}:\gseg{MN}=\gseg{\Xi N}:(\gseg{MN}-\phi)$；再次转比，并注意到 $\gseg{MN}=\gseg{M\Xi}-\gseg{\Xi N}$，从而 $\gseg{\Xi N}-(\gseg{MN}-\phi)=2\gseg{N\Xi}+\phi-\gseg{M\Xi}$，于是
+\[
+\gseg{M\Xi} : \gseg{N\Xi} = \gseg{N\Xi} : \bigl(2\gseg{N\Xi}+\phi-\gseg{M\Xi}\bigr),
+\]
+也就是说 $\gseg{M\Xi}\cdot\bigl((2\gseg{N\Xi}+\phi)-\gseg{M\Xi}\bigr)=\gsq{N\Xi}$。此给定矩形 $\gsq{N\Xi}$ 亏缺正方形贴合到已知线段 $2\gseg{N\Xi}+\phi$ 上，因此根据附注引理 2\apollref{VIII.Schol} 可以求得 $\gseg{M\Xi}$ 与垂足 $\mathrm{M}$。
+
+\textbf{作图（$d > p$）}：按 $\tfrac{1}{2}(d+p):\tfrac{1}{2}\xi=\tfrac{1}{2}\xi:\tfrac{1}{2}\phi$ 作出 $\tfrac{1}{2}\phi$；从 $\mathrm{N}$ 朝背离 $\Xi$ 的方向截取 $\gseg{NE}=\tfrac{1}{2}\phi$（从而 $\gseg{\Xi E}=\gseg{N\Xi}+\tfrac{1}{2}\phi$）；在 $\mathrm{E}$ 处作横轴垂线 $\gseg{EX}=\gseg{N\Xi}$；以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径作圆弧，交横轴于顶点 $\mathrm{A}$ 外侧的点 $\mathrm{M}$，其余作图同前。其合理性由上述分析与附注引理 2 显然成立。
+
+\textbf{情形二（横轴小于其直边，$d < p$，图（b））}：此时点 $\mathrm{N}$ 比 $\Xi$ 更远离顶点 $\mathrm{A}$，且 $\gseg{M\Xi}<\gseg{MN}<\phi$。同样两次应用转比与更比（此时 $\gseg{MN}=\gseg{M\Xi}+\gseg{N\Xi}$，所以 $\phi-\gseg{MN}-\gseg{N\Xi}=(\phi-2\gseg{N\Xi})-\gseg{M\Xi}$），就得到
+\[
+\gseg{M\Xi}\cdot\bigl((\phi-2\gseg{N\Xi})-\gseg{M\Xi}\bigr)=\gsq{N\Xi},
+\]
+即已知矩形 $\gsq{N\Xi}$ 亏缺正方形贴合到已知线段 $\phi-2\gseg{N\Xi}$ 上。作图仅略有差异：按上述比例作第三比例项 $\tfrac{1}{2}\phi$，从 $\mathrm{N}$ 朝 $\Xi$ 方向（并越过 $\Xi$）截取 $\gseg{NE}=\tfrac{1}{2}\phi$（于是 $\gseg{\Xi E}=\tfrac{1}{2}\phi-\gseg{N\Xi}$ 恰好为所贴合线段的一半），在 $\mathrm{E}$ 处作垂线 $\gseg{EX}=\gseg{N\Xi}$，以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径作圆弧交横轴于所求垂足 $\mathrm{M}$，或者当存在双解时同时交于 $\mathrm{M},\mu$ 两点。
+
+\textbf{限定条件（\greek{διορισμός}）}：
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+  \item 当 $d > p$（根据卷 VII 命题 33\apollref{VII.33}）或 $\tfrac{1}{2}p\le d < p$（根据卷 VII 命题 34\apollref{VII.34}）时，横轴的直边小于其余任何直径的直边；因此给定的 $\xi$ 必须大于 $p$，且 $\xi$ 越大，所求直径离横轴越远（轴两侧各有一解）。
+  \item 当 $p > 2d$ 时，有 $\gseg{N\Xi}>\gseg{\Xi A}$。令 $\gseg{\Xi M}=\gseg{N\Xi}$ 并作垂线 $\gseg{EX}=\gseg{N\Xi}$，此时 $\mathrm{M},\mu,\mathrm{E}$ 三点重合，圆弧恰好与横轴相切于 $\mathrm{M}$，根据卷 VII 命题 35\apollref{VII.35}，所得直径 $\gseg{BK}$ 具有所有直径中的\textbf{最小直边}，且其直边恰好等于 $2\gseg{BK}$。又依照卷 VIII 命题 5\apollref{VIII.5}\halleynote{Halley 1710 原文此处误印作“本卷命题 6”（\textit{in sexta hujus}），实为双曲线情形的本卷命题 5（命题 6 论椭圆），今据实订正。}，$\gsq{BK}=\gseg{N\Xi}\cdot(d+p)$；而 $(d+p):(p-d)=\gseg{A\Gamma}:\gseg{N\Xi}$，所以
+  \[
+  \gsq{BK} = \gseg{A\Gamma}\cdot(p-d) = \text{横轴特征图形} - \gsq{A\Gamma},
+  \]
+  即 $\gseg{BK}$ 为横轴与“横轴同其直边之差”的比例中项，最小直边为 $\xi_{\min}=2\gseg{BK}$。因此：
+  \begin{itemize}[itemsep=1pt, topsep=1pt]
+    \item 如果 $\gsq{\xi}<4\bigl(\gseg{A\Gamma}\cdot p-\gsq{A\Gamma}\bigr)$，问题无解；
+    \item 如果 $\xi=\xi_{\min}$，横轴每侧恰好有一解 $\gseg{BK}$；
+    \item 如果 $\xi_{\min}<\xi<p$，横轴每侧恰好有两条直径满足条件（共四条）；
+    \item 如果 $\xi=p$，除横轴本身外每侧各有一条（共三条）；
+    \item 如果 $\xi>p$，横轴每侧仅有一条直径满足条件；且不存在最大直边。
+  \end{itemize}
+\end{enumerate}
+
+\textbf{附定理（双解直径之和）}：进一步可以证明，正如最小直边等于 $2\gseg{BK}$，凡是在横轴同侧存在两条具有相同直边的直径（如 $\gseg{BK}$ 与 $\gseg{ZH}$）时，这两条直径之和必等于它们共同的直边。事实上，根据卷 VII 命题 29\apollref{VII.29}，任一直径 $\gseg{ZH}$ 的特征图形与其平方之差始终等于横轴特征图形与横轴平方之差，即 $\gseg{ZH}\cdot(\xi-\gseg{ZH})=\gseg{A\Gamma}\cdot(p-d)$ 为定值；此定矩形亏缺正方形贴合到给定直边 $\xi$ 上，因此 $\xi$ 必等于具有同一直边的两条直径之和。
+
+\textbf{推论}：由此显然可见，与横轴 $\gseg{A\Gamma}$ 具有相同直边的另一条直径，其长度恰好等于横轴直边超出横轴的差（$p-d$）。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.20
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.20}{作图题：已知椭圆主轴与直边，求作直边等于给定线段的直径}{Halley 1710, pp.\,156--157}
+\halleypage{156--157}%
+
+\begin{protasis}
+已知椭圆的长轴及其直边，求作一条直径，使其直边等于给定的直线段。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆同源线端点 $\mathrm{N},\Xi$、给定直边 $\xi$ 及第三比例线段 $\phi$。图（a）为引理 3 直接超贴合解法（延长 $\gseg{\Xi N}$ 至 $\Pi$ 使 $\gseg{N\Pi}=\phi$）；图（b）为引理 2 圆弧捷法（$\gseg{NE}=\tfrac{1}{2}\phi$、$\gseg{EX}=\gseg{N\Xi}$，以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径画弧交长轴于 $\mathrm{M}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwenty
+  \caption{卷 VIII 命题 20：椭圆由给定直边 $\xi$ 求作直径的两种解法（a）引理 3 法与（b）引理 2 捷法（Halley pp.\,156--157 点标）}
+  \label{fig:VIII.20}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{解法一（附注引理 3，图（a））}：沿用椭圆前图，设给定直边为 $\xi$。由卷 VII 命题 15\apollref{VII.15} 及 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\delta}$（其中 $\gseg{\Gamma\delta}=d-p$）得到 $\gseg{\Gamma\delta}:\gseg{M\Xi}=\gsq{\xi}:\gsq{MN}$。作第三比例线段 $\phi$ 满足 $(d-p):\xi=\xi:\phi$，那么 $\phi$ 已知且 $\grect{M\Xi}{\phi}=\gsq{MN}$，即 $\gseg{M\Xi}:\gseg{MN}=\gseg{MN}:\phi$。由合比定理（因椭圆中 $\gseg{M\Xi}+\gseg{MN}=\gseg{\Xi N}$）得 $\gseg{\Xi N}:\gseg{MN}=(\gseg{MN}+\phi):\phi$，从而
+\[
+\grect{\Xi N}{\phi} = \gseg{MN}\cdot(\gseg{MN}+\phi).
+\]
+此已知矩形 $\grect{\Xi N}{\phi}$ 超出正方形贴合到已知线段 $\phi$ 上，因此可以确定 $\gseg{MN}$ 及垂足 $\mathrm{M}$。作图时，延长 $\gseg{\Xi N}$ 至 $\Pi$ 使 $\gseg{N\Pi}=\phi$，向 $\gseg{N\Pi}$ 超出正方形贴合等于 $\grect{\Xi N}{N\Pi}$ 的矩形 $\grect{\Pi M}{MN}$，根据附注引理 3\apollref{VIII.Schol} 即可得到垂足 $\mathrm{M}$，进而定出所求直径 $\gseg{BK}$。
+
+\textbf{解法二（附注引理 2 捷法，图（b））}：仿照前题双曲线的做法可得更便捷的作图。由 $\gseg{M\Xi}:\gseg{MN}=\gseg{MN}:\phi$，取前项与两项之和的比得 $\gseg{M\Xi}:\gseg{\Xi N}=\gseg{MN}:(\gseg{MN}+\phi)$；更比得 $\gseg{M\Xi}:\gseg{MN}=\gseg{\Xi N}:(\gseg{MN}+\phi)$；再取前项与两项之和的比，并注意到 $\gseg{MN}+\gseg{\Xi N}+\phi=(2\gseg{\Xi N}+\phi)-\gseg{M\Xi}$，于是
+\[
+\gseg{M\Xi} : \gseg{\Xi N} = \gseg{\Xi N} : \bigl((2\gseg{\Xi N}+\phi)-\gseg{M\Xi}\bigr),
+\]
+即 $\gseg{M\Xi}\cdot\bigl((2\gseg{\Xi N}+\phi)-\gseg{M\Xi}\bigr)=\gsq{\Xi N}$。因此作图如下：按 $(d-p):\xi=\tfrac{1}{2}\xi:\tfrac{1}{2}\phi$ 求作 $\tfrac{1}{2}\phi$，延长 $\gseg{\Xi N}$ 至 $\mathrm{E}$ 使 $\gseg{NE}=\tfrac{1}{2}\phi$；在 $\mathrm{E}$ 处作垂线 $\gseg{EX}=\gseg{N\Xi}$；以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径作圆弧，交长轴于垂足 $\mathrm{M}$，其余作图同前。
+
+\textbf{限定条件（\greek{διορισμός}）}：给定直边 $\xi$ 不得小于长轴的直边，也不得大于短轴的直边；否则前者使 $\mathrm{M}$ 落在 $\mathrm{N}$ 与 $\mathrm{A}$ 之间（椭圆外部），后者使 $\mathrm{M}$ 越出顶点 $\Gamma$ 之外，问题均无解。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.21
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.21}{作图题：已知双曲线横轴与直边，求作与自身直边成给定比的直径}{Halley 1710, p.\,157}
+\halleypage{157}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作一条直径，使其与自身直边之比等于给定的比。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$、给定比线段 $\mathrm{Z},\Upsilon$，由第四比例项直接定出的垂足 $\mathrm{M}$ 及相应直径 $\gseg{BK}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwentyOne
+  \caption{卷 VIII 命题 21：双曲线已知直径与直边之比 $\mathrm{Z}:\Upsilon$ 直接定出垂足 $\mathrm{M}$（Halley p.\,157 点标）}
+  \label{fig:VIII.21}
+\end{figure}
+
+\begin{apollproof}[作毕]
+沿用双曲线前图，设给定比为 $\mathrm{Z}:\Upsilon$，且设 $\gseg{BK}$ 为所求直径，作垂线 $\gseg{\Lambda M}$。由卷 VII 命题 6\apollref{VII.6}，
+\[
+\mathrm{Z} : \Upsilon = \gseg{BK} : (\text{其直边}) = \gseg{M\Xi} : \gseg{MN}.
+\]
+于是 $\gseg{M\Xi}:\gseg{MN}$ 已知；由分比定理就得到 $\gseg{N\Xi}:\gseg{\Xi M}$ 也已知，且恰好等于两项之差 $|\mathrm{Z}-\Upsilon|$ 与对应于直径的项 $\mathrm{Z}$ 的比。因为 $\gseg{N\Xi}$ 已知，所以 $\gseg{\Xi M}$ 及垂足 $\mathrm{M}$ 都唯一确定。
+
+\textbf{作图}：作第四比例线段 $\gseg{\Xi M}$ 满足 $|\mathrm{Z}-\Upsilon|:\mathrm{Z}=\gseg{N\Xi}:\gseg{\Xi M}$，由此定出点 $\mathrm{M}$，其余作图同前。
+
+\textbf{限定条件}：如果横轴大于其直边，给定的比 $\mathrm{Z}:\Upsilon$ 不得大于横轴与其直边之比（且必须大于等比 $1:1$）；如果横轴小于其直边，那么给定的比不得小于横轴与其直边之比（且必须小于等比 $1:1$）。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.22
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.22}{作图题：已知椭圆主轴与直边，求作与自身直边成给定比的直径}{Halley 1710, p.\,158}
+\halleypage{158}%
+
+\begin{protasis}
+同理，已知椭圆的长轴及其直边，求作一条直径，使其与自身直边之比等于给定的比。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆同源线端点 $\mathrm{N},\Xi$、给定比线段 $\mathrm{Z},\Upsilon$，由第四比例项定出的垂足 $\mathrm{M}$ 及相应直径 $\gseg{BK}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwentyTwo
+  \caption{卷 VIII 命题 22：椭圆已知直径与直边之比 $\mathrm{Z}:\Upsilon$ 直接定出垂足 $\mathrm{M}$（Halley p.\,158 点标）}
+  \label{fig:VIII.22}
+\end{figure}
+
+\begin{apollproof}[作毕]
+沿用椭圆前图，设给定比为 $\mathrm{Z}:\Upsilon$，设 $\gseg{BK}$ 为所求直径。由卷 VII 命题 7\apollref{VII.7}，
+\[
+\mathrm{Z} : \Upsilon = \gseg{BK} : (\text{其直边}) = \gseg{M\Xi} : \gseg{MN}.
+\]
+由合比定理（因 $\gseg{M\Xi}+\gseg{MN}=\gseg{N\Xi}$）就得到 $(\mathrm{Z}+\Upsilon):\mathrm{Z}=\gseg{N\Xi}:\gseg{\Xi M}$。因为 $\gseg{N\Xi}$ 已知，所以 $\gseg{\Xi M}$ 与垂足 $\mathrm{M}$ 唯一确定。
+
+\textbf{作图}：作第四比例线段 $\gseg{\Xi M}$ 满足 $(\mathrm{Z}+\Upsilon):\mathrm{Z}=\gseg{N\Xi}:\gseg{\Xi M}$，由此定出点 $\mathrm{M}$，再依照卷 VIII 命题 6\apollref{VIII.6} 求作直径 $\gseg{BK}$ 的位置与长度。
+
+\textbf{限定条件}：给定比 $\mathrm{Z}:\Upsilon$ 不得大于长轴与其直边之比，也不得小于短轴与其直边之比（也就是不得小于长轴直边与长轴本身之比）。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.23
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.23}{作图题：已知双曲线横轴与直边，求作与自身直边之差等于给定线段的直径}{Halley 1710, pp.\,158--159}
+\halleypage{158--159}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作一条直径的位置与长度，使其与自身直边之差等于给定的线段。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$、延长段 $\gseg{\Gamma\Delta}=d+p$、给定差值，以及由第四比例项定出的垂足 $\mathrm{M}$ 与所求直径 $\gseg{BK}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwentyThree
+  \caption{卷 VIII 命题 23：双曲线已知直径与直边之差直接定位垂足 $\mathrm{M}$（Halley p.\,158 点标）}
+  \label{fig:VIII.23}
+\end{figure}
+
+\begin{apollproof}[作毕]
+沿用双曲线前图，设 $\gseg{BK}$ 为所求直径，$\gseg{\Gamma\Lambda}\parallel\gseg{BK}$，作垂线 $\gseg{\Lambda M}$。由卷 VII 命题 16\apollref{VII.16} 及 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\Delta}$ 可知，
+\[
+\gseg{\Gamma\Delta} : \gseg{M\Xi} = (\text{给定差})^2 : \gsq{\Xi N}.
+\]
+右端两平方之比已知，且 $\gseg{\Gamma\Delta}=d+p$ 已知，所以 $\gseg{M\Xi}$ 与垂足 $\mathrm{M}$ 都已知。
+
+\textbf{作图}：作第四比例线段 $\gseg{M\Xi}$ 满足 $(\text{给定差})^2 : \gsq{\Xi N} = (d+p) : \gseg{M\Xi}$，由此定出点 $\mathrm{M}$，其余作图同前。
+
+\textbf{限定条件}：根据卷 VII 命题 36\apollref{VII.36} 及本作图式，给定的差必须小于横轴与其直边之差；因为各 $\gseg{M\Xi}$ 与差的平方成反比，所以当差不断减小时 $\gseg{M\Xi}$ 无限增大，永远不存在最小差值。
+
+\textbf{直接求长法}：另由卷 VII 命题 29\apollref{VII.29}，任一直径的平方与其自身特征图形之差始终等于横轴的平方与横轴特征图形之差，即 $d'|d'-p'|=d|d-p|$；于是成比例地有
+\[
+(\text{所求直径与直边的给定差}) : (\text{横轴与直边之差}) = (\text{横轴}) : (\text{所求直径}).
+\]
+由此显然可见，在双曲线中，各直径与其直边之差处处与其自身直径成反比。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.24
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.24}{作图题：已知椭圆主轴与直边，求作与自身直边之差等于给定线段的直径}{Halley 1710, pp.\,159--160}
+\halleypage{159--160}%
+
+\begin{protasis}
+在椭圆中，已知长轴及其直边，求作一条直径，使其与自身直边之差等于给定的线段。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆同源线端点 $\mathrm{N},\Xi$、第三比例线段 $\psi$。图（a）为引理 3 解法：$\gseg{\Theta E}=\psi$、$\gseg{\Theta\Pi}=\gseg{\Theta\Xi}$、$\gseg{PE}=\psi$，$\mathrm{O}$ 为 $\gseg{\Pi P}$ 中点，圆弧交长轴于双垂足 $\mathrm{M},\mu$。图（b）为引理 2 捷法：$\gseg{\Theta E}=\tfrac{1}{2}\psi$、$\gseg{E\Upsilon}=\gseg{\Theta\Xi}$，以 $\Upsilon$ 为圆心、$\gseg{\Xi E}$ 为半径画弧交长轴于 $\mathrm{M},\mu$，对应两直径 $\gseg{BK}$（直径大于直边）与 $\gseg{ZH}$（直边大于直径）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwentyFour
+  \caption{卷 VIII 命题 24：椭圆已知直径与直边之差的两种作图（a）引理 3 法与（b）引理 2 捷法（Halley pp.\,159--160 点标）}
+  \label{fig:VIII.24}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{解法一（附注引理 3，图（a））}：沿用椭圆前图，设 $\gseg{BK}$ 为所求直径。由卷 VII 命题 16\apollref{VII.16} 及 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\delta}$（其中 $\gseg{\Gamma\delta}=d-p$）得到
+\[
+\gseg{\Gamma\delta} : \gseg{M\Xi} = \bigl(\tfrac{1}{2}\text{给定差}\bigr)^2 : \gsq{\Theta M}.
+\]
+作第三比例线段 $\psi$ 满足 $(d-p):(\tfrac{1}{2}\text{给定差})=(\tfrac{1}{2}\text{给定差}):\psi$，那么 $\psi$ 已知且 $\grect{\psi}{M\Xi}=\gsq{\Theta M}$，即 $\gseg{M\Xi}:\gseg{\Theta M}=\gseg{\Theta M}:\psi$。应用分比（当 $\mathrm{M}$ 位于 $\mathrm{A},\Theta$ 之间，直径大于直边）或合比（当 $\mu$ 位于 $\Theta,\Gamma$ 之间，直边大于直径）得到 $\gseg{\Xi\Theta}:\gseg{\Theta M}=(\gseg{\Theta M}\mp\psi):\psi$，因此
+\[
+\grect{\Xi\Theta}{\psi} = \gseg{\Theta M}\cdot(\gseg{\Theta M}\mp\psi),
+\]
+即已知矩形 $\grect{\Xi\Theta}{\psi}$ 超出正方形贴合到已知线段 $\psi$ 上（两边之差始终为 $\psi$），所以根据附注引理 3\apollref{VIII.Schol} 可以同时定出 $\gseg{\Theta M}$ 与 $\gseg{\Theta\mu}$。
+
+\textbf{作图（解法一）}：按上述比例作 $\psi$，从中心 $\Theta$ 朝 $\mathrm{N}$ 在长轴上截取 $\gseg{\Theta E}=\psi$；延长短轴至 $\Pi$ 使 $\gseg{\Theta\Pi}=\gseg{\Theta\Xi}$；过 $\mathrm{E}$ 朝反侧作平行于短轴的垂线 $\gseg{EP}=\gseg{\Theta E}=\psi$；连接 $\gseg{\Pi P}$ 并平分于 $\mathrm{O}$；以 $\mathrm{O}$ 为圆心、$\gseg{PO}$ 为半径作圆弧 $\mathrm{MP\mu}$，当问题有解时交长轴于两点 $\mathrm{M},\mu$（或仅交于 $\mu$）。
+
+\textbf{解法二（附注引理 2 捷法，图（b））}：由 $\gseg{M\Xi}:\gseg{\Theta M}=\gseg{\Theta M}:\psi$，经转比与更比得 $\gseg{M\Xi}:\gseg{\Theta M}=\gseg{\Xi\Theta}:(\gseg{\Theta M}-\psi)$；再次转比，并注意到 $\gseg{\Xi\Theta}+\psi-\gseg{\Theta M}=(2\gseg{\Xi\Theta}+\psi)-\gseg{M\Xi}=(\gseg{N\Xi}+\psi)-\gseg{M\Xi}$，于是
+\[
+\gseg{M\Xi}\cdot\bigl((\gseg{N\Xi}+\psi)-\gseg{M\Xi}\bigr)=\gsq{\Xi\Theta}.
+\]
+此已知矩形 $\gsq{\Xi\Theta}$ 亏缺正方形贴合到已知线段 $\gseg{N\Xi}+\psi$ 上，因此根据附注引理 2\apollref{VIII.Schol} 作图如下：从 $\Theta$ 朝 $\mathrm{N}$ 截取 $\gseg{\Theta E}=\tfrac{1}{2}\psi$（于是 $\gseg{\Xi E}=\tfrac{1}{2}(\gseg{N\Xi}+\psi)$）；在 $\mathrm{E}$ 处作垂线 $\gseg{E\Upsilon}=\gseg{\Theta\Xi}$；以 $\Upsilon$ 为圆心、$\gseg{\Xi E}$ 为半径作圆弧交长轴于 $\mathrm{M},\mu$ 两点。由其中一点定出的直径大于其直边，由另一点定出的直径则小于其直边，差值都等于给定线段。
+
+\textbf{限定条件（\greek{διορισμός}）}：根据卷 VII 命题 37\apollref{VII.37}：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item 如果给定差大于短轴与其直边之差，那么 $\mathrm{M},\mu$ 都落在长轴之外（$\mathrm{M}$ 越出 $\mathrm{A}$，$\mu$ 越出 $\Gamma$），问题完全无解；
+  \item 如果给定差小于短轴与其直边之差，但大于长轴与其直边之差，那么仅 $\mu$ 落在长轴内，恰好有两条邻近短轴两侧的直径满足条件（其直边大于直径）；
+  \item 如果给定差小于长轴与其直边之差，那么 $\mathrm{M},\mu$ 都落在长轴 $\gseg{A\Gamma}$ 上，共有四条互异直径满足条件；
+  \item 不存在最小正差值，当 $\mathrm{M},\mu$ 汇合于中心 $\Theta$（即等共轭直径位置）时差值归零。
+\end{itemize}
+
+\textbf{推论 1}：容易证明，满足同一给定差的两条不等直径（一条直径大于直边、另一条直边大于直径），它们的长度之差恰好等于给定差值的一半。因此，如果已知这两条直径之一及其直边，就能立即求出另一条：将已知直径与给定差的一半分别相加与相减，所得两数其一为所求直径，另一为其直边。
+
+\textbf{推论 2}：由此可知，任一直径的两倍，等于“与该直径有相同边长差的另一条直径及其直边之和”。
+
+\textbf{推论 3}：由同一论证显然可见，椭圆中与其共轭直径相等的直径，恰好是任意两条满足“一条直径超出其直边之差等于另一条直边超出其直径之差”的直径的比例中项。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.25
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.25}{作图题：已知双曲线横轴与直边，求作与自身直边之和等于给定线段的直径}{Halley 1710, pp.\,160--162}
+\halleypage{160--162}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作一条直径的位置，使其与自身直边之和等于给定的线段。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$、第三比例线段 $\psi$，轴点 $\mathrm{E}$（$\gseg{\Theta E}=\tfrac{1}{2}\psi$ 朝向顶点 $\mathrm{A}$）、垂线 $\gseg{EX}=\gseg{\Xi\Theta}$ 及以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径的圆弧，交横轴于 $\mathrm{M}$（$d>p$，图（a））或双垂足 $\mathrm{M},\mu$（$p>3d$，图（b））。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwentyFive
+  \caption{卷 VIII 命题 25：双曲线已知直径与直边之和求作直径（a）$d>p$ 唯一解及（b）$p>3d$ 双解情形（Halley pp.\,161--162 点标）}
+  \label{fig:VIII.25}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析与解法一（引理 3 与引理 4）}：沿用双曲线前图，设 $\gseg{BK}$ 为所求直径。由卷 VII 命题 17\apollref{VII.17}，注意到双曲线中 $\gseg{NM}+\gseg{M\Xi}=2\gseg{\Theta M}$，因此
+\[
+\gseg{\Gamma\Delta} : \gseg{M\Xi} = (\text{给定和})^2 : 4\gsq{\Theta M} = \bigl(\tfrac{1}{2}\text{给定和}\bigr)^2 : \gsq{\Theta M}.
+\]
+作第三比例线段 $\psi$ 满足 $(d+p):(\tfrac{1}{2}\text{给定和})=(\tfrac{1}{2}\text{给定和}):\psi$，那么 $\grect{M\Xi}{\psi}=\gsq{\Theta M}$，即 $\gseg{M\Xi}:\gseg{\Theta M}=\gseg{\Theta M}:\psi$。由分比定理得 $\gseg{\Xi\Theta}:\gseg{\Theta M}=|\gseg{\Theta M}-\psi|:\psi$，从而 $\grect{\Xi\Theta}{\psi}=\gseg{\Theta M}\cdot|\gseg{\Theta M}-\psi|$。如果 $d>p$，该矩形超出正方形贴合到 $\psi$ 上（附注引理 3\apollref{VIII.Schol}）；如果 $d<p$，就亏缺正方形贴合到 $\psi$ 上（附注引理 4\apollref{VIII.Schol}）。
+
+\textbf{解法二（附注引理 2 统一捷法）}：同前题，对 $\gseg{M\Xi}:\gseg{\Theta M}=\gseg{\Theta M}:\psi$ 两次应用转比与更比，得到
+\[
+\gseg{M\Xi}\cdot\bigl((\psi \pm 2\gseg{\Xi\Theta}) - \gseg{M\Xi}\bigr) = \gsq{\Xi\Theta},
+\]
+其中 $d>p$ 取正号，$d<p$ 取负号。作图统一如下：按 $2(d+p):(\tfrac{1}{2}\text{给定和})=(\tfrac{1}{2}\text{给定和}):\tfrac{1}{2}\psi$ 求作 $\tfrac{1}{2}\psi$；从中心 $\Theta$ 朝顶点 $\mathrm{A}$ 方向截取 $\gseg{\Theta E}=\tfrac{1}{2}\psi$（那么在两种情形下 $\gseg{\Xi E}$ 都恰好等于 $\tfrac{1}{2}(\psi\pm 2\gseg{\Xi\Theta})$）；依照附注引理 2 在 $\mathrm{E}$ 处作垂线 $\gseg{EX}=\gseg{\Xi\Theta}$，以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}$ 为半径作圆弧，交横轴于所求垂足 $\mathrm{M}$（或在双解情形下交于 $\mathrm{M},\mu$ 两点）。
+
+\textbf{限定条件（根据卷 VII 命题 38--40\apollref{VII.38}\apollref{VII.39}\apollref{VII.40}）}：
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+  \item 当 $d>p$（卷 VII 命题 38）或 $\tfrac{1}{3}p\le d<p$（卷 VII 命题 39）时，横轴与其直边之和为最小，因此给定和必须大于 $d+p$，否则无解。
+  \item 当 $d<\tfrac{1}{3}p$（即 $p>3d$）时，有 $\gseg{\Xi\Theta}>\tfrac{1}{4}\gseg{A\Gamma}$。令 $\gseg{\Xi E}=\gseg{\Xi\Theta}$，那么点 $\mathrm{E}$ 落在顶点 $\mathrm{A}$ 外侧；以 $\mathrm{X}$ 为圆心、$\gseg{\Xi E}=\gseg{\Xi\Theta}$ 为半径的圆恰好与横轴相切于 $\mathrm{E}=\mathrm{M}$，所得直径 $\gseg{BK}$ 具有\textbf{最小边长和}。此时 $\gseg{NE}=3\gseg{\Xi E}$，所以由卷 VII 命题 6\apollref{VII.6}，该直径的直边是它自身的三倍（恰好合于卷 VII 命题 40\apollref{VII.40}）。由卷 VIII 命题 5\apollref{VIII.5}\halleynote{Halley 1710 原文此处也误印作“本卷命题 6”（\textit{in 6ta hujus}），实为双曲线情形的本卷命题 5，今据实订正。}，
+  \[
+  \gsq{BK}=\gseg{\Xi\Theta}\cdot(d+p)=\gseg{A\Theta}\cdot(p-d)=\tfrac{1}{2}\bigl(\text{横轴特征图形}-\gsq{A\Gamma}\bigr),
+  \]
+  而最小和 $S_{\min}=4\gseg{BK}$，因此 $S_{\min}^2=8d(p-d)=8\bigl(\text{横轴特征图形}-\gsq{A\Gamma}\bigr)$，且恰好有恒等式
+  \[
+  (d+p)^2 - S_{\min}^2 = (p - 3d)^2.
+  \]
+  由此判定：
+  \begin{itemize}[itemsep=1pt, topsep=1pt]
+    \item 如果给定和 $S$ 的平方小于 $(d+p)^2-(p-3d)^2$，问题无解；
+    \item 如果 $S^2+(p-3d)^2=(d+p)^2$，横轴同侧仅有 $\gseg{BK}$ 一解；
+    \item 如果 $S_{\min}<S<d+p$，圆弧在顶点 $\mathrm{A}$ 外侧交横轴于 $\mathrm{M},\mu$ 两点，横轴每侧在 $\gseg{BK}$ 两侧各得一解（共四条直径）；
+    \item 如果 $S=d+p$，$\mu$ 与顶点 $\mathrm{A}$ 重合，除横轴外每侧各有一解（共三条）；
+    \item 如果 $S>d+p$，$\mu$ 落入 $\mathrm{A}$ 内侧被舍去，仅 $\mathrm{M}$ 有效，横轴每侧在 $\gseg{BK}$ 外侧各有一解；且不存在最大和。
+  \end{itemize}
+\end{enumerate}
+
+\textbf{推论 1}：正如 $\gseg{BK}$ 为其最小边长和的四分之一，凡是与各自直边构成同一给定和的任意两条直径，它们的长度之和始终等于该给定和的一半。
+
+\textbf{推论 2}：与任一给定直径具有相同“直径与直边之和”的另一条直径，其长度等于给定直径直边超出该直径之差的一半（$\tfrac{1}{2}(p_1-d_1)$）；其直边等于给定直径直边与该直径三倍之和的一半（$\tfrac{1}{2}(p_1+3d_1)$）。
+
+\textbf{推论 3}：与横轴具有相同边长和的另一条直径，其长度等于 $\tfrac{1}{2}(p-d)$；其直边等于 $\tfrac{1}{2}(p+3d)$，也就是比横轴直边小 $\tfrac{1}{2}(p-3d)$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.26
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.26}{作图题：已知椭圆主轴与直边，求作与自身直边之和等于给定线段的直径}{Halley 1710, pp.\,162--163}
+\halleypage{162--163}%
+
+\begin{protasis}
+已知椭圆的长轴及其直边，求作一条直径，使其与自身直边之和等于给定的线段。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆同源线端点 $\mathrm{N},\Xi$，以及由第四比例项直接定出的垂足 $\mathrm{M}$ 与所求直径 $\gseg{BK}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwentySix
+  \caption{卷 VIII 命题 26：椭圆已知直径与直边之和直接定位垂足 $\mathrm{M}$（Halley p.\,163 点标）}
+  \label{fig:VIII.26}
+\end{figure}
+
+\begin{apollproof}[作毕]
+沿用椭圆前图，设 $\gseg{BK}$ 为所求直径。由卷 VII 命题 17\apollref{VII.17}，并注意到椭圆中 $\gseg{MN}+\gseg{M\Xi}=\gseg{N\Xi}$，因此
+\[
+\gseg{\Gamma\delta} : \gseg{M\Xi} = (\text{给定和})^2 : \gsq{N\Xi},
+\]
+其中 $\gseg{\Gamma\delta}=d-p$。其余各项都已知，所以 $\gseg{M\Xi}$ 与垂足 $\mathrm{M}$ 唯一确定。
+
+\textbf{作图}：作第四比例线段 $\gseg{M\Xi}$ 满足 $(\text{给定和})^2:\gsq{N\Xi}=(d-p):\gseg{M\Xi}$，从 $\Xi$ 朝 $\mathrm{N}$ 方向截取；只要问题有解，点 $\mathrm{M}$ 必落在长轴 $\gseg{A\Gamma}$ 上，其余作图同前。
+
+\textbf{限定条件}：根据卷 VII 命题 41\apollref{VII.41}，给定和不得小于长轴与其直边之和，也不得大于短轴与其直边之和；否则前者使 $\mathrm{M}$ 落出顶点 $\mathrm{A}$ 之外，后者使 $\mathrm{M}$ 落出顶点 $\Gamma$ 之外，均在椭圆外部。
+
+\textbf{直接求长法}：另由卷 VII 命题 30\apollref{VII.30}，椭圆中任一直径与“该直径及其直边之和”所围成的矩形，始终等于长轴与“长轴及其直边之和”所围成的矩形；于是成比例地有
+\[
+(\text{给定直径与直边之和}) : (\text{长轴与其直边之和}) = (\text{长轴}) : (\text{所求直径}).
+\]
+由此显然可见，当椭圆主轴及其直边给定时，任一直径与其直边之和处处与该直径本身成反比。
+\end{apollproof}
+\end{apollprop}

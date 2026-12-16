@@ -1,0 +1,754 @@
+% =============================================================================
+% book/public_chapters/book2_preface_01_14.tex
+% 第二卷：致欧德摩斯序、命题 1--14（双曲线渐近线的构造与核心性质）暨欧托基奥斯古注
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 192--219 & 1893 Vol. 2 pp. 290--303）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\chapter{渐近线、直径、轴与切线理论}
+\booksubtitle{\greek{Κωνικῶν β'} \quad $\cdot$ \quad \textit{Conicorum Liber II}（致欧德摩斯序与命题 1--53 全本）}
+
+% -----------------------------------------------------------------------------
+% 卷 II 序言：阿波罗尼奥斯致欧德摩斯
+% -----------------------------------------------------------------------------
+\section*{阿波罗尼奥斯致欧德摩斯序}
+\addcontentsline{toc}{section}{卷 II 序：阿波罗尼奥斯致欧德摩斯}
+\markright{卷 II 序：阿波罗尼奥斯致欧德摩斯}
+
+\heibergpage{I, 192--193}%
+\noindent\textbf{阿波罗尼奥斯致欧德摩斯：你好。}\apollid{II.Praef}\heibnote{Heiberg I, p.\,192 校勘注：主手稿 V 题署为“\greek{Ἀπολλωνίου κωνικῶν} $\bar{\beta}^{\text{\greek{ον}}}$”（其中 $\beta$ 为第二手改定）；手稿 v 也由 $\alpha$ 改作 $\beta$。又下文“\greek{ὑγιαίνεις}”一词，手稿 p 作祈愿式“\greek{ὑγιαίνοις}”。}
+
+如果你身体健康，那就太好了；我这边也还安好。我已派儿子阿波罗尼奥斯前往你那里，为你送去我所撰写的《圆锥曲线论》第二卷。请你仔细研读，并与配得上这类学问的人共同分享。至于我曾在以弗所（Ephesus）向你引荐过的几何学家斐洛尼德斯（Philonides）\transnote{拉俄狄刻亚的斐洛尼德斯（Philonides of Laodicea，约前 200--前 130），伊壁鸠鲁学派哲学家兼几何学家，曾活跃于塞琉古王室与帕加马学术圈，其生平残篇出土于赫库兰尼姆纸草（P.Herc.\,1044）。古希腊原文此处采用悬置主格（\greek{καὶ Φιλωνίδης δὲ ὁ γεωμέτρης \ldots\ μεταδὸς αὐτῷ}），译文按现代汉语自然句式重组。}，如果他日后前往帕加马一带，也请把这卷书分享给他。请多多保重身体。祝顺遂安康。
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 卷首（{\sffamily Heib.\,II,\,290--291}）\boxid{Eut.II.Praef}]
+\heibtag{II, 290--291}亲爱的挚友安特米奥斯：在着手为《圆锥曲线论》第二卷作注之际，我认为有必要先说明一点——对于本卷，我只注释那些无法直接凭第一卷所写内容加以理解的地方。\heibnote{Heiberg II, p.\,290 校勘注：手稿 W 与 p 卷首题署为“阿斯卡隆的欧托基奥斯为其校订版阿波罗尼奥斯《圆锥曲线论》第二卷所作注疏”。又句中“\greek{ὅσα ἂν μὴ ᾖ δυνατὸν}”的 \greek{ὅσα}（手稿作 \greek{ὡς}）与否定词 \greek{μή}（手稿脱漏）均系 Heiberg 据文意校定。}
+\end{eutociuscomment}
+
+% =============================================================================
+% 第一节：双曲线的渐近线及其基本性质（命题 1--14）
+% =============================================================================
+\section{双曲线的渐近线及其基本性质（命题 1--14）}
+
+% -----------------------------------------------------------------------------
+% 命题 II.1
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.1}{双曲线渐近线的构造与永不相交性}{Heiberg I, 192--195}
+\heibergpage{I, 192--195}%
+
+\begin{protasis}
+如果一条直线在双曲线的顶点处与之相切，并从该切线上、在直径的两侧各自截取一段线段，使该线段的平方等于特征图形的四分之一，那么从截线中心引向切线上所截两端点的直线，将不与该截线相交。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线；横直径 $\gseg{AB}$，中心 $\Gamma$，直边 $\gseg{BZ}$；顶点 $\mathrm{B}$ 处的切线 $\gseg{\Delta BE}$（满足 $\gsq{B\Delta} = \gsq{BE} = \tfrac{1}{4}\grect{AB}{BZ}$）；延长射线 $\gseg{\Gamma\Delta},\gseg{\Gamma E}$；反证假设交点 $\mathrm{H}$ 与纵坐标线 $\gseg{H\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropOne
+  \caption{卷 II 命题 1：由顶点切线截段 $\gsq{B\Delta}=\gsq{BE}=\tfrac{1}{4}\grect{AB}{BZ}$ 引出渐近线 $\gseg{\Gamma\Delta},\gseg{\Gamma E}$，虚线示归谬假设交点 $\mathrm{H}$（Heiberg I, pp.\,195--197 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一条双曲线，其直径为 $\gseg{AB}$，中心为 $\Gamma$，直边为 $\gseg{BZ}$；直线 $\gseg{\Delta E}$ 在顶点 $\mathrm{B}$ 处与截线相切，且以 $\gseg{B\Delta},\gseg{BE}$ 各自为边的正方形都等于由 $\gseg{AB},\gseg{BZ}$ 围成的特征图形的四分之一，即
+\begin{equation*}
+  \gsq{B\Delta} = \gsq{BE} = \tfrac{1}{4}\grect{AB}{BZ}.
+\end{equation*}
+连接 $\gseg{\Gamma\Delta},\gseg{\Gamma E}$ 并各自向外延长。我要证明：它们不与双曲线相交。
+
+如果可能，设 $\gseg{\Gamma\Delta}$ 与双曲线交于点 $\mathrm{H}$，并从 $\mathrm{H}$ 按序引纵坐标线 $\gseg{H\Theta}$；于是 $\gseg{H\Theta}$ 必平行于切线 $\gseg{\Delta B}$\apollref{I.17}。因为
+\begin{equation*}
+  \gseg{AB} : \gseg{BZ} = \gsq{AB} : \grect{AB}{BZ},
+\end{equation*}
+而 $\gsq{\Gamma B} = \tfrac{1}{4}\gsq{AB}$ 且 $\gsq{B\Delta} = \tfrac{1}{4}\grect{AB}{BZ}$，所以由相似三角形性质\euclidref{VI.4}可得
+\begin{equation*}
+  \gseg{AB} : \gseg{BZ} = \gsq{\Gamma B} : \gsq{\Delta B} = \gsq{\Gamma\Theta} : \gsq{\Theta H}.
+\end{equation*}
+另一方面，由双曲线特征关系\apollref{I.21}又有
+\begin{equation*}
+  \gseg{AB} : \gseg{BZ} = \grect{A\Theta}{\Theta B} : \gsq{\Theta H}.
+\end{equation*}
+因此 $\gsq{\Gamma\Theta} : \gsq{\Theta H} = \grect{A\Theta}{\Theta B} : \gsq{\Theta H}$，从而得到 $\grect{A\Theta}{\Theta B} = \gsq{\Gamma\Theta}$\euclidref{V.9}。然而这是荒谬的\euclidref{II.6}\transnote{由《几何原本》II.6，线段 $\gseg{AB}$ 在 $\Gamma$ 处平分并延长至 $\Theta$，总有 $\grect{A\Theta}{\Theta B} + \gsq{\Gamma B} = \gsq{\Gamma\Theta}$，因此 $\grect{A\Theta}{\Theta B}$ 严格小于 $\gsq{\Gamma\Theta}$。}。
+
+所以 $\gseg{\Gamma\Delta}$ 不会与双曲线相交。完全同理可证，$\gseg{\Gamma E}$ 也不与双曲线相交。由此，直线 $\gseg{\Gamma\Delta},\gseg{\Gamma E}$ 是该截线的\textbf{渐近线}（\greek{ἀσύμπτωτοι}）\transnote{古希腊语 \greek{ἀσύμπτωτος}（\textit{asymptotos}）字面义为“永不相交的、不会落在一起的”（由否定前缀 \greek{ἀ-}、\greek{σύν}“一起”与 \greek{πίπτω}“落下/相交”构成）。阿波罗尼奥斯在此首次正式引入这一影响两千年数学史的术语。}。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop1}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 1（{\sffamily Heib.\,II,\,290--291}）\boxid{Eut.II.1}]
+\heibtag{II, 290--291}第一命题没有其他图形分类，除非要指出$\langle$直径 $\gseg{AB}$ 未必总是轴$\rangle$\heibnote{Heiberg II, p.\,290--291 校勘注：手稿 W 与 p 在“\greek{εἰ μὴ ἄρα}”后有大段空白脱文，Heiberg 拟补作 $\langle$\greek{ὅτι ἡ ΑΒ οὐ πάντως ἄξων ἐστίν}$\rangle$。}；但这一点对图形构型并不造成差异。因为 $\gseg{\Delta\Gamma},\gseg{\Gamma E}$ 是截线的渐近线，无论选取哪一条直径及其端点处的切线，所得到的渐近线始终是相同的两条直线。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 斜坐标系中的渐近线方程]
+设双曲线在以直径 $\gseg{AB}=2a$（中心 $\Gamma$）与顶点切线为坐标轴的斜坐标系中的方程为
+\begin{equation*}
+  y^2 = \frac{p}{2a}(x^2 - a^2) = \frac{b^2}{a^2}(x^2 - a^2), \qquad\text{其中 } b^2 = \frac{1}{4}(2a\cdot p) = \tfrac{1}{4}\grect{AB}{BZ} = \gsq{B\Delta}.
+\end{equation*}
+于是直线 $\gseg{\Gamma\Delta},\gseg{\Gamma E}$ 正是 $y = \pm\frac{b}{a}x$。如果两者在横坐标 $x=\gseg{\Gamma\Theta}$ 处相交，就会推出 $x^2 - a^2 = x^2$ 即 $a^2 = 0$，矛盾！阿波罗尼奥斯的论证一步到位，且完全不依赖直径是否正交于切线。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.2
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.2}{渐近线夹角内不存在其他渐近线}{Heiberg I, 194--197}
+\heibergpage{I, 194--197}%
+
+\begin{protasis}
+在与前题相同的条件下，证明不存在另一条截割角 $\gang{\Delta\Gamma E}$ 的渐近线。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 II.1 的双曲线（直径 $\gseg{AB}$、中心 $\Gamma$、直边 $\gseg{BZ}$、切线 $\gseg{\Delta BE}$、渐近线 $\gseg{\Gamma\Delta},\gseg{\Gamma E}$）；反证射线 $\gseg{\Gamma\Theta}$；平行线 $\gseg{B\Theta} \parallel \gseg{\Gamma\Delta}$；点 $\mathrm{H}$（在 $\gseg{\Gamma\Delta}$ 延长线上，$\gseg{\Delta H}=\gseg{B\Theta}$）；直线 $\gseg{H\Theta}$ 延长依次交截线于 $\mathrm{K}$、交直径延长线于 $\Lambda$、交 $\gseg{\Gamma E}$ 延长线于 $\mathrm{M}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwo
+  \caption{卷 II 命题 2：归谬构型示意——如果射线 $\gseg{\Gamma\Theta}$ 落在截线上方不与之相交，那么纵截线 $\gseg{H\Theta K\Lambda M}$ 必导出矛盾（Heiberg I, p.\,197 点标）}
+\end{figure}
+
+\begin{apollproof}
+如果可能，设射线 $\gseg{\Gamma\Theta}$ 截割角 $\gang{\Delta\Gamma E}$ 且是双曲线的另一条渐近线\erratanote{此处原文隐含假定射线 $\gseg{\Gamma\Theta}$ 落在上半角 $\gang{\Delta\Gamma B}$ 内（落在下半角 $\gang{B\Gamma E}$ 时完全对称），且反证假设“$\gseg{\Gamma\Theta}$ 不交截线”导致它必位于曲线上支与渐近线 $\gseg{\Gamma\Delta}$ 之间，从而 $\Theta$ 落在 $\mathrm{H}$ 与 $\mathrm{K}$ 之间（即 $\gseg{HK} > \gseg{H\Theta}$）。第三阶段 Lean 4 形式化时须显式补全此凸性/顺序引理。}。过顶点 $\mathrm{B}$ 作 $\gseg{B\Theta} \parallel \gseg{\Gamma\Delta}$，交 $\gseg{\Gamma\Theta}$ 于 $\Theta$\transnote{如欧托基奥斯古注所指出，因 $\gseg{B\Theta} \parallel \gseg{\Gamma\Delta}$，所以射线 $\gseg{B\Theta}$ 必与位于角 $\gang{\Delta\Gamma B}$ 内部的 $\gseg{\Gamma\Theta}$ 相交，且实际上会先与截线相交。}；在 $\gseg{\Gamma\Delta}$ 延长线上截取 $\gseg{\Delta H} = \gseg{B\Theta}$；连接 $\gseg{H\Theta}$ 并延长，依次交截线于 $\mathrm{K}$、交直径于 $\Lambda$、交另一渐近线于 $\mathrm{M}$。
+
+\heibergpage{I, 196--197}%
+因为 $\gseg{B\Theta}$ 与 $\gseg{\Delta H}$ 相等且平行，所以 $\gseg{\Delta B}$ 与 $\gseg{H\Theta}$ 也相等且平行\euclidref{I.33}。又因为线段 $\gseg{AB}$ 在 $\Gamma$ 处被平分，且在其延长线上添接了线段 $\gseg{B\Lambda}$，所以
+\begin{equation*}
+  \grect{A\Lambda}{\Lambda B} + \gsq{\Gamma B} = \gsq{\Gamma\Lambda}\euclidref{II.6}.
+\end{equation*}
+同样地，因为 $\gseg{HM} \parallel \gseg{\Delta E}$ 且 $\gseg{\Delta B} = \gseg{BE}$，所以 $\gseg{H\Lambda} = \gseg{\Lambda M}$\euclidref{VI.1, VI.4}。既然 $\gseg{H\Theta} = \gseg{\Delta B}$，就有 $\gseg{HK} > \gseg{\Delta B}$；而且因为 $\gseg{\Lambda M} > \gseg{BE}$，又有 $\gseg{KM} > \gseg{BE}$。因此
+\begin{equation*}
+  \grect{MK}{KH} > \grect{\Delta B}{BE} = \gsq{\Delta B}.
+\end{equation*}
+
+另一方面，由命题 1\apollref{II.1} 有 $\gseg{AB} : \gseg{BZ} = \gsq{\Gamma B} : \gsq{B\Delta}$；但由双曲线特征关系\apollref{I.21} 得到 $\gseg{AB} : \gseg{BZ} = \grect{A\Lambda}{\Lambda B} : \gsq{\Lambda K}$，而由相似三角形\euclidref{VI.4} 得到 $\gsq{\Gamma B} : \gsq{B\Delta} = \gsq{\Gamma\Lambda} : \gsq{\Lambda H}$，所以有
+\begin{equation*}
+  \gsq{\Gamma\Lambda} : \gsq{\Lambda H} = \grect{A\Lambda}{\Lambda B} : \gsq{\Lambda K}.
+\end{equation*}
+既然整体 $\gsq{\Gamma\Lambda}$ 与整体 $\gsq{\Lambda H}$ 之比，等于所减去部分 $\grect{A\Lambda}{\Lambda B}$ 与所减去部分 $\gsq{\Lambda K}$ 之比，那么所余部分之比也与之相等\euclidref{V.19}：其中 $\gsq{\Gamma\Lambda} - \grect{A\Lambda}{\Lambda B} = \gsq{\Gamma B}$\euclidref{II.6}，而 $\gsq{\Lambda H} - \gsq{\Lambda K} = \grect{MK}{KH}$\euclidref{II.5}（因为 $\gseg{HM}$ 在 $\Lambda$ 处平分、在 $\mathrm{K}$ 处分成不等两段）。于是
+\begin{equation*}
+  \gsq{\Gamma B} : \grect{MK}{KH} = \gsq{\Gamma\Lambda} : \gsq{\Lambda H} = \gsq{\Gamma B} : \gsq{\Delta B}.
+\end{equation*}
+由此推得 $\gsq{\Delta B} = \grect{MK}{KH}$\euclidref{V.9}，这与前文已证的 $\grect{MK}{KH} > \gsq{\Delta B}$ 相矛盾！\heibnote{Heiberg I, p.\,196 校勘注：第 9 行主手稿 V 衍录了第 10--11 行的半句，第 18 行误将 $\gseg{\Gamma\Theta}$ 抄作 $\gseg{\Gamma\Delta}$，手稿 p 已据文意校正。}因此，$\gseg{\Gamma\Theta}$ 不可能是截线的渐近线。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop2}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 2（{\sffamily Heib.\,II,\,290--291}）\boxid{Eut.II.2}]
+\heibtag{II, 290--291}本命题同样没有其他图形分类。不过需要留意的是：直线 $\gseg{B\Theta}$ 必然在两个点上割切双曲线\transnote{其中一个交点即为顶点 $\mathrm{B}$，另一交点位于截线上支，且在线段 $\gseg{B\Theta}$ 上早于交点 $\Theta$。}；因为它平行于 $\gseg{\Gamma\Delta}$\heibnote{Heiberg II, p.\,290--291 校勘注：手稿 W 与 p 第 15 行误作 \greek{ΕΘ}，Commandino 校订为 \greek{ΓΖ}（对应 Heiberg 渐近线 $\gseg{\Gamma\Delta}$）。}，所以必然会与 $\gseg{\Gamma\Theta}$ 相交，从而在交于 $\Theta$ 之前就已经与截线相交了。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 任意斜率小于 $b/a$ 的过心射线必交双曲线]
+如果射线 $\gseg{\Gamma\Theta}$ 的斜率满足 $|m| < b/a$，代入双曲线方程 $y^2 = \frac{b^2}{a^2}(x^2 - a^2)$ 直接解得实交点 $x = \frac{ab}{\sqrt{b^2 - a^2 m^2}}$。阿波罗尼奥斯的纯综合证法则绕开了无理数开方：只要用一条与渐近线夹角内部的任意射线 $\gseg{\Gamma\Theta}$ 造出线段 $\gseg{H\Theta}=\gseg{\Delta B}$，再配合等式 $\grect{HK}{KM} = \gsq{\Delta B}$（该恒等式本身就为命题 II.10 埋下伏笔！），就以极其优雅的方式证明了任何位于渐近线夹角内部的过心射线都必然穿过双曲线。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.3
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.3}{双曲线切线必交两渐近线、在切点被平分且半切线平方等于特征图形的四分之一}{Heiberg I, 196--199}
+\heibergpage{I, 196--199}%
+
+\begin{protasis}
+如果一条直线与双曲线相切，那么它必与两条渐近线都相交，并在切点处被平分；而且以切点两侧每半段为边的正方形，都等于就过切点的直径所作特征图形的四分之一。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\mathrm{AB}\Gamma$，中心 $\mathrm{E}$，渐近线 $\gseg{ZE},\gseg{EH}$；切点 $\mathrm{B}$ 处的切线 $\gseg{\Theta K}$（延长交两渐近线于 $\mathrm{Z},\mathrm{H}$）；过切点 $\mathrm{B}$ 的直径 $\gseg{B\Delta}$（$\gseg{E\Delta}=\gseg{BE}$）；反证截取段 $\gseg{\Theta B},\gseg{BK}$ 及其连线 $\gseg{E\Theta},\gseg{EK}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropThree
+  \caption{卷 II 命题 3：切线 $\gseg{ZBH}$ 与渐近线 $\gseg{EZ},\gseg{EH}$ 必相交且 $\gseg{BZ}=\gseg{BH}$，其平方等于就直径 $\gseg{B\Delta}$ 所作特征图形的四分之一（Heiberg I, p.\,198 点标）}
+\end{figure}
+
+\begin{apollproof}
+设双曲线为 $\mathrm{AB}\Gamma$，其中心为 $\mathrm{E}$，渐近线为 $\gseg{ZE},\gseg{EH}$；直线 $\gseg{\Theta K}$ 在点 $\mathrm{B}$ 处与截线相切。我先证明：$\gseg{\Theta K}$ 延长后必与 $\gseg{ZE},\gseg{EH}$ 相交。
+
+如果可能，设它不与两渐近线相交。连接 $\gseg{EB}$ 并反向延长，取 $\gseg{E\Delta} = \gseg{BE}$，于是 $\gseg{B\Delta}$ 是该双曲线的一条直径\apollref{I.51 后记}。在切线上取 $\gseg{\Theta B}$ 与 $\gseg{BK}$，使 $\gsq{\Theta B}$ 与 $\gsq{BK}$ 各自等于就直径 $\gseg{B\Delta}$ 所作特征图形的四分之一，并连接 $\gseg{E\Theta},\gseg{EK}$。根据命题 1\apollref{II.1}，$\gseg{E\Theta},\gseg{EK}$ 必是截线的渐近线；但这与前题\apollref{II.2}相矛盾\erratanote{此处归谬分两种子情形：如果 $\gseg{E\Theta}$ 落入角 $\gang{ZEH}$ 内部，那么与命题 II.2“无其他渐近线截割该角”矛盾；如果反过来 $\gseg{EZ}$ 落入角 $\gang{\Theta EK}$ 内部，同样与命题 II.2 矛盾。如果 $\gseg{\Theta K}$ 平行于其中一条渐近线，那么另一端必会与之相交（其实也不可能平行，否则 $\gseg{E\Theta}$ 落入角内同样矛盾）。第三阶段 Lean 4 形式化须补全此排中情形。}，因为已知 $\gseg{ZE},\gseg{EH}$ 才是渐近线。因此，切线 $\gseg{K\Theta}$ 延长后必与渐近线 $\gseg{EZ},\gseg{EH}$ 相交于点 $\mathrm{Z},\mathrm{H}$。
+
+下面再证明：以 $\gseg{BZ},\gseg{BH}$ 各自为边的正方形，也都等于就直径 $\gseg{B\Delta}$ 所作特征图形的四分之一（从而也有 $\gseg{BZ}=\gseg{BH}$）。如果不然，可设切线上另取的点 $\Theta,\mathrm{K}$ 满足 $\gsq{B\Theta},\gsq{BK}$ 等于该特征图形的四分之一\heibnote{Heiberg I, p.\,198 校勘注：第 21 行主手稿 V 误将 $\gseg{BK}$ 抄作 $\gseg{\Theta K}$，手稿 p 已校订。}。由命题 1\apollref{II.1}，直线 $\gseg{\Theta E},\gseg{EK}$ 必为截线的渐近线，但这同样与命题 2\apollref{II.2}相矛盾。所以，以 $\gseg{ZB},\gseg{BH}$ 各自为边的正方形必等于就直径 $\gseg{B\Delta}$ 所作特征图形的四分之一，且切线在切点 $\mathrm{B}$ 处被平分。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop3}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 渐近线的不变性与共轭半直径长度]
+命题 II.3 确立了双曲线极其核心的几何不变量：无论选择曲线上哪一点 $\mathrm{B}$，该点切线被两渐近线所截的线段 $\gseg{ZH}$ 总在 $\mathrm{B}$ 处平分，且半切线段长度 $\gseg{BZ}=\gseg{BH}=b'$ 恰好等于过 $\mathrm{B}$ 的横直径 $\gseg{B\Delta}=2a'$ 所对应的\textbf{第二半直径}（因为 $b'^2 = \tfrac{1}{4}(2a'\cdot p')$）！因此，渐近线完全不依赖于初始直径的选取（呼应欧托基奥斯在 II.1 的精辟评述），且任意一点的切线与两渐近线围成的三角形 $\gtri{EZH}$ 面积 $\frac{1}{2}\cdot 2a'\cdot b'\sin\omega = ab\sin\theta$ 总是常数（卷 III 命题 1 的先声）。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.4
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.4}{作图题：给定两条渐近线及其夹角内一点作双曲线}{Heiberg I, 198--201}
+\heibergpage{I, 198--201}%
+
+\begin{protasis}
+给定两条构成一个角的直线，以及位于该角内部的一个点，要求过该点作一条称为双曲线的圆锥截线，使这两条给定直线成为它的渐近线。
+\end{protasis}
+
+\begin{diorismos}
+给定相交于点 $\mathrm{A}$ 的两条直线 $\gseg{A\Gamma},\gseg{AB}$（构成任意角 $\gang{\Gamma AB}$），以及位于角 $\gang{\Gamma AB}$ 内部的任意给定点 $\Delta$。
+\end{diorismos}
+
+\begin{geomobjects}
+给定角边 $\gseg{A\Gamma},\gseg{AB}$ 及角内定点 $\Delta$；直径 $\gseg{\Delta E}$（$\gseg{AE}=\gseg{\Delta A}$）；平行线 $\gseg{\Delta Z}\parallel\gseg{AB}$（$\mathrm{Z}$ 在 $\gseg{A\Gamma}$ 上，截 $\gseg{Z\Gamma}=\gseg{AZ}$）；切线 $\gseg{\Gamma\Delta B}$；直边 $\mathrm{H}$（满足 $\grect{\Delta E}{H} = \gsq{\Gamma B}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFour
+  \caption{卷 II 命题 4：过角 $\gang{\Gamma AB}$ 内定点 $\Delta$ 构造切线 $\gseg{\Gamma\Delta B}$ 与直边 $\mathrm{H}$，再调用卷 I 作图题作出以 $\gseg{A\Gamma},\gseg{AB}$ 为渐近线的双曲线（Heiberg I, p.\,201 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设两条给定直线 $\gseg{A\Gamma},\gseg{AB}$ 在 $\mathrm{A}$ 处构成任意角，另给定角内一点 $\Delta$。现在要求过点 $\Delta$ 作一条双曲线，使 $\gseg{\Gamma A},\gseg{AB}$ 为其渐近线。
+
+\heibergpage{I, 200--201}%
+连接 $\gseg{A\Delta}$ 并反向延长至 $\mathrm{E}$，截取 $\gseg{AE} = \gseg{\Delta A}$；过 $\Delta$ 作 $\gseg{\Delta Z} \parallel \gseg{AB}$（交 $\gseg{A\Gamma}$ 于 $\mathrm{Z}$），在 $\gseg{A\Gamma}$ 上截取 $\gseg{Z\Gamma} = \gseg{AZ}$；连接 $\gseg{\Gamma\Delta}$ 并延长交 $\gseg{AB}$ 于 $\mathrm{B}$；求作线段 $\mathrm{H}$，使
+\begin{equation*}
+  \grect{\Delta E}{H} = \gsq{\Gamma B}.
+\end{equation*}
+延长 $\gseg{A\Delta}$，围绕横直径 $\gseg{\Delta E}$、过顶点 $\Delta$ 作出一条双曲线\apollref{I.54, I.55}\heibnote{Heiberg I, p.\,201 校勘注：Heiberg 拉丁对译此处方括号误印为 \texttt{[I, 53]}（卷 I 命题 53 为抛物线作图题），实际依据的应是双曲线作图题卷 I 命题 54--55。}，使其按平行于 $\gseg{\Gamma B}$ 的方向引向直径的各条纵坐标线的平方，等于贴合在直边 $\mathrm{H}$ 上、且超出一个相似于矩形 $\grect{\Delta E}{H}$ 的图形的面积。
+
+验证如下：因为 $\gseg{\Delta Z} \parallel \gseg{BA}$ 且 $\gseg{\Gamma Z} = \gseg{ZA}$，所以必有 $\gseg{\Gamma\Delta} = \gseg{\Delta B}$\euclidref{VI.2}，从而 $\gsq{\Gamma B} = 4\gsq{\Gamma\Delta}$。但按作图已有 $\gsq{\Gamma B} = \grect{\Delta E}{H}$，因此
+\begin{equation*}
+  \gsq{\Gamma\Delta} = \gsq{\Delta B} = \tfrac{1}{4}\grect{\Delta E}{H}.
+\end{equation*}
+根据命题 1\apollref{II.1}可知，$\gseg{AB},\gseg{A\Gamma}$ 正是所作双曲线的渐近线。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop4}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 两渐近线与一曲线点唯一确定双曲线]
+在斜坐标系（以两渐近线为 $u,v$ 轴）下，双曲线方程为 $uv = c$；给定曲线上一点 $\Delta(u_0, v_0)$ 立即唯一决定常数 $c = u_0 v_0$。阿波罗尼奥斯的纯尺规—圆锥作法极为精妙：利用中位线 $\gseg{\Delta Z}\parallel\gseg{AB}$ 与 $\gseg{Z\Gamma}=\gseg{AZ}$，一步即构造出在 $\Delta$ 处被平分的线段 $\gseg{\Gamma\Delta B}$（也就是所求双曲线在 $\Delta$ 处的切线！），随即由 $\gseg{\Delta E}=2\gseg{A\Delta}$ 与 $\gseg{\Gamma B}=2\gseg{\Gamma\Delta}$ 直接调用 I.54--55 完成双曲线构造。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.5
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.5}{抛物线或双曲线的直径平分一弦时，端点切线平行于该弦}{Heiberg I, 200--203}
+\heibergpage{I, 200--203}%
+
+\begin{protasis}
+如果抛物线或双曲线的一条直径平分截线内某条直线段，那么在直径端点处与截线相切的直线必平行于被平分的直线段。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线或双曲线 $\mathrm{AB}\Gamma$，直径 $\gseg{\Delta BE}$（端点 $\mathrm{B}$）；顶点切线 $\gseg{ZBH}$；被直径平分的弦 $\gseg{AE\Gamma}$（$\gseg{AE}=\gseg{E\Gamma}$）；反证平行弦 $\gseg{\Gamma K\Theta} \parallel \gseg{ZH}$ 及连线 $\gseg{A\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFive
+  \caption{卷 II 命题 5：抛物线（或双曲线）直径 $\gseg{\Delta BE}$ 平分弦 $\gseg{A\Gamma}$ 于 $\mathrm{E}$，那么顶点切线 $\gseg{ZBH}\parallel\gseg{A\Gamma}$（Heiberg I, p.\,203 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{AB}\Gamma$ 是一条抛物线或双曲线，其直径为 $\gseg{\Delta BE}$，直线 $\gseg{ZBH}$ 在顶点 $\mathrm{B}$ 处与截线相切；又在截线内引一条直线段 $\gseg{AE\Gamma}$ 使 $\gseg{AE}=\gseg{E\Gamma}$。我要证明：$\gseg{A\Gamma} \parallel \gseg{ZH}$。
+
+\heibergpage{I, 202--203}%
+如果不然，过 $\Gamma$ 作 $\gseg{\Gamma\Theta} \parallel \gseg{ZH}$（交直径于 $\mathrm{K}$、交截线于 $\Theta$），并连接 $\gseg{\Theta A}$。因为 $\mathrm{AB}\Gamma$ 是以 $\gseg{\Delta E}$ 为直径、$\gseg{ZH}$ 为切线的抛物线或双曲线，且 $\gseg{\Gamma\Theta} \parallel \gseg{ZH}$，所以 $\gseg{\Gamma K} = \gseg{K\Theta}$\apollref{I.46, I.47}。但已知又有 $\gseg{\Gamma E} = \gseg{EA}$；由此推出 $\gseg{A\Theta} \parallel \gseg{KE}$\euclidref{VI.2}。然而这是不可能的，因为割线 $\gseg{A\Theta}$ 延长后必然与直径 $\gseg{B\Delta}$ 相交\apollref{I.22}。所以 $\gseg{A\Gamma}$ 必平行于切线 $\gseg{ZH}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop5}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 唯一纵坐标方向的刻画]
+命题 II.5 与 II.6 共同证明了一件事：在圆锥曲线上，每条直径只对应\textbf{唯一}一个平行弦（纵坐标线）方向——只要一条弦被该直径平分，它就必定平行于直径端点处的切线（椭圆/圆中排除过中心的直径弦，因为任意过心弦都被中心平分）。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.6
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.6}{椭圆或圆的直径平分非过心弦时，端点切线平行于该弦}{Heiberg I, 202--205}
+\heibergpage{I, 202--205}%
+
+\begin{protasis}
+如果椭圆或圆周的一条直径平分一条不经过中心的直线段，那么在直径端点处与截线相切的直线必平行于被平分的直线段。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆或圆周，直径 $\gseg{AB}$；不经过中心的弦 $\gseg{\Gamma\Delta}$（被 $\gseg{AB}$ 平分于 $\mathrm{E}$）；反证平行弦 $\gseg{\Delta HZ}$（交 $\gseg{AB}$ 于 $\mathrm{H}$）；中心 $\mathrm{K}$（当 $\mathrm{H}$ 非中心时）；过心直径 $\gseg{\Delta K\Theta}$ 与连线 $\gseg{\Gamma Z},\gseg{\Gamma\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropSix
+  \caption{卷 II 命题 6：椭圆（或圆）直径 $\gseg{AB}$ 平分非过心弦 $\gseg{\Gamma\Delta}$ 于 $\mathrm{E}$，那么 $\mathrm{A}$ 处的切线平行于 $\gseg{\Gamma\Delta}$（Heiberg I, p.\,202 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一条椭圆或圆周，其直径为 $\gseg{AB}$，且 $\gseg{AB}$ 在点 $\mathrm{E}$ 处平分一条不经过中心的直线段 $\gseg{\Gamma\Delta}$。我要证明：在 $\mathrm{A}$ 处与截线相切的直线平行于 $\gseg{\Gamma\Delta}$。
+
+如果不然，设弦 $\gseg{\Delta Z}$ 平行于在 $\mathrm{A}$ 处相切的直线（与 $\gseg{AB}$ 交于 $\mathrm{H}$）；于是必有 $\gseg{\Delta H} = \gseg{ZH}$\apollref{I.47}。但已知又有 $\gseg{\Delta E} = \gseg{E\Gamma}$，由此推出 $\gseg{\Gamma Z} \parallel \gseg{HE}$（即 $\gseg{\Gamma Z} \parallel \gseg{AB}$）\euclidref{VI.2}。然而这是荒谬的：
+\begin{itemize}
+  \item 如果点 $\mathrm{H}$ 恰好是截线 $\mathrm{AB}$ 的中心，那么 $\gseg{\Gamma Z}$ 延长后必与 $\gseg{AB}$ 相交\apollref{I.23}\transnote{当 $\mathrm{H}$ 为中心时，$\gseg{\Delta Z}$ 与 $\gseg{AB}$ 都是过中心的共轭直径，弦 $\gseg{\Gamma Z}$ 连接不同半弧上的点，由卷 I 命题 23 必与直径 $\gseg{AB}$ 相交（更直接地，如果 $\gseg{\Gamma Z}\parallel\gseg{AB}$，因 $\gseg{\Gamma Z}$ 被共轭直径平分，将导致点 $\Gamma$ 也在切线侧对称，其实也可径由过心弦 $\gseg{\Delta Z}$ 被中心平分而与下述一般情形合并证明）。}；
+  \item 如果点 $\mathrm{H}$ 不是中心，那么设中心为 $\mathrm{K}$，连接 $\gseg{\Delta K}$ 并延长交截线于 $\Theta$，再连接 $\gseg{\Gamma\Theta}$。因为 $\gseg{\Delta K} = \gseg{K\Theta}$\apollref{I.30} 且 $\gseg{\Delta E} = \gseg{E\Gamma}$，\heibergpage{I, 204--205}所以 $\gseg{\Gamma\Theta} \parallel \gseg{AB}$\euclidref{VI.2}；但前面已经得到 $\gseg{\Gamma Z} \parallel \gseg{AB}$，于是过同一点 $\Gamma$ 存在两条不同直线都平行于 $\gseg{AB}$，荒谬！\euclidref{I.30}
+\end{itemize}
+所以，在 $\mathrm{A}$ 处与截线相切的直线必平行于 $\gseg{\Gamma\Delta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop6}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 排除过心弦的必要性]
+在椭圆或圆中，由于\textbf{所有}过中心的弦都在中心处彼此平分，如果不排除“$\gseg{\Gamma\Delta}$ 经过中心”的情形，那么任何一条直径 $\gseg{AB}$ 都会平分任意其他过心弦 $\gseg{\Gamma\Delta}$，但 $\mathrm{A}$ 处的切线仅平行于那一条与 $\gseg{AB}$ 共轭的过心直径，而绝不平行于其余过心弦。阿波罗尼奥斯在此显式加上“不经过中心（\greek{μὴ διὰ τοῦ κέντρου οὖσαν}）”的严格限定，逻辑滴水不漏。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.7
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.7}{切点与平行弦中点的连线必为直径}{Heiberg I, 204--205}
+\heibergpage{I, 204--205}%
+
+\begin{protasis}
+如果一条直线与圆锥截线或圆周相切，在截线内部引一条平行于该切线的直线段并将其平分，那么从切点引向中点的直线必是截线的直径。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线或圆周 $\mathrm{AB}\Gamma$；切线 $\gseg{ZH}$（切点 $\mathrm{B}$）；平行弦 $\gseg{A\Gamma} \parallel \gseg{ZH}$（中点 $\mathrm{E}$）；连线 $\gseg{BE}$；反证另一直径 $\gseg{B\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropSeven
+  \caption{卷 II 命题 7：过切点 $\mathrm{B}$ 与平行弦 $\gseg{A\Gamma}$ 的中点 $\mathrm{E}$ 的直线 $\gseg{BE}$ 必为直径（Heiberg I, p.\,205 点标）}
+\end{figure}
+
+\begin{apollproof}
+设圆锥截线或圆周为 $\mathrm{AB}\Gamma$，直线 $\gseg{ZH}$ 在 $\mathrm{B}$ 处与之相切；在截线内作 $\gseg{A\Gamma} \parallel \gseg{ZH}$，平分 $\gseg{A\Gamma}$ 于 $\mathrm{E}$，并连接 $\gseg{BE}$。我要证明：$\gseg{BE}$ 是截线的直径。
+
+如果不然，设过 $\mathrm{B}$ 的另一条直线 $\gseg{B\Theta}$ 是截线的直径（交 $\gseg{A\Gamma}$ 于 $\Theta$）\erratanote{此处证明隐含使用了卷 I 命题 46--47 的存在性结果：“过圆锥曲线上任意一点 $\mathrm{B}$ 必存在一条以 $\mathrm{B}$ 为顶点、并平分所有平行于 $\mathrm{B}$ 处切线的弦的直径”，因而可假定该直径是异于 $\gseg{BE}$ 的某条直线 $\gseg{B\Theta}$ 而导出矛盾。第三阶段 Lean 4 形式化须显式调用 I.46--47 给出过 $\mathrm{B}$ 的直径的存在性。}。于是根据直径定义\apollref{I.Def4}应有 $\gseg{A\Theta} = \gseg{\Theta\Gamma}$；然而这是荒谬的，因为已知 $\gseg{AE} = \gseg{E\Gamma}$。因此 $\gseg{B\Theta}$ 不可能是截线的直径。完全同理可证，除 $\gseg{BE}$ 之外，没有任何其他直线可能是该直径。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop7}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 切线—平行弦构造直径的基本引理]
+命题 II.7 是卷 II 后续诸多定理与作图题（如 II.8、II.10、II.44）的基石：只需知道某点切线与一条平行弦的中点，即可唯一锁定过该切点的直径。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.8
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.8}{双曲线割线必交两渐近线且两外截段相等}{Heiberg I, 204--207}
+\heibergpage{I, 204--207}%
+
+\begin{protasis}
+如果一条直线与双曲线相交于两点，那么它向两端延长后必与两条渐近线相交，且从该直线上被截线与渐近线所截出的两外段相等。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\mathrm{AB}\Gamma$，中心 $\Delta$，渐近线 $\gseg{E\Delta},\gseg{\Delta Z}$；割线 $\gseg{A\Gamma}$（中点 $\mathrm{H}$，延长交两渐近线于 $\mathrm{E},\mathrm{Z}$）；直径 $\gseg{\Delta BH}$（交曲线于 $\mathrm{B}$）；切线 $\gseg{\Theta BK}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropEight
+  \caption{卷 II 命题 8：双曲线割线 $\gseg{A\Gamma}$ 延长交两渐近线于 $\mathrm{E},\mathrm{Z}$，且两外截段 $\gseg{AE}=\gseg{\Gamma Z}$（Heiberg I, p.\,207 点标）}
+\end{figure}
+
+\begin{apollproof}
+设双曲线为 $\mathrm{AB}\Gamma$，其渐近线为 $\gseg{E\Delta},\gseg{\Delta Z}$，直线 $\gseg{A\Gamma}$ 与双曲线 $\mathrm{AB}\Gamma$ 交于两点 $\mathrm{A},\Gamma$。我要证明：它向两端延长后必与两渐近线相交，且 $\gseg{\Gamma Z} = \gseg{AE}$。
+
+\heibergpage{I, 206--207}%
+平分 $\gseg{A\Gamma}$ 于 $\mathrm{H}$，连接 $\gseg{\Delta H}$（交曲线于 $\mathrm{B}$）。于是 $\gseg{\Delta H}$ 必是截线的直径\apollref{II.7}\erratanote{Heiberg 拉丁译文此处标注 \texttt{[prop. VII]}，更严密地应结合卷 I 命题 51 推论与卷 II 命题 2：设过中心 $\Delta$ 落在角 $\gang{E\Delta Z}$ 内的直径平分平行于 $\gseg{A\Gamma}$ 的一切弦，因该直径既过中心 $\Delta$ 又平分弦 $\gseg{A\Gamma}$，所以必经过中点 $\mathrm{H}$，从而即为直线 $\gseg{\Delta H}$。第三阶段 Lean 4 验证时显式补齐此直径存在与唯一性步骤。}；因此，在 $\mathrm{B}$ 处与截线相切的直线平行于 $\gseg{A\Gamma}$\apollref{II.5}。设此切线为 $\gseg{\Theta BK}$，于是它必与两渐近线 $\gseg{E\Delta},\gseg{\Delta Z}$ 相交\apollref{II.3}。既然 $\gseg{A\Gamma} \parallel \gseg{K\Theta}$，而 $\gseg{K\Theta}$ 与 $\gseg{\Delta K},\gseg{\Delta\Theta}$ 相交\heibnote{Heiberg I, p.\,206 校勘注：第 5 行主手稿 V 误将 $\gseg{\Delta\Theta}$ 抄作 $\gseg{K\Theta}$，手稿 p 已校订。}，所以 $\gseg{A\Gamma}$ 向两端延长后也必与 $\gseg{\Delta E},\gseg{\Delta Z}$ 相交。
+
+设交点为 $\mathrm{E},\mathrm{Z}$。因为 $\gseg{\Theta B} = \gseg{BK}$\apollref{II.3}，由平行线相似比\euclidref{VI.4}立即得到 $\gseg{ZH} = \gseg{HE}$。又因 $\gseg{HA} = \gseg{H\Gamma}$，两式相减就得到 $\gseg{\Gamma Z} = \gseg{AE}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop8}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 极其优美的双曲线等截段定理]
+命题 II.8 揭示了双曲线最广为人知的几何标志之一：任意一条割线夹在两渐近线间的线段 $\gseg{EZ}$ 与夹在双曲线上的弦 $\gseg{A\Gamma}$ 共享同一中点 $\mathrm{H}$，因而两外截段 $\gseg{AE} = \gseg{\Gamma Z}$ 总是相等！现代甚至可直接利用这一性质仅凭直尺与圆规逐点绘出双曲线（已知渐近线与曲线上一点 $\mathrm{A}$，过 $\mathrm{A}$ 任作直线交两渐近线于 $\mathrm{E},\mathrm{Z}$，截取 $\gseg{\Gamma Z}=\gseg{AE}$ 就能得到曲线上新点 $\Gamma$）。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.9
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.9}{渐近线间被双曲线平分的线段必与双曲线相切}{Heiberg I, 206--207}
+\heibergpage{I, 206--207}%
+
+\begin{protasis}
+如果一条与两渐近线相交的直线段被双曲线平分，那么它仅在一个点上与该截线相接触。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线，渐近线 $\gseg{\Gamma A},\gseg{A\Delta}$；线段 $\gseg{\Gamma\Delta}$（被曲线平分于 $\mathrm{E}$，即 $\gseg{\Gamma E}=\gseg{E\Delta}$）；反证第二交点 $\mathrm{B}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropNine
+  \caption{卷 II 命题 9：如果直线段 $\gseg{\Gamma\Delta}$ 被双曲线平分于 $\mathrm{E}$，那么不可能再有第二交点 $\mathrm{B}$（Heiberg I, p.\,206 点标）}
+\end{figure}
+
+\begin{apollproof}
+设与渐近线 $\gseg{\Gamma A},\gseg{A\Delta}$ 相交的直线段 $\gseg{\Gamma\Delta}$ 在点 $\mathrm{E}$ 处被双曲线平分（$\gseg{\Gamma E} = \gseg{E\Delta}$）。我要证明：它不在任何其他点上与截线接触。
+
+如果可能，设它还在另一点 $\mathrm{B}$ 处与截线接触。于是根据前题\apollref{II.8}必有 $\gseg{\Gamma E} = \gseg{B\Delta}$；然而这是荒谬的，因为已知 $\gseg{\Gamma E} = \gseg{E\Delta}$（所以 $\gseg{B\Delta} = \gseg{E\Delta}$，与 $\mathrm{B}\neq\mathrm{E}$ 矛盾）。所以 $\gseg{\Gamma\Delta}$ 不可能在任何其他点上与截线接触（即它在 $\mathrm{E}$ 处与双曲线相切）。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop9}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 命题 II.3 的逆定理]
+结合卷 I 命题 32 与 35，一条与双曲线仅有一个公共点且不平行于渐近线的直线必为切线。因此命题 II.9 构成了命题 II.3 的简洁逆定理：渐近线间直线段被双曲线平分 $\iff$ 该直线与双曲线相切于中点。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.10
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.10}{割线截距矩形等于对应直径特征图形的四分之一}{Heiberg I, 206--211}
+\heibergpage{I, 206--211}%
+
+\begin{protasis}
+如果某条直线截割双曲线并与两条渐近线都相交，那么由它夹在渐近线与截线之间的两线段所围成的矩形，等于就平分所有平行于该直线的各条弦的直径所作特征图形的四分之一。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\mathrm{AB}\Gamma$，中心 $\mathrm{E}$，渐近线 $\gseg{\Delta E},\gseg{EZ}$；割线 $\gseg{\Delta AH\Gamma Z}$（交曲线于 $\mathrm{A},\Gamma$，中点 $\mathrm{H}$，交两渐近线于 $\Delta,\mathrm{Z}$）；直径 $\gseg{B\Theta}$（$\gseg{E\Theta}=\gseg{BE}$）与垂直直边 $\gseg{BM}$；顶点 $\mathrm{B}$ 处的切线 $\gseg{KB\Lambda}\parallel\gseg{\Delta Z}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTen
+  \caption{卷 II 命题 10：割线 $\gseg{\Delta Z}$ 上截段所围矩形 $\grect{\Delta A}{AZ} = \grect{\Delta\Gamma}{\Gamma Z} = \gsq{BK} = \tfrac{1}{4}\grect{\Theta B}{BM}$（Heiberg I, p.\,208 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 208--209}%
+设双曲线为 $\mathrm{AB}\Gamma$，其渐近线为 $\gseg{\Delta E},\gseg{EZ}$；任引直线 $\gseg{\Delta Z}$ 截割双曲线（于 $\mathrm{A},\Gamma$）并与两渐近线相交（于 $\Delta,\mathrm{Z}$）。平分弦 $\gseg{A\Gamma}$ 于 $\mathrm{H}$，连接 $\gseg{HE}$（交曲线于 $\mathrm{B}$），反向延长截取 $\gseg{E\Theta} = \gseg{BE}$，再从 $\mathrm{B}$ 向 $\gseg{\Theta EB}$ 作垂线 $\gseg{BM}$ 作为直边；于是 $\gseg{B\Theta}$ 是直径\apollref{II.7}，$\gseg{BM}$ 是对应的直边\heibnote{Heiberg I, p.\,209 脚注 1：此处隐含按直边定义令 $\gseg{\Theta B} : \gseg{BM} = \grect{\Theta H}{HB} : \gsq{AH}$；Heiberg 指出无需像 Memus 与 Halley 那样在正文中专门补写此句。}。我要证明：
+\begin{equation*}
+  \grect{\Delta A}{AZ} = \tfrac{1}{4}\grect{\Theta B}{BM}, \qquad\text{且同样有}\quad \grect{\Delta\Gamma}{\Gamma Z} = \tfrac{1}{4}\grect{\Theta B}{BM}.
+\end{equation*}
+
+过 $\mathrm{B}$ 作截线的切线 $\gseg{K\Lambda}$，于是 $\gseg{K\Lambda} \parallel \gseg{\Delta Z}$\apollref{II.5}。因为已证明\apollref{II.1}并由相似三角形\euclidref{VI.4}得到
+\begin{equation*}
+  \gseg{\Theta B} : \gseg{BM} = \gsq{EB} : \gsq{BK} = \gsq{EH} : \gsq{H\Delta},
+\end{equation*}
+又由双曲线特征关系\apollref{I.21}有
+\begin{equation*}
+  \gseg{\Theta B} : \gseg{BM} = \grect{\Theta H}{HB} : \gsq{HA},
+\end{equation*}
+所以\heibnote{Heiberg I, p.\,208 校勘注：第 15--16 行“\greek{ὡς ἄρα τὸ ἀπὸ ΕΗ πρὸς τὸ ἀπὸ ΗΔ, τὸ ὑπὸ ΘΗΒ πρὸς τὸ ἀπὸ ΗΑ}”为主手稿 V 跳行脱文，Heiberg 据手稿 p 补全。}
+\begin{equation*}
+  \gsq{EH} : \gsq{H\Delta} = \grect{\Theta H}{HB} : \gsq{HA}.
+\end{equation*}
+既然整体 $\gsq{EH}$ 与整体 $\gsq{\Delta H}$ 之比，等于所减去部分 $\grect{\Theta H}{HB}$ 与所减去部分 $\gsq{AH}$ 之比，那么所余部分之比也与之相等\euclidref{V.19}：其中 $\gsq{EH} - \grect{\Theta H}{HB} = \gsq{EB}$\euclidref{II.6}，\heibergpage{I, 210--211}而 $\gsq{\Delta H} - \gsq{AH} = \grect{\Delta A}{AZ}$\euclidref{II.5}（因为 $\gseg{\Delta Z}$ 在 $\mathrm{H}$ 处平分，由 II.8 知 $\gseg{\Delta H}=\gseg{HZ}$）。因此
+\begin{equation*}
+  \gsq{EB} : \grect{\Delta A}{AZ} = \gsq{EH} : \gsq{H\Delta} = \gsq{EB} : \gsq{BK},
+\end{equation*}
+从而得到 $\grect{\Delta A}{AZ} = \gsq{BK}$\euclidref{V.9}。
+
+完全同理可证 $\grect{\Delta\Gamma}{\Gamma Z} = \gsq{B\Lambda}$。但由命题 3\apollref{II.3}可知 $\gsq{KB} = \gsq{B\Lambda} = \tfrac{1}{4}\grect{\Theta B}{BM}$，所以有 $\grect{ZA}{A\Delta} = \grect{Z\Gamma}{\Gamma\Delta} = \tfrac{1}{4}\grect{\Theta B}{BM}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop10}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 著名的双曲线截距乘积不变量]
+如果把平行于切线 $\gseg{K\Lambda}$ 的割线 $\gseg{\Delta Z}$ 视为在斜坐标系 $(x', y')$ 中横坐标为常数 $x' = \gseg{EH}$ 的直线，那么两渐近线上的点为 $y' = \pm \frac{b'}{a'}x'$，曲线上的交点为 $y' = \pm y_0$，于是
+\begin{equation*}
+  \grect{\Delta A}{AZ} = \left(\frac{b'}{a'}x' - y_0\right)\left(\frac{b'}{a'}x' + y_0\right) = \frac{b'^2}{a'^2}x'^2 - y_0^2 = b'^2 = \gsq{BK}!
+\end{equation*}
+这正是命题 II.10 的代数本质：沿同一固定方向的任何割线，截点到两渐近线的距离之积是一个与割线位置无关的常数 $b'^2$（该方向共轭半直径的平方）！由此立即可推导命题 II.11、II.12 和 II.14。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.11
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.11}{截割渐近线邻补角两边的直线仅交双曲线于一点及其截距矩形}{Heiberg I, 210--213}
+\heibergpage{I, 210--213}%
+
+\begin{protasis}
+如果一条直线截割构成与包含双曲线的角相邻互补的角的两条射线，那么它仅在一点上与双曲线相交，且由它夹在构成该邻补角的两射线与截线之间的两线段所围成的矩形，等于平行于该割线所引直径的平方的四分之一。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线，中心 $\mathrm{A}$，渐近线 $\gseg{\Gamma A},\gseg{A\Delta}$（反向延长 $\gseg{\Delta A}$ 至 $\mathrm{E}$ 形成邻补角 $\gang{EA\Gamma}$）；截割 $\gseg{EA},\gseg{A\Gamma}$ 的直线 $\gseg{EZ}$（交截线于 $\mathrm{H}$）；过中心 $\mathrm{A}$ 平行于 $\gseg{EZ}$ 的半直径 $\gseg{AB}$；$\mathrm{B}$ 处的切线 $\gseg{\Gamma B\Delta}$；过 $\mathrm{H}$ 平行于 $\gseg{\Gamma\Delta}$ 的纵坐标割线 $\gseg{\Theta H\Lambda K}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropEleven
+  \caption{卷 II 命题 11：割邻补角两边 $\gseg{EA},\gseg{A\Gamma}$ 的直线 $\gseg{EZH}$ 仅交曲线于 $\mathrm{H}$，且 $\grect{EH}{HZ}=\gsq{AB}$（Heiberg I, p.\,211 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一条双曲线，其渐近线为 $\gseg{\Gamma A},\gseg{A\Delta}$；反向延长 $\gseg{\Delta A}$ 至 $\mathrm{E}$，过点 $\mathrm{E}$ 引直线 $\gseg{EZ}$ 截割 $\gseg{EA},\gseg{A\Gamma}$ 两射线。
+
+首先，$\gseg{EZ}$ 仅在一个点上与双曲线相交，这一点是显然的：因为过中心 $\mathrm{A}$ 作平行于 $\gseg{EZ}$ 的直线 $\gseg{AB}$，它必截割角 $\gang{\Gamma A\Delta}$ 并与双曲线相交\apollref{II.2}，从而是截线的一条直径\apollref{I.51 推论}；而平行于双曲线直径的直线 $\gseg{EZ}$ 必在且仅在一点上与双曲线相交\apollref{I.26}。
+
+设交点为 $\mathrm{H}$。我要证明：
+\begin{equation*}
+  \grect{EH}{HZ} = \gsq{AB}
+\end{equation*}
+（即平行于 $\gseg{EZ}$ 的全直径的平方的四分之一）。
+
+过 $\mathrm{H}$ 按序引纵坐标割线 $\gseg{\Theta H\Lambda K}$\heibnote{Heiberg I, p.\,211 校勘注：手稿 v 图版漏标点 $\Lambda$，主手稿 V 第二手将 $\Lambda$ 误标在 $\gseg{AB}$ 与 $\gseg{\Theta K}$ 的交点处；按文意 $\Lambda$ 为纵坐标线与曲线下支的交点。}；于是过 $\mathrm{B}$ 的切线 $\gseg{\Gamma\Delta}$ 平行于 $\gseg{H\Theta}$\apollref{II.5}。\heibergpage{I, 212--213}因为 $\gseg{\Gamma B} = \gseg{B\Delta}$\apollref{II.3}，所以 $\gsq{\Gamma B} = \grect{\Gamma B}{B\Delta}$，它与 $\gsq{BA}$ 的比等于如下复合比：
+\begin{equation*}
+  \gsq{\Gamma B} : \gsq{BA} = (\gseg{\Gamma B} : \gseg{BA}) \gcomp (\gseg{\Delta B} : \gseg{BA}).
+\end{equation*}
+然而，由平行线与相似三角形\euclidref{VI.4}可得
+\begin{equation*}
+  \gseg{\Gamma B} : \gseg{BA} = \gseg{\Theta H} : \gseg{HZ}, \qquad \gseg{\Delta B} : \gseg{BA} = \gseg{HK} : \gseg{HE}.
+\end{equation*}
+因此 $\gsq{\Gamma B} : \gsq{BA} = (\gseg{\Theta H} : \gseg{HZ}) \gcomp (\gseg{KH} : \gseg{HE})$。但矩形比 $\grect{KH}{H\Theta} : \grect{EH}{HZ}$ 正是由同一对单比复合而成的\euclidref{VI.23}！所以
+\begin{equation*}
+  \grect{KH}{H\Theta} : \grect{EH}{HZ} = \gsq{\Gamma B} : \gsq{BA}.
+\end{equation*}
+取更比\euclidref{V.16}，得 $\grect{KH}{H\Theta} : \gsq{\Gamma B} = \grect{EH}{HZ} : \gsq{AB}$。然而根据命题 10\apollref{II.10}已证明 $\grect{KH}{H\Theta} = \gsq{\Gamma B}$，因此必有 $\grect{EH}{HZ} = \gsq{AB}$\euclidref{V.14}。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop11}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 11 传本另证（{\sffamily Heib.\,II,\,290--293}）\boxid{Eut.II.11}]
+\heibtag{II, 290--293}在某些古抄本中，本命题“直线 $\gseg{EZ}$ 必与截线相交”这一部分有如下另一种证法：
+
+\begin{center}
+  \figEutociusBookTwoPropEleven
+\end{center}
+
+设$\langle$双曲线的渐近线为 $\gseg{AB},\gseg{B\Gamma}$$\rangle$\heibnote{Heiberg II, p.\,292 校勘注：手稿 W 与 p 开篇“\greek{ὑπερβολή — ΒΓ}”及下文“\greek{παράλληλός ἐστι τῇ ΕΘ. ἡ ΕΖ ἄρα}”两处均有大段脱文，Commandino 与 Heiberg 据几何文意逐处补全。}，延长 $\gseg{\Gamma B}$ 成直线 $\gseg{BE\Delta}$，任作直线 $\gseg{EZ}$ 截割 $\gseg{\Delta B},\gseg{BA}$。我要证明：$\gseg{EZ}$ 必与双曲线相交。
+
+如果可能，设它不与双曲线相交。过 $\mathrm{B}$ 作 $\gseg{BH} \parallel \gseg{EZ}$，于是 $\gseg{BH}$ 是截线的一条直径。在 $\gseg{EZ}$ 上贴合一个面积等于 $\gsq{BH}$ 且超出一个正方形的平行四边形\euclidref{VI.29}，使其构成矩形 $\grect{E\Theta}{\Theta Z}$；连接 $\gseg{\Theta B}$ 并延长，它必与截线相交\apollref{II.2}。设交于点 $\mathrm{K}$，过 $\mathrm{K}$ 作 $\gseg{KA\Delta} \parallel \gseg{BH}$。根据命题 11 的面积等式（应用于交点 $\mathrm{K}$）\transnote{严格而言，此处欧托基奥斯所引旧证在尚未证明 $\gseg{EZ}$ 相交前即对已知交点 $\mathrm{K}$ 处的平行线 $\gseg{\Delta KA}$ 应用了命题 II.11 的矩形等式 $\grect{\Delta K}{KA} = \gsq{BH}$，这一步并不循环，因为后半段面积等式仅依赖于“存在交点 $\mathrm{K}$”。}有 $\grect{\Delta K}{KA} = \gsq{BH}$，从而 $\grect{\Delta K}{KA} = \grect{E\Theta}{\Theta Z}$。然而这是荒谬的，因为 $\gseg{A\Delta} \parallel \gseg{E\Theta}$（所以 $\gseg{\Delta K} > \gseg{E\Theta}$ 且 $\gseg{KA} > \gseg{\Theta Z}$）。所以 $\gseg{EZ}$ 必与双曲线相交；而且显然仅交于一点，因为它平行于直径 $\gseg{BH}$\apollref{I.26}。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 命题 II.10 与 II.11 的完全对偶]
+命题 II.10 与 II.11 共同构成双曲线割线截距定律的完整双翼：
+\begin{itemize}
+  \item 如果直线平行于\textbf{共轭（虚）直径}（穿过包含曲线的渐近线夹角，交曲线于两点），那么外截段之积等于\textbf{虚半直径的平方} $b'^2$（II.10）；
+  \item 如果直线平行于\textbf{横（实）直径}（穿过相邻补角，交曲线于一点），那么到两渐近线的距离的乘积等于\textbf{实半直径的平方} $a'^2$（II.11：在斜坐标中，$x_H^2 - (a'/b')^2 y_H^2 = a'^2 \implies (x_H + \tfrac{a'}{b'}y_H)(x_H - \tfrac{a'}{b'}y_H) = a'^2$）。
+\end{itemize}
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.12
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.12}{双曲线上任一点按定角引向两渐近线的线段所围矩形恒定}{Heiberg I, 212--215}
+\heibergpage{I, 212--215}%
+
+\begin{protasis}
+如果从双曲线上某一点按任意两个角度向两条渐近线引两条直线段，又从截线上另一点分别平行于这两条直线段再引两条直线段至两渐近线，那么后两条平行线段围成的矩形，等于前两条线段围成的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线，中心 $\mathrm{B}$，渐近线 $\gseg{AB},\gseg{B\Gamma}$；曲线上两点 $\Delta,\mathrm{H}$；割线 $\gseg{AH\Delta\Gamma}$；从 $\Delta$ 引向两渐近线的任意倾角线段 $\gseg{\Delta E},\gseg{\Delta Z}$；从 $\mathrm{H}$ 所引平行线段 $\gseg{H\Theta} \parallel \gseg{\Delta E}$ 与 $\gseg{HK} \parallel \gseg{\Delta Z}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwelve
+  \caption{卷 II 命题 12：过曲线上两点 $\Delta,\mathrm{H}$ 沿两固定方向引向渐近线的线段满足 $\grect{E\Delta}{\Delta Z} = \grect{\Theta H}{HK}$（Heiberg I, p.\,212 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一条双曲线，其渐近线为 $\gseg{AB},\gseg{B\Gamma}$；在截线上任取一点 $\Delta$，从 $\Delta$ 向 $\gseg{AB},\gseg{B\Gamma}$ 分别引线段 $\gseg{\Delta E},\gseg{\Delta Z}$；\heibergpage{I, 214--215}再在截线上另取一点 $\mathrm{H}$，过 $\mathrm{H}$ 分别作 $\gseg{H\Theta} \parallel \gseg{E\Delta}$ 与 $\gseg{HK} \parallel \gseg{\Delta Z}$。我要证明：
+\begin{equation*}
+  \grect{E\Delta}{\Delta Z} = \grect{\Theta H}{HK}.
+\end{equation*}
+
+连接 $\gseg{\Delta H}$ 并向两端延长，交两渐近线于 $\mathrm{A},\Gamma$。根据命题 10\apollref{II.10}，已有 $\grect{A\Delta}{\Delta\Gamma} = \grect{AH}{H\Gamma}$，化为比例式就得到\euclidref{VI.16}
+\begin{equation*}
+  \gseg{AH} : \gseg{A\Delta} = \gseg{\Delta\Gamma} : \gseg{\Gamma H}.
+\end{equation*}
+但由平行线相似三角形\euclidref{VI.4}又有
+\begin{equation*}
+  \gseg{AH} : \gseg{A\Delta} = \gseg{H\Theta} : \gseg{E\Delta}, \qquad \gseg{\Delta\Gamma} : \gseg{\Gamma H} = \gseg{\Delta Z} : \gseg{HK}.
+\end{equation*}
+因此 $\gseg{\Theta H} : \gseg{\Delta E} = \gseg{\Delta Z} : \gseg{HK}$，化回矩形等式就得到\euclidref{VI.16}
+\begin{equation*}
+  \grect{E\Delta}{\Delta Z} = \grect{\Theta H}{HK}.
+\end{equation*}
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop12}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 12 传本异证与六种情形（{\sffamily Heib.\,II,\,292--295}）\boxid{Eut.II.12}]
+\heibtag{II, 292--295}在某些古抄本中，本命题是通过作两条平行于切线的直线（一条过 $\Delta$，另一条过 $\mathrm{H}$），再借助复合比加以证明的。我之所以选用现在这个构造，是因为它以更为简洁的方式证明了同一结论。
+
+此外，本命题还有六种图形位置情形：作出 $\gseg{E\Delta},\gseg{\Delta Z}$ 后，端点 $\mathrm{E}$ 可能位于 $\Theta$ 与 $\mathrm{B}$ 之间、恰好落在 $\mathrm{B}$ 上，或落在 $\mathrm{B}$ 之外（反向延长线上），由此产生三种情形；端点 $\mathrm{Z}$ 处同样有另外三种情形。\heibnote{Heiberg II, p.\,294 校勘注：手稿 W 与 p 第 4 行字母 $\mathrm{E}$ 与 $\Theta$ 抄写互倒，Heiberg 加以校订并说明古代原稿的分类字母顺序已难尽考。}
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 双曲线的渐近线坐标方程 $uv = \text{const}$]
+命题 II.12 令人叹为观止：仅仅五步比例代换，就证明了现代解析几何中双曲线以两渐近线为斜坐标轴的经典方程！特别地，当 $\gseg{\Delta E} \parallel \gseg{B\Gamma}$ 且 $\gseg{\Delta Z} \parallel \gseg{AB}$ 时，$\gseg{\Delta E}$ 与 $\gseg{\Delta Z}$ 就是点 $\Delta$ 的渐近线斜坐标 $(u,v)$，命题 II.12 断言 $uv = \text{常数}$（更精确地，$uv = \frac{a^2+b^2}{4}$）！连同下一题 II.13，这套渐近线坐标将成为证明命题 II.14“无限逼近定理”的利器。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.13
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.13}{渐近线与双曲线所围区域内平行于一渐近线的直线仅交截线于一点}{Heiberg I, 214--217}
+\heibergpage{I, 214--217}%
+
+\begin{protasis}
+如果在由渐近线与双曲线所围成的区域内，引一条平行于其中一条渐近线的直线，那么它必在且仅在一个点上与双曲线相交。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线，中心 $\mathrm{A}$，渐近线 $\gseg{\Gamma A},\gseg{AB}$；$\gseg{\Gamma A}$ 上任一点 $\mathrm{E}$ 及平行线 $\gseg{EZ} \parallel \gseg{AB}$；曲线上任一点 $\mathrm{H}$ 及其平行于渐近线的线段 $\gseg{H\Gamma},\gseg{H\Theta}$；使 $\grect{AE}{EZ}=\grect{\Gamma H}{H\Theta}$ 的点 $\mathrm{Z}$；射线 $\gseg{AZ}$ 交曲线于 $\mathrm{K}$ 及其平行线 $\gseg{K\Lambda},\gseg{K\Delta}$；实际交点 $\mathrm{M}$、反证第二交点 $\mathrm{N}$ 及平行线 $\gseg{M\Xi},\gseg{NB}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropThirteen
+  \caption{卷 II 命题 13：过渐近线上点 $\mathrm{E}$ 平行于另一渐近线 $\gseg{AB}$ 所引直线 $\gseg{EZM}$ 与双曲线有且仅有一个交点 $\mathrm{M}$（Heiberg I, p.\,215 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一条双曲线，其渐近线为 $\gseg{\Gamma A},\gseg{AB}$；在 $\gseg{\Gamma A}$ 上任取一点 $\mathrm{E}$，过 $\mathrm{E}$ 作 $\gseg{EZ} \parallel \gseg{AB}$。我先证明：$\gseg{EZ}$ 必与双曲线相交。
+
+如果可能，设它不与双曲线相交。在截线上任取一点 $\mathrm{H}$，过 $\mathrm{H}$ 分别平行于 $\gseg{\Gamma A},\gseg{AB}$ 作线段 $\gseg{H\Theta},\gseg{H\Gamma}$，并在射线 $\gseg{EZ}$ 上取点 $\mathrm{Z}$ 使
+\begin{equation*}
+  \grect{AE}{EZ} = \grect{\Gamma H}{H\Theta}.
+\end{equation*}
+连接 $\gseg{AZ}$ 并延长；由于它落在渐近线夹角 $\gang{\Gamma AB}$ 内部，所以必与双曲线相交\apollref{II.2}。设交于点 $\mathrm{K}$，过 $\mathrm{K}$ 分别平行于 $\gseg{\Gamma A},\gseg{AB}$ 作线段 $\gseg{K\Delta},\gseg{K\Lambda}$。根据命题 12\apollref{II.12}，有 $\grect{\Gamma H}{H\Theta} = \grect{\Lambda K}{K\Delta}$；但按作图已有 $\grect{\Gamma H}{H\Theta} = \grect{AE}{EZ}$，且在平行四边形 $\mathrm{A\Lambda K\Delta}$ 中 $\gseg{K\Delta}=\gseg{\Lambda A}$\euclidref{I.34}，因此
+\begin{equation*}
+  \grect{\Delta K}{K\Lambda} = \grect{K\Lambda}{\Lambda A} = \grect{AE}{EZ}.
+\end{equation*}
+\heibergpage{I, 216--217}然而这是不可能的：因为 $\gseg{EZ}$ 假设不交曲线，点 $\mathrm{K}$ 必在 $\gseg{AZ}$ 延长线上 $\mathrm{Z}$ 的外侧，所以同时有 $\gseg{K\Lambda} > \gseg{EZ}$ 与 $\gseg{\Lambda A} > \gseg{AE}$！所以 $\gseg{EZ}$ 必与双曲线相交。
+
+设交点为 $\mathrm{M}$。下面再证明：它不在任何其他点上与双曲线相交。如果可能，设它还与双曲线交于另一点 $\mathrm{N}$，过 $\mathrm{M},\mathrm{N}$ 分别作 $\gseg{M\Xi} \parallel \gseg{\Gamma A}$ 与 $\gseg{NB} \parallel \gseg{\Gamma A}$。根据命题 12\apollref{II.12}必有 $\grect{EM}{M\Xi} = \grect{EN}{NB}$；然而因 $\gseg{M\Xi}=\gseg{EA}=\gseg{NB}$ 而 $\gseg{EM}\neq\gseg{EN}$，这是不可能的！\heibnote{Heiberg I, p.\,216 校勘注：第 4 行 \greek{ὅτι} 为 Heiberg 校补（主手稿 V 脱漏）；第 7 行 \greek{ΕΜΞ} 主手稿 V 第一手由 $\mathrm{Z}$ 改定为 $\Xi$。又 p.\,215 注明手稿 V、v 原图不完整。}因此，$\gseg{EZ}$ 必在且仅在一个点上与双曲线相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop13}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 渐近线方向的单值函数性 $v = c/u$]
+在渐近线坐标系下，命题 II.13 等价于断言：对于任意给定的正坐标 $u = \gseg{AE} > 0$，方程 $uv = c$ 有且仅有唯一的正解 $v = c/u > 0$！注意阿波罗尼奥斯的纯综合证法巧妙地借用命题 II.2（过原点射线 $\gseg{AZ}$ 必交双曲线于 $\mathrm{K}$），以矩形面积单调性排除了直线 $\gseg{EZ}$“越不过曲线”的可能性，堪称古典几何严密性的典范。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.14（含推论与欧托基奥斯长注）
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.14}{双曲线与渐近线无限接近且距离小于任意给定长度（附推论）}{Heiberg I, 216--219}
+\heibergpage{I, 216--219}%
+
+\begin{protasis}
+渐近线与双曲线向无限远延伸时，彼此越来越接近，并且能够达到小于任意给定距离的距离。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线，中心 $\mathrm{A}$，渐近线 $\gseg{AB},\gseg{A\Gamma}$；任意给定距离 $\mathrm{K}$；两条平行于切线的割线 $\gseg{E\Theta Z}$ 与 $\gseg{\Gamma H\Delta}$；射线 $\gseg{A\Theta}$ 延长交 $\gseg{\Gamma\Delta}$ 于 $\Xi$；截取 $\gseg{E\Lambda} < \mathrm{K}$；平行线 $\gseg{\Lambda N} \parallel \gseg{A\Gamma}$ 交曲线于 $\mathrm{N}$；过 $\mathrm{N}$ 作 $\gseg{MNB} \parallel \gseg{EZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFourteen
+  \caption{卷 II 命题 14：渐近线 $\gseg{AB},\gseg{A\Gamma}$ 与双曲线的间距 $\gseg{E\Theta} > \gseg{\Gamma H} > \dots$ 严格递减，且总存在 $\gseg{MN}=\gseg{E\Lambda} < \mathrm{K}$（Heiberg I, p.\,217 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一条双曲线，其渐近线为 $\gseg{AB},\gseg{A\Gamma}$，另给定任意距离 $\mathrm{K}$。我要证明：直线 $\gseg{AB},\gseg{A\Gamma}$ 与截线向外延伸时彼此越来越接近，并且能达到小于 $\mathrm{K}$ 的距离。
+
+任作两条平行于某条切线的割线 $\gseg{E\Theta Z}$ 与 $\gseg{\Gamma H\Delta}$（$\Theta,\mathrm{H}$ 在曲线同一侧，$\mathrm{H}$ 距中心更远），连接 $\gseg{A\Theta}$ 并延长至 $\Xi$（交 $\gseg{\Gamma\Delta}$ 于 $\Xi$）。根据命题 10\apollref{II.10}，有 $\grect{\Gamma H}{H\Delta} = \grect{Z\Theta}{\Theta E}$，化为比例式得\euclidref{VI.16}
+\begin{equation*}
+  \gseg{\Delta H} : \gseg{Z\Theta} = \gseg{\Theta E} : \gseg{\Gamma H}.
+\end{equation*}
+但因 $\mathrm{H}$ 位于射线 $\gseg{A\Theta\Xi}$ 与渐近线 $\gseg{A\Gamma}$ 之间，显然 $\gseg{\Delta H} > \gseg{\Delta\Xi} > \gseg{Z\Theta}$，从而必有 $\gseg{E\Theta} > \gseg{\Gamma H}$\euclidref{V.14}。完全同理可证，往外依次截取的所有后续距离都越来越小。
+
+再在 $\gseg{E\Theta}$ 上截取线段 $\gseg{E\Lambda} < \mathrm{K}$，过 $\Lambda$ 作 $\gseg{\Lambda N} \parallel \gseg{A\Gamma}$；\heibergpage{I, 218--219}根据前题\apollref{II.13}，它必与双曲线相交。设交于点 $\mathrm{N}$，过 $\mathrm{N}$ 作 $\gseg{MNB} \parallel \gseg{EZ}$\heibnote{Heiberg I, p.\,218 校勘注：第 2 行主手稿 V 误作 \greek{ΝΜΒ}，手稿 p 校正为 \greek{ΜΝΒ}；第 4 行“推论（\greek{πόρισμα}）”一词主手稿 V 省略。}。在平行四边形 $\mathrm{E\Lambda NM}$ 中，有 $\gseg{MN} = \gseg{E\Lambda}$\euclidref{I.34}，因而 $\gseg{MN} < \mathrm{K}$。
+
+\medskip
+\noindent\textbf{【推论（\greek{πόρισμα}）】}由此显而易见：在所有不与该双曲线相交的直线之中，$\gseg{AB},\gseg{A\Gamma}$ 最接近于截线；因而，由 $\gseg{AB},\gseg{A\Gamma}$ 围成的角 $\gang{BA\Gamma}$，严格小于任何其他不与截线相交的两条直线所围成的角。\erratanote{此处推论后半句表述略带概括性：如果另外两条不交双曲线的直线彼此平行于 $\gseg{AB},\gseg{A\Gamma}$ 且顶点落在角 $\gang{BA\Gamma}$ 外部，那么两角相等而非严格小于（正如欧托基奥斯在下方古注中援引旧抄本所精辟辨析的：“不小于”原角，而非总为“严格大于”！）。第三阶段 Lean 4 形式化须将其精确表述为 $\angle\text{他角} \ge \gang{BA\Gamma}$。}
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop14}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 14 另证及古抄本旧定理全录（{\sffamily Heib.\,II,\,294--303}）\boxid{Eut.II.14}]
+\heibtag{II, 294--295}\textbf{一、关于“间距小于任意给定距离”的传本另证}：
+
+在某些古抄本中，后半段结论另作如下证明：
+
+\begin{center}
+  \figEutociusBookTwoPropFourteenAlt
+\end{center}
+
+在与前文相同的假设下，取 $\gseg{EK}$ 小于给定距离，在射线 $\gseg{A\Theta}$ 的延长线上取点 $\Lambda$ 使 $\gseg{\Theta A} : \gseg{A\Lambda} = \gseg{KE} : \gseg{E\Theta}$，并过 $\Lambda$ 作 $\gseg{M\Lambda B} \parallel \gseg{EZ}$（交两渐近线于 $\mathrm{M},\mathrm{B}$，交截线上支于 $\Xi$）。因为 $\gseg{\Xi B} > \gseg{\Lambda B}$，所以
+\begin{equation*}
+  \gseg{\Xi B} : \gseg{\Theta Z} > \gseg{\Lambda B} : \gseg{\Theta Z}\euclidref{V.8}.
+\end{equation*}
+又因为根据命题 10\apollref{II.10}有 $\grect{Z\Theta}{\Theta E} = \grect{B\Xi}{\Xi M}$，所以 $\gseg{\Xi B} : \gseg{\Theta Z} = \gseg{\Theta E} : \gseg{M\Xi}$，从而 $\gseg{\Theta E} : \gseg{M\Xi} > \gseg{\Lambda B} : \gseg{Z\Theta}$。但由相似三角形\euclidref{VI.4}得 $\gseg{\Lambda B} : \gseg{Z\Theta} = \gseg{\Lambda A} : \gseg{A\Theta} = \gseg{\Theta E} : \gseg{EK}$，因此
+\begin{equation*}
+  \gseg{\Theta E} : \gseg{M\Xi} > \gseg{\Theta E} : \gseg{EK},
+\end{equation*}
+由此立即推出 $\gseg{\Xi M} < \gseg{KE}$\euclidref{V.10}！
+
+\medskip
+\heibtag{II, 296--303}\textbf{二、欧托基奥斯删去的旧抄本两则冗余定理录存}：
+
+在某些抄本中，此处还载有以下两条命题；我因其赘余而将它们从正文中删去——既然已经证明渐近线越来越接近截线且达到小于任意给定距离的距离，再专门探究这些内容就显得多余了，况且它们甚至谈不上有真正的证明，不过是若干图形情形的罗列。但为了让读者一目了然\heibnote{Heiberg II, p.\,296 校勘注：手稿 W 原文作“\greek{τὴν ἡμέραν δήλην ποιήσωμεν}”（直译“使白昼更明亮”，Heiberg 推测可能是关于画蛇添足的古希腊谚语，所以拉丁译作 \textit{ut legentibus lucem claram reddamus}）；Commandino 与 Halley 则校改作“\greek{τὴν ἡμετέραν γνώμην δήλην ποιήσωμεν}”（“使我们的意图明晰”）。}，现将我作为冗余删去的原文抄录如下：
+
+\smallskip
+\noindent\textbf{〔旧录定理甲〕} \textit{如果除前文所述渐近线之外，还有其他不与双曲线相交的直线，那么前文所述渐近线比它们更接近于截线。}
+
+\begin{center}
+  \figEutociusBookTwoPropFourteenCases
+\end{center}
+
+设双曲线的渐近线为 $\gseg{\Gamma A},\gseg{A\Delta}$。我要证明：如果有其他不交截线的直线 $\gseg{EZ},\gseg{ZH}$，那么 $\gseg{\Gamma A},\gseg{A\Delta}$ 比它们更接近截线。
+\begin{enumerate}
+  \item 如第一图所示，如果 $\gseg{EZ}\parallel\gseg{\Gamma A}$ 且 $\gseg{ZH}\parallel\gseg{A\Delta}$ 并位于夹角内部，那么 $\gseg{EZ},\gseg{ZH}$ 显然不能成为不相交线，因为根据命题 13\apollref{II.13}，位于渐近线与截线之间且平行于渐近线的直线必与截线相交。
+  \item 如第二图所示，如果 $\gseg{EZ},\gseg{ZH}$ 分别平行于 $\gseg{\Gamma A},\gseg{A\Delta}$ 且落在夹角外部，那么 $\gseg{\Gamma A},\gseg{A\Delta}$ 显然比 $\gseg{EZ},\gseg{ZH}$ 更接近截线。
+  \item 如第三图所示，如果 $\gseg{EZ},\gseg{ZH}$ 在 $\mathrm{Z}$ 及其邻近的夹角内部区域虽靠近截线，但向无限远延伸后会穿过两渐近线而越来越远离截线；相反，$\gseg{\Gamma A},\gseg{A\Delta}$ 无限延伸时却达到小于任意给定距离的距离，因而在无穷远处 $\gseg{\Gamma A},\gseg{A\Delta}$ 远比 $\gseg{EZ},\gseg{ZH}$ 更接近截线。
+  \item 如第四图所示（$\mathrm{Z}$ 落在夹角外上方），无论 $\gseg{EZ}$ 平行于 $\gseg{\Gamma A}$ 还是与 $\gseg{\Gamma A}$ 相交，$\gseg{\Gamma A}$ 都比 $\gseg{EZ}$ 更接近截线；而且如果过 $\mathrm{Z}$ 所作直线 $\gseg{ZH}$ 与 $\gseg{\Gamma A}$ 的交点落在过 $\mathrm{Z}$ 所作双曲线切线 $\gseg{ZE}$ 的“上方”（靠近截线一侧），那么它必割切截线（引理：过切点 $\mathrm{E}$ 作 $\gseg{E\Theta} \parallel \gseg{\Gamma A}$，由命题 13\apollref{II.13} 可知 $\gseg{E\Theta}$ 仅交曲线于 $\mathrm{E}$；既然 $\gseg{ZH}$ 交 $\gseg{\Gamma A}$ 于该侧，所以也交平行线 $\gseg{E\Theta}$，从而必交截线）；而如果交点落在切线与夹角之间，那么由与第三图相同的理由，$\gseg{\Theta H}$ 无法达到小于任意给定距离的距离，所以 $\gseg{\Gamma A},\gseg{A\Delta}$ 仍更接近截线。
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{〔旧录定理乙〕} \textit{如果还有另一个包含该双曲线的直线角（由其他不相交线 $\gseg{EZ},\gseg{ZH}$ 构成），那么它不小于原渐近线所围包含双曲线的角 $\gang{\Gamma A\Delta}$。}
+
+按四图分论如下：（1）如果 $\gseg{EZ},\gseg{ZH}$ 分别平行于 $\gseg{\Gamma A},\gseg{A\Delta}$，那么 $\gang{Z} = \gang{A}$，因此不小于 $\gang{A}$；（2）如果两射线分别从内部穿出两渐近线（交于 $\mathrm{H},\Theta$），那么由三角形外角定理\euclidref{I.21}有 $\gang{Z} > \gang{\Theta AH}$；（3）如果一射线平行而另一射线外张交于 $\Theta$，那么由外角与同位角\euclidref{I.16, I.29}得到 $\gang{Z} = \gang{Z\Theta A} > \gang{A}$；（4）如果两射线在 $\mathrm{A}$ 背后交叉成对顶角，同样由三角形内角比较\euclidref{I.21}得到对顶角 $\gang{Z} > \gang{A}$。综上，角 $\gang{Z}$ 绝不小于角 $\gang{A}$。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 古典极限思想的高峰]
+命题 II.14 展现了阿波罗尼奥斯驾驭“$\varepsilon$-$\delta$ 无限逼近”思想的惊人功力：在没有任何现代微积分或极限符号的时代，他只需取任意小的距离 $\mathrm{K}$，截取 $\gseg{E\Lambda}<\mathrm{K}$ 并作平行于渐近线的直线 $\gseg{\Lambda N}$ 交双曲线于 $\mathrm{N}$（存在性由 II.13 保证！），即可精确构造出间距 $\gseg{MN} = \gseg{E\Lambda} < \mathrm{K}$ 的位置！更难得的是，欧托基奥斯古注不仅保存了另一种基于比例构造的古代证法，还披露了古代传本中围绕 II.14 推论所作的详尽情形讨论，为我们保留了宝贵的古代几何编辑史文献。
+\end{modernnote}
+\end{apollprop}

@@ -1,0 +1,496 @@
+% =============================================================================
+% book/public_chapters/book2_props_50_53.tex
+% 第二卷：命题 50--53（与轴或过切点直径成给定锐角的切线作图与限定定理）
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 286--317）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{与轴或直径成给定锐角的切线作图与限定（命题 50--53）}
+
+% -----------------------------------------------------------------------------
+% 命题 II.50
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.50}{作图题：求作在截线同侧与轴成给定锐角的切线}{Heiberg I, 286--299}
+\heibergpage{I, 286--289}%
+
+\begin{protasis}
+求作给定圆锥截线的切线，使其在截线所在同侧与轴构成等于给定锐角的角。
+\end{protasis}
+
+\begin{diorismos}
+抛物线与椭圆对给定锐角均无附加限制；对双曲线而言，给定的锐角必须严格大于两条渐近线所夹角的一半（即大于渐近线与实轴的夹角）。
+\end{diorismos}
+
+\begin{geomobjects}
+\textbf{（一）抛物线：}轴 $\gseg{AB}$；给定锐角 $\gang{EZH}$ 及辅助直角三角形 $\gtri{EZH}$（$\gseg{EH}\perp\gseg{ZH}$，$\Theta$ 为 $\gseg{ZH}$ 中点）；切点 $\Gamma$、纵坐标垂线 $\gseg{B\Gamma}$、切线 $\gseg{\Gamma\Delta}$（$\gseg{A\Delta}=\gseg{BA}$）。\\
+\textbf{（二）双曲线：}轴 $\gseg{AB}$、中心 $\mathrm{X}$、渐近线 $\gseg{XZ}$；给定锐角 $\gang{K\Theta H}>\gang{AXZ}$ 及辅助直角三角形 $\gtri{HMK}$（$\gseg{HK}\perp\gseg{\Theta K}$，$\gang{K\Theta\Lambda}=\gang{AXZ}$，$\grect{MK}{K\Theta}:\gsq{KH}=\gsq{XA}:\gsq{AZ}$）；切点 $\Gamma$、垂线 $\gseg{\Gamma E}$、切线 $\gseg{\Gamma\Delta}$。\\
+\textbf{（三）椭圆：}轴 $\gseg{AB}$、中心 $\mathrm{X}$；给定锐角 $\gang{ZH\Theta}$ 及辅助三角形 $\gtri{ZHK}$（$\gseg{Z\Theta}\perp\gseg{H\Theta}$，$\gsq{Z\Theta}:\grect{H\Theta}{\Theta K}=$ 直边与横边之比）；切点 $\Gamma$、垂线 $\gseg{\Gamma E}$、切线 $\gseg{\Gamma\Delta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFiftyA
+  \caption{卷 II 命题 50（一）抛物线：借辅助直角三角形 $\gtri{EZH}$ 的中线角 $\gang{H\Theta E}$ 确定弦角 $\gang{BA\Gamma}$，就得到定角切线 $\gseg{\Gamma\Delta}$（Heiberg I, p.\,289 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{（一）抛物线情形}
+
+先设给定圆锥截线为抛物线，其轴为 $\gseg{AB}$。要求作出截线的切线，使其在截线所在同侧与轴 $\gseg{AB}$ 构成等于给定锐角的角。
+
+\textbf{【分析】}假定已经作出，设为 $\gseg{\Gamma\Delta}$；于是 $\gang{B\Delta\Gamma}$ 为已知角。作垂线 $\gseg{B\Gamma}$，于是 $\mathrm{B}$ 处的角也已知，从而比 $\gseg{\Delta B}:\gseg{B\Gamma}$ 已知\dataref{40}。但比 $\gseg{B\Delta}:\gseg{BA}$ 同样已知\apollref{I.35}\dataref{1}\transnote{由命题 I.35，抛物线切线截轴所得次切距被顶点 $\mathrm{A}$ 平分，所以 $\gseg{BA}=\gseg{A\Delta}$，从而 $\gseg{B\Delta}:\gseg{BA}=2:1$。}，于是比 $\gseg{AB}:\gseg{B\Gamma}$ 已知\dataref{8}。又 $\mathrm{B}$ 处的角已知，所以 $\gang{BA\Gamma}$ 已知\dataref{41}。因它作在位置已知的直线 $\gseg{BA}$ 上且位于已知点 $\mathrm{A}$ 处，所以直线 $\gseg{\Gamma A}$ 位置已知\dataref{29}。而截线的位置也已知，因此交点 $\Gamma$ 为已知点\dataref{25}；且 $\gseg{\Gamma\Delta}$ 切截线于 $\Gamma$，所以切线 $\gseg{\Gamma\Delta}$ 位置已知。
+
+\textbf{【综合】}作法如下：先设给定圆锥截线为抛物线，其轴为 $\gseg{AB}$，给定锐角为 $\gang{EZH}$。在 $\gseg{EZ}$ 上任取一点 $\mathrm{E}$，作垂线 $\gseg{EH}\perp\gseg{ZH}$，将 $\gseg{ZH}$ 二等分于 $\Theta$，连接 $\gseg{\Theta E}$。在轴上作 $\gang{BA\Gamma}=\gang{H\Theta E}$，作垂线 $\gseg{B\Gamma}\perp\gseg{AB}$，取 $\gseg{A\Delta}=\gseg{BA}$，并连接 $\gseg{\Gamma\Delta}$。由命题 I.35\apollref{I.35}，直线 $\gseg{\Gamma\Delta}$ 必是该截线的切线。
+
+\heibergpage{I, 290--291}%
+我断言 $\gang{\Gamma\Delta B}=\gang{EZH}$。这是因为：
+\[
+\gseg{ZH}:\gseg{H\Theta}=\gseg{\Delta B}:\gseg{BA}, \qquad \gseg{\Theta H}:\gseg{HE}=\gseg{AB}:\gseg{B\Gamma}\euclidref{VI.4},
+\]
+取首末比\euclidref{V.22}，得到
+\[
+\gseg{ZH}:\gseg{HE}=\gseg{\Delta B}:\gseg{B\Gamma}.
+\]
+又 $\mathrm{H}$ 与 $\mathrm{B}$ 处的角均为直角，因此 $\gang{Z}=\gang{\Delta}$\euclidref{VI.6}（即 $\gang{\Gamma\Delta B}=\gang{EZH}$）。
+
+\medskip
+\noindent\textbf{（二）双曲线情形}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFiftyB
+  \caption{卷 II 命题 50（二）双曲线：分析图（左，Heiberg I, p.\,291）推导渐近线限定条件；综合图（右，p.\,293）由矩形条件确定 $\mathrm{M}$ 点与角度 $\gang{AX\Gamma}=\gang{HMK}$}
+\end{figure}
+
+现在设给定圆锥截线为双曲线。
+
+\textbf{【分析】}假定已经作出，设切线为 $\gseg{\Gamma\Delta}$。取截线中心 $\mathrm{X}$，连接 $\gseg{\Gamma X}$，并作垂线 $\gseg{\Gamma E}$。于是比 $\grect{XE}{E\Delta}:\gsq{E\Gamma}$ 已知，因为它与横边和直边之比相同\apollref{I.37}。又因 $\gang{\Gamma\Delta E}$ 与 $\gang{\Delta E\Gamma}$ 两者均已知，所以比 $\gsq{\Gamma E}:\gsq{E\Delta}$ 已知\dataref{40, 50}。由此可得比 $\grect{XE}{E\Delta}:\gsq{E\Delta}$ 已知\dataref{8}，从而比 $\gseg{XE}:\gseg{E\Delta}$ 已知\euclidref{VI.1}。又 $\mathrm{E}$ 处的角已知，所以 $\mathrm{X}$ 处的角（$\gang{\Gamma XE}$）也已知\dataref{8, 41}。这样，直线 $\gseg{\Gamma X}$ 是从位置已知的直线 $\gseg{XE}$ 上的已知点 $\mathrm{X}$ 按已知角引出的，所以 $\gseg{\Gamma X}$ 位置已知\dataref{29}。又截线位置已知，所以点 $\Gamma$ 已知\dataref{25}；且 $\gseg{\Gamma\Delta}$ 切截线于 $\Gamma$，因此 $\gseg{\Gamma\Delta}$ 位置已知。
+
+\textbf{【限定条件推导】}引双曲线的渐近线 $\gseg{ZX}$。切线 $\gseg{\Gamma\Delta}$ 延长后必与渐近线相交\apollref{II.3}；设交于 $\mathrm{Z}$。于是外角 $\gang{Z\Delta E}$ 必大于内对角 $\gang{ZX\Delta}$\euclidref{I.16}。因此，为了使综合作图得以成立，给定的锐角必须大于两渐近线所夹角的一半。
+
+\heibergpage{I, 292--295}%
+\textbf{【综合】}作法如下：设给定双曲线的轴为 $\gseg{AB}$，渐近线为 $\gseg{XZ}$，给定锐角 $\gang{K\Theta H}>\gang{AXZ}$。作 $\gang{K\Theta\Lambda}=\gang{AXZ}$，从顶点 $\mathrm{A}$ 作 $\gseg{AZ}\perp\gseg{AB}$ 交渐近线于 $\mathrm{Z}$；在 $\gseg{H\Theta}$ 上任取一点 $\mathrm{H}$，从 $\mathrm{H}$ 向 $\gseg{\Theta K}$ 作垂线 $\gseg{HK}$。
+
+因为 $\gang{ZXA}=\gang{\Lambda\Theta K}$，且 $\mathrm{A},\mathrm{K}$ 处的角均为直角，所以有
+\[
+\gseg{XA}:\gseg{AZ}=\gseg{\Theta K}:\gseg{K\Lambda}\euclidref{VI.4}.
+\]
+但 $\gseg{\Theta K}:\gseg{K\Lambda}>\gseg{\Theta K}:\gseg{KH}$\euclidref{V.8}，所以 $\gseg{XA}:\gseg{AZ}>\gseg{\Theta K}:\gseg{KH}$，从而
+\[
+\gsq{XA}:\gsq{AZ}>\gsq{\Theta K}:\gsq{KH}.
+\]
+然而 $\gsq{XA}:\gsq{AZ}$ 正等于横边与直边之比\apollref{II.1}，因此横边与直边之比大于 $\gsq{\Theta K}:\gsq{KH}$。于是，如果我们作另一量使它与 $\gsq{KH}$ 之比等于 $\gsq{XA}:\gsq{AZ}$，该量必大于 $\gsq{\Theta K}$\euclidref{V.8}。令此量为矩形 $\grect{MK}{K\Theta}$（即在 $\gseg{K\Theta}$ 延长线上确定点 $\mathrm{M}$），并连接 $\gseg{HM}$。\heibnote{Heiberg I, p.\,293 校勘注：手稿 V、v、c 在此处双曲线综合图旁另附有六条线段及六个对应矩形的示意图，手稿 p 则予以略去。}
+
+既然 $\gsq{MK}>\grect{MK}{K\Theta}$，就有\euclidref{V.8}
+\[
+\gsq{MK}:\gsq{KH}>\grect{MK}{K\Theta}:\gsq{KH}=\gsq{XA}:\gsq{AZ}.
+\]
+因此，如果我们取另一量使 $\gsq{MK}:\gsq{KH}=\gsq{XA}:$ 该量，那么该量必小于 $\gsq{AZ}$\euclidref{V.8}；而从 $\mathrm{X}$ 连至 $\gseg{AZ}$ 上所截取点（其到 $\mathrm{A}$ 的距离小于 $\gseg{AZ}$）的直线，将构成与 $\gtri{HMK}$ 相似的三角形\euclidref{VI.6}，由此可知 $\gang{ZXA}>\gang{HMK}$。\heibnote{Heiberg I, p.\,295 注释 1：设所取点为 $\kappa$，位于线段 $\gseg{AZ}$ 内部（$\gseg{A\kappa}<\gseg{AZ}$），由直角三角形相似得到 $\gang{HMK}=\gang{AX\kappa}<\gang{AXZ}$。}
+
+据此作 $\gang{AX\Gamma}=\gang{HMK}$；由于此角小于渐近线与轴的夹角，直线 $\gseg{X\Gamma}$ 必与双曲线相交\apollref{II.2}，设交于 $\Gamma$。过 $\Gamma$ 作双曲线的切线 $\gseg{\Gamma\Delta}$\apollref{II.49}，并作垂线 $\gseg{\Gamma E}$。于是 $\gtri{\Gamma XE}\sim\gtri{HMK}$，从而
+\[
+\gsq{XE}:\gsq{E\Gamma}=\gsq{MK}:\gsq{KH}\euclidref{VI.4}.
+\]
+同时，横边与直边之比既等于 $\grect{XE}{E\Delta}:\gsq{E\Gamma}$\apollref{I.37}，又等于 $\grect{MK}{K\Theta}:\gsq{KH}$；取反比得到\euclidref{V.7 推论}
+\[
+\gsq{\Gamma E}:\grect{XE}{E\Delta}=\gsq{HK}:\grect{MK}{K\Theta}.
+\]
+取首末比得到\euclidref{V.22}
+\[
+\gsq{XE}:\grect{XE}{E\Delta}=\gsq{MK}:\grect{MK}{K\Theta}, \quad\text{所以}\quad \gseg{XE}:\gseg{E\Delta}=\gseg{MK}:\gseg{K\Theta}.
+\]
+但此前已有 $\gseg{\Gamma E}:\gseg{EX}=\gseg{HK}:\gseg{KM}$，再取首末比得到\euclidref{V.22}
+\[
+\gseg{\Gamma E}:\gseg{E\Delta}=\gseg{HK}:\gseg{K\Theta}.
+\]
+又 $\mathrm{E},\mathrm{K}$ 处的角均为直角，因此 $\gang{\Delta}=\gang{H\Theta K}$\euclidref{VI.6}。
+
+\medskip
+\noindent\textbf{（三）椭圆情形}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFiftyC
+  \caption{卷 II 命题 50（三）椭圆：由 $\gsq{Z\Theta}:\grect{H\Theta}{\Theta K}=$ 直边与横边之比构造辅助三角形 $\gtri{ZHK}$，再作 $\gang{AX\Gamma}=\gang{HKZ}$ 得到切点 $\Gamma$（Heiberg I, p.\,294 点标）}
+\end{figure}
+
+现在设截线为椭圆，其轴为 $\gseg{AB}$。要求作出截线的切线，使其在截线所在同侧与轴构成等于给定锐角的角。
+
+\textbf{【分析】}假定已经作出，设切线为 $\gseg{\Gamma\Delta}$；于是 $\gang{\Gamma\Delta A}$ 已知。作垂线 $\gseg{\Gamma E}$，所以比 $\gsq{\Delta E}:\gsq{E\Gamma}$ 已知\dataref{1, 40}。设 $\mathrm{X}$ 为截线中心，连接 $\gseg{\Gamma X}$。于是比 $\gsq{\Gamma E}:\grect{\Delta E}{EX}$ 已知，因为它等于直边与横边之比\apollref{I.37}。从而比 $\gsq{\Delta E}:\grect{\Delta E}{EX}$ 已知\dataref{8}，即比 $\gseg{\Delta E}:\gseg{EX}$ 已知。又比 $\gseg{\Delta E}:\gseg{E\Gamma}$ 已知，所以比 $\gseg{\Gamma E}:\gseg{EX}$ 已知\dataref{8}。因为 $\mathrm{E}$ 处的角为直角，所以 $\mathrm{X}$ 处的角已知\dataref{41}。又它作在位置已知的直线及已知点 $\mathrm{X}$ 处，所以点 $\Gamma$ 已知\dataref{29, 25}；且 $\gseg{\Gamma\Delta}$ 是过已知点 $\Gamma$ 的切线，因此 $\gseg{\Gamma\Delta}$ 位置已知。
+
+\heibergpage{I, 296--299}%
+\textbf{【综合】}作法如下：设给定锐角为 $\gang{ZH\Theta}$。在 $\gseg{ZH}$ 上任取一点 $\mathrm{Z}$，作垂线 $\gseg{Z\Theta}\perp\gseg{H\Theta}$；在 $\gseg{H\Theta}$ 的延长线上取点 $\mathrm{K}$，使直边与横边之比等于 $\gsq{Z\Theta}:\grect{H\Theta}{\Theta K}$，连接 $\gseg{KZ}$。设截线中心为 $\mathrm{X}$，作 $\gang{AX\Gamma}=\gang{HKZ}$，并过交点 $\Gamma$ 作截线的切线 $\gseg{\Gamma\Delta}$\apollref{II.49}。我断言 $\gseg{\Gamma\Delta}$ 满足题设，即 $\gang{\Gamma\Delta E}=\gang{ZH\Theta}$。
+
+这是因为（作垂线 $\gseg{\Gamma E}$ 后由直角三角形相似得到）$\gseg{XE}:\gseg{E\Gamma}=\gseg{K\Theta}:\gseg{Z\Theta}$\euclidref{VI.4}，从而
+\[
+\gsq{XE}:\gsq{E\Gamma}=\gsq{K\Theta}:\gsq{Z\Theta}.
+\]
+又因两个比都等于直边与横边之比\apollref{I.37}，所以有
+\[
+\gsq{\Gamma E}:\grect{\Delta E}{EX}=\gsq{Z\Theta}:\grect{K\Theta}{\Theta H}.
+\]
+取首末比得到\euclidref{V.22}
+\[
+\gsq{XE}:\grect{XE}{E\Delta}=\gsq{K\Theta}:\grect{H\Theta}{\Theta K}, \quad\text{所以}\quad \gseg{XE}:\gseg{E\Delta}=\gseg{K\Theta}:\gseg{\Theta H}.
+\]
+又已有 $\gseg{XE}:\gseg{\Gamma E}=\gseg{K\Theta}:\gseg{Z\Theta}$，再次取首末比得到\euclidref{V.22}
+\[
+\gseg{\Delta E}:\gseg{E\Gamma}=\gseg{H\Theta}:\gseg{Z\Theta}.
+\]
+由于夹直角的两边对应成比例，所以 $\gang{\Gamma\Delta E}=\gang{ZH\Theta}$\euclidref{VI.6}。因此，切线 $\gseg{\Gamma\Delta}$ 即为所求。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop50}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 切线斜率与中心射线斜率的共轭乘积关系]
+命题 II.50 本质上是利用中心圆锥曲线中“切线斜率 $m_{\mathrm{tan}}$ 与过切点直径斜率 $m_{\mathrm{rad}}$ 的乘积为常数”这一核心性质（I.37）：
+\begin{itemize}
+  \item 抛物线 $y^2=2px$：$m_{\mathrm{tan}}=\frac{p}{y}=\frac{1}{2}\cdot\frac{y}{x}=\frac{1}{2}m_{A\Gamma}$，因此先作中线使 $\tan\gang{BA\Gamma}=2\tan\alpha$，就直接定位切点 $\Gamma$；
+  \item 双曲线 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$：$m_{\mathrm{tan}}\cdot m_{\mathrm{rad}}=\frac{b^2}{a^2}$，且因 $|x|>a$ 必有 $m_{\mathrm{tan}}>\frac{b}{a}>m_{\mathrm{rad}}$，这正是限定条件 $\alpha>\arctan(b/a)$ 的解析含义；
+  \item 椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$：$m_{\mathrm{tan}}\cdot (-m_{\mathrm{rad}})=\frac{b^2}{a^2}$，对任意锐角 $\alpha\in(0,\frac{\pi}{2})$ 均可由 $\tan\gang{AX\Gamma}=\frac{b^2}{a^2}\cot\alpha$ 唯一解出切点 $\Gamma$。
+\end{itemize}
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.51
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.51}{作图题：求作与过切点直径成给定锐角的切线（抛物线与双曲线）}{Heiberg I, 298--305}
+\heibergpage{I, 298--301}%
+
+\begin{protasis}
+求作给定圆锥截线的切线，使其与过切点所引直径构成等于给定锐角的角。
+\end{protasis}
+
+\begin{diorismos}
+本命题处理抛物线与双曲线两种情形，两者对给定锐角均无附加限定（任何锐角都可作出）；椭圆情形的限定条件与作图分别见后文命题 II.52 与 II.53。
+\end{diorismos}
+
+\begin{geomobjects}
+\textbf{（一）抛物线：}轴 $\gseg{AB}$、给定锐角 $\Theta$；切线 $\gseg{\Gamma\Delta}$（交轴于 $\Delta$）、过切点直径 $\gseg{E\Gamma}\parallel\gseg{AB}$。\\
+\textbf{（二）双曲线：}双曲线 $\gseg{A\Gamma}$、轴 $\gseg{AB}$、中心 $\mathrm{E}$、渐近线 $\gseg{ET}$（$\gseg{AT}\perp\gseg{AB}$）；给定锐角 $\Omega$；比例线段 $\gseg{X\Psi}:\gseg{X\Phi}=$ 横边与直边之比（$\Upsilon$ 为 $\gseg{\Psi\Phi}$ 中点）；含角 $\Omega$ 的圆优弓形 $\gseg{ZK\Theta}$（圆心 $\mathrm{N}$，$\gseg{NO}\perp\gseg{Z\Theta}$，$\mathrm{N}\Pi:\Pi\mathrm{O}=\Upsilon\Phi:\Phi\mathrm{X}$，$\gseg{\Pi K}\parallel\gseg{Z\Theta}$，垂线 $\gseg{K\Lambda}$ 延长交圆于 $\mathrm{M}$，$\gseg{N\Xi}\perp\gseg{KM}$）；切点 $\Gamma$、垂线 $\gseg{\Gamma H}$、切线 $\gseg{\Gamma\Delta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFiftyOneA
+  \caption{卷 II 命题 51（一）抛物线：因直径 $\gseg{E\Gamma}\parallel$ 轴 $\gseg{AB}$，所以 $\gang{E\Gamma\Delta}=\gang{A\Delta\Gamma}=\Theta$，直接归结为命题 II.50（Heiberg I, p.\,299 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{（一）抛物线情形}
+
+先设给定圆锥截线为抛物线，其轴为 $\gseg{AB}$，给定锐角为 $\Theta$。要求作出抛物线的切线，使其与从切点引出的直径构成等于角 $\Theta$ 的角。
+
+\textbf{【分析】}假定已经作出，设切线 $\gseg{\Gamma\Delta}$ 与过切点所引直径 $\gseg{E\Gamma}$ 构成 $\gang{E\Gamma\Delta}=\Theta$，并设 $\gseg{\Gamma\Delta}$ 与轴相交于 $\Delta$。因 $\gseg{A\Delta}\parallel\gseg{E\Gamma}$\apollref{I.51 推论}，所以 $\gang{A\Delta\Gamma}=\gang{E\Gamma\Delta}$\euclidref{I.29}。但 $\gang{E\Gamma\Delta}$ 已知（等于 $\Theta$），因此 $\gang{A\Delta\Gamma}$ 也已知。
+
+\textbf{【综合】}作法如下：设抛物线轴为 $\gseg{AB}$，给定角为 $\Theta$。按命题 50\apollref{II.50} 作截线切线 $\gseg{\Gamma\Delta}$，使其与轴构成 $\gang{A\Delta\Gamma}=\Theta$；过 $\Gamma$ 作 $\gseg{E\Gamma}\parallel\gseg{AB}$。因为 $\gang{\Theta}=\gang{A\Delta\Gamma}$ 且 $\gang{A\Delta\Gamma}=\gang{E\Gamma\Delta}$\euclidref{I.29}，所以 $\gang{\Theta}=\gang{E\Gamma\Delta}$。\heibnote{Heiberg I, p.\,299 校勘注：手稿 V、v、c 在此处抛物线图旁也附有四个矩形与线段图，手稿 p 略去。}
+
+\medskip
+\noindent\textbf{（二）双曲线情形}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFiftyOneB
+  \caption{卷 II 命题 51（二）双曲线：由比例线段 $\gseg{\Psi\Upsilon\Phi X}$ 划分圆心距 $\gseg{NO}$ 于 $\Pi$，在含角 $\Omega$ 的优弓形 $\gseg{ZK\Theta}$ 上定位点 $\mathrm{K}$，再作 $\gang{AE\Gamma}=\gang{\Lambda ZK}$ 得到切点 $\Gamma$（Heiberg I, pp.\,301--302 点标）}
+\end{figure}
+
+现在设截线为双曲线，其轴为 $\gseg{AB}$，中心为 $\mathrm{E}$，渐近线为 $\gseg{ET}$，给定锐角为 $\Omega$。
+
+\textbf{【分析】}假定切线 $\gseg{\Gamma\Delta}$ 与直径 $\gseg{\Gamma E}$ 已满足题设（即 $\gang{E\Gamma\Delta}=\Omega$），并作垂线 $\gseg{\Gamma H}$。因横边与直边之比已知，所以比 $\grect{EH}{H\Delta}:\gsq{\Gamma H}$ 已知\apollref{I.37}。
+
+取一条已知线段 $\gseg{Z\Theta}$，在其上作含角等于 $\Omega$ 的圆弓形\euclidref{III.33}；因 $\Omega$ 为锐角，此圆弓形必大于半圆\euclidref{III.31}。从圆周上某点 $\mathrm{K}$ 向 $\gseg{Z\Theta}$ 延长线作垂线 $\gseg{K\Lambda}$，使比 $\grect{Z\Lambda}{\Lambda\Theta}:\gsq{\Lambda K}$ 等于横边与直边之比，并连接 $\gseg{ZK},\gseg{K\Theta}$。
+
+既然 $\gang{ZK\Theta}=\gang{E\Gamma\Delta}$，且横边与直边之比既等于 $\grect{EH}{H\Delta}:\gsq{H\Gamma}$，又等于 $\grect{Z\Lambda}{\Lambda\Theta}:\gsq{\Lambda K}$，由此可得 $\gtri{KZ\Lambda}\sim\gtri{E\Gamma H}$ 且 $\gtri{Z\Theta K}\sim\gtri{E\Gamma\Delta}$\transnote{此处所依据的相似判定引理见亚历山大里亚的帕普斯《数学汇编》卷 VII 关于阿波罗尼奥斯《圆锥曲线论》的引理 IX：如果两个三角形的顶角相等（$\gang{ZK\Theta}=\gang{E\Gamma\Delta}$），且顶点所作高线与底边外分点满足 $\grect{Z\Lambda}{\Lambda\Theta}:\gsq{\Lambda K}=\grect{EH}{H\Delta}:\gsq{\Gamma H}$，那么这两个三角形相似。}，于是 $\gang{\Theta ZK}$ [即 $\Omega$]\heibnote{Heiberg I, p.\,300 第 21 行校勘注：主手稿 V 原文在 $\gang{\Theta ZK}$ 后误插释语“即 $\Omega$（\greek{τουτέστιν ἡ Ω}）”，实则等于 $\Omega$ 的是 $\gang{ZK\Theta}$ 而非 $\gang{\Theta ZK}$；此衍文已由 Commandino 删正，Heiberg 以方括号标出。} 等于 $\gang{\Gamma E\Delta}$。
+
+\heibergpage{I, 302--305}%
+\textbf{【综合】}作法如下：设给定双曲线为 $\gseg{A\Gamma}$，轴为 $\gseg{AB}$，中心为 $\mathrm{E}$，给定锐角为 $\Omega$；令已知的横边与直边之比等于 $\gseg{X\Psi}:\gseg{X\Phi}$（先设横边大于直边），并将 $\gseg{\Psi\Phi}$ 二等分于 $\Upsilon$。
+
+取已知线段 $\gseg{Z\Theta}$，在其上作大于半圆且含角等于 $\Omega$ 的圆弓形 $\gseg{ZK\Theta}$\euclidref{III.33}；取圆心 $\mathrm{N}$，从 $\mathrm{N}$ 向 $\gseg{Z\Theta}$ 作垂线 $\gseg{NO}$，并按 $\gseg{\Upsilon\Phi}:\gseg{\Phi X}$ 之比在 $\Pi$ 点分 $\gseg{NO}$（即 $\gseg{N\Pi}:\gseg{\Pi O}=\gseg{\Upsilon\Phi}:\gseg{\Phi X}$）。过 $\Pi$ 作 $\gseg{\Pi K}\parallel\gseg{Z\Theta}$ 交圆周于 $\mathrm{K}$，从 $\mathrm{K}$ 向 $\gseg{Z\Theta}$ 的延长线作垂线 $\gseg{K\Lambda}$，连接 $\gseg{ZK},\gseg{K\Theta}$。再延长 $\gseg{\Lambda K}$ 交圆周于 $\mathrm{M}$，从 $\mathrm{N}$ 向其作垂线 $\gseg{N\Xi}$；显然 $\gseg{N\Xi}\parallel\gseg{Z\Theta}$\euclidref{I.27}。
+
+由此可得\euclidref{VI.2}
+\[
+\gseg{N\Pi}:\gseg{\Pi O}=\gseg{\Upsilon\Phi}:\gseg{\Phi X}=\gseg{\Xi K}:\gseg{K\Lambda}.
+\]
+前项同取两倍\euclidref{V.15, III.3}，有
+\[
+\gseg{\Psi\Phi}:\gseg{\Phi X}=\gseg{MK}:\gseg{K\Lambda}.
+\]
+取合比\euclidref{V.18}，有
+\[
+\gseg{\Psi X}:\gseg{X\Phi}=\gseg{M\Lambda}:\gseg{\Lambda K}.
+\]
+但 $\gseg{M\Lambda}:\gseg{\Lambda K}=\grect{M\Lambda}{\Lambda K}:\gsq{\Lambda K}$，再根据《几何原本》卷 III 命题 36（圆的割线矩形相等）\euclidref{III.36}得到 $\grect{M\Lambda}{\Lambda K}=\grect{Z\Lambda}{\Lambda\Theta}$，于是
+\[
+\gseg{\Psi X}:\gseg{X\Phi}=\grect{M\Lambda}{\Lambda K}:\gsq{\Lambda K}=\grect{Z\Lambda}{\Lambda\Theta}:\gsq{\Lambda K}.
+\]
+因为 $\gseg{\Psi X}:\gseg{X\Phi}$ 等于横边与直边之比，所以横边与直边之比也等于 $\grect{Z\Lambda}{\Lambda\Theta}:\gsq{\Lambda K}$。
+
+现在从顶点 $\mathrm{A}$ 作 $\gseg{AT}\perp\gseg{AB}$ 交渐近线于 $\mathrm{T}$。因为 $\gsq{EA}:\gsq{AT}$ 等于横边与直边之比\apollref{II.1}，也等于 $\grect{Z\Lambda}{\Lambda\Theta}:\gsq{\Lambda K}$，而显然
+\[
+\gsq{Z\Lambda}:\gsq{\Lambda K}>\grect{Z\Lambda}{\Lambda\Theta}:\gsq{\Lambda K},
+\]
+所以有 $\gsq{Z\Lambda}:\gsq{\Lambda K}>\gsq{EA}:\gsq{AT}$。又 $\Lambda,\mathrm{A}$ 处的角均为直角，因此 $\gang{Z}<\gang{E}$（即 $\gang{\Lambda ZK}<\gang{AET}$，参帕普斯引理 VI）。
+
+据此作 $\gang{AE\Gamma}=\gang{\Lambda ZK}$；因该角小于渐近线与实轴的夹角，直线 $\gseg{E\Gamma}$ 必与双曲线相交\apollref{II.2}，设交于 $\Gamma$。从 $\Gamma$ 作双曲线的切线 $\gseg{\Gamma\Delta}$\apollref{II.49}，并作垂线 $\gseg{\Gamma H}$。于是横边与直边之比既等于 $\grect{EH}{H\Delta}:\gsq{\Gamma H}$\apollref{I.37}，也等于 $\grect{Z\Lambda}{\Lambda\Theta}:\gsq{\Lambda K}$，所以
+\[
+\grect{Z\Lambda}{\Lambda\Theta}:\gsq{\Lambda K}=\grect{EH}{H\Delta}:\gsq{H\Gamma}.
+\]
+由此可知 $\gtri{KZ\Lambda}\sim\gtri{E\Gamma H}$、$\gtri{K\Theta\Lambda}\sim\gtri{\Gamma H\Delta}$ 且 $\gtri{KZ\Theta}\sim\gtri{\Gamma E\Delta}$（参帕普斯引理 IX）。因此，$\gang{E\Gamma\Delta}=\gang{ZK\Theta}=\Omega$。
+
+\textbf{【等轴特例】}如果横边与直边之比为相等之比（即横边等于直边），那么 $\gseg{K\Lambda}$ 与圆 $\gseg{ZK\Theta}$ 相切\euclidref{III.16}，且从圆心 $\mathrm{N}$ 连至 $\mathrm{K}$ 的直线平行于 $\gseg{Z\Theta}$；此时该直线同样完成本作图题。\heibnote{Heiberg I, p.\,303 校勘注：主手稿 V 除正文所绘情形（横边大于直边）外，还另附有两幅圆弓形附图：一幅令点 $\Pi$ 与圆心 $\mathrm{N}$ 重合，旁注“两轴边相等之时（\greek{ἐπὶ ἰσότητος δύο πλευρῶν}）”；另一幅令点 $\Pi$ 落在 $\mathrm{N}$ 的上方，旁注“直边大于横边之时（\greek{ὅταν ᾖ μείζων ἡ ὀρθία πλευρά}）”，此时点 $\mathrm{M}$ 位于 $\mathrm{K}$ 的下方。}
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop51}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 为何双曲线夹角可取遍 $(0, \frac{\pi}{2})$ 而椭圆有下界？]
+设双曲线 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ 上点 $\Gamma(a\cosh t, b\sinh t)$（$t>0$），过 $\Gamma$ 的直径向量为 $(a\cosh t, b\sinh t)$，切线方向向量为 $(a\sinh t, b\cosh t)$。两者所夹锐角 $\Omega(t)$ 满足
+\[
+\tan\Omega(t)=\frac{ab}{(a^2+b^2)\sinh t\cosh t}=\frac{2ab}{(a^2+b^2)\sinh(2t)}.
+\]
+当 $t\to 0^+$（趋近顶点 $\mathrm{A}$）时，$\tan\Omega\to+\infty$，$\Omega\to\frac{\pi}{2}$；当 $t\to+\infty$（沿渐近线趋于无穷远）时，$\tan\Omega\to 0^+$，$\Omega\to 0$。因此双曲线上切线与过切点直径的夹角能连续取遍开区间 $(0,\frac{\pi}{2})$ 内的\textbf{一切锐角}，毫无下界限制！相比之下，椭圆是紧致闭曲线，该夹角必存在严格正的最小值——这正是下一命题 II.52 所揭示的深刻几何极值定理。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.52
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.52}{椭圆切线与过切点直径夹角的最小角限定定理}{Heiberg I, 304--311}
+\heibergpage{I, 304--307}%
+
+\begin{protasis}
+如果一条直线与椭圆相切，那么它与过切点所引直径构成的角，不小于与折向截线中点的两条直线所夹的角相邻互补的角。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆（长轴 $\gseg{AB}$，短轴 $\gseg{\Gamma\Delta}$，中心 $\mathrm{E}$）；折向椭圆短轴端点（中点）$\Gamma$ 的两直线 $\gseg{A\Gamma},\gseg{\Gamma B}$（延长 $\gseg{B\Gamma}$ 至 $\Lambda$，构成钝角 $\gang{A\Gamma B}$ 及其邻补锐角 $\gang{\Lambda\Gamma A}$）；切线 $\gseg{HZ\Lambda}$ 与直径 $\gseg{ZE}$（交 $\gseg{A\Gamma}$ 于 $\Theta$，垂线 $\gseg{ZK}\perp\gseg{AB}$）；辅助圆劣弓形 $\gseg{M\Upsilon N}$（含角 $\gang{A\Gamma B}$，圆心 $\mathrm{P}$，弦 $\gseg{MN}$ 中点 $\mathrm{T}$，直径 $\gseg{OT\Pi}$，分点 $\Xi$ 满足 $\gseg{N\Xi}:\gseg{\Xi M}=\gseg{HK}:\gseg{KE}$，垂弦 $\gseg{\Upsilon\Xi X}$，$\gseg{P\Sigma}\perp\gseg{\Upsilon X}$，圆外点 $\Phi$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFiftyTwoA
+  \caption{卷 II 命题 52（一）椭圆两种情形：左图 $\gseg{ZE}\parallel\gseg{\Lambda B}$ 时取等号 $\gang{\Lambda ZE}=\gang{\Lambda\Gamma A}$（Heiberg I, p.\,307）；右图一般情形 $\gseg{EZ}\nparallel\gseg{\Lambda B}$ 时引垂线 $\gseg{ZK}$（p.\,308）}
+\end{figure}
+
+\begin{apollproof}
+设椭圆的两条轴为 $\gseg{AB},\gseg{\Gamma\Delta}$，中心为 $\mathrm{E}$，其中 $\gseg{AB}$ 为长轴；设直线 $\gseg{HZ\Lambda}$ 与截线相切于 $\mathrm{Z}$；连接 $\gseg{A\Gamma},\gseg{\Gamma B},\gseg{ZE}$，并将 $\gseg{B\Gamma}$ 延长交切线于 $\Lambda$（直径 $\gseg{ZE}$ 交 $\gseg{A\Gamma}$ 于 $\Theta$）。我断言 $\gang{\Lambda ZE}$ 不小于 $\gang{\Lambda\Gamma A}$。
+
+直线 $\gseg{ZE}$ 与 $\gseg{\Lambda B}$ 要么平行，要么不平行。
+
+\textbf{情形一：设 $\gseg{ZE}\parallel\gseg{\Lambda B}$。}因 $\gseg{AE}=\gseg{EB}$，所以 $\gseg{A\Theta}=\gseg{\Theta\Gamma}$\euclidref{VI.2}。又 $\gseg{ZE}$ 为直径，所以过 $\mathrm{Z}$ 点的切线平行于弦 $\gseg{A\Gamma}$\apollref{II.6}。但 $\gseg{ZE}$ 同时也平行于 $\gseg{\Lambda B}$，所以四边形 $\gseg{Z\Theta\Gamma\Lambda}$ 为平行四边形，由此得到
+\[
+\gang{\Lambda Z\Theta}=\gang{\Lambda\Gamma\Theta}\euclidref{I.34}.
+\]
+又因 $\gseg{AE}=\gseg{EB}>\gseg{E\Gamma}$，所以 $\gang{A\Gamma B}$ 为钝角\euclidref{II.12}，其邻补角 $\gang{\Lambda\Gamma A}$ 为锐角；从而 $\gang{\Lambda ZE}$ 也是锐角，而其邻补角 $\gang{HZE}$ 为钝角。
+
+\textbf{情形二：设 $\gseg{EZ}$ 不平行于 $\gseg{\Lambda B}$。}作垂线 $\gseg{ZK}\perp\gseg{AB}$。于是 $\gang{\Lambda BE}\ne\gang{ZEA}$。又 $\mathrm{E},\mathrm{K}$ 处的角均为直角，[所以 $\gtri{\Gamma EB}$ 不相似于 $\gtri{ZEK}$]\heibnote{Heiberg I, p.\,307 注释 1：希腊文本第 21--22 行括号内文字“\greek{οὐκ ἄρα ὅμοιόν ἐστι τὸ ΓΕΒ τρίγωνον τῷ ΖΕΚ}”在数学上并不成立（当两直角三角形的对应锐角互余时仍可相似），无疑系后世抄手误入的衍文。真正推出下文 $\gsq{BE}:\gsq{E\Gamma}\ne\gsq{EK}:\gsq{KZ}$ 的严格依据，是对应锐角不相等（$\gang{\Gamma BE}\ne\gang{ZEK}$），也见帕普斯引理 XII。}，从而必有（参帕普斯引理 XII）
+\[
+\gsq{BE}:\gsq{E\Gamma}\ne\gsq{EK}:\gsq{KZ}.
+\]
+然而
+\[
+\gsq{BE}:\gsq{E\Gamma}=\grect{AE}{EB}:\gsq{E\Gamma}=\text{横边与直边之比}\apollref{I.21}=\grect{HK}{KE}:\gsq{KZ}\apollref{I.37}.
+\]
+因此 $\grect{HK}{KE}:\gsq{KZ}\ne\gsq{KE}:\gsq{KZ}$，从而必有 $\gseg{HK}\ne\gseg{KE}$。
+
+\heibergpage{I, 308--311}%
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFiftyTwoB
+  \caption{卷 II 命题 52（二）辅助圆劣弓形 $\gseg{M\Upsilon N}$：由弦分点 $\Xi$ 引垂弦 $\gseg{\Upsilon\Xi X}$ 并外推至圆外点 $\Phi$，证得 $\gang{A\Gamma B}=\gang{M\Upsilon N}>\gang{M\Phi N}=\gang{HZE}$（Heiberg I, p.\,309 点标）}
+\end{figure}
+
+现在取一个含角等于 $\gang{A\Gamma B}$ 的圆弓形 $\gseg{M\Upsilon N}$；由于 $\gang{A\Gamma B}$ 为钝角，该弓形小于半圆\euclidref{III.31}。在弦 $\gseg{MN}$ 上取点 $\Xi$，使
+\[
+\gseg{N\Xi}:\gseg{\Xi M}=\gseg{HK}:\gseg{KE},
+\]
+并从 $\Xi$ 作垂弦 $\gseg{\Upsilon\Xi X}$，连接 $\gseg{N\Upsilon},\gseg{\Upsilon M}$。将 $\gseg{MN}$ 二等分于 $\mathrm{T}$，从 $\mathrm{T}$ 作垂线 $\gseg{OT\Pi}$；于是 $\gseg{OT\Pi}$ 为该圆的直径\euclidref{III.1 推论}。设圆心为 $\mathrm{P}$，从 $\mathrm{P}$ 作垂线 $\gseg{P\Sigma}\perp\gseg{\Upsilon X}$，并连接 $\gseg{ON},\gseg{OM}$。
+
+因为 $\gang{MON}=\gang{A\Gamma B}$，且两条底边 $\gseg{AB},\gseg{MN}$ 分别被 $\mathrm{E},\mathrm{T}$ 二等分，又 $\mathrm{E},\mathrm{T}$ 处的角均为直角，所以 $\gtri{OTN}\sim\gtri{BE\Gamma}$，从而
+\[
+\gsq{TN}:\gsq{TO}=\gsq{BE}:\gsq{E\Gamma}\euclidref{VI.4}.
+\]
+又因为 $\gseg{TP}=\gseg{\Sigma\Xi}$\euclidref{I.34}，而圆半径 $\gseg{PO}$ 大于非直径半弦 $\gseg{\Sigma\Upsilon}$\euclidref{III.15}\transnote{点 $\Xi$ 不与弦中点 $\mathrm{T}$ 重合，是因为前文已证 $\gseg{HK}\ne\gseg{KE}$；因此垂弦 $\gseg{\Upsilon\Xi X}$ 不过圆心 $\mathrm{P}$，半弦 $\gseg{\Sigma\Upsilon}$ 严格小于半径 $\gseg{PO}$。}，所以有
+\[
+\gseg{PO}:\gseg{PT}>\gseg{\Upsilon\Sigma}:\gseg{\Sigma\Xi}\euclidref{V.8}.
+\]
+作换比（\greek{ἀναστρέψαντι}），得到
+\[
+\gseg{PO}:\gseg{OT}<\gseg{\Sigma\Upsilon}:\gseg{\Upsilon\Xi}.
+\]
+前项同取两倍\euclidref{V.15}，得到
+\[
+\gseg{\Pi O}:\gseg{TO}<\gseg{X\Upsilon}:\gseg{\Upsilon\Xi}.
+\]
+再取分比，得到
+\[
+\gseg{\Pi T}:\gseg{TO}<\gseg{X\Xi}:\gseg{\Upsilon\Xi}.
+\]
+但是
+\begin{align*}
+\gseg{\Pi T}:\gseg{TO}
+  &= \gsq{TN}:\gsq{TO}\euclidref{VI.8 推论, VI.19 推论}
+   = \gsq{BE}:\gsq{E\Gamma} \\
+  &= \text{横边与直边之比}\apollref{I.21}
+   = \grect{HK}{KE}:\gsq{KZ}\apollref{I.37}.
+\end{align*}
+因此，
+\[
+\grect{HK}{KE}:\gsq{KZ}<\gseg{X\Xi}:\gseg{\Xi\Upsilon}=\grect{X\Xi}{\Xi\Upsilon}:\gsq{\Xi\Upsilon}=\grect{N\Xi}{\Xi M}:\gsq{\Xi\Upsilon}\euclidref{III.35}.
+\]
+于是，如果我们作另一量使 $\grect{HK}{KE}:\gsq{KZ}=\grect{M\Xi}{\Xi N}:$ 该量，那么该量必大于 $\gsq{\Xi\Upsilon}$\euclidref{V.10}。令此量为 $\gsq{\Xi\Phi}$（即在 $\gseg{\Xi\Upsilon}$ 延长线上取位于圆外的点 $\Phi$），所以
+\[
+\grect{HK}{KE}:\gsq{KZ}=\grect{M\Xi}{\Xi N}:\gsq{\Xi\Phi}.
+\]
+既然 $\gseg{HK}:\gseg{KE}=\gseg{N\Xi}:\gseg{\Xi M}$，$\gseg{KZ}$ 与 $\gseg{\Xi\Phi}$\heibnote{Heiberg 拉丁译文 p.\,311 第 13 行此处将希腊原文的 $\gseg{\Xi\Phi}$ 误排为 $\gseg{\Xi\Psi}$，现据希腊原文（p.\,310 第 12 行）直译作 $\gseg{\Xi\Phi}$。} 均为垂线，且 $\grect{HK}{KE}:\gsq{KZ}=\grect{M\Xi}{\Xi N}:\gsq{\Xi\Phi}$，由此就得到（参帕普斯引理 XI）
+\[
+\gang{HZE}=\gang{M\Phi N}.
+\]
+但因点 $\Phi$ 在圆外，所以 $\gang{M\Upsilon N}>\gang{M\Phi N}$\euclidref{I.21}，即 $\gang{A\Gamma B}>\gang{HZE}$；从而它们的邻补角满足
+\[
+\gang{\Lambda Z\Theta}>\gang{\Lambda\Gamma\Theta}\euclidref{I.13}.
+\]
+综上所述，无论何种情形，$\gang{\Lambda Z\Theta}$ 都绝不小于 $\gang{\Lambda\Gamma\Theta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop52}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 等共轭直径与椭圆最小共轭角]
+设椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$（$a>b$），切点 $\mathrm{Z}(a\cos\theta,b\sin\theta)$。过 $\mathrm{Z}$ 的直径与切线（即共轭直径方向）所夹锐角 $\varphi(\theta)$ 满足
+\[
+\tan\varphi(\theta)=\frac{ab}{(a^2-b^2)\sin\theta\cos\theta}=\frac{2ab}{(a^2-b^2)\sin(2\theta)}\ge\frac{2ab}{a^2-b^2}.
+\]
+等号当且仅当 $\sin(2\theta)=1$（即 $\theta=\frac{\pi}{4}$ 或 $\frac{3\pi}{4}$，对应椭圆的\textbf{一对等长共轭直径}，恰好平行于长短轴端点连线 $\gseg{A\Gamma},\gseg{B\Gamma}$！）时取得！此时最小锐角 $\varphi_{\min}=\arctan\frac{2ab}{a^2-b^2}=\pi-2\arctan\frac{a}{b}=\pi-\gang{A\Gamma B}=\gang{\Lambda\Gamma A}$。阿波罗尼奥斯纯用圆弓形与比例不等式就完成了这一经典的微分极值证明。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.53
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.53}{作图题：求作与过切点直径成给定锐角的椭圆切线}{Heiberg I, 310--317}
+\heibergpage{I, 310--313}%
+
+\begin{protasis}
+求作给定椭圆的切线，使其与过切点所引直径构成等于给定锐角的角；为此，给定锐角必须不小于与折向截线中点的两条直线所夹的角相邻互补的角。
+\end{protasis}
+
+\begin{diorismos}
+由命题 II.52\apollref{II.52}，给定锐角 $\Upsilon$ 必须满足 $\Upsilon\ge\gang{A\Gamma H}$（等价于其邻补钝角 $\mathrm{X}\le\gang{A\Gamma B}$）。当取等号时，直径平行于 $\gseg{B\Gamma}$；当严格大于时，通过含角 $\mathrm{X}$ 的圆弓形与比例分割唯一确定直径倾角。
+\end{diorismos}
+
+\begin{geomobjects}
+给定椭圆（长轴 $\gseg{AB}$，短轴 $\gseg{\Gamma\Delta}$，中心 $\mathrm{E}$）；折线 $\gseg{A\Gamma},\gseg{\Gamma B}$（$\gseg{B\Gamma}$ 延长至 $\mathrm{H}$）；给定锐角 $\Upsilon\ge\gang{A\Gamma H}$ 及其邻补钝角 $\mathrm{X}\le\gang{A\Gamma B}$；切点 $\mathrm{K}$、直径 $\gseg{EK}$（交 $\gseg{A\Gamma}$ 于 $\mathrm{Z}$）、纵坐标线 $\gseg{K\Lambda}$、切线 $\gseg{\Theta KH}$；辅助比例线段 $\gseg{\Omega\gstigma}$（$\gseg{\Omega A'}:\gseg{A'\gstigma}=$ 横边与直边之比，$\gkoppa$ 为 $\gseg{\Omega\gstigma}$ 中点）；含角 $\mathrm{X}$ 的圆弓形 $\gseg{MN\Pi}$（圆心 $\Phi$，弦 $\gseg{M\Pi}$ 中点 $\mathrm{O}$，垂径 $\gseg{NOP}$，分点 $\mathrm{I}$ 满足 $\gseg{A'\gkoppa}:\gseg{A'\gstigma}=\gseg{\Phi O}:\gseg{IO}$，平行线 $\gseg{I\Xi},\gseg{\Phi\Psi}\parallel\gseg{M\Pi}$ 及垂弦 $\gseg{\Xi\Sigma\Psi T}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFiftyThreeA
+  \caption{卷 II 命题 53（一）椭圆定角切线作图：情形一（左，Heiberg I, p.\,313）$\Upsilon=\gang{A\Gamma H}$ 时直接取 $\gseg{EK}\parallel\gseg{B\Gamma}$；情形二（右，p.\,314）$\Upsilon>\gang{A\Gamma H}$ 时作 $\gang{AEK}=\gang{M\Pi\Xi}$ 并作纵坐标线 $\gseg{K\Lambda}$}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定椭圆的长轴为 $\gseg{AB}$，短轴为 $\gseg{\Gamma\Delta}$，中心为 $\mathrm{E}$；连接 $\gseg{A\Gamma},\gseg{\Gamma B}$。设给定锐角为 $\Upsilon$，不小于 $\gang{A\Gamma H}$；于是 $\gang{A\Gamma B}$ 也不小于 $\Upsilon$ 的邻补角 $\mathrm{X}$\euclidref{I.13}。因此，角 $\Upsilon$ 要么大于 $\gang{A\Gamma H}$，要么等于 $\gang{A\Gamma H}$。
+
+\textbf{情形一：先设 $\Upsilon=\gang{A\Gamma H}$。}过中心 $\mathrm{E}$ 作 $\gseg{EK}\parallel\gseg{B\Gamma}$，再过交点 $\mathrm{K}$ 作椭圆切线 $\gseg{K\Theta}$\apollref{II.49}（交 $\gseg{B\Gamma}$ 延长线于 $\mathrm{H}$，直径 $\gseg{EK}$ 交 $\gseg{A\Gamma}$ 于 $\mathrm{Z}$）。\heibnote{Heiberg I, p.\,313 校勘注：主手稿 V 略去了情形一的独立示意图（\greek{Hanc figuram om.\,V}）。}
+
+因为 $\gseg{AE}=\gseg{EB}$，且 $\gseg{AE}:\gseg{EB}=\gseg{AZ}:\gseg{Z\Gamma}$\euclidref{VI.2}，所以 $\gseg{AZ}=\gseg{\Gamma Z}$\euclidref{V.16, V.14}。又 $\gseg{KE}$ 为直径，所以过 $\mathrm{K}$ 的切线（即 $\gseg{\Theta KH}$）平行于 $\gseg{\Gamma A}$\apollref{II.6}。但 $\gseg{EK}$ 同时也平行于 $\gseg{HB}$，因此四边形 $\gseg{KZ\Gamma H}$ 为平行四边形，从而 $\gang{HKZ}=\gang{H\Gamma Z}$\euclidref{I.34}。而 $\gang{H\Gamma Z}$ 等于给定角 $\Upsilon$，所以 $\gang{HKE}=\Upsilon$。
+
+\heibergpage{I, 314--317}%
+\textbf{情形二：现在设 $\Upsilon>\gang{A\Gamma H}$。}反过来，它们的邻补角满足 $\mathrm{X}<\gang{A\Gamma B}$\euclidref{I.13}。
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropFiftyThreeB
+  \caption{卷 II 命题 53（二）辅助比例线段 $\gseg{\Omega\gkoppa A'\gstigma}$ 与含角 $\mathrm{X}$ 的圆弓形 $\gseg{MN\Pi}$（Heiberg I, pp.\,314--315 点标）}
+\end{figure}
+
+取一个圆，并从中截出含角等于 $\mathrm{X}$ 的圆弓形 $\gseg{MN\Pi}$\euclidref{III.33}；将弦 $\gseg{M\Pi}$ 二等分于 $\mathrm{O}$，从 $\mathrm{O}$ 向 $\gseg{M\Pi}$ 作垂线 $\gseg{NOP}$，连接 $\gseg{NM},\gseg{N\Pi}$。于是 $\gang{MN\Pi}<\gang{A\Gamma B}$。但 $\gang{MNO}$ 是 $\gang{MN\Pi}$ 的一半，$\gang{A\Gamma E}$ 是 $\gang{A\Gamma B}$ 的一半\euclidref{I.4}，因此 $\gang{MNO}<\gang{A\Gamma E}$。又 $\mathrm{E},\mathrm{O}$ 处的角均为直角，所以有（参帕普斯引理 V）
+\[
+\gseg{AE}:\gseg{E\Gamma}>\gseg{OM}:\gseg{ON}, \quad\text{从而}\quad \gsq{AE}:\gsq{E\Gamma}>\gsq{MO}:\gsq{NO}.
+\]
+但是 $\gsq{AE}=\grect{AE}{EB}$，且 $\gsq{MO}=\grect{MO}{O\Pi}=\grect{NO}{OP}$\euclidref{III.35}。因此，
+\[
+\grect{AE}{EB}:\gsq{E\Gamma}>\gseg{PO}:\gseg{ON},
+\]
+也就是说，横边与直边之比\apollref{I.21} 大于 $\gseg{PO}:\gseg{ON}$。
+
+现在作一条直线段 $\gseg{\Omega\gstigma}$ 及内点 $\mathrm{A}'$，使横边与直边之比等于 $\gseg{\Omega A'}:\gseg{A'\gstigma}$，并将整段 $\gseg{\Omega\gstigma}$ 二等分于 $\gkoppa$。\transnote{由于本命题几何对象繁多，阿波罗尼奥斯用尽了全部 24 个标准希腊字母（从 $\mathrm{A}$ 到 $\Omega$），于是借用带上标的首字母 $\mathrm{A}'$ 以及古希腊数字系统中的古体字母 koppa（$\gkoppa$）与 stigma（$\gstigma$）继续标点。Heiberg I, p.\,315 校勘注也指出，主手稿 V 略去了角 $\mathrm{X},\Upsilon$ 与辅助线段 $\gseg{\Omega\gstigma}$ 的独立附图。} 既然横边与直边之比大于 $\gseg{PO}:\gseg{ON}$，就有
+\[
+\gseg{\Omega A'}:\gseg{A'\gstigma}>\gseg{PO}:\gseg{ON}.
+\]
+取合比，得到
+\[
+\gseg{\Omega\gstigma}:\gseg{\gstigma A'}>\gseg{PN}:\gseg{NO}.
+\]
+设圆心为 $\Phi$（前项各取一半），于是
+\[
+\gseg{\gkoppa\gstigma}:\gseg{\gstigma A'}>\gseg{\Phi N}:\gseg{NO}.
+\]
+再取分比，得到
+\[
+\gseg{A'\gkoppa}:\gseg{A'\gstigma}>\gseg{\Phi O}:\gseg{ON}.
+\]
+因此，我们可以在 $\gseg{ON}$ 上截取一条短于 $\gseg{ON}$ 的线段 $\gseg{IO}$\euclidref{V.8}，使
+\[
+\gseg{A'\gkoppa}:\gseg{A'\gstigma}=\gseg{\Phi O}:\gseg{IO}.
+\]
+接着作平行线 $\gseg{I\Xi}\parallel\gseg{M\Pi}$（交圆周于 $\Xi$）、$\gseg{\Xi T}\parallel\gseg{NP}$（交 $\gseg{M\Pi}$ 于 $\Sigma$、交圆周另一侧于 $\mathrm{T}$），以及 $\gseg{\Phi\Psi}\parallel\gseg{M\Pi}$（交 $\gseg{\Xi T}$ 于 $\Psi$）。由此可得\euclidref{I.34}
+\[
+\gseg{A'\gkoppa}:\gseg{A'\gstigma}=\gseg{\Phi O}:\gseg{OI}=\gseg{\Psi\Sigma}:\gseg{\Sigma\Xi}.
+\]
+取合比\euclidref{V.18}，有
+\[
+\gseg{\gkoppa\gstigma}:\gseg{\gstigma A'}=\gseg{\Psi\Xi}:\gseg{\Xi\Sigma}.
+\]
+前项同取两倍\euclidref{V.15, III.3}，有
+\[
+\gseg{\Omega\gstigma}:\gseg{\gstigma A'}=\gseg{T\Xi}:\gseg{\Xi\Sigma}.
+\]
+再取分比\euclidref{V.17}，得到
+\[
+\gseg{\Omega A'}:\gseg{A'\gstigma}=\gseg{T\Sigma}:\gseg{\Sigma\Xi}=\text{横边与直边之比}.
+\]
+
+现在连接 $\gseg{M\Xi},\gseg{\Xi\Pi}$；在直线 $\gseg{AE}$ 上以 $\mathrm{E}$ 为顶点作 $\gang{AEK}=\gang{M\Pi\Xi}$\euclidref{I.23}（交椭圆于 $\mathrm{K}$），过 $\mathrm{K}$ 作椭圆切线 $\gseg{K\Theta}$\apollref{II.49}，并按序作纵坐标线 $\gseg{K\Lambda}$。
+
+因为 $\gang{M\Pi\Xi}=\gang{AEK}$，且 $\Sigma$ 处的直角等于 $\Lambda$ 处的直角，所以 $\gtri{\Xi\Sigma\Pi}$ 与 $\gtri{KE\Lambda}$ 等角。同时，横边与直边之比等于
+\[
+\gseg{T\Sigma}:\gseg{\Sigma\Xi}=\grect{T\Sigma}{\Sigma\Xi}:\gsq{\Xi\Sigma}=\grect{M\Sigma}{\Sigma\Pi}:\gsq{\Xi\Sigma}\euclidref{III.35},
+\]
+并且也等于 $\grect{\Theta\Lambda}{\Lambda E}:\gsq{K\Lambda}$\apollref{I.37}。因此（由帕普斯引理 XI\heibnote{Heiberg I, p.\,317 注释 1：此处援引帕普斯引理 XI，因为由命题 I.37，横边与直边之比等于 $\grect{\Theta\Lambda}{\Lambda E}:\gsq{K\Lambda}$。}），$\gtri{K\Lambda E}\sim\gtri{\Sigma\Xi\Pi}$ 且 $\gtri{K\Theta E}\sim\gtri{M\Xi\Pi}$，由此得到
+\[
+\gang{M\Xi\Pi}=\gang{\Theta KE}.
+\]
+但同弓形内圆周角 $\gang{M\Xi\Pi}=\gang{MN\Pi}=\mathrm{X}$\euclidref{III.21}，所以 $\gang{\Theta KE}=\mathrm{X}$；从而它们的邻补角相等\euclidref{I.13}，即
+\[
+\gang{HKE}=\Upsilon.
+\]
+
+这样就作出了椭圆的切线 $\gseg{H\Theta}$，使其与过切点所引直径 $\gseg{KE}$ 构成角 $\gang{HKE}$ 等于给定锐角 $\Upsilon$。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop53}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[第二卷卷尾题记与全卷逻辑收束]
+主手稿 V 在命题 II.53 末页（fol.\,92v，第二手）附有如下卷尾题记：\greek{ἐνταῦθα δοκεῖ εἶναι τέλος τοῦ δευτέρου τῶν κωνικῶν Ἀπολλωνίου}（“此处似为阿波罗尼奥斯《圆锥曲线论》第二卷的终结”；Heiberg I, p.\,317 校勘注）。欧托基奥斯对第二卷的古注已止于命题 II.48（见前文 \texttt{Eut.II.48}，Heiberg II, pp.\,310--313）。
+
+回顾第二卷全卷 53 个命题，其建筑结构井然有序：
+\begin{enumerate}
+  \item \textbf{渐近线与共轭对置截线理论（命题 1--23）}：确立双曲线渐近线的存在性、唯一性、切线截距平分律（II.3）、矩形面积守恒律（II.12）、无限趋近律（II.14），以及对置截线与共轭对置截线的渐近线统一理论（II.15--23）。
+  \item \textbf{切线交点、平行弦与轴唯一性定理（命题 24--43）}：系统刻画任意两切线交点、割线中点与直径的共线与平行律，为后续“分析—综合”作图提供全部理论支撑。
+  \item \textbf{经典尺规作图问题与极值限定（命题 44--53）}：依次解决给定圆锥截线的直径（II.44）、中心（II.45）、轴（II.46--48）、过定点切线（II.49）、与轴成定角切线（II.50）以及与过切点直径成定角切线（II.51--53）的完整尺规构造与限定条件（\greek{διορισμός}），构成了古典综合几何“分析—综合”范式的巅峰。
+\end{enumerate}
+\end{modernnote}
+\end{apollprop}

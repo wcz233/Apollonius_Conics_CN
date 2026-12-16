@@ -1,0 +1,921 @@
+% =============================================================================
+% book/figures/book2_figs_01_14.tex
+% 第二卷 命题 1--14 及欧托基奥斯古注 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 195--217 与 (1893) Vol. 2 pp. 293--303
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 2.1：卷 II 命题 1 —— 双曲线渐近线的构造与永不相交性（Heiberg I, p. 195--197 点标）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropOne}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.10}
+  \def\b{0.82}
+  \coordinate (G) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (D) at (\a, \b);
+  \coordinate (E) at (\a, -\b);
+  \coordinate (Z) at (\a, -1.45);
+  \coordinate (Th) at (2.35, 0);
+  \pgfmathsetmacro{\yH}{2.35*\b/\a}
+  \coordinate (H) at (2.35, \yH);
+
+  % 渐近线 ΓΔ, ΓΕ 延长
+  \draw[mainline] (G) -- (2.90, {2.90*\b/\a});
+  \draw[mainline] (G) -- (2.90, {-2.90*\b/\a});
+
+  % 精确双曲线右支 x = a cosh(t), y = b sinh(t)
+  \draw[conic, domain=-1.52:1.52, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 反证示意虚线弧（设 ΓΔ 在 H 处与截线相交）
+  \draw[auxline] (B) to[out=82, in=-155] (H);
+
+  % 直径 AΓB 延长至 Θ，顶点切线 ΔBE，直边 BZ，纵坐标线 HΘ
+  \draw[mainline] ($(A)+(-0.45,0)$) -- ($(Th)+(0.55,0)$);
+  \draw[mainline] (D) -- (Z);
+  \draw[thinaux] (H) -- (Th);
+
+  % 轻微标出直边 BZ 与切线段 BΕ 之区分
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    G/below left/{$\Gamma$},
+    B/below left/{$\mathrm{B}$},
+    D/above left/{$\Delta$},
+    E/left/{$\mathrm{E}$},
+    Z/right/{$\mathrm{Z}$},
+    H/above left/{$\mathrm{H}$},
+    Th/below/{$\Theta$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.2：卷 II 命题 2 —— 渐近线夹角内无他条渐近线（Heiberg I, p. 197 精确复现）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwo}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.10}
+  \def\b{0.82}
+  \coordinate (G) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (D) at (\a, \b);
+  \coordinate (E) at (\a, -\b);
+  \coordinate (Z) at (\a, -1.25);
+
+  % 按 Heiberg p. 197 反证构图：设 ΓΘ 落在截线上方不与之相交
+  % BΘ ∥ ΓΔ, ΔH = BΘ => H=(2.2, 1.64), Θ=(2.2, 0.82), Λ=(2.2, 0), M=(2.2, -1.64)
+  \coordinate (H) at (2.20, {2*\b});
+  \coordinate (Th) at (2.20, \b);
+  \coordinate (Lam) at (2.20, 0);
+  \coordinate (M) at (2.20, {-2*\b});
+  % 反证假设下的曲线交点 K 落在 Θ 下方（示意反证前提）
+  \coordinate (K) at (2.20, 0.58);
+
+  % 渐近线 ΓΔH 与 ΓEM
+  \draw[mainline] (G) -- ($(H)+(0.28, {0.28*\b/\a})$);
+  \draw[mainline] (G) -- ($(M)+(0.28, {-0.28*\b/\a})$);
+
+  % 直径 AΓBΛ 与切线 ΔBE、垂线 HΘKΛM
+  \draw[mainline] ($(A)+(-0.35,0)$) -- ($(Lam)+(0.45,0)$);
+  \draw[mainline] (D) -- (E);
+  \draw[thinaux] (E) -- (Z);
+  \draw[mainline] (H) -- (M);
+
+  % 反证射线 ΓΘ 与平行线 BΘ
+  \draw[mainline] (G) -- ($(Th)+(0.30, {0.30*\b/2.20})$);
+  \draw[thinaux] (B) -- (Th);
+
+  % 反证示意双曲线（过 B、K，上支压在 ΓΘ 下方以呈现归谬构型）
+  \draw[conic] (K) to[out=-155, in=78] (B) to[out=-78, in=145] (2.20, -1.18);
+  % 下延曲线示意
+  \draw[conic] (K) to[out=25, in=-160] (2.60, 0.76);
+  \draw[conic] (2.20, -1.18) to[out=-35, in=145] (2.55, -1.42);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    G/below left/{$\Gamma$},
+    B/below left/{$\mathrm{B}$},
+    D/above left/{$\Delta$},
+    E/below left/{$\mathrm{E}$},
+    Z/right/{$\mathrm{Z}$},
+    H/above left/{$\mathrm{H}$},
+    Th/right/{$\Theta$},
+    K/below right/{$\mathrm{K}$},
+    Lam/right/{$\Lambda$},
+    M/below right/{$\mathrm{M}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.3：卷 II 命题 3 —— 切线必交两渐近线且在切点被平分（Heiberg I, p. 198）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropThree}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.15}
+  \def\b{0.88}
+  \coordinate (E) at (0, 0);
+  \coordinate (D) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (Z) at (\a, \b);
+  \coordinate (H) at (\a, -\b);
+  \coordinate (Th) at (\a, 0.56);
+  \coordinate (K) at (\a, -0.56);
+
+  % 渐近线 EZ, EH 延长
+  \draw[mainline] (E) -- (2.35, {2.35*\b/\a});
+  \draw[mainline] (E) -- (2.35, {-2.35*\b/\a});
+
+  % 精确双曲线 ABΓ
+  \draw[conic, domain=-1.30:1.30, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \coordinate (A) at ({\a*cosh(1.22)}, {\b*sinh(1.22)});
+  \coordinate (G) at ({\a*cosh(-1.22)}, {\b*sinh(-1.22)});
+
+  % 直径 ΔEB 延长、切线 ZBH、反证直线 EΘ, EK
+  \draw[mainline] (D) -- (2.20, 0);
+  \draw[mainline] (D) ++(0,0.08) -- ++(0,-0.16);
+  \draw[mainline] (Z) -- (H);
+  \draw[thinaux] (E) -- (Th);
+  \draw[thinaux] (E) -- (K);
+
+  \foreach \p/\pos/\lab in {
+    D/below/{$\Delta$},
+    E/below left/{$\mathrm{E}$},
+    B/above right/{$\mathrm{B}$},
+    Z/above left/{$\mathrm{Z}$},
+    H/below left/{$\mathrm{H}$},
+    Th/right/{$\Theta$},
+    K/right/{$\mathrm{K}$},
+    A/right/{$\mathrm{A}$},
+    G/right/{$\Gamma$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.4：卷 II 命题 4 —— 给定两渐近线及夹角内一点作双曲线（Heiberg I, p. 201）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFour}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.15}
+  \def\b{0.92}
+  \coordinate (A) at (0, 0);
+  \coordinate (E) at (-\a, 0);
+  \coordinate (D) at (\a, 0);
+  \coordinate (G) at (\a, \b);
+  \coordinate (B) at (\a, -\b);
+  \coordinate (Z) at ({0.5*\a}, {0.5*\b});
+
+  % 渐近线 AΓ, AB
+  \draw[mainline] (A) -- (2.35, {2.35*\b/\a});
+  \draw[mainline] (A) -- (2.35, {-2.35*\b/\a});
+
+  % 精确双曲线过 Δ
+  \draw[conic, domain=-1.28:1.28, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 直径 EAΔ 延长、平行线 ΔZ、切线 ΓΔB
+  \draw[mainline] (E) -- (2.25, 0);
+  \draw[mainline] (E) ++(0,0.08) -- ++(0,-0.16);
+  \draw[mainline] (G) -- (B);
+  \draw[thinaux] (D) -- (Z);
+
+  % 辅助直边 H（ΓB^2 = ΔE * H => H = 4b^2 / (2a) = 2b^2/a ≈ 1.47）
+  \draw[mainline] (-1.15, 1.35) -- (0.32, 1.35);
+  \draw[mainline] (-1.15, 1.27) -- (-1.15, 1.43);
+  \draw[mainline] (0.32, 1.27) -- (0.32, 1.43);
+  \node[lbl, below] at (-0.42, 1.32) {$\mathrm{H}$};
+
+  \foreach \p/\pos/\lab in {
+    E/above/{$\mathrm{E}$},
+    A/above left/{$\mathrm{A}$},
+    D/above right/{$\Delta$},
+    Z/above left/{$\mathrm{Z}$},
+    G/above left/{$\Gamma$},
+    B/below left/{$\mathrm{B}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.5：卷 II 命题 5 —— 抛物线或双曲线直径平分一弦，则端点切线平行于该弦（Heiberg I, p. 203）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFive}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \coordinate (D) at (-1.55, 0);
+  \coordinate (B) at (0, 0);
+  \coordinate (E) at (1.55, 0);
+  % 抛物线 y^2 = 1.6 x
+  \draw[conic, domain=-1.75:1.75, samples=80, smooth, variable=\t]
+    plot ({\t*\t/1.60}, {\t});
+  \pgfmathsetmacro{\yA}{sqrt(1.60*1.55)}
+  \coordinate (A) at (1.55, \yA);
+  \coordinate (G) at (1.55, -\yA);
+  \coordinate (Z) at (0, 1.80);
+  \coordinate (H) at (0, -1.80);
+  % 反证斜弦 ΓKΘ
+  \coordinate (Th) at (0.68, {sqrt(1.60*0.68)});
+  \path[name path=lGTh] (G) -- (Th);
+  \path[name path=lAxis] (D) -- (2.1, 0);
+  \path[name intersections={of=lGTh and lAxis, by=K}];
+
+  \draw[mainline] (D) -- (2.15, 0);
+  \draw[mainline] (Z) -- (H);
+  \draw[mainline] (A) -- (G);
+  \draw[thinaux] (G) -- (Th);
+  \draw[thinaux] (A) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    D/above/{$\Delta$},
+    B/above left/{$\mathrm{B}$},
+    E/above right/{$\mathrm{E}$},
+    Z/right/{$\mathrm{Z}$},
+    H/right/{$\mathrm{H}$},
+    A/above left/{$\mathrm{A}$},
+    G/below left/{$\Gamma$},
+    Th/above left/{$\Theta$},
+    K/below left/{$\mathrm{K}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.6：卷 II 命题 6 —— 椭圆或圆之直径平分非过心弦，则端点切线平行于该弦（Heiberg I, p. 202）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropSix}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{2.25}
+  \def\b{1.32}
+  \coordinate (K) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (E) at (-1.15, 0);
+  \pgfmathsetmacro{\yG}{\b*sqrt(1 - (1.15/\a)*(1.15/\a))}
+  \coordinate (G) at (-1.15, \yG);
+  \coordinate (D) at (-1.15, -\yG);
+  % 过心直径 ΔKΘ => Θ = (1.15, yG)
+  \coordinate (Th) at (1.15, \yG);
+  % 反证弦 ΔHZ，取 Z 在椭圆上半弧上，在 Γ 与 Θ 之间
+  \coordinate (Z) at (0.35, {\b*sqrt(1 - (0.35/\a)*(0.35/\a))});
+  \path[name path=lDZ] (D) -- (Z);
+  \path[name path=lAB] (A) -- (B);
+  \path[name intersections={of=lDZ and lAB, by=H}];
+
+  % 椭圆
+  \draw[conic] (0,0) ellipse (\a cm and \b cm);
+
+  % 直径 AB、A 处切线、弦 ΓΔ、ΔHZ、ΔKΘ、ΓZ、ΓΘ
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (-\a, -1.55) -- (-\a, 1.55);
+  \draw[mainline] (G) -- (D);
+  \draw[thinaux] (D) -- (Z);
+  \draw[thinaux] (D) -- (Th);
+  \draw[thinaux] (G) -- (Th);
+  \draw[thinaux] (G) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$},
+    E/below left/{$\mathrm{E}$},
+    H/above left/{$\mathrm{H}$},
+    K/below right/{$\mathrm{K}$},
+    G/above left/{$\Gamma$},
+    D/below left/{$\Delta$},
+    Z/above/{$\mathrm{Z}$},
+    Th/above right/{$\Theta$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.7：卷 II 命题 7 —— 切点与平行弦中点之连线必为直径（Heiberg I, p. 205）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropSeven}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \coordinate (B) at (0, 0);
+  \coordinate (E) at (1.50, 0);
+  \draw[conic, domain=-1.55:1.55, samples=80, smooth, variable=\t]
+    plot ({\t*\t/1.55}, {\t});
+  \pgfmathsetmacro{\yA}{sqrt(1.55*1.50)}
+  \coordinate (A) at (1.50, \yA);
+  \coordinate (G) at (1.50, -\yA);
+  \coordinate (Z) at (0, 1.68);
+  \coordinate (H) at (0, -1.68);
+  \coordinate (Th) at (1.50, -0.58);
+
+  \draw[mainline] (-1.35, 0) -- (2.10, 0);
+  \draw[mainline] (Z) -- (H);
+  \draw[mainline] (A) -- (G);
+  \draw[thinaux] (B) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    B/above left/{$\mathrm{B}$},
+    E/above right/{$\mathrm{E}$},
+    Z/right/{$\mathrm{Z}$},
+    H/right/{$\mathrm{H}$},
+    A/above right/{$\mathrm{A}$},
+    G/below right/{$\Gamma$},
+    Th/right/{$\Theta$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.8：卷 II 命题 8 —— 双曲线割线两外截段相等 AE = ΓZ（Heiberg I, p. 207）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropEight}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.05}
+  \def\b{0.78}
+  \coordinate (D) at (0, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (H) at (2.15, 0);
+  \coordinate (Th) at (\a, \b);
+  \coordinate (K) at (\a, -\b);
+  \pgfmathsetmacro{\yE}{2.15*\b/\a}
+  \coordinate (E) at (2.15, \yE);
+  \coordinate (Z) at (2.15, -\yE);
+  \pgfmathsetmacro{\yA}{\b*sqrt((2.15/\a)^2 - 1)}
+  \coordinate (A) at (2.15, \yA);
+  \coordinate (G) at (2.15, -\yA);
+
+  % 渐近线 ΔE, ΔZ
+  \draw[mainline] (D) -- ($(E)+(0.25, {0.25*\b/\a})$);
+  \draw[mainline] (D) -- ($(Z)+(0.25, {-0.25*\b/\a})$);
+
+  % 精确双曲线 ABΓ
+  \draw[conic, domain=-1.45:1.45, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 直径 ΔBH、切线 ΘBK、割线 EAHΓZ
+  \draw[mainline] (-1.05, 0) -- (2.35, 0);
+  \draw[mainline] (Th) -- (K);
+  \draw[mainline] (E) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    D/above left/{$\Delta$},
+    B/above left/{$\mathrm{B}$},
+    H/below left/{$\mathrm{H}$},
+    Th/above left/{$\Theta$},
+    K/below left/{$\mathrm{K}$},
+    E/above/{$\mathrm{E}$},
+    A/right/{$\mathrm{A}$},
+    G/right/{$\Gamma$},
+    Z/below/{$\mathrm{Z}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.9：卷 II 命题 9 —— 渐近线间被双曲线平分之线段必与双曲线相切（Heiberg I, p. 206）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropNine}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.45}
+  \def\b{0.92}
+  \coordinate (A) at (0, 0);
+  \coordinate (G) at (\a, \b);
+  \coordinate (D) at (\a, -\b);
+  \coordinate (E) at (\a, 0.30);
+  \coordinate (B) at (\a, -0.45);
+
+  % 渐近线 AΓ, AΔ
+  \draw[mainline] (A) -- (2.45, {2.45*\b/\a});
+  \draw[mainline] (A) -- (2.45, {-2.45*\b/\a});
+
+  % 反证示意双曲线（设 ΓΔ 交曲线于两点 E, B）
+  \draw[conic] (2.25, 1.15) to[out=-145, in=50] (E) to[out=-130, in=120] (B) to[out=-60, in=150] (2.25, -1.15);
+
+  % 直线 ΓΔ
+  \draw[mainline] (G) -- (D);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    G/above left/{$\Gamma$},
+    D/below left/{$\Delta$},
+    E/left/{$\mathrm{E}$},
+    B/below right/{$\mathrm{B}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.10：卷 II 命题 10 —— 割线截距矩形等于对应特征图形之四分之一（Heiberg I, p. 208）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTen}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 斜直径 BΘ 在水平线上，切线 KΛ 与割线 ΔZ 略倾斜以体现一般共轭直径！
+  % 渐近线 y = 0.52 x 与 y = -0.52 x，取中心 E=(0,0)
+  % 双曲线 x^2/a^2 - y^2/b^2 = 1，倾斜纵坐标方向 dx/dy = 0.14 (斜率 1/0.14)
+  % 简单精确参数化：令 u 沿中心-顶点斜轴 e1=(1,0)，v 沿切线方向 e2=(0.14, 1)
+  % 渐近线 e1 ± 0.56 e2 => 上渐近线 (1.078, 0.56), 下渐近线 (0.922, -0.56)
+  % 曲线点: a cosh(t) e1 + b sinh(t) e2，其中 a=1.15, b=0.644 (b/a = 0.56)
+  \def\a{1.15}
+  \def\b{0.644}
+  \def\s{0.14}
+  \coordinate (E) at (0, 0);
+  \coordinate (Th) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (K) at ({\a + \s*\b}, \b);
+  \coordinate (Lam) at ({\a - \s*\b}, -\b);
+  \coordinate (H) at (2.15, 0);
+  \pgfmathsetmacro{\vD}{2.15*\b/\a}
+  \coordinate (D) at ({2.15 + \s*\vD}, \vD);
+  \coordinate (Z) at ({2.15 - \s*\vD}, -\vD);
+  \pgfmathsetmacro{\vA}{\b*sqrt((2.15/\a)^2 - 1)}
+  \coordinate (A) at ({2.15 + \s*\vA}, \vA);
+  \coordinate (G) at ({2.15 - \s*\vA}, -\vA);
+  \coordinate (M) at (\a, -0.68);
+
+  % 渐近线 EΔ, EZ
+  \draw[mainline] (E) -- ($(D)+(0.22, {0.22*\vD/(2.15+\s*\vD)})$);
+  \draw[mainline] (E) -- ($(Z)+(0.22, {-0.22*\vD/(2.15-\s*\vD)})$);
+
+  % 精确斜双曲线 ABΓ
+  \draw[conic, domain=-1.48:1.48, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t) + \s*\b*sinh(\t)}, {\b*sinh(\t)});
+
+  % 直径 ΘEBH、切线 KBΛ、割线 ΔAHΓZ、直边 BM (⊥ ΘEB)
+  \draw[mainline] (Th) -- (H);
+  \draw[mainline] (Th) ++(0,0.08) -- ++(0,-0.16);
+  \draw[mainline] (K) -- (Lam);
+  \draw[mainline] (D) -- (Z);
+  \draw[thinaux] (B) -- (M);
+
+  \foreach \p/\pos/\lab in {
+    Th/above/{$\Theta$},
+    E/above left/{$\mathrm{E}$},
+    B/above left/{$\mathrm{B}$},
+    H/right/{$\mathrm{H}$},
+    K/above left/{$\mathrm{K}$},
+    Lam/below left/{$\Lambda$},
+    M/below right/{$\mathrm{M}$},
+    D/above left/{$\Delta$},
+    A/right/{$\mathrm{A}$},
+    G/right/{$\Gamma$},
+    Z/below left/{$\mathrm{Z}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.11：卷 II 命题 11 —— 割邻补角两边之直线截距矩形等于平行半直径之平方（Heiberg I, p. 211）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropEleven}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.15}
+  \def\b{0.82}
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (G) at (\a, \b);
+  \coordinate (D) at (\a, -\b);
+  % 令 H 在曲线上 xH = 1.85 => yH = b * sqrt((1.85/a)^2 - 1) ≈ 1.034
+  \def\xH{1.85}
+  \pgfmathsetmacro{\yH}{\b*sqrt((\xH/\a)^2 - 1)}
+  \coordinate (H) at (\xH, \yH);
+  \coordinate (Lam) at (\xH, -\yH);
+  \coordinate (Th) at (\xH, {\xH*\b/\a});
+  \coordinate (K) at (\xH, {-\xH*\b/\a});
+  % 水平线 EZH 过 H(xH, yH)：交上渐近线 y=(b/a)x 于 Z=(yH*a/b, yH)，交下渐近线反向延长线 y=-(b/a)x 于 E=(-yH*a/b, yH)
+  \pgfmathsetmacro{\xZ}{\yH*\a/\b}
+  \coordinate (Z) at (\xZ, \yH);
+  \coordinate (E) at (-\xZ, \yH);
+
+  % 渐近线 AΓΘ 与 E A Δ K
+  \draw[mainline] (A) -- ($(Th)+(0.25, {0.25*\b/\a})$);
+  \draw[mainline] ($(E)+(-0.35, {0.35*\b/\a})$) -- ($(K)+(0.25, {-0.25*\b/\a})$);
+
+  % 精确双曲线
+  \draw[conic, domain=-1.35:1.35, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 直径 AB 延长、切线 ΓBΔ、直线 EZH、纵坐标线 ΘHΛK
+  \draw[mainline] (-1.65, 0) -- (2.15, 0);
+  \draw[mainline] (G) -- (D);
+  \draw[mainline] ($(E)+(-0.40,0)$) -- ($(H)+(0.35,0)$);
+  \draw[mainline] (Th) -- (K);
+
+  \foreach \p/\pos/\lab in {
+    A/below left/{$\mathrm{A}$},
+    B/below left/{$\mathrm{B}$},
+    G/below right/{$\Gamma$},
+    D/below left/{$\Delta$},
+    E/above right/{$\mathrm{E}$},
+    Z/above left/{$\mathrm{Z}$},
+    H/below right/{$\mathrm{H}$},
+    Th/above/{$\Theta$},
+    Lam/above right/{$\Lambda$},
+    K/below/{$\mathrm{K}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.12：卷 II 命题 12 —— 曲线上任意点按定角引向两渐近线之线段矩形恒定（Heiberg I, p. 212）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwelve}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.20}
+  \def\b{0.78}
+  \coordinate (B) at (0, 0);
+  % 割线 AHΔΓ 在 x = 2.35 处垂直
+  \def\xS{2.35}
+  \pgfmathsetmacro{\yA}{\xS*\b/\a}
+  \pgfmathsetmacro{\yH}{\b*sqrt((\xS/\a)^2 - 1)}
+  \coordinate (A) at (\xS, \yA);
+  \coordinate (G) at (\xS, -\yA);
+  \coordinate (H) at (\xS, \yH);
+  \coordinate (D) at (\xS, -\yH);
+
+  % 任意两固定方向：ΔE 斜率 -0.68 交上渐近线 AB 于 E；ΔZ 斜率 1.15 交下渐近线 BΓ 于 Z
+  \path[name path=lBA] (B) -- (2.60, {2.60*\b/\a});
+  \path[name path=lBG] (B) -- (2.60, {-2.60*\b/\a});
+  \path[name path=lDE] (D) -- ($(D) + (-2.8, 1.90)$);
+  \path[name path=lDZ] (D) -- ($(D) + (-1.2, -1.35)$);
+  \path[name intersections={of=lBA and lDE, by=E}];
+  \path[name intersections={of=lBG and lDZ, by=Z}];
+
+  % 过 H 作 HΘ ∥ ΔE 交 BA 于 Θ，HK ∥ ΔZ 交 BΓ 于 K
+  \path[name path=lHTh] (H) -- ($(H) + (-2.8, 1.90)$);
+  \path[name path=lHK] (H) -- ($(H) + (-2.6, -2.92)$);
+  \path[name intersections={of=lBA and lHTh, by=Th}];
+  \path[name intersections={of=lBG and lHK, by=K}];
+
+  % 渐近线 BA, BΓ
+  \draw[mainline] (B) -- (2.55, {2.55*\b/\a});
+  \draw[mainline] (B) -- (2.55, {-2.55*\b/\a});
+
+  % 精确双曲线
+  \draw[conic, domain=-1.40:1.40, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 割线 A H Δ Γ 与两对平行线
+  \draw[mainline] (A) -- (G);
+  \draw[thinaux] (D) -- (E);
+  \draw[thinaux] (D) -- (Z);
+  \draw[thinaux] (H) -- (Th);
+  \draw[thinaux] (H) -- (K);
+
+  \foreach \p/\pos/\lab in {
+    B/left/{$\mathrm{B}$},
+    A/above/{$\mathrm{A}$},
+    G/below/{$\Gamma$},
+    H/right/{$\mathrm{H}$},
+    D/right/{$\Delta$},
+    E/above left/{$\mathrm{E}$},
+    Z/below left/{$\mathrm{Z}$},
+    Th/above left/{$\Theta$},
+    K/below left/{$\mathrm{K}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.13：卷 II 命题 13 —— 渐近线夹角内平行于一渐近线之直线与曲线恰交一点（Heiberg I, p. 215）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropThirteen}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  % 以 A 为原点，渐近线沿 +45° (AΓ) 与 -45° (AB)，则平行于渐近线坐标 (u, v) 满足 u*v = c^2!
+  % 令 u*v = 1.21 (c = 1.10)，则 (x, y) = ((u+v)/sqrt(2), (u-v)/sqrt(2))
+  % 任取曲线上点 H: uH=2.1, vH=1.21/2.1=0.576
+  \def\cc{1.21}
+  \def\rt{0.7071068}
+  \coordinate (A) at (0, 0);
+  % E 在 AΓ 上: uE = 0.72, vE = 0
+  \def\uE{0.72}
+  % 选 Z 在过 E 平行于 AB 的射线上 (u = uE, v = vZ)：为呈现反证，选 vZ = 0.68，
+  % 射线 AZ 斜率为 vZ/uE，与曲线 uv=cc 交于 K: uK = sqrt(cc * uE / vZ) = 1.132, vK = 1.069
+  \def\vZ{0.68}
+  \pgfmathsetmacro{\uK}{sqrt(\cc*\uE/\vZ)}
+  \pgfmathsetmacro{\vK}{\cc/\uK}
+  % 曲线上任取点 H: uH = 2.15, vH = cc/2.15 = 0.563
+  \def\uH{2.15}
+  \pgfmathsetmacro{\vH}{\cc/\uH}
+  % 过 E 平行于 AB 的射线交曲线于 M: uM = uE = 0.72, vM = cc/uE = 1.681
+  \pgfmathsetmacro{\vM}{\cc/\uE}
+
+  \coordinate (G) at ({\uH*\rt}, {\uH*\rt});
+  \coordinate (Th) at ({\vH*\rt}, {-\vH*\rt});
+  \coordinate (H) at ({(\uH+\vH)*\rt}, {(\uH-\vH)*\rt});
+  \coordinate (E) at ({\uE*\rt}, {\uE*\rt});
+  \coordinate (Z) at ({(\uE+\vZ)*\rt}, {(\uE-\vZ)*\rt});
+  \coordinate (Lam) at ({\uK*\rt}, {\uK*\rt});
+  \coordinate (D) at ({\vK*\rt}, {-\vK*\rt});
+  \coordinate (K) at ({(\uK+\vK)*\rt}, {(\uK-\vK)*\rt});
+  \coordinate (M) at ({(\uE+\vM)*\rt}, {(\uE-\vM)*\rt});
+  \coordinate (Xi) at ({\vM*\rt}, {-\vM*\rt});
+  % 反证第二交点 N 示意落在 M 右下，B 在 AB 上
+  \def\vN{2.15}
+  \coordinate (N) at ({(\uE+\vN)*\rt}, {(\uE-\vN)*\rt});
+  \coordinate (B) at ({\vN*\rt}, {-\vN*\rt});
+
+  % 渐近线 AΓ, AB
+  \draw[mainline] (A) -- ({2.55*\rt}, {2.55*\rt});
+  \draw[mainline] (A) -- ({2.65*\rt}, {-2.65*\rt});
+
+  % 精确等轴双曲线 uv = cc
+  \draw[conic, domain=0.52:2.35, samples=80, smooth, variable=\u]
+    plot ({(\u+\cc/\u)*\rt}, {(\u-\cc/\u)*\rt});
+
+  % 平行线与辅助线
+  \draw[mainline] (E) -- ({(\uE+2.50)*\rt}, {(\uE-2.50)*\rt});
+  \draw[thinaux] (G) -- (H) -- (Th);
+  \draw[thinaux] (A) -- (K);
+  \draw[thinaux] (Lam) -- (K) -- (D);
+  \draw[thinaux] (M) -- (Xi);
+  \draw[thinaux] (N) -- (B);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    G/above left/{$\Gamma$},
+    H/right/{$\mathrm{H}$},
+    Th/below left/{$\Theta$},
+    E/above left/{$\mathrm{E}$},
+    Lam/above left/{$\Lambda$},
+    Z/below/{$\mathrm{Z}$},
+    K/right/{$\mathrm{K}$},
+    D/below left/{$\Delta$},
+    M/above right/{$\mathrm{M}$},
+    Xi/below left/{$\Xi$},
+    N/above right/{$\mathrm{N}$},
+    B/below left/{$\mathrm{B}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.14：卷 II 命题 14 —— 渐近线与双曲线无限接近且间距小于任意给定距离（Heiberg I, p. 217）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFourteen}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  \def\a{1.55}
+  \def\b{1.00}
+  \coordinate (A) at (0, 0);
+  % 三条平行于切线的竖直割线 x1 = 1.72 (EΘZ), x2 = 2.08 (ΓHΔ), x3 = 2.58 (MNB)
+  \def\xOne{1.72}
+  \def\xTwo{2.08}
+  \def\xThr{2.58}
+  \pgfmathsetmacro{\yZ}{\xOne*\b/\a}
+  \pgfmathsetmacro{\yTh}{-\b*sqrt((\xOne/\a)^2 - 1)}
+  \pgfmathsetmacro{\yD}{\xTwo*\b/\a}
+  \pgfmathsetmacro{\yH}{-\b*sqrt((\xTwo/\a)^2 - 1)}
+  \pgfmathsetmacro{\yB}{\xThr*\b/\a}
+  \pgfmathsetmacro{\yN}{-\b*sqrt((\xThr/\a)^2 - 1)}
+
+  \coordinate (Z) at (\xOne, \yZ);
+  \coordinate (E) at (\xOne, -\yZ);
+  \coordinate (Th) at (\xOne, \yTh);
+  \coordinate (D) at (\xTwo, \yD);
+  \coordinate (G) at (\xTwo, -\yD);
+  \coordinate (H) at (\xTwo, \yH);
+  \coordinate (B) at (\xThr, \yB);
+  \coordinate (M) at (\xThr, -\yB);
+  \coordinate (N) at (\xThr, \yN);
+
+  % 射线 AΘ 延长交 ΓΔ 于 Ξ
+  \pgfmathsetmacro{\yXi}{\yTh*\xTwo/\xOne}
+  \coordinate (Xi) at (\xTwo, \yXi);
+  % 过 N 作 NΛ ∥ AΓ（斜率 -b/a）交 EΘZ 于 Λ
+  \pgfmathsetmacro{\yLam}{\yN + (\xThr - \xOne)*\b/\a}
+  \coordinate (Lam) at (\xOne, \yLam);
+
+  % 渐近线 AB, AΓ
+  \draw[mainline] (A) -- (2.82, {2.82*\b/\a});
+  \draw[mainline] (A) -- (2.82, {-2.82*\b/\a});
+
+  % 精确双曲线
+  \draw[conic, domain=-1.18:1.18, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 竖直平行弦与辅助线
+  \draw[mainline] (Z) -- (E);
+  \draw[mainline] (D) -- (G);
+  \draw[mainline] (B) -- (M);
+  \draw[thinaux] (A) -- (Xi);
+  \draw[thinaux] (Lam) -- (N);
+
+  % 右侧给定距离 K（比 EΛ 略大）
+  \draw[mainline] (3.05, 0.35) -- (3.05, -0.35);
+  \draw[mainline] (2.98, 0.35) -- (3.12, 0.35);
+  \draw[mainline] (2.98, -0.35) -- (3.12, -0.35);
+  \node[lbl, right] at (3.10, 0) {$\mathrm{K}$};
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    Z/above left/{$\mathrm{Z}$},
+    D/above left/{$\Delta$},
+    B/above/{$\mathrm{B}$},
+    E/below left/{$\mathrm{E}$},
+    G/below left/{$\Gamma$},
+    M/below/{$\mathrm{M}$},
+    Th/above right/{$\Theta$},
+    Xi/above right/{$\Xi$},
+    H/below right/{$\mathrm{H}$},
+    Lam/left/{$\Lambda$},
+    N/right/{$\mathrm{N}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 欧托基奥斯古注图 · 卷 II 命题 11 另证（Heiberg II, p. 293）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusBookTwoPropEleven}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  \def\a{1.05}
+  \def\b{0.72}
+  \coordinate (B) at (0, 0);
+  \coordinate (H) at (\a, 0);
+  \def\xK{1.85}
+  \pgfmathsetmacro{\yK}{\b*sqrt((\xK/\a)^2 - 1)}
+  \coordinate (K) at (\xK, \yK);
+  \pgfmathsetmacro{\xA}{\yK*\a/\b}
+  \coordinate (A) at (\xA, \yK);
+  \coordinate (D) at (-\xA, \yK);
+  % 较低的水平线 EZ（设不交截线）
+  \def\yE{0.58}
+  \pgfmathsetmacro{\xZ}{\yE*\a/\b}
+  \coordinate (Z) at (\xZ, \yE);
+  \coordinate (E) at (-\xZ, \yE);
+  % 射线 BK 交 EZ 于 Θ
+  \pgfmathsetmacro{\xTh}{\xK*\yE/\yK}
+  \coordinate (Th) at (\xTh, \yE);
+  \coordinate (G) at (1.55, {-1.55*\b/\a});
+
+  \draw[mainline] (B) -- (2.15, {2.15*\b/\a});
+  \draw[mainline] ($(D)+(-0.25, {0.25*\b/\a})$) -- (1.85, {-1.85*\b/\a});
+  \draw[conic, domain=-1.32:1.32, samples=70, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[mainline] (B) -- (H);
+  \draw[mainline] (D) -- (K);
+  \draw[mainline] (E) -- (Th);
+  \draw[thinaux] (B) -- (K);
+
+  \foreach \p/\pos/\lab in {
+    B/below left/{$\mathrm{B}$},
+    H/right/{$\mathrm{H}$},
+    G/below left/{$\Gamma$},
+    E/below left/{$\mathrm{E}$},
+    D/left/{$\Delta$},
+    Z/above left/{$\mathrm{Z}$},
+    Th/below right/{$\Theta$},
+    A/above left/{$\mathrm{A}$},
+    K/right/{$\mathrm{K}$}
+  } {
+    \fill[pt] (\p) circle (0.85pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 欧托基奥斯古注图 · 卷 II 命题 14 另证（Heiberg II, p. 295）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusBookTwoPropFourteenAlt}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  \def\a{1.35}
+  \def\b{0.82}
+  \coordinate (A) at (0, 0);
+  \def\xOne{1.58}
+  \def\xTwo{2.45}
+  \pgfmathsetmacro{\yE}{\xOne*\b/\a}
+  \pgfmathsetmacro{\yTh}{\b*sqrt((\xOne/\a)^2 - 1)}
+  \pgfmathsetmacro{\yM}{\xTwo*\b/\a}
+  \pgfmathsetmacro{\yXi}{\b*sqrt((\xTwo/\a)^2 - 1)}
+  \coordinate (E) at (\xOne, \yE);
+  \coordinate (Z) at (\xOne, -\yE);
+  \coordinate (Th) at (\xOne, \yTh);
+  \coordinate (K) at (\xOne, {0.55*\yE + 0.45*\yTh});
+  \coordinate (M) at (\xTwo, \yM);
+  \coordinate (B) at (\xTwo, -\yM);
+  \coordinate (Xi) at (\xTwo, \yXi);
+  \pgfmathsetmacro{\yLam}{\yTh*\xTwo/\xOne}
+  \coordinate (Lam) at (\xTwo, \yLam);
+
+  \draw[mainline] (A) -- ($(M)+(0.20, {0.20*\b/\a})$);
+  \draw[mainline] (A) -- ($(B)+(0.20, {-0.20*\b/\a})$);
+  \draw[conic, domain=-1.28:1.28, samples=70, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[mainline] (E) -- (Z);
+  \draw[mainline] (M) -- (B);
+  \draw[thinaux] (A) -- (Lam);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    E/above left/{$\mathrm{E}$},
+    K/left/{$\mathrm{K}$},
+    Th/below right/{$\Theta$},
+    Z/below left/{$\mathrm{Z}$},
+    M/above right/{$\mathrm{M}$},
+    Xi/right/{$\Xi$},
+    Lam/right/{$\Lambda$},
+    B/below right/{$\mathrm{B}$}
+  } {
+    \fill[pt] (\p) circle (0.85pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 欧托基奥斯古注图 · 卷 II 命题 14 所录旧传本“最接近渐近线”四情形示意（Heiberg II, pp. 297--298）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusBookTwoPropFourteenCases}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 子图 (1): Z 在夹角内部，EZ ∥ AΓ, ZH ∥ AΔ（必交截线）
+  \begin{scope}[xshift=0cm]
+    \draw[mainline] (0,0) -- (2.1, 1.25) node[right, lbl] {$\Gamma$};
+    \draw[mainline] (0,0) -- (2.1, -1.25) node[right, lbl] {$\Delta$};
+    \node[left, lbl] at (0,0) {$\mathrm{A}$};
+    \draw[thinaux] (0.55,0) -- (2.1, 0.92) node[right, lbl] {$\mathrm{E}$};
+    \draw[thinaux] (0.55,0) -- (2.1, -0.92) node[right, lbl] {$\mathrm{H}$};
+    \node[right, lbl] at (0.55,0) {$\mathrm{Z}$};
+    \draw[conic, domain=-0.95:0.95, samples=40, smooth, variable=\t]
+      plot ({1.25*cosh(\t)}, {0.74*sinh(\t)});
+    \node[below, font=\scriptsize] at (1.1, -1.45) {（一）夹角内平行};
+  \end{scope}
+  % 子图 (2): Z 在夹角外部，EZ ∥ AΓ, ZH ∥ AΔ（远于 AΓ, AΔ）
+  \begin{scope}[xshift=3.7cm]
+    \draw[mainline] (0.55,0) -- (2.4, 1.10) node[right, lbl] {$\Gamma$};
+    \draw[mainline] (0.55,0) -- (2.4, -1.10) node[right, lbl] {$\Delta$};
+    \node[right, lbl] at (0.55,0) {$\mathrm{A}$};
+    \draw[thinaux] (0,0) -- (2.4, 1.43) node[right, lbl] {$\mathrm{E}$};
+    \draw[thinaux] (0,0) -- (2.4, -1.43) node[right, lbl] {$\mathrm{H}$};
+    \node[left, lbl] at (0,0) {$\mathrm{Z}$};
+    \draw[conic, domain=-0.90:0.90, samples=40, smooth, variable=\t]
+      plot ({0.55 + 1.15*cosh(\t)}, {0.68*sinh(\t)});
+    \node[below, font=\scriptsize] at (1.2, -1.45) {（二）夹角外平行};
+  \end{scope}
+  % 子图 (3): Z 在内部，EZ, ZH 张角更大并穿出两渐近线
+  \begin{scope}[xshift=7.6cm]
+    \draw[mainline] (0,0) -- (2.3, 1.10) node[right, lbl] {$\Gamma$};
+    \draw[mainline] (0,0) -- (2.3, -1.10) node[right, lbl] {$\Delta$};
+    \node[left, lbl] at (0,0) {$\mathrm{A}$};
+    \draw[thinaux] (0.75,0) -- (2.15, 1.45) node[above, lbl] {$\mathrm{E}$};
+    \draw[thinaux] (0.75,0) -- (2.15, -1.45) node[below, lbl] {$\mathrm{H}$};
+    \node[left, lbl] at (0.75,0) {$\mathrm{Z}$};
+    \draw[conic, domain=-0.88:0.88, samples=40, smooth, variable=\t]
+      plot ({1.40*cosh(\t)}, {0.67*sinh(\t)});
+    \node[below, font=\scriptsize] at (1.15, -1.45) {（三）外张穿出};
+  \end{scope}
+  % 子图 (4): Z 在上方外部，一枝交 AΓ 另一枝穿出 AΔ
+  \begin{scope}[xshift=11.4cm]
+    \draw[mainline] (0,0) -- (2.25, 1.25) node[right, lbl] {$\Gamma$};
+    \draw[mainline] (0,0) -- (2.25, -1.25) node[right, lbl] {$\Delta$};
+    \node[left, lbl] at (0,0) {$\mathrm{A}$};
+    \draw[thinaux] (0.70, 1.15) -- (2.45, 1.15) node[right, lbl] {$\mathrm{E}$};
+    \draw[thinaux] (0.70, 1.15) -- (0.70, -1.25) node[right, lbl] {$\mathrm{H}$};
+    \node[left, lbl] at (0.70, 1.15) {$\mathrm{Z}$};
+    \node[below right, lbl] at (0.70, 0.42) {$\Theta$};
+    \draw[conic, domain=-0.92:0.92, samples=40, smooth, variable=\t]
+      plot ({1.30*cosh(\t)}, {0.72*sinh(\t)});
+    \node[below, font=\scriptsize] at (1.15, -1.45) {（四）偏置外张};
+  \end{scope}
+\end{tikzpicture}%
+}

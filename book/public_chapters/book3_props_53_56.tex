@@ -1,0 +1,288 @@
+% =============================================================================
+% book/public_chapters/book3_props_53_56.tex
+% 第三卷：命题 53--56（三线/四线轨迹问题基石定理组）暨欧托基奥斯古注 Eut.III.54 与全卷总括
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 438--451 & 1893 Vol. 2 pp. 350--353）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{三线与四线轨迹问题的基石定理（命题 53--56）}
+
+% -----------------------------------------------------------------------------
+% 命题 III.53
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.53}{直径两端连向曲线任一点的直线在两端切线上截出线段的矩形等于特征图形}{Heiberg I, 438--441}
+\heibergpage{I, 438--441}%
+
+\begin{protasis}
+如果在双曲线、椭圆、圆周或对置截线中，从一直径的两端点分别作平行于纵坐标线的直线，又从这两端点连接直线至曲线上同一点，截割上述两条平行线，那么被截出的两条线段所围成的矩形等于建在同一条直径上的特征图形。
+\end{protasis}
+
+\begin{geomobjects}
+中心圆锥截线或圆周 $\gseg{AB\Gamma}$；直径 $\gseg{A\Gamma}$；过两端点平行于纵坐标线的切线 $\gseg{A\Delta},\gseg{\Gamma E}$；曲线上任一点 $\mathrm{B}$；连线 $\gseg{ABE},\gseg{\Gamma B\Delta}$（分别交 $\gseg{\Gamma E},\gseg{A\Delta}$ 于 $\mathrm{E},\Delta$）；过 $\mathrm{B}$ 的纵坐标线 $\gseg{BZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFiftyThree
+  \caption{卷 III 命题 53：直径两端射影连线截平行切线满足 $\grect{A\Delta}{E\Gamma}=\text{特征图形}(\gseg{A\Gamma})$（Heiberg I, p.\,439 点标）}
+\end{figure}
+
+\begin{apollproof}
+设上述各截线之一为 $\gseg{AB\Gamma}$，其直径为 $\gseg{A\Gamma}$；过 $\mathrm{A},\Gamma$ 作平行于纵坐标线的直线 $\gseg{A\Delta},\gseg{\Gamma E}$，再连接直线 $\gseg{ABE},\gseg{\Gamma B\Delta}$。我断言：$\grect{A\Delta}{E\Gamma}$ 等于建在 $\gseg{A\Gamma}$ 上的特征图形。\heibnote{Heiberg I, p.\,439 校勘注：除正文一图外，手稿 V 还附有一幅残缺未标字母的对置截线图；正文图中的字母也似出自第二手。}
+
+从 $\mathrm{B}$ 作纵坐标线 $\gseg{BZ}$。根据卷 I 命题 21\apollref{I.21}，$\grect{AZ}{Z\Gamma}:\gsq{ZB}=\text{横边}:\text{直边}=\gsq{A\Gamma}:\text{特征图形}$。又因为 $\grect{AZ}{Z\Gamma}:\gsq{ZB}=(\gseg{AZ}:\gseg{ZB})\gcomp(\gseg{\Gamma Z}:\gseg{ZB})$，取反比得到
+\[
+\text{特征图形}:\gsq{A\Gamma}=(\gseg{ZB}:\gseg{ZA})\gcomp(\gseg{BZ}:\gseg{\Gamma Z}).
+\]
+而由相似三角形 $\gtri{AZB}\sim\gtri{A\Gamma E}$ 与 $\gtri{\Gamma ZB}\sim\gtri{\Gamma A\Delta}$\euclidref{VI.4}，有 $\gseg{AZ}:\gseg{ZB}=\gseg{A\Gamma}:\gseg{\Gamma E}$ 且 $\gseg{\Gamma Z}:\gseg{ZB}=\gseg{\Gamma A}:\gseg{A\Delta}$，所以
+\[
+\text{特征图形}:\gsq{A\Gamma}=(\gseg{\Gamma E}:\gseg{\Gamma A})\gcomp(\gseg{A\Delta}:\gseg{\Gamma A}).
+\]
+但同时又有 $\grect{A\Delta}{\Gamma E}:\gsq{A\Gamma}=(\gseg{\Gamma E}:\gseg{\Gamma A})\gcomp(\gseg{A\Delta}:\gseg{\Gamma A})$，于是
+\[
+\text{特征图形}:\gsq{A\Gamma}=\grect{A\Delta}{\Gamma E}:\gsq{A\Gamma}.
+\]
+由此证得 $\grect{A\Delta}{\Gamma E}$ 等于建在 $\gseg{A\Gamma}$ 上的特征图形\euclidref{V.9}。
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 施泰纳射影生成定理的前奏]
+比较命题 42 与命题 53：如果 $\gseg{A\Gamma}$ 为长 $2a'$ 的直径、$2b'$ 为其共轭直径（特征图形面积 $=4b'^2$），那么动\emph{切线}截两端平行切线所得线段之积始终等于 $b'^2$（命题 42），而从两端点连向曲线动\emph{点} $\mathrm{B}$ 的两射影线所截线段之积始终等于 $4b'^2$（命题 53）。从射影几何看，$\gseg{A\Delta}\cdot\gseg{\Gamma E}=4b'^2$ 恰定义两线束 $\mathrm{A}(\mathrm{B})$ 与 $\Gamma(\mathrm{B})$ 之间的射影对应，正是 19 世纪施泰纳（J. Steiner）圆锥曲线射影生成定理的古典原型。
+\end{modernnote}
+
+\leanref{Apollonius.Book3.Prop53}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.54
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.54}{圆锥截线两切点连向曲线动点截两切线平行线的矩形比（三线轨迹核心定理）}{Heiberg I, 440--445}
+\heibergpage{I, 440--445}%
+
+\begin{protasis}
+如果与圆锥截线或圆周相切的两条直线相交，过两切点分别作平行于两切线的直线，又从两切点连接直线至曲线上同一点，截割上述两条平行线，那么由所截两线段围成的矩形对两切点连线上正方形之比，等于以下两个比的复合比：其一为“连接两切线交点与切点连线中点的直线段中位于曲线内部的一段对余段的平方比”，其二为“两切线所围矩形对切点连线上正方形四分之一之比”。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线或圆周 $\gseg{AB\Gamma}$；相交切线 $\gseg{A\Delta},\gseg{\Gamma\Delta}$（交于 $\Delta$）；切点弦 $\gseg{A\Gamma}$ 及其中点 $\mathrm{E}$；直径 $\gseg{\Delta BE}$（交曲线于 $\mathrm{B}$）；过 $\mathrm{A}$ 平行于 $\gseg{\Gamma\Delta}$ 的直线 $\gseg{AZ}$ 及过 $\Gamma$ 平行于 $\gseg{A\Delta}$ 的直线 $\gseg{\Gamma H}$；曲线上任一点 $\Theta$；连线 $\gseg{A\Theta H},\gseg{\Gamma\Theta Z}$；过 $\mathrm{B}$ 平行于 $\gseg{A\Gamma}$ 的切线 $\gseg{MBN}$ 及过 $\Theta$ 平行于 $\gseg{A\Gamma}$ 的直线 $\gseg{K\Theta O\Xi\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFiftyFour
+  \caption{卷 III 命题 54：三线轨迹基本定理 $\grect{AZ}{\Gamma H}:\gsq{A\Gamma}=(\gsq{EB}:\gsq{B\Delta})\gcomp(\grect{A\Delta}{\Delta\Gamma}:\frac{1}{4}\gsq{A\Gamma})$（Heiberg I, p.\,441 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为圆锥截线或圆周，切线为 $\gseg{A\Delta},\gseg{\Gamma\Delta}$；连接 $\gseg{A\Gamma}$ 并在 $\mathrm{E}$ 处二等分，连接 $\gseg{\Delta BE}$；过 $\mathrm{A}$ 平行于 $\gseg{\Gamma\Delta}$ 作 $\gseg{AZ}$，过 $\Gamma$ 平行于 $\gseg{A\Delta}$ 作 $\gseg{\Gamma H}$；在曲线上任取一点 $\Theta$，连接 $\gseg{A\Theta},\gseg{\Gamma\Theta}$ 并分别延长至 $\mathrm{H},\mathrm{Z}$。我断言：
+\[
+\grect{AZ}{\Gamma H}:\gsq{A\Gamma}=(\gsq{EB}:\gsq{B\Delta})\gcomp\bigl(\grect{A\Delta}{\Delta\Gamma}:\tfrac{1}{4}\gsq{A\Gamma}\bigr)
+=(\gsq{EB}:\gsq{B\Delta})\gcomp(\grect{A\Delta}{\Delta\Gamma}:\grect{AE}{E\Gamma}).
+\]
+
+过 $\Theta$ 平行于 $\gseg{A\Gamma}$ 作 $\gseg{K\Theta O\Xi\Lambda}$，过 $\mathrm{B}$ 平行于 $\gseg{A\Gamma}$ 作 $\gseg{MBN}$；显然 $\gseg{MN}$ 在 $\mathrm{B}$ 处与曲线相切\apollref{I.32}。\heibnote{Heiberg I, p.\,441 校勘注：手稿 V, v 除正文图外，另附八条线段与六个以上带字母的矩形图；另 p.\,442 第 11--12 行有旁注性句“取更比，$\gsq{AM}:\gsq{AK}=\grect{NB}{BM}:\grect{\Lambda\Theta}{\Theta K}$”，Heiberg 依 Halley 加括号删去。}因为 $\gseg{AE}=\gseg{E\Gamma}$，由相似三角形\euclidref{VI.4, V.16} 可知 $\gseg{MB}=\gseg{BN}$ 与 $\gseg{KO}=\gseg{O\Lambda}$；又因为纵坐标线被直径平分\apollref{II.7, I.46, I.47}，$\gseg{\Theta O}=\gseg{O\Xi}$，从而 $\gseg{K\Theta}=\gseg{\Xi\Lambda}$。
+
+由于 $\gseg{MB},\gseg{MA}$ 都是切线而 $\gseg{K\Theta\Lambda}\parallel\gseg{MB}$，根据命题 16\apollref{III.16}，有
+\[
+\gsq{AM}:\gsq{MB}=\gsq{AK}:\grect{\Xi K}{K\Theta},
+\]
+即 $\gsq{AM}:\grect{MB}{BN}=\gsq{AK}:\grect{\Lambda\Theta}{\Theta K}$。另一方面（详见下附欧托基奥斯古注\apollref{Eut.III.54}），
+\[
+\grect{N\Gamma}{MA}:\gsq{MA}=\grect{\Lambda\Gamma}{KA}:\gsq{KA}\quad\euclidref{VI.2, V.18};
+\]
+两式合并取首末比\euclidref{V.22}，得到
+\[
+\grect{N\Gamma}{MA}:\grect{NB}{BM}=\grect{\Lambda\Gamma}{KA}:\grect{\Lambda\Theta}{\Theta K}.
+\]
+而由相似三角形\euclidref{VI.4}（$\gtri{\Gamma\Lambda\Theta}\sim\gtri{ZA\Gamma}$、$\gtri{AK\Theta}\sim\gtri{H\Gamma A}$），
+\begin{align*}
+\grect{\Lambda\Gamma}{KA}:\grect{\Lambda\Theta}{\Theta K}
+&=(\gseg{\Gamma\Lambda}:\gseg{\Lambda\Theta})\gcomp(\gseg{AK}:\gseg{K\Theta}) \\
+&=(\gseg{ZA}:\gseg{A\Gamma})\gcomp(\gseg{H\Gamma}:\gseg{\Gamma A})
+=\grect{H\Gamma}{ZA}:\gsq{\Gamma A}.
+\end{align*}
+因此 $\grect{N\Gamma}{MA}:\grect{NB}{BM}=\grect{H\Gamma}{ZA}:\gsq{\Gamma A}$。
+
+现在插入中间项 $\grect{N\Delta}{\Delta M}$，将左端之比拆分为复合比：
+\[
+\grect{H\Gamma}{ZA}:\gsq{\Gamma A}
+=(\grect{\Gamma N}{AM}:\grect{N\Delta}{\Delta M})\gcomp(\grect{N\Delta}{\Delta M}:\grect{NB}{BM}).
+\]
+但根据平行线分线段成比例与相似三角形（详见下附欧托基奥斯古注\apollref{Eut.III.54}），有
+\[
+\grect{N\Gamma}{AM}:\grect{N\Delta}{\Delta M}=\gsq{EB}:\gsq{B\Delta},\qquad
+\grect{N\Delta}{\Delta M}:\grect{NB}{BM}=\grect{\Gamma\Delta}{\Delta A}:\grect{\Gamma E}{EA}.
+\]
+代入从而证得
+\[
+\grect{H\Gamma}{AZ}:\gsq{A\Gamma}=(\gsq{BE}:\gsq{B\Delta})\gcomp(\grect{\Gamma\Delta}{\Delta A}:\grect{\Gamma E}{EA}).
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop54}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 命题 54 三项关键比例的补证暨卷 III 古注终卷跋（{\sffamily Heib.\,II,\,350--353}）\boxid{Eut.III.54}]
+\heibtag{II, 350--353}\textbf{【引理一：证 $\grect{N\Gamma}{MA}:\gsq{AM}=\grect{\Lambda\Gamma}{KA}:\gsq{KA}$】}（Heiberg I, p.\,442 第 12--13 行）因为由平行关系\euclidref{VI.4} 有 $\gseg{A\Delta}:\gseg{\Delta M}=\gseg{\Gamma\Delta}:\gseg{\Delta N}$，取反合比得到 $\gseg{\Delta A}:\gseg{AM}=\gseg{\Delta\Gamma}:\gseg{\Gamma N}$。同理并取反比得到 $\gseg{KA}:\gseg{A\Delta}=\gseg{\Lambda\Gamma}:\gseg{\Gamma\Delta}$。两式取首末比，得到 $\gseg{MA}:\gseg{AK}=\gseg{N\Gamma}:\gseg{\Gamma\Lambda}$；取更比得到 $\gseg{MA}:\gseg{N\Gamma}=\gseg{KA}:\gseg{\Lambda\Gamma}$。两边各化为同底矩形与正方形之比，立即得到 $\grect{N\Gamma}{AM}:\gsq{AM}=\grect{\Lambda\Gamma}{KA}:\gsq{KA}$。
+
+\medskip
+\textbf{【引理二：证 $\grect{N\Gamma}{AM}:\grect{N\Delta}{\Delta M}=\gsq{EB}:\gsq{B\Delta}$】}（Heiberg I, pp.\,442--444）因为 $\grect{AM}{\Gamma N}:\grect{N\Delta}{\Delta M}=(\gseg{AM}:\gseg{M\Delta})\gcomp(\gseg{\Gamma N}:\gseg{N\Delta})$，而由平行线分线段成比例\euclidref{VI.2} 有 $\gseg{AM}:\gseg{M\Delta}=\gseg{EB}:\gseg{B\Delta}$ 且 $\gseg{\Gamma N}:\gseg{N\Delta}=\gseg{EB}:\gseg{B\Delta}$，所以 $\grect{AM}{\Gamma N}:\grect{N\Delta}{\Delta M}$ 等于 $\gseg{EB}:\gseg{B\Delta}$ 的二次比，也就是等于 $\gsq{EB}:\gsq{B\Delta}$。
+
+\medskip
+\textbf{【引理三：证 $\grect{N\Delta}{\Delta M}:\grect{NB}{BM}=\grect{\Gamma\Delta}{\Delta A}:\grect{\Gamma E}{EA}$】}（Heiberg I, p.\,444 第 1--2 行）因为 $\grect{N\Delta}{\Delta M}:\grect{NB}{BM}=(\gseg{\Delta N}:\gseg{NB})\gcomp(\gseg{\Delta M}:\gseg{MB})$，而由相似三角形\euclidref{VI.4} 有 $\gseg{\Delta N}:\gseg{NB}=\gseg{\Delta\Gamma}:\gseg{\Gamma E}$ 且 $\gseg{\Delta M}:\gseg{MB}=\gseg{\Delta A}:\gseg{AE}$，所以
+\[
+\grect{N\Delta}{\Delta M}:\grect{NB}{BM}=(\gseg{\Delta\Gamma}:\gseg{\Gamma E})\gcomp(\gseg{\Delta A}:\gseg{AE})=\grect{\Gamma\Delta}{\Delta A}:\grect{\Gamma E}{EA}.
+\]
+
+\medskip
+\noindent\textit{【欧托基奥斯卷 III 古注尾题】}承上帝恩佑，阿斯卡隆人欧托基奥斯的《圆锥曲线论》第三卷注疏告终。\heibnote{手稿 W, p 卷末原文：\greek{πεπλήρωται σὺν θεῷ τὸ ὑπόμνημα τοῦ γ' βιβλίου τῶν κωνικῶν Εὐτοκίου Ἀσκαλωνίτου}（Heiberg II, p.\,353 校勘记）。}
+\end{eutociuscomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.55
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.55}{对置截线分切两支时切点连向动点截平行线的矩形比}{Heiberg I, 444--447}
+\heibergpage{I, 444--447}%
+
+\begin{protasis}
+如果与对置截线相切的两条直线相交，过两切线的交点作一条平行于切点连线的直线，并从两切点分别作平行于两切线的直线，又从两切点连接直线至其中一支曲线上的同一点，截割上述两条平行线，那么由所截两线段围成的矩形对切点连线上正方形之比，等于两切线所围矩形对“过两切线交点作切点连线的平行线直至截线所截线段上正方形”之比。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\gseg{AB\Gamma},\gseg{\Delta EZ}$；分切两支的切线 $\gseg{AH},\gseg{H\Delta}$（交于 $\mathrm{H}$）；切点弦 $\gseg{A\Delta}$；过 $\mathrm{H}$ 平行于 $\gseg{A\Delta}$ 的直线 $\gseg{\Gamma HE}$（交两支于 $\Gamma,\mathrm{E}$）；过 $\mathrm{A}$ 平行于 $\gseg{\Delta H}$ 的直线 $\gseg{AM}$ 与过 $\Delta$ 平行于 $\gseg{AH}$ 的直线 $\gseg{\Delta M}$；$\gseg{\Delta Z}$ 支上任一点 $\mathrm{Z}$；连线 $\gseg{ANZ}$（交 $\gseg{\Delta M}$ 于 $\mathrm{N}$）与 $\gseg{Z\Delta\Theta}$（交 $\gseg{AM}$ 延长线于 $\Theta$）；过 $\mathrm{Z}$ 平行于 $\gseg{A\Delta}$ 的直线 $\gseg{Z\Lambda KB}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFiftyFive
+  \caption{卷 III 命题 55：对置截线分切两支时的三线轨迹定理 $\gsq{\Gamma H}:\grect{AH}{H\Delta}=\gsq{A\Delta}:\grect{A\Theta}{N\Delta}$（Heiberg I, p.\,445 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma},\gseg{\Delta EZ}$ 为对置截线，切线 $\gseg{AH},\gseg{H\Delta}$ 相交于 $\mathrm{H}$；连接 $\gseg{A\Delta}$，过 $\mathrm{H}$ 平行于 $\gseg{A\Delta}$ 作 $\gseg{\Gamma HE}$，过 $\mathrm{A}$ 平行于 $\gseg{\Delta H}$ 作 $\gseg{AM}$，过 $\Delta$ 平行于 $\gseg{AH}$ 作 $\gseg{\Delta M}$；在曲线 $\gseg{\Delta Z}$ 上任取一点 $\mathrm{Z}$，连接 $\gseg{ANZ},\gseg{Z\Delta\Theta}$。我断言：
+\[
+\gsq{\Gamma H}:\grect{AH}{H\Delta}=\gsq{A\Delta}:\grect{A\Theta}{N\Delta}.
+\]
+
+过 $\mathrm{Z}$ 平行于 $\gseg{A\Delta}$ 作直线 $\gseg{Z\Lambda KB}$。根据命题 20\apollref{III.20}，有
+\[
+\gsq{EH}:\gsq{H\Delta}=\grect{B\Lambda}{\Lambda Z}:\gsq{\Lambda\Delta};
+\]
+而由卷 II 命题 38 与相似关系\apollref{II.38}\euclidref{VI.4}，$\gseg{\Gamma H}=\gseg{EH}$ 且 $\gseg{BK}=\gseg{\Lambda Z}$，于是 $\grect{B\Lambda}{\Lambda Z}=\grect{KZ}{Z\Lambda}$，从而
+\[
+\gsq{\Gamma H}:\gsq{H\Delta}=\grect{KZ}{Z\Lambda}:\gsq{\Lambda\Delta}.
+\]
+又因为平行关系给出 $\gsq{\Delta H}:\grect{AH}{H\Delta}=\gsq{\Lambda\Delta}:\grect{\Lambda\Delta}{AK}$\euclidref{VI.2}，两式取首末比\euclidref{V.22}，得到
+\[
+\gsq{\Gamma H}:\grect{AH}{H\Delta}=\grect{KZ}{Z\Lambda}:\grect{\Lambda\Delta}{AK}.
+\]
+但右端拆作复合比 $\grect{KZ}{Z\Lambda}:\grect{AK}{\Lambda\Delta}=(\gseg{ZK}:\gseg{KA})\gcomp(\gseg{Z\Lambda}:\gseg{\Lambda\Delta})$，而由相似三角形\euclidref{VI.4}，有
+\[
+\gseg{ZK}:\gseg{KA}=\gseg{A\Delta}:\gseg{\Delta N},\qquad
+\gseg{Z\Lambda}:\gseg{\Lambda\Delta}=\gseg{A\Delta}:\gseg{A\Theta},
+\]
+于是\heibnote{Heiberg I, p.\,446 第 16--17 行原稿另缀一句“取反比，$\grect{AH}{H\Delta}:\gsq{\Gamma H}=\grect{N\Delta}{A\Theta}:\gsq{A\Delta}$”以与题述顺序呼应，Heiberg 判为后人所添而加方括号删去。}
+\[
+\gsq{\Gamma H}:\grect{AH}{H\Delta}=(\gseg{A\Delta}:\gseg{\Delta N})\gcomp(\gseg{A\Delta}:\gseg{A\Theta})
+=\gsq{A\Delta}:\grect{N\Delta}{A\Theta}.
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop55}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.56
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.56}{对置截线同支两切点连向对支动点截平行线的矩形比}{Heiberg I, 446--451}
+\heibergpage{I, 446--451}%
+
+\begin{protasis}
+如果与对置截线中同一支相切的两条直线相交，过两切点分别作平行于两切线的直线，又从两切点连接直线至另一支曲线上的同一点，截割上述两条平行线，那么由所截两线段围成的矩形对切点连线上正方形之比，等于以下两个比的复合比：其一为“连接两切线交点与切点连线中点的直线段中，介于切点连线中点与另一支曲线之间的一段对介于同一曲线与切线交点之间的一段的平方比”，其二为“两切线所围矩形对切点连线上正方形四分之一之比”。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\gseg{AB},\gseg{\Gamma\Delta}$（中心为 $\mathrm{O}$）；切于同一支 $\gseg{AB}$ 的两条切线 $\gseg{AEZH},\gseg{BE\Theta K}$（交于 $\mathrm{E}$）；切点弦 $\gseg{AB}$ 及其中点 $\Lambda$；直径 $\gseg{\Lambda EO\Delta}$（交对支 $\gseg{\Gamma\Delta}$ 于 $\Delta$）；过 $\mathrm{A}$ 平行于 $\gseg{BE}$ 的直线 $\gseg{AM}$ 与过 $\mathrm{B}$ 平行于 $\gseg{AE}$ 的直线 $\gseg{BN}$；对支 $\gseg{\Gamma\Delta}$ 上任一点 $\Gamma$；连线 $\gseg{\Gamma BM},\gseg{\Gamma AN}$；过 $\Gamma,\Delta$ 平行于 $\gseg{AB}$ 的直线 $\gseg{H\Gamma K}$（交曲线另一点 $\Pi$、直径于 $\Xi$）与 $\gseg{\Theta\Delta Z}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFiftySix
+  \caption{卷 III 命题 56：对置截线同支切点连向对支动点的三线轨迹定理（Heiberg I, p.\,449 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB},\gseg{\Gamma\Delta}$ 为对置截线，中心为 $\mathrm{O}$，切线为 $\gseg{AEZH},\gseg{BE\Theta K}$；连接 $\gseg{AB}$ 并在 $\Lambda$ 处二等分，连接 $\gseg{\Lambda E}$ 并延长至对支曲线上的 $\Delta$；过 $\mathrm{A}$ 平行于 $\gseg{BE}$ 作 $\gseg{AM}$，过 $\mathrm{B}$ 平行于 $\gseg{AE}$ 作 $\gseg{BN}$；在对支曲线 $\gseg{\Gamma\Delta}$ 上任取一点 $\Gamma$，连接 $\gseg{\Gamma BM},\gseg{\Gamma AN}$。我断言：
+\[
+\grect{BN}{AM}:\gsq{AB}=(\gsq{\Lambda\Delta}:\gsq{\Delta E})\gcomp\bigl(\grect{AE}{EB}:\tfrac{1}{4}\gsq{AB}\bigr)
+=(\gsq{\Lambda\Delta}:\gsq{\Delta E})\gcomp(\grect{AE}{EB}:\grect{A\Lambda}{\Lambda B}).
+\]
+
+过 $\Gamma,\Delta$ 分别作平行于 $\gseg{AB}$ 的直线 $\gseg{H\Gamma K},\gseg{\Theta\Delta Z}$。显然 $\gseg{\Theta\Delta}=\gseg{\Delta Z}$ 且 $\gseg{K\Xi}=\gseg{\Xi H}$\euclidref{VI.4}；又因为纵坐标线被直径平分\apollref{I.47}，有 $\gseg{\Xi\Gamma}=\gseg{\Xi\Pi}$，从而 $\gseg{\Gamma K}=\gseg{H\Pi}$。
+
+由于 $\gseg{AB},\gseg{\Delta\Gamma}$ 为对置截线，$\gseg{BE\Theta},\gseg{\Theta\Delta}$ 分别切两支且 $\gseg{KH}\parallel\gseg{\Delta\Theta}$，根据命题 18\apollref{III.18}，有
+\[
+\gsq{B\Theta}:\gsq{\Theta\Delta}=\gsq{BK}:\grect{\Pi K}{K\Gamma}.
+\]
+但 $\gsq{\Theta\Delta}=\grect{\Theta\Delta}{\Delta Z}$ 且 $\grect{\Pi K}{K\Gamma}=\grect{K\Gamma}{\Gamma H}$，因此
+\[
+\gsq{B\Theta}:\grect{\Theta\Delta}{\Delta Z}=\gsq{BK}:\grect{K\Gamma}{\Gamma H}.
+\]
+又由平行线与合比关系\euclidref{VI.2, VI.4, V.12}，有 $\grect{ZA}{\Theta B}:\gsq{\Theta B}=\grect{HA}{KB}:\gsq{KB}$；两式合并取首末比\euclidref{V.22}，得到
+\[
+\grect{AZ}{\Theta B}:\grect{\Theta\Delta}{\Delta Z}=\grect{KB}{AH}:\grect{K\Gamma}{\Gamma H}.
+\]
+插入中间项 $\grect{\Theta E}{EZ}$，将左端拆作复合比：
+\[
+\grect{AZ}{\Theta B}:\grect{\Theta\Delta}{\Delta Z}
+=(\grect{AZ}{\Theta B}:\grect{\Theta E}{EZ})\gcomp(\grect{\Theta E}{EZ}:\grect{\Theta\Delta}{\Delta Z}).
+\]
+然而由相似三角形及比例变换\euclidref{VI.4, V.12, V.16} 与帕普斯引理 XIII\transnote{与命题 54 欧托基奥斯引理二、三完全平行：由 $\gseg{AZ}:\gseg{ZE}=\gseg{B\Theta}:\gseg{\Theta E}=\gseg{\Lambda\Delta}:\gseg{\Delta E}$ 立即得到 $\grect{AZ}{\Theta B}:\grect{\Theta E}{EZ}=\gsq{\Lambda\Delta}:\gsq{\Delta E}$；又由 $\gseg{\Theta E}:\gseg{\Theta\Delta}=\gseg{EB}:\gseg{\Lambda B}$ 与 $\gseg{EZ}:\gseg{\Delta Z}=\gseg{EA}:\gseg{A\Lambda}$ 立即得到 $\grect{\Theta E}{EZ}:\grect{\Theta\Delta}{\Delta Z}=\grect{AE}{EB}:\grect{A\Lambda}{\Lambda B}$。}，有
+\[
+\grect{AZ}{\Theta B}:\grect{\Theta E}{EZ}=\gsq{\Lambda\Delta}:\gsq{\Delta E},\qquad
+\grect{\Theta E}{EZ}:\grect{\Theta\Delta}{\Delta Z}=\grect{AE}{EB}:\grect{A\Lambda}{\Lambda B},
+\]
+因此
+\[
+\grect{AH}{BK}:\grect{K\Gamma}{\Gamma H}=(\gsq{\Lambda\Delta}:\gsq{\Delta E})\gcomp(\grect{AE}{EB}:\grect{A\Lambda}{\Lambda B}).
+\]
+但左端 $\grect{AH}{KB}:\grect{K\Gamma}{\Gamma H}=(\gseg{BK}:\gseg{K\Gamma})\gcomp(\gseg{AH}:\gseg{H\Gamma})$，而由相似三角形\euclidref{VI.4} 有 $\gseg{KB}:\gseg{K\Gamma}=\gseg{MA}:\gseg{AB}$ 及 $\gseg{AH}:\gseg{H\Gamma}=\gseg{BN}:\gseg{BA}$；代入从而证得
+\[
+\grect{AM}{BN}:\gsq{AB}=(\gseg{MA}:\gseg{AB})\gcomp(\gseg{NB}:\gseg{BA})
+=(\gsq{\Lambda\Delta}:\gsq{\Delta E})\gcomp(\grect{AE}{EB}:\grect{A\Lambda}{\Lambda B}).
+\]
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 第三卷全卷结构与从阿波罗尼奥斯到笛卡尔的历史桥梁]
+随着命题 56 证毕，阿波罗尼奥斯完成了《圆锥曲线论》总序言（Heiberg I, p.\,4）中所宣告的壮举——\textbf{彻底解决欧几里得未能竟功的“三线与四线轨迹”问题}！
+
+回望第三卷 56 道命题的宏伟建筑，全卷犹如一部严密咬合的交响乐：
+\begin{enumerate}
+  \item \textbf{第一乐章（命题 1--15）}：以相交切线与纵坐标线围成的三角形、四边形面积恒等式锻造核心工具；
+  \item \textbf{第二乐章（命题 16--29）}：推出平行割线段矩形之比等于切线平方比（“牛顿幂定理”），并推广至共轭对置截线的矩形和差与平方和恒等式；
+  \item \textbf{第三乐章（命题 30--40）}：借助第一乐章的面积引擎，证明圆锥曲线极点-极线的\textbf{调和分割基本定理}（命题 37--40）；
+  \item \textbf{第四乐章（命题 41--44）}：建立抛物线三切线等比定理与中心曲线平行切线截距恒积定理（命题 42）；
+  \item \textbf{第五乐章（命题 45--52）}：由命题 42 一举推演出椭圆与双曲线的\textbf{焦点理论}、光学反射定律、辅助圆定理与焦半径和差定值；
+  \item \textbf{终曲（命题 53--56）}：综合第二乐章的割线矩形定理（命题 16、18、20），证明动点 $\Theta$（或 $\mathrm{Z},\Gamma$）到两条定切线与切点弦的斜距满足定值关系 $d_1 d_2 / d_3^2 = \text{const}$——这正是\textbf{三线轨迹}方程；进而令两条切点弦或两对直线的比相乘，就得到\textbf{四线轨迹} $d_1 d_2 / (d_3 d_4) = \text{const}$。
+\end{enumerate}
+一千八百余年后，正是帕普斯对三线、四线乃至 $n$ 线轨迹问题的复述，促使笛卡尔于 1637 年在《几何学》（\emph{La Géométrie}）中创立解析几何，开启了近代数学的新纪元。
+\end{modernnote}
+
+\leanref{Apollonius.Book3.Prop56}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\medskip
+\begin{center}
+  {\kaishu —— 阿波罗尼奥斯《圆锥曲线论》第三卷终 ——}\heibnote{Heiberg I, p.\,450 校勘注所录古希腊手稿卷末题记：主手稿 V（第二手）作 \greek{Ἀπολλωνίου Περγαίου κωνικῶν τρίτον}，抄本 p 作 \greek{τέλος τοῦ τρίτου τῶν κωνικῶν}。}
+\end{center}
+\end{apollprop}

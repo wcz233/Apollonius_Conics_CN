@@ -1,0 +1,677 @@
+% =============================================================================
+% book/public_chapters/book5_props_27_43.tex
+% 第五卷 命题 27--43（法线与切线正交核心定理、法线倾角单调性及两法线交点定位）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book V, pp. 21--27）
+% 现代学术书面汉语风格，遵循 la-to-zh / grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+% =============================================================================
+\section{极值线段与切线的正交性（法线核心定理，命题 27--34）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 V.27
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.27}{抛物线极小线段与切线正交}{Halley 1710, p.\,21}
+\halleypage{21}%
+
+\begin{protasis}
+如果从前面所述任意一条极小线段的（曲线上）端点作一条直线与圆锥截线相切，那么该切线必与这条极小线段垂直。（本命题先证抛物线情形。）
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB}$，主轴 $\gseg{B\Gamma}$（顶点 $\mathrm{B}$）；从轴上点 $\Gamma$ 所引极小线段 $\gseg{A\Gamma}$；过点 $\mathrm{A}$ 的切线 $\gseg{A\Delta}$（交轴延长线于 $\Delta$）；点 $\mathrm{A}$ 向轴所作垂线 $\gseg{AH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTwentySeven
+  \caption{卷 V 命题 27：抛物线极小线段 $\gseg{A\Gamma}$ 与切线 $\gseg{A\Delta}$ 必成直角（Halley p.\,21 点标）}
+  \label{fig:V.27}
+\end{figure}
+
+\begin{apollproof}
+先设截线 $\gseg{AB}$ 为抛物线，其轴为 $\gseg{B\Gamma}$。我断言：从任意一条极小线段的端点所作抛物线切线必垂直于该极小线段。
+
+如果该极小线段本身就是轴 $\gseg{B\Gamma}$ 的一部分（端点为顶点 $\mathrm{B}$），那么由卷 I 命题 17\apollref{I.17} 结论显然成立。如果该极小线段是另一条线段 $\gseg{A\Gamma}$，从点 $\mathrm{A}$ 作直线 $\gseg{A\Delta}$ 切抛物线 $\gseg{AB}$ 于 $\mathrm{A}$ 并交轴延长线于 $\Delta$。我断言：$\gang{\Delta A\Gamma}$ 为直角。
+
+从点 $\mathrm{A}$ 向轴作垂线 $\gseg{AH}$。根据本卷命题 13\apollref{V.13}，$\gseg{H\Gamma}$ 等于直边的一半；又因为 $\gseg{A\Delta}$ 切抛物线于 $\mathrm{A}$，根据卷 I 命题 35\apollref{I.35}，有 $\gseg{B\Delta}=\gseg{BH}$，从而 $\gseg{H\Delta}=2\,\gseg{BH}$。因此
+\[
+\gseg{\Gamma H}:\text{直边}=\gseg{BH}:\gseg{H\Delta},
+\]
+于是矩形 $\grect{\Gamma H}{H\Delta}$ 等于矩形 $\grect{BH}{\text{直边}}$。然而根据卷 I 命题 11\apollref{I.11}，矩形 $\grect{BH}{\text{直边}}$ 等于 $\gsq{AH}$；从而
+\[
+\gsq{AH}=\grect{\Gamma H}{H\Delta}.
+\]
+又因为 $\gang{AH\Delta}$ 为直角，所以（据帕普斯引理 I，即《几何原本》卷 VI 命题 8 的逆定理\euclidref{VI.8}）$\gang{\Delta A\Gamma}$ 必为直角。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop27}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.28
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.28}{双曲线与椭圆极小线段与切线正交}{Halley 1710, pp.\,21--22}
+\halleypage{21--22}%
+
+\begin{protasis}
+如果截线 $\gseg{AB}$ 为双曲线或椭圆（主轴 $\gseg{B\Gamma}$），那么从其任意一条极小线段的（曲线上）端点所作的切线，也必垂直于该极小线段。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线或椭圆 $\gseg{AB}$，主轴 $\gseg{B\Gamma}$、中心 $\Delta$；极小线段 $\gseg{AE}$（起点 $\mathrm{E}$ 在轴上）；过点 $\mathrm{A}$ 的切线 $\gseg{AZ}$（交轴于 $\mathrm{Z}$）；纵坐标线 $\gseg{AH}\perp\gseg{B\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropTwentyEightHyp
+    \par\smallskip{\small （a）双曲线情形}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropTwentyEightEll
+    \par\smallskip{\small （b）椭圆情形}
+  \end{minipage}
+  \caption{卷 V 命题 28：双曲线与椭圆极小线段 $\gseg{AE}$ 与切线 $\gseg{AZ}$ 必成直角（Halley p.\,21 点标）}
+  \label{fig:V.28}
+\end{figure}
+
+\begin{apollproof}
+如果该极小线段是轴 $\gseg{B\Gamma}$ 的一部分（端点在顶点 $\mathrm{B}$），那么过顶点 $\mathrm{B}$ 的切线垂直于主轴，这显然成立\apollref{I.17}。现设 $\gseg{AE}$ 为另一条极小线段，$\gseg{AZ}$ 为过 $\mathrm{A}$ 的切线。我断言：$\gang{ZAE}$ 为直角。
+
+从点 $\mathrm{A}$ 向轴作垂线 $\gseg{AH}$，并设截线中心为 $\Delta$。因为 $\gseg{AE}$ 是极小线段且 $\gseg{AH}$ 是纵坐标线，根据本卷命题 14 与命题 15\apollref{V.14, V.15}，有
+\[
+\gseg{\Delta H}:\gseg{HE}=\text{横直径}:\text{直边}.
+\]
+又因为 $\gseg{\Delta H}:\gseg{HE}=\grect{\Delta H}{HZ}:\grect{HZ}{HE}$，所以
+\[
+\grect{\Delta H}{HZ}:\grect{HZ}{HE}=\text{横直径}:\text{直边}.
+\]
+另一方面，根据卷 I 命题 37\apollref{I.37}，
+\[
+\text{横直径}:\text{直边}=\grect{\Delta H}{HZ}:\gsq{AH}.
+\]
+两式对照立即得到 $\grect{HZ}{HE}=\gsq{AH}$。又因为 $\gang{AHZ}$ 为直角，所以（据帕普斯引理 I\euclidref{VI.8}）$\gang{ZAE}$ 必为直角。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop28}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.29
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.29}{极小线段与切线正交的直接反证法（三类曲线统一证明）}{Halley 1710, p.\,22}
+\halleypage{22}%
+
+\begin{protasis}
+前两题的结论也可以按如下方式对三种圆锥截线一并直接证出：设 $\gseg{A\Gamma}$ 为任意圆锥截线，主轴为 $\gseg{B\Delta}$，$\gseg{AB}$ 为极小线段，$\gseg{A\Delta}$ 为切线，那么 $\gang{\Delta AB}$ 必为直角。
+\end{protasis}
+
+\begin{geomobjects}
+任意圆锥截线 $\gseg{A\Gamma}$，主轴 $\gseg{B\Delta}$；极小线段 $\gseg{AB}$；切线 $\gseg{A\Delta}$；反证垂线 $\gseg{BE}\perp\gseg{A\Delta}$（交曲线于 $\mathrm{Z}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTwentyNine
+  \caption{卷 V 命题 29：以垂线段最短直接反证极小线段 $\gseg{AB}$ 垂直于切线 $\gseg{A\Delta}$（Halley p.\,22 点标）}
+  \label{fig:V.29}
+\end{figure}
+
+\begin{apollproof}
+如果 $\gang{\Delta AB}$ 不是直角，那么从点 $\mathrm{B}$ 向切线 $\gseg{A\Delta}$ 作垂线 $\gseg{BE}$，设它穿出截线交曲线于点 $\mathrm{Z}$。在直角三角形 $\gtri{BEA}$ 中，斜边大于直角边，所以 $\gseg{AB}>\gseg{BE}$；又点 $\mathrm{Z}$ 在 $\mathrm{B},\mathrm{E}$ 之间，所以 $\gseg{BE}>\gseg{BZ}$，从而更有 $\gseg{AB}>\gseg{BZ}$。这与 $\gseg{AB}$ 为极小线段的假设相矛盾。因此，只要 $\gseg{AB}$ 为极小线段，$\gang{\Delta AB}$ 必为直角。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop29}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.30
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.30}{椭圆极大线段与切线正交}{Halley 1710, p.\,22}
+\halleypage{22}%
+
+\begin{protasis}
+如果从椭圆任意一条极大线段的（曲线上）端点作一条直线与截线相切，那么该切线必与这条极大线段垂直。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，短轴 $\gseg{A\Gamma}$、中心 $\mathrm{E}$；从短轴上点 $\mathrm{O}$ 引出的极大线段 $\gseg{OB}$；过点 $\mathrm{B}$ 的切线 $\gseg{ZB\Delta}$；过中心 $\mathrm{E}$ 的半长轴 $\gseg{EK}$（交 $\gseg{OB}$ 于 $\Lambda$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirty
+  \caption{卷 V 命题 30：借命题 23 与 27--29 立即得出椭圆极大线段 $\gseg{OB}$ 也垂直于切线 $\gseg{ZB\Delta}$（Halley p.\,22 点标）}
+  \label{fig:V.30}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其短轴为 $\gseg{A\Gamma}$，从短轴上点 $\mathrm{O}$ 向截线引极大线段 $\gseg{OB}$，过点 $\mathrm{B}$ 作切线 $\gseg{B\Delta}$。我断言：$\gang{\Delta BO}$ 为直角。
+
+从中心 $\mathrm{E}$ 向短轴作垂线 $\gseg{EK}$ 交截线于 $\mathrm{K}$（即半长轴），设它交极大线段 $\gseg{OB}$ 于点 $\Lambda$。因为 $\gseg{A\Gamma}$ 是短轴而长轴 $\gseg{EK}$ 截极大线段 $\gseg{OB}$ 于 $\Lambda$，根据本卷命题 23\apollref{V.23}，夹在截线与长轴之间的截段 $\gseg{B\Lambda}$ 必是极小线段。又直线 $\gseg{B\Delta}$ 切截线于 $\mathrm{B}$，因此根据前三题\apollref{V.27, V.28, V.29}，$\gseg{B\Delta}$ 必垂直于 $\gseg{B\Lambda}$，即垂直于极大线段 $\gseg{BO}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop30}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.31
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.31}{极小线段端点所作垂线必为圆锥截线切线}{Halley 1710, p.\,22}
+\halleypage{22}%
+
+\begin{protasis}
+在三种圆锥截线的任意一种中，如果在某条极小线段位于截线上的端点处，作一条与该极小线段成直角的直线，那么这条直线必与圆锥截线相切。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线 $\gseg{A\Gamma}$，极小线段 $\gseg{\Gamma B}$；反证假设过 $\mathrm{B}$ 垂直于 $\gseg{\Gamma B}$ 的直线 $\gseg{EB\Theta}$ 割截线；取截线外部介于曲线与 $\gseg{B\Theta}$ 之间的点 $\mathrm{Z}$ 并作 $\gseg{\Gamma HZ}\perp\gseg{BZ}$（交曲线于 $\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirtyOne
+  \caption{卷 V 命题 31：过极小线段端点 $\mathrm{B}$ 垂直于 $\gseg{\Gamma B}$ 的直线必与曲线相切（Halley p.\,22 点标）}
+  \label{fig:V.31}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{A\Gamma}$ 为圆锥截线，$\gseg{\Gamma B}$ 为其中的极小线段。我断言：过点 $\mathrm{B}$ 作垂直于 $\gseg{\Gamma B}$ 的直线必与截线相切。
+
+否则，设该垂线不与截线相切而截割截线，记为直线 $\gseg{EB\Theta}$（在 $\mathrm{B}$ 的一侧进入曲线内部，在另一侧 $\gseg{B\Theta}$ 位于曲线外部）。于是可在曲线与射线 $\gseg{B\Theta}$ 之间、曲线外部的楔形区域内任引射线 $\gseg{BZ}$，使 $\gang{\Gamma BZ}$ 小于直角 $\gang{\Gamma B\Theta}$，再从点 $\Gamma$ 向 $\gseg{BZ}$ 作垂线 $\gseg{\Gamma HZ}$（交曲线于点 $\mathrm{H}$、垂足为 $\mathrm{Z}$）。在直角三角形 $\gtri{\Gamma ZB}$ 中，因为 $\gang{\Gamma ZB}$ 为直角、$\gang{\Gamma BZ}$ 为锐角，所以 $\gseg{\Gamma Z}<\gseg{\Gamma B}$；而 $\mathrm{H}$ 介于 $\Gamma,\mathrm{Z}$ 之间，所以更有 $\gseg{\Gamma H}<\gseg{\Gamma B}$。这与 $\gseg{\Gamma B}$ 为极小线段的假设相矛盾。因此，过点 $\mathrm{B}$ 垂直于 $\gseg{B\Gamma}$ 的直线必与截线相切。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop31}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.32
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.32}{切点处切线的垂线必为极小线段}{Halley 1710, pp.\,22--23}
+\halleypage{22--23}%
+
+\begin{protasis}
+如果一条直线与某种圆锥截线相切，且从切点向切线作垂线交于主轴，那么这条垂线必是经过该切点向主轴所引的极小线段。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线 $\gseg{AB\Gamma}$（顶点 $\mathrm{A}$），切线 $\gseg{\Delta BE}$；过切点 $\mathrm{B}$ 垂直于切线的直线 $\gseg{BZ}$（交轴于 $\mathrm{Z}$）；反证假设另一极小线段 $\gseg{BH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirtyTwo
+  \caption{卷 V 命题 32：过切点 $\mathrm{B}$ 垂直于切线 $\gseg{\Delta E}$ 的法线 $\gseg{BZ}$ 必为极小线段（Halley p.\,23 点标）}
+  \label{fig:V.32}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为圆锥截线，$\gseg{\Delta E}$ 为切线，从切点 $\mathrm{B}$ 作切线的垂线 $\gseg{BZ}$ 并延长交主轴于 $\mathrm{Z}$。我断言：$\gseg{BZ}$ 为极小线段。
+
+否则，设经过点 $\mathrm{B}$ 的极小线段是另一条直线 $\gseg{BH}$；那么根据本卷命题 27 与命题 28\apollref{V.27, V.28}，$\gang{\Delta BH}$ 必为直角。但按作法 $\gang{\Delta BZ}$ 已为直角，同一点向同一直线作两条不同垂线，荒谬。因此，直线 $\gseg{BZ}$ 必是极小线段。
+\end{apollproof}
+
+\begin{modernnote}[现代几何解读 · 命题 27--32：变分极值与“法线”的等价定义]
+命题 27--32 完整证明了现代微积分中最核心的一阶必要条件与充要等价性：在任意圆锥曲线上，\textbf{“从主轴向曲线所引的极小线段”（及椭圆短轴的极大线段）与“过曲线上该点垂直于切线的法线（normal）”是完全等价的概念}！阿波罗尼奥斯甚至给出了两种截然不同的证法：命题 27--28 是纯比例度量法（由卷 I 的次切距公式结合卷 V 的次法距公式算出 $\grect{\text{次切距}}{\text{次法距}}=y^{2}$），而命题 29 与 31 则是无须任何比例计算的凸几何极值法！
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop32}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.33
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.33}{极大线段端点所作垂线必为椭圆切线}{Halley 1710, p.\,23}
+\halleypage{23}%
+
+\begin{protasis}
+如果在某条极大线段位于截线上的端点处作它的垂线，那么该垂线必与截线相切。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB}$，极大线段 $\gseg{B\Gamma}$；反证假设过 $\mathrm{B}$ 垂直于 $\gseg{B\Gamma}$ 的直线 $\gseg{EB\Delta}$ 割截线；射线 $\gseg{\Gamma\Delta A}$ 交割线于椭圆内点 $\Delta$、交截线于 $\mathrm{A}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirtyThree
+  \caption{卷 V 命题 33：过极大线段端点 $\mathrm{B}$ 垂直于 $\gseg{B\Gamma}$ 的直线必与椭圆相切（Halley p.\,23 点标）}
+  \label{fig:V.33}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为椭圆，$\gseg{B\Gamma}$ 为它的一条极大线段。我断言：过点 $\mathrm{B}$ 垂直于 $\gseg{B\Gamma}$ 的直线必与截线相切。
+
+否则，设该垂线截割椭圆于另一点，记为 $\gseg{EB\Delta}$；于是可在它落在椭圆内部的弦段上取点 $\Delta$，从点 $\Gamma$ 连接 $\gseg{\Gamma\Delta}$ 并延长交截线于点 $\mathrm{A}$。因为直角三角形 $\gtri{\Gamma B\Delta}$ 中 $\gseg{\Gamma\Delta}$ 对直角、$\gseg{\Gamma B}$ 对锐角，所以 $\gseg{\Gamma\Delta}>\gseg{\Gamma B}$；而 $\gseg{A\Gamma}>\gseg{\Delta\Gamma}$，所以更有 $\gseg{A\Gamma}>\gseg{\Gamma B}$。这与 $\gseg{\Gamma B}$ 为极大线段的假设相矛盾。因此，过点 $\mathrm{B}$ 垂直于 $\gseg{\Gamma B}$ 的直线必与截线相切。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop33}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.34
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.34}{极大或极小线段向曲线外延长线上任一点到曲线的极小距离与单调性}{Halley 1710, p.\,23}
+\halleypage{23}%
+
+\begin{protasis}
+如果在任意一条极大线段或极小线段向圆锥截线外部延长的部分上任取一点，那么该延长线段夹在这一点与截线之间的部分，必是从该点向截线任一侧所引一切直线（仅考虑与截线仅相遇于一点而不穿透的外部线段）中最短的一条；其余各线段中，越靠近它的短于越远离它的。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线 $\gseg{AB}$，极大或极小线段 $\gseg{B\Gamma}$ 向曲线外延长至 $\Delta$；过 $\mathrm{B}$ 的切线 $\gseg{BZ}$；从 $\Delta$ 引向截线一侧的外部线段 $\gseg{\Delta E},\gseg{\Delta H},\gseg{\Delta A}$（其中 $\gseg{\Delta E}$ 交切线于 $\mathrm{Z}$）；连线 $\gseg{HB},\gseg{HE}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirtyFour
+  \caption{卷 V 命题 34：法线 $\gseg{\Gamma B}$ 向曲线外延长至 $\Delta$ 时，$\gseg{\Delta B}$ 总是曲线外点 $\Delta$ 到曲线的全局最短距离（Halley p.\,23 点标）}
+  \label{fig:V.34}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为圆锥截线，$\gseg{B\Gamma}$ 为其某条极大或极小线段，向曲线外延长后在延长线上任取一点 $\Delta$；从 $\Delta$ 向截线一侧引直线 $\gseg{\Delta A},\gseg{\Delta H},\gseg{\Delta E}$，各仅与截线相遇于一点。我断言：$\gseg{B\Delta}$ 是从点 $\Delta$ 引向截线各直线中最短的一条，且越靠近它的短于越远离它的。
+
+过点 $\mathrm{B}$ 作截线切线 $\gseg{BZ}$ 交 $\gseg{\Delta E}$ 于 $\mathrm{Z}$。根据本卷命题 27, 28 与命题 30\apollref{V.27, V.28, V.30}，$\gang{ZB\Delta}$ 为直角，所以斜边 $\gseg{\Delta Z}>\gseg{\Delta B}$；因为整条曲线位于切线的内侧（$\Gamma$ 所在一侧），点 $\mathrm{Z}$ 必位于 $\Delta,\mathrm{E}$ 之间，所以更有 $\gseg{\Delta E}>\gseg{\Delta B}$。
+
+再连接 $\gseg{HB},\gseg{HE}$。因为 $\gang{\Delta BE}$ 为钝角且曲线外凸，弦 $\gseg{EH}$ 向背离 $\Delta$ 的一侧弯折，所以 $\gang{\Delta EH}$ 必为钝角，从而三角形 $\gtri{\Delta EH}$ 中另一角 $\gang{\Delta HE}$ 为锐角\halleynote{Halley 1710（p.\,23）在此处印作 \emph{angulus vero $\Delta HZ$ acutus}，系排印误将点标 $\mathrm{E}$ 错排为 $\mathrm{Z}$；在三角形 $\gtri{\Delta EH}$ 中与钝角 $\gang{\Delta EH}$ 相对的锐角应为 $\gang{\Delta HE}$，此处予以订正。}，由此大角对大边\euclidref{I.19}得 $\gseg{\Delta H}>\gseg{\Delta E}$。完全同理可证 $\gseg{\Delta A}>\gseg{\Delta H}$。对于引向 $\gseg{B\Delta}$ 另一侧的各直线，证明完全相同。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop34}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+\section{法线倾角单调性与两法线交点定位（命题 35--43）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 V.35
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.35}{抛物线极小线段与主轴夹角随离顶点距离严格递增}{Halley 1710, pp.\,23--24}
+\halleypage{23--24}%
+
+\begin{protasis}
+在任意圆锥截线中，如果引出多条极小线段，那么距截线顶点较远的极小线段与主轴（朝向顶点方向）所夹的角，大于距该顶点较近的极小线段与主轴所夹的角。（本命题先证抛物线情形。）
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB\Gamma}$，主轴 $\gseg{\Gamma\Delta}$（顶点 $\Gamma$）；两条极小线段 $\gseg{A\Delta}$ 与 $\gseg{BE}$（$\mathrm{A}$ 较 $\mathrm{B}$ 远离顶点 $\Gamma$）；纵坐标线 $\gseg{AZ},\gseg{BH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirtyFive
+  \caption{卷 V 命题 35：抛物线法线与主轴的夹角满足 $\gang{A\Delta\Gamma}>\gang{BE\Gamma}$（Halley p.\,24 点标）}
+  \label{fig:V.35}
+\end{figure}
+
+\begin{apollproof}
+先设截线为抛物线 $\gseg{AB\Gamma}$，其轴为 $\gseg{\Gamma\Delta}$，$\gseg{A\Delta},\gseg{BE}$ 为两条极小线段（$\mathrm{A}$ 较 $\mathrm{B}$ 更远离顶点 $\Gamma$）。我断言：$\gang{A\Delta\Gamma}>\gang{BE\Gamma}$。
+
+从 $\mathrm{A},\mathrm{B}$ 向轴作垂线 $\gseg{AZ},\gseg{BH}$。根据本卷命题 13\apollref{V.13}，因为 $\gseg{BE}$ 与 $\gseg{A\Delta}$ 都是极小线段，所以 $\gseg{EH}=\frac{1}{2}p$ 且 $\gseg{\Delta Z}=\frac{1}{2}p$，从而两直角三角形的水平直角边相等：$\gseg{EH}=\gseg{\Delta Z}$。但竖直直角边满足 $\gseg{AZ}>\gseg{BH}$，因此 $\gang{A\Delta Z}>\gang{BEH}$，即 $\gang{A\Delta\Gamma}>\gang{BE\Gamma}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop35}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.36
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.36}{双曲线与椭圆极小线段与主轴夹角随离顶点距离严格递增}{Halley 1710, p.\,24}
+\halleypage{24}%
+
+\begin{protasis}
+如果截线为双曲线或椭圆（主轴 $\gseg{\Lambda\Gamma}$、中心 $\Delta$），$\gseg{AE},\gseg{BZ}$ 为两条极小线段（点 $\mathrm{A}$ 较点 $\mathrm{B}$ 更远离顶点 $\Lambda$），那么 $\gseg{AE}$ 与主轴朝向顶点 $\Lambda$ 所夹的锐角大于 $\gseg{BZ}$ 与主轴朝向顶点 $\Lambda$ 所夹的锐角（即 $\gang{AEH}>\gang{BZ\Theta}$）。\halleynote{Halley 1710（p.\,24）题首记作 \emph{angulum $AE\Delta$ majorem esse angulo $BZ\Delta$}（依双曲线图示，$\Delta$ 与顶点 $\Lambda$ 同在 $\mathrm{E}$ 侧），而在证明末句对两曲线统一写出精确结论 \emph{angulus igitur $AEH$ major est angulo $BZ\Theta$}（都是法线与主轴朝向顶点 $\Lambda$ 一侧所夹的锐角）。}
+\end{protasis}
+
+\begin{geomobjects}
+双曲线或椭圆，主轴 $\gseg{\Lambda\Gamma}$（顶点 $\Lambda$）、中心 $\Delta$；两条极小线段 $\gseg{AE},\gseg{BZ}$；纵坐标线 $\gseg{AH},\gseg{B\Theta}$；从中心引直线 $\gseg{\Delta B}$ 交 $\gseg{AH}$ 于点 $\mathrm{K}$，连线 $\gseg{EK}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropThirtySixHyp
+    \par\smallskip{\small （a）双曲线情形}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropThirtySixEll
+    \par\smallskip{\small （b）椭圆情形}
+  \end{minipage}
+  \caption{卷 V 命题 36：双曲线与椭圆法线与主轴的夹角满足 $\gang{AEH}>\gang{BZ\Theta}$（Halley p.\,24 点标）}
+  \label{fig:V.36}
+\end{figure}
+
+\begin{apollproof}
+从 $\mathrm{B},\mathrm{A}$ 向轴作垂线 $\gseg{B\Theta},\gseg{AH}$，并连接中心 $\Delta$ 与点 $\mathrm{B}$（在双曲线中将其延长），设它交 $\gseg{AH}$ 于点 $\mathrm{K}$。由双曲线与椭圆的凸性可知，点 $\mathrm{K}$ 必落在线段 $\gseg{AH}$ 内部（即 $\gseg{AH}>\gseg{KH}$）。
+
+根据本卷命题 14 与命题 15\apollref{V.14, V.15}，有
+\[
+\gseg{\Delta H}:\gseg{HE}=\text{横直径}:\text{直边}=\gseg{\Delta\Theta}:\gseg{\Theta Z},
+\]
+取更比得 $\gseg{\Delta H}:\gseg{\Delta\Theta}=\gseg{HE}:\gseg{\Theta Z}$。又由相似三角形 $\gtri{\Delta KH}\sim\gtri{\Delta B\Theta}$ 有 $\gseg{\Delta H}:\gseg{\Delta\Theta}=\gseg{KH}:\gseg{B\Theta}$，因此
+\[
+\gseg{HE}:\gseg{\Theta Z}=\gseg{KH}:\gseg{B\Theta}.
+\]
+又 $\gang{KHE}$ 与 $\gang{B\Theta Z}$ 均为直角，所以直角三角形 $\gtri{KEH}\sim\gtri{BZ\Theta}$\euclidref{VI.6}，从而 $\gang{KEH}=\gang{BZ\Theta}$。因为 $\gseg{AH}>\gseg{KH}$，所以 $\gang{AEH}>\gang{KEH}=\gang{BZ\Theta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop36}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.37
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.37}{双曲线极小线段与主轴夹角总是小于渐近线与顶点切线的夹角}{Halley 1710, p.\,24}
+\halleypage{24}%
+
+\begin{protasis}
+如果在双曲线中引出一条与主轴成角的极小线段，那么该夹角必严格小于任一渐近线与过截线顶点垂直于主轴的直线（顶点切线）所夹的角。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB}$，主轴 $\gseg{\Gamma\Delta}$（中心 $\Gamma$、顶点 $\mathrm{B}$）；两条渐近线 $\gseg{Z\Gamma},\gseg{\Gamma H}$；过顶点 $\mathrm{B}$ 垂直于轴的切线 $\gseg{ZBH}$；极小线段 $\gseg{A\Delta}$ 及纵坐标线 $\gseg{AE}$；直边的一半 $\gseg{B\Theta}=\frac{1}{2}p$；连线 $\gseg{A\Gamma}$ 交 $\gseg{BZ}$ 于 $\mathrm{K}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirtySeven
+  \caption{卷 V 命题 37：双曲线任意法线倾角 $\gang{A\Delta\Gamma}$ 始终以渐近线垂角 $\gang{\Gamma ZH}$ 为严格上界（Halley p.\,24 点标）}
+  \label{fig:V.37}
+\end{figure}
+
+\begin{apollproof}
+设双曲线 $\gseg{AB}$ 的主轴为 $\gseg{\Gamma\Delta}$（中心为 $\Gamma$、顶点为 $\mathrm{B}$），两渐近线为 $\gseg{Z\Gamma},\gseg{\Gamma H}$，$\gseg{A\Delta}$ 为一条极小线段；过顶点 $\mathrm{B}$ 作轴的垂线 $\gseg{ZBH}$ 交两渐近线于 $\mathrm{Z},\mathrm{H}$。我断言：$\gang{A\Delta\Gamma}<\gang{\Gamma ZH}$。
+
+在 $\gseg{BH}$ 方向截取 $\gseg{B\Theta}$ 等于直边的一半（无论 $\Theta$ 落在 $\mathrm{H}$ 上、$\mathrm{B},\mathrm{H}$ 之间还是 $\mathrm{H}$ 之外），作纵坐标线 $\gseg{AE}$，并连接 $\gseg{A\Gamma}$ 交 $\gseg{BZ}$ 于点 $\mathrm{K}$。一方面，因为 $\gseg{\Gamma B}$ 是半横轴、$\gseg{B\Theta}$ 是直边的一半，结合本卷命题 14\apollref{V.14} 有
+\[
+\gseg{\Gamma B}:\gseg{B\Theta}=\text{横轴}:\text{直边}=\gseg{\Gamma E}:\gseg{E\Delta}.
+\]
+另一方面，由相似三角形 $\gtri{KB\Gamma}\sim\gtri{AE\Gamma}$ 可知 $\gseg{KB}:\gseg{B\Gamma}=\gseg{AE}:\gseg{E\Gamma}$。两式首末相消（\emph{ex æquo}\euclidref{V.22}）得
+\[
+\gseg{KB}:\gseg{B\Theta}=\gseg{AE}:\gseg{E\Delta}.
+\]
+因为曲线位于两渐近线之内，$\gseg{KB}<\gseg{ZB}$，所以 $\gseg{KB}:\gseg{B\Theta}<\gseg{ZB}:\gseg{B\Theta}$。又由卷 II 命题 3\apollref{II.3} 可知 $\gsq{BZ}=\grect{\Gamma B}{B\Theta}$，即 $\gseg{ZB}:\gseg{B\Theta}=\gseg{\Gamma B}:\gseg{BZ}$。于是
+\[
+\gseg{AE}:\gseg{E\Delta}<\gseg{\Gamma B}:\gseg{BZ}.
+\]
+这两对边各自夹直角（$\gang{AE\Delta}=\gang{\Gamma BZ}=90^{\circ}$），由此显然可见 $\gang{A\Delta\Gamma}<\gang{\Gamma ZB}=\gang{\Gamma ZH}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop37}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.38
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.38}{曲线同侧两条极小线段延长后必相交于轴的另一侧}{Halley 1710, pp.\,24--25}
+\halleypage{24--25}%
+
+\begin{protasis}
+如果从任意圆锥截线在主轴同一侧引出两条极小线段，那么它们沿直线延长越过主轴后，必在截线的另一侧彼此相交。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线 $\gseg{AB}$，主轴 $\gseg{\Gamma\Delta}$；曲线同侧所引两条极小线段 $\gseg{A\Delta},\gseg{BE}$ 及其越过主轴后的延长线。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirtyEight
+  \caption{卷 V 命题 38：同侧两法线 $\gseg{A\Delta},\gseg{BE}$ 延长后必在主轴另一侧相交（Halley p.\,25 点标）}
+  \label{fig:V.38}
+\end{figure}
+
+\begin{apollproof}
+设圆锥截线 $\gseg{AB}$ 以 $\gseg{\Gamma\Delta}$ 为主轴，$\gseg{A\Delta},\gseg{BE}$ 为从截线同一侧引向主轴的两条极小线段。我断言：$\gseg{A\Delta},\gseg{BE}$ 延长后必在截线的另一侧彼此相交。
+
+根据本卷命题 35 与命题 36\apollref{V.35, V.36}，$\gang{A\Delta\Gamma}>\gang{BE\Gamma}$；两边同加 $\gang{\Delta EB}$，因为 $\gang{BE\Gamma}+\gang{\Delta EB}$ 等于两直角，所以 $\gang{A\Delta E}+\gang{\Delta EB}$ 大于两直角。由此可知，它们在主轴另一侧的同旁内角（各自的邻补角）之和必小于两直角；因此两条极小线段 $\gseg{A\Delta},\gseg{BE}$ 延长后必在主轴的另一侧彼此相交\euclidref{I.公设 5}。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop38}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.39
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.39}{椭圆同侧两条短轴极大线段必相交于短轴的同一侧}{Halley 1710, p.\,25}
+\halleypage{25}%
+
+\begin{protasis}
+从椭圆同一半侧向短轴引出的两条极大线段，必在椭圆的同一侧彼此相交。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，短轴 $\gseg{A\Delta}$、中心 $\mathrm{K}$；同侧两条极大线段 $\gseg{BE},\gseg{\Gamma Z}$；纵坐标线 $\gseg{BH},\gseg{\Gamma\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirtyNine
+  \caption{卷 V 命题 39：椭圆同半侧两条短轴极大线段 $\gseg{BE},\gseg{\Gamma Z}$ 必在短轴同一侧相交（Halley p.\,25 点标）}
+  \label{fig:V.39}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其短轴为 $\gseg{A\Delta}$。我断言：从半椭圆 $\gseg{AB\Delta}$ 引向短轴的两条极大线段 $\gseg{BE},\gseg{\Gamma Z}$ 必在半椭圆 $\gseg{AB\Delta}$ 这一侧彼此相交。
+
+作纵坐标线 $\gseg{BH},\gseg{\Gamma\Theta}$（设 $\Gamma$ 较 $\mathrm{B}$ 更靠近顶点 $\mathrm{A}$，从而 $\gseg{K\Theta}>\gseg{KH}$），并设椭圆中心为 $\mathrm{K}$。如果可能，设两线段 $\gseg{BE},\gseg{\Gamma Z}$ 不在该侧相交（那么必有 $\gseg{KZ}\le\gseg{KE}$）。根据本卷命题 22\apollref{V.22}，
+\[
+\gseg{K\Theta}:\gseg{\Theta Z}=\text{短轴}:\text{直边}=\gseg{KH}:\gseg{HE}.
+\]
+由比例性质（因为 $\gseg{\Theta Z}=\gseg{K\Theta}+\gseg{KZ}$ 且 $\gseg{HE}=\gseg{KH}+\gseg{KE}$），得 $\gseg{KH}:\gseg{KE}=\gseg{K\Theta}:\gseg{KZ}$，再取更比得
+\[
+\gseg{KH}:\gseg{K\Theta}=\gseg{KE}:\gseg{KZ}.
+\]
+但按反证假设 $\gseg{KZ}\le\gseg{KE}$，从而推得 $\gseg{K\Theta}\le\gseg{KH}$，这与 $\Gamma$ 较 $\mathrm{B}$ 更靠近顶点 $\mathrm{A}$（即 $\gseg{K\Theta}>\gseg{KH}$）的已知条件相矛盾。因此极大线段 $\gseg{BE},\gseg{\Gamma Z}$ 必相交\halleynote{Halley 1710（p.\,25）在此处排印误将 \emph{Maximæ} 错排为 \emph{Minimæ igitur $BE$, $\Gamma Z$ occurrunt invicem}，此处据题述与命题 40 引用径译为“极大线段”。}；又因为实际上 $\gseg{KE}<\gseg{KZ}$ 而 $\Gamma$ 在 $\mathrm{B}$ 上方，所以它们必在短轴与点 $\Gamma,\mathrm{B}$ 相同的那一侧彼此相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop39}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.40
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.40}{椭圆同象限两条极小线段的交点必落在相邻象限角内}{Halley 1710, p.\,25}
+\halleypage{25}%
+
+\begin{protasis}
+在椭圆中，引向同一半长轴的任意两条极小线段（来自同一象限弧），其延长线的交点必落在该半长轴与（对侧）半短轴所夹的直角象限内。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，半长轴 $\gseg{\Gamma B}$、短轴 $\gseg{\Delta BO}$、中心 $\mathrm{B}$；同一象限的两条极小线段 $\gseg{E\Theta},\gseg{ZH}$；延长它们交短轴（或其延长线）于 $\Lambda,\mathrm{K}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropForty
+  \caption{卷 V 命题 40：椭圆同象限两法线 $\gseg{E\Theta},\gseg{ZH}$ 延长后必交于相邻象限角 $\gang{\Gamma BO}$ 之内（Halley p.\,25 点标）}
+  \label{fig:V.40}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，短轴为 $\gseg{\Delta BO}$（中心为 $\mathrm{B}$），$\gseg{E\Theta},\gseg{ZH}$ 为来自同一象限的两条极小线段（落在半长轴 $\gseg{\Gamma B}$ 上）。我断言：$\gseg{E\Theta},\gseg{ZH}$ 延长后的交点必落在角 $\gang{\Gamma BO}$ 之内。
+
+从 $\mathrm{H},\Theta$ 沿直线延长这两条极小线段，分别交短轴 $\gseg{\Delta BO}$（或其延长线）于点 $\mathrm{K},\Lambda$。因为 $\gseg{E\Theta}$ 是长轴上的极小线段，由本卷命题 23 的逆定理（结合命题 15 与命题 20\apollref{V.15, V.20, V.23}）可知 $\gseg{E\Lambda}$ 必是短轴上的极大线段；同理，$\gseg{ZK}$ 也是短轴上的极大线段。根据本卷命题 38\apollref{V.38}，$\gseg{E\Theta}$ 与 $\gseg{ZH}$ 延长后相交于长轴的另一侧（即 $\mathrm{O}$ 侧）；又根据本卷命题 39\apollref{V.39}，极大线段 $\gseg{E\Lambda}$ 与 $\gseg{ZK}$ 相交于短轴的同一侧（即 $\Gamma$ 侧）。因此，它们的交点必然同时位于 $\mathrm{O}$ 侧与 $\Gamma$ 侧，即落在两直线 $\gseg{\Gamma B},\gseg{BO}$ 所夹的直角象限 $\gang{\Gamma BO}$ 之内。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop40}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.41
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.41}{抛物线与椭圆的极小线段延长后必与截线另一侧相交}{Halley 1710, pp.\,25--26}
+\halleypage{25--26}%
+
+\begin{protasis}
+在抛物线或椭圆中，从截线引向主轴的任意一条极小线段，沿直线延长后必与截线的另一侧相交。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB\Gamma}$，主轴 $\gseg{B\Delta}$（顶点 $\mathrm{B}$）；极小线段 $\gseg{A\Delta}$ 延长交另一翼于 $\Gamma$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFortyOne
+  \caption{卷 V 命题 41：抛物线法线 $\gseg{A\Delta}$ 延长后必与抛物线另一翼相交于 $\Gamma$（Halley p.\,26 点标）}
+  \label{fig:V.41}
+\end{figure}
+
+\begin{apollproof}
+在椭圆中，曲线闭合，结论自明。如果截线 $\gseg{AB\Gamma}$ 为抛物线，其轴为 $\gseg{B\Delta}$，$\gseg{A\Delta}$ 为一条极小线段；因为截线是抛物线而直线 $\gseg{A\Delta}$ 截割其直径（主轴）$\gseg{B\Delta}$，所以根据卷 I 命题 27\apollref{I.27}，$\gseg{A\Delta}$ 延长后必与抛物线的另一翼 $\gseg{B\Gamma}$ 相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop41}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.42
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.42}{双曲线横直径不大于直边时无一极小线段延长后交另一侧}{Halley 1710, p.\,26}
+\halleypage{26}%
+
+\begin{protasis}
+在双曲线中，如果横直径不大于其直边，那么从截线引向主轴的任何极小线段，延长后都不能与截线的另一侧相交。（如果横直径大于其直边，那么一部分极小线段延长后会与另一侧相交，另一部分则不会；此情形见下题。）
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB\Gamma}$，主轴 $\gseg{\Delta E}$（中心 $\Delta$、顶点 $\mathrm{B}$），横直径 $\le$ 直边；渐近线 $\gseg{\Delta Z},\gseg{\Delta H}$；顶点切线 $\gseg{ZBH}\perp\gseg{\Delta B}$；直边的一半 $\gseg{B\Theta}\ge\gseg{\Delta B}$；极小线段 $\gseg{AE}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFortyTwo
+  \caption{卷 V 命题 42：双曲线满足 $d\le p$（即 $a\le b$）时，法线 $\gseg{AE}$ 延长后永不与下渐近线 $\gseg{\Delta H}$ 及下翼 $\gseg{B\Gamma}$ 相交（Halley p.\,26 点标）}
+  \label{fig:V.42}
+\end{figure}
+
+\begin{apollproof}
+设双曲线 $\gseg{AB\Gamma}$ 的主轴为 $\gseg{\Delta E}$，中心为 $\Delta$，横直径不大于直边，$\gseg{AE}$ 为任意一条极小线段。我断言：$\gseg{AE}$ 延长后不与截线的另一侧 $\gseg{B\Gamma}$ 相交。
+
+作双曲线的两条渐近线 $\gseg{\Delta Z},\gseg{\Delta H}$，过顶点 $\mathrm{B}$ 作 $\gseg{ZBH}\perp\gseg{\Delta B}$ 交两渐近线于 $\mathrm{Z},\mathrm{H}$，并截取 $\gseg{B\Theta}$ 等于直边的一半。因为横直径不大于直边，所以 $\gseg{\Delta B}\le\gseg{B\Theta}$。又根据卷 II 命题 3\apollref{II.3}（$\gsq{BZ}=\grect{\Delta B}{B\Theta}$），有
+\[
+\gseg{\Delta B}:\gseg{B\Theta}=\gsq{B\Delta}:\gsq{BZ},
+\]
+因此 $\gsq{B\Delta}\le\gsq{BZ}$，从而 $\gseg{B\Delta}\le\gseg{BZ}$，所以在直角三角形 $\gtri{\Delta BZ}$ 中有 $\gang{BZ\Delta}\le\gang{Z\Delta B}$。
+
+又根据本卷命题 37\apollref{V.37}，$\gang{BZ\Delta}>\gang{AE\Delta}$；串联两式得 $\gang{Z\Delta B}>\gang{AE\Delta}$。由对称性可知 $\gang{Z\Delta B}=\gang{B\Delta H}$，所以 $\gang{B\Delta H}>\gang{AE\Delta}$。由于 $\gang{AE\Delta}$ 与其邻补角之和等于两直角，因此 $\gang{E\Delta H}$ 与 $\gang{AE\Delta}$ 的邻补角之和必大于两直角；由此两直线 $\gseg{AE}$ 与 $\gseg{\Delta H}$ 向 $\mathrm{E},\mathrm{H}$ 方向延长后永不相交。既然 $\gseg{AE}$ 不与渐近线 $\gseg{\Delta H}$ 相交，根据卷 II 命题 8\apollref{II.8}，它也必不与截线的另一侧 $\gseg{B\Gamma}$ 相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop42}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.43
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.43}{双曲线横直径大于直边时临界法线平行于另一渐近线}{Halley 1710, pp.\,26--27}
+\halleypage{26--27}%
+
+\begin{protasis}
+如果双曲线的横直径大于其直边，那么从截线 $\gseg{AB\Gamma}$ 引向主轴的极小线段中，有一部分延长后与截线的另一侧相交，而另一部分则不与它相交（二者由那条恰好平行于另一渐近线的临界极小线段分界）。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB\Gamma}$，中心 $\Delta$、顶点 $\mathrm{B}$、横直径 $>$ 直边；渐近线 $\gseg{Z\Delta},\gseg{\Delta H}$；顶点切线 $\gseg{ZBH}$；直边的一半 $\gseg{B\Theta}<\gseg{\Delta B}$；点 $\mathrm{K}$ 在 $\gseg{BZ}$ 上使 $\gseg{KB}:\gseg{B\Theta}=\gseg{ZB}:\gseg{B\Delta}$；射线 $\gseg{\Delta K}$ 延长交双曲线于 $\mathrm{A}$，纵坐标线 $\gseg{A\Lambda}$ 及临界极小线段 $\gseg{AE}\parallel\gseg{\Delta H}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFortyThree
+  \caption{卷 V 命题 43：双曲线满足 $d>p$（即 $a>b$）时，唯一存在临界法线 $\gseg{AE}\parallel\gseg{\Delta H}$ 将不交下翼与必交下翼的法线分开（Halley p.\,26 点标）}
+  \label{fig:V.43}
+\end{figure}
+
+\begin{apollproof}
+设双曲线的两渐近线为 $\gseg{Z\Delta},\gseg{\Delta H}$。因为横直径大于直边，所以半横轴 $\gseg{\Delta B}$ 大于直边的一半 $\gseg{B\Theta}$，从而比 $\gseg{ZB}:\gseg{B\Theta}$ 大于比 $\gseg{ZB}:\gseg{B\Delta}$。于是可在 $\gseg{BZ}$ 之间截取点 $\mathrm{K}$，使
+\[
+\gseg{KB}:\gseg{B\Theta}=\gseg{ZB}:\gseg{B\Delta}.
+\]
+连接 $\gseg{\Delta K}$ 并延长，根据卷 II 命题 2\apollref{II.2}，该射线位于两渐近线夹角之内，必与双曲线相交，设交于点 $\mathrm{A}$。从 $\mathrm{A}$ 向主轴 $\gseg{\Delta E}$ 作垂线 $\gseg{A\Lambda}$，并在轴上取点 $\mathrm{E}$ 使
+\[
+\gseg{\Delta\Lambda}:\gseg{\Lambda E}=\gseg{\Delta B}:\gseg{B\Theta}=\text{横直径}:\text{直边}.
+\]
+由本卷命题 9\apollref{V.9}，连线 $\gseg{AE}$ 就是一条极小线段。
+
+因为 $\gseg{BK}:\gseg{B\Delta}=\gseg{A\Lambda}:\gseg{\Delta\Lambda}$ 且 $\gseg{\Delta B}:\gseg{B\Theta}=\gseg{\Delta\Lambda}:\gseg{\Lambda E}$，两式首末相消（\emph{ex æquo}\euclidref{V.22}）得
+\[
+\gseg{A\Lambda}:\gseg{\Lambda E}=\gseg{BK}:\gseg{B\Theta}.
+\]
+但按作法 $\gseg{BK}:\gseg{B\Theta}=\gseg{ZB}:\gseg{B\Delta}$，所以 $\gseg{A\Lambda}:\gseg{\Lambda E}=\gseg{ZB}:\gseg{B\Delta}$。又 $\gang{ZB\Delta}$ 与 $\gang{A\Lambda E}$ 均为直角，所以直角三角形 $\gtri{ZB\Delta}\sim\gtri{A\Lambda E}$\euclidref{VI.6}，从而 $\gang{Z\Delta B}=\gang{AE\Lambda}$，进而 $\gang{B\Delta H}=\gang{AE\Lambda}$。由此可见，直线 $\gseg{AE}$ 平行于渐近线 $\gseg{\Delta H}$，二者永不相交；进而根据卷 II 命题 8\apollref{II.8}，$\gseg{AE}$ 延长后只与截线交于点 $\mathrm{A}$，而不与另一翼 $\gseg{B\Gamma}$ 相交。
+
+其次，对于一切交主轴于 $\mathrm{B},\mathrm{E}$ 之间的极小线段，根据本卷命题 36\apollref{V.36}，它们与主轴所夹的角都小于 $\gang{AE\Lambda}$（即小于 $\gang{B\Delta H}$），因此延长后也不与渐近线 $\gseg{\Delta H}$ 相交，从而由卷 II 命题 8\apollref{II.8} 也不与另一翼 $\gseg{B\Gamma}$ 相交。反之，其余一切交主轴于点 $\mathrm{E}$ 之外的极小线段，与主轴所夹的角都大于 $\gang{AE\Lambda}$（即大于 $\gang{B\Delta H}$），因此延长后必与渐近线 $\gseg{\Delta H}$ 相交，从而必然穿过位于其间的截线另一翼 $\gseg{B\Gamma}$。
+\end{apollproof}
+
+\begin{modernnote}[现代解析解读 · 命题 42--43：双曲线法线斜率与渐近线斜率的临界比较]
+设双曲线为 $\frac{x^{2}}{a^{2}}-\frac{y^{2}}{b^{2}}=1$（从而 $d=2a$，$p=2b^{2}/a$，$d>p \iff a>b \iff e<\sqrt{2}$）。在曲线上点 $(x,y)$ 处，切线斜率为 $\frac{b^{2}x}{a^{2}y}$，因此法线与 $x$ 轴夹角的正切为
+\[
+\tan\theta_{\text{法}}=\frac{a^{2}y}{b^{2}x}=\frac{a}{b}\sqrt{1-\frac{a^{2}}{x^{2}}} \in \left(0,\,\frac{a}{b}\right),
+\]
+随 $x$ 从 $a$ 增至 $+\infty$ 而严格递增（命题 36），上确界为 $\frac{a}{b}$（命题 37）！而下渐近线斜率为 $-\frac{b}{a}$（倾角正切 $\frac{b}{a}$）：
+\begin{itemize}
+  \item 当 $a\le b$（即 $d\le p$，命题 42）：对一切点均有 $\tan\theta_{\text{法}}<\frac{a}{b}\le\frac{b}{a}$，法线总是比下渐近线平缓，永不与下翼相交；
+  \item 当 $a>b$（即 $d>p$，命题 43）：存在唯一临界点 $x_{0}=\frac{a}{\sqrt{1-(b/a)^{4}}}$，此处 $\tan\theta_{\text{法}}=\frac{b}{a}$，法线恰好平行于下渐近线！在 $x>x_{0}$ 处 $\tan\theta_{\text{法}}>\frac{b}{a}$，法线必穿出下渐近线并截割双曲线下翼！
+\end{itemize}
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop43}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

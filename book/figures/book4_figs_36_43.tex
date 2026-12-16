@@ -1,0 +1,352 @@
+% =============================================================================
+% 阿波罗尼奥斯《圆锥曲线论》第四卷 命题 IV.36--43 及欧托基奥斯古注 Eut.IV.43 矢量图形
+% 所有图形均严格基于公有领域原始底本（Heiberg 1893, Vol. II, pp. 56--65, 359）自主参数化重绘
+% 注意：TikZ/TeX 宏名禁止包含阿拉伯数字（避免 TeX 参数解析冲突）
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 4.36：卷 IV 命题 36 —— 同凹向交于对置截线一支两点时不能交于另一支（Heiberg II, p. 56）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropThirtySix}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 对置截线 Δ（左支）与 AEΓZ（右支）：x^2 / 0.85^2 - y^2 / 1.45^2 = 1
+  % 右支上 A(1.318, 1.72), Z(1.318, -1.72)，连线 AZ 为竖直线 x = 1.318
+  \def\ahyp{0.85} \def\bhyp{1.45}
+  \coordinate (A) at (1.318, 1.72);
+  \coordinate (Z) at (1.318, -1.72);
+  \coordinate (B) at (0.38, 0);
+  \coordinate (E) at (1.035, 1.00);
+  \coordinate (G) at (0.935, -0.66);
+
+  % 左支 Δ
+  \draw[conic, domain=-1.55:1.55, samples=70, smooth, variable=\y]
+    plot ({-\ahyp*sqrt(1 + (\y/\bhyp)^2)}, {\y});
+  \node[left=2pt, lbl] at (-0.90, 0) {$\Delta$};
+
+  % 右支 AEΓZ
+  \draw[conic, domain=-1.92:1.92, samples=75, smooth, variable=\y]
+    plot ({\ahyp*sqrt(1 + (\y/\bhyp)^2)}, {\y});
+
+  % 同凹向（向右凹）截线 ABZ：过 A, B, Z 且在 A, Z 之外落在直线 AZ 右侧
+  \draw[conic, domain=-1.92:1.92, samples=75, smooth, variable=\y]
+    plot ({0.38 + 0.317*\y*\y}, {\y});
+
+  % 弦 AZ（竖直分离直线）
+  \draw[mainline, accentink] (1.318, -2.02) -- (1.318, 2.02);
+
+  \foreach \p/\pos/\lab in {
+    A/above left/{$\mathrm{A}$}, Z/below right/{$\mathrm{Z}$},
+    B/left/{$\mathrm{B}$}, E/left/{$\mathrm{E}$},
+    G/left/{$\Gamma$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=1.4pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.37：卷 IV 命题 37 —— 与对置截线一支相交时与另一支至多交于两点（Heiberg II, p. 57）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropThirtySeven}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 对置截线 A（左支）与 B（右支）
+  \def\ahyp{1.20} \def\bhyp{1.35}
+  \coordinate (A) at (-1.352, 0.70);
+  \coordinate (B) at (1.321, 0.62);
+  \coordinate (G) at (1.608, -1.20);
+  \coordinate (D) at (2.155, -2.01);
+
+  \draw[conic, domain=-1.35:1.55, samples=70, smooth, variable=\y]
+    plot ({-\ahyp*sqrt(1 + (\y/\bhyp)^2)}, {\y});
+  \draw[conic, domain=-2.10:1.60, samples=75, smooth, variable=\y]
+    plot ({\ahyp*sqrt(1 + (\y/\bhyp)^2)}, {\y});
+
+  % 反证截线 ABΓΔ：交左支于 A，交右支于 B, Γ 并反证另交于 Δ
+  \draw[conic]
+    (-2.05, 0.56) .. controls (-1.70, 0.66) .. (A)
+                  .. controls (-0.25, 0.88) and (0.65, 0.84) .. (B)
+                  .. controls (1.92, 0.36) and (2.05, -0.58) .. (G)
+                  .. controls (1.98, -1.36) and (2.18, -1.68) .. (D);
+
+  \foreach \p/\pos/\lab in {
+    A/above right/{$\mathrm{A}$}, B/below left/{$\mathrm{B}$},
+    G/below left/{$\Gamma$}, D/below left/{$\Delta$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.39：卷 IV 命题 39 —— 圆锥截线从凹侧切于对置截线一支时不交另一支（Heiberg II, p. 59）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropThirtyNine}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 对置截线 A（左支）与 B（右支）
+  \def\ahyp{1.15} \def\bhyp{1.35}
+  \coordinate (A) at (-1.15, 0);
+  \coordinate (E) at (-1.36, 1.45);
+  \coordinate (Z) at (-0.94, -1.45);
+  % 取稍微倾斜的切点 A（更贴合 Heiberg p. 59）
+  \coordinate (A) at (-1.168, 0.24);
+  % 双曲线左支在 (-1.168, 0.24) 处切线：x*(-1.168)/1.15^2 - y*(0.24)/1.35^2 = 1
+  % => -0.8832 x - 0.1317 y = 1 => dx/dy = -0.1491
+  \coordinate (E) at (-1.347, 1.44);
+  \coordinate (Z) at (-0.989, -0.96);
+  \coordinate (G) at (-2.05, 0.96);
+  \coordinate (D) at (-1.85, -0.78);
+
+  \draw[conic, domain=-1.25:1.45, samples=70, smooth, variable=\y]
+    plot ({-\ahyp*sqrt(1 + (\y/\bhyp)^2)}, {\y});
+  \draw[conic, domain=-1.25:1.45, samples=70, smooth, variable=\y]
+    plot ({\ahyp*sqrt(1 + (\y/\bhyp)^2)}, {\y});
+  \node[right=2pt, lbl] at (1.18, 0.08) {$\mathrm{B}$};
+
+  % 在 A 处从凹侧相切的曲线 ΓAΔ（位于切线 EAZ 左侧）
+  \draw[conic]
+    (G) .. controls (-1.56, 0.78) and (-1.24, 0.56) .. (A)
+        .. controls (-1.10, -0.14) and (-1.34, -0.58) .. (D);
+
+  % 公切线 EAZ
+  \draw[mainline, accentink] (E) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    A/right/{$\mathrm{A}$}, E/right/{$\mathrm{E}$},
+    Z/right/{$\mathrm{Z}$}, G/below left/{$\Gamma$},
+    D/left/{$\Delta$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.40：卷 IV 命题 40 —— 圆锥截线分别在一点切于对置截线两支时不再交于其他点（Heiberg II, p. 61）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropForty}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 对置截线 A（左支）与 B（右支）：x^2 / 1.35^2 - y^2 / 1.70^2 = 1
+  % 顶点切线 x = -1.35 (ΔAH) 与 x = 1.35 (EB)
+  % 圆弧 ABΓ：以 (0, 0) 为心、半径 1.35 的下半圆（并向右上方延至 Γ），外切于两顶点 A(-1.35,0), B(1.35,0)
+  \def\ahyp{1.35} \def\bhyp{1.70}
+  \coordinate (A) at (-1.35, 0);
+  \coordinate (B) at (1.35, 0);
+  \coordinate (D) at (-1.35, 1.55);
+  \coordinate (H) at (-1.35, -1.78);
+  \coordinate (E) at (1.35, 1.65);
+  \coordinate (G) at (1.12, 0.76);
+  \coordinate (Z) at (-0.46, -1.27);
+
+  \draw[conic, domain=-1.30:1.30, samples=70, smooth, variable=\y]
+    plot ({-\ahyp*sqrt(1 + (\y/\bhyp)^2)}, {\y});
+  \draw[conic, domain=-1.30:1.30, samples=70, smooth, variable=\y]
+    plot ({\ahyp*sqrt(1 + (\y/\bhyp)^2)}, {\y});
+
+  % 与两支外切于 A, B 的圆弧 ABΓ
+  \draw[conic, domain=175:394, samples=90, smooth, variable=\t]
+    plot ({1.35*cos(\t)}, {1.35*sin(\t)});
+
+  % 切线 ΔAH, BE 与反证割线 AZ
+  \draw[mainline] (D) -- (H);
+  \draw[mainline] (E) -- (1.35, -1.45);
+  \draw[mainline, accentink] (A) -- ($(A)!1.38!(Z)$);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, B/right/{$\mathrm{B}$},
+    D/right/{$\Delta$}, H/right/{$\mathrm{H}$},
+    E/right/{$\mathrm{E}$}, G/left/{$\Gamma$},
+    Z/below left/{$\mathrm{Z}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.41：卷 IV 命题 41 —— 双曲线以相反凸向交对置截线一支两点时，其另一支不交相对一支（Heiberg II, p. 60）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortyOne}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 对置截线 ABΔ（左支）与 Z（右支），另双曲线 ABΓ（上支）及其另一支 E（下支）
+  \coordinate (A) at (-1.65, 1.45);
+  \coordinate (B) at (-0.85, 0.35);
+  \coordinate (H) at (0.35, -1.30);
+
+  % 左支 ABΔ（向右凸）
+  \draw[conic]
+    (A) .. controls (-1.18, 1.05) and (-0.95, 0.68) .. (B)
+        .. controls (-0.65, -0.05) and (-0.82, -0.58) .. (-1.15, -1.05);
+  \node[left=2pt, lbl] at (-1.08, -0.92) {$\Delta$};
+
+  % 右支 Z（向左凸）
+  \draw[conic]
+    (1.68, 1.38) .. controls (1.15, 0.55) and (1.15, -0.45) .. (1.68, -1.18);
+  \node[right=2pt, lbl] at (1.30, 0.10) {$\mathrm{Z}$};
+
+  % 双曲线 ABΓ（向上凹、向下凸），与 ABΔ 交于 A, B
+  \draw[conic]
+    (A) .. controls (-1.52, 0.90) and (-1.18, 0.52) .. (B)
+        .. controls (-0.38, 0.25) and (0.10, 0.68) .. (0.45, 1.38);
+  \node[right=2pt, lbl] at (0.42, 1.32) {$\Gamma$};
+
+  % 对支 E（向下凹、位于左下方）
+  \draw[conic]
+    (-1.35, -1.75) .. controls (-0.95, -0.95) and (-0.52, -0.95) .. (-0.08, -1.65);
+  \node[below=1pt, lbl] at (-0.75, -1.18) {$\mathrm{E}$};
+
+  % 分离直线 ABH
+  \draw[mainline, accentink] (A) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$}, B/left/{$\mathrm{B}$},
+    H/right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.42：卷 IV 命题 42 —— 双曲线交对置截线两支时，其另一支不能交任一支于两点或相切（Heiberg II, p. 63）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortyTwo}{%
+\begin{tikzpicture}[geom, scale=0.94]
+  % 对置截线 A（左支）与 B（右支），上双曲线 AΓB 跨交两支，下支 ΔE 反证交左支于 Δ, E
+  \coordinate (A)  at (-1.28, 0.98);
+  \coordinate (G)  at (0.00, 0.54);
+  \coordinate (B)  at (1.28, 0.98);
+  \coordinate (E)  at (-1.18, -0.16);
+  \coordinate (D)  at (-2.05, -1.35);
+  \coordinate (Th) at (-0.64, 0.14);
+
+  % 左支 A（经 A, E, Δ）
+  \draw[conic]
+    (-1.68, 1.48) .. controls (-1.45, 1.24) .. (A)
+                  .. controls (-1.04, 0.62) and (-1.02, 0.16) .. (E)
+                  .. controls (-1.38, -0.58) and (-1.76, -1.04) .. (D);
+
+  % 右支 B（经 B）
+  \draw[conic]
+    (1.68, 1.48) .. controls (1.45, 1.24) .. (B)
+                 .. controls (1.02, 0.56) and (1.02, -0.10) .. (1.68, -0.82);
+
+  % 上支 AΓB
+  \draw[conic]
+    (-2.15, 1.48) .. controls (-1.68, 1.18) .. (A)
+                  .. controls (-0.65, 0.64) .. (G)
+                  .. controls (0.65, 0.64) .. (B)
+                  .. controls (1.68, 1.18) .. (2.15, 1.48);
+
+  % 下对支 ΔE（反证交左支于 Δ, E 并向右延展）
+  \draw[conic]
+    (D) .. controls (-1.82, -0.82) and (-1.46, -0.40) .. (E)
+        .. controls (-0.75, -0.02) and (-0.12, 0.04) .. (0.55, -0.05);
+
+  % 割线/切线 ΔEΘ
+  \draw[mainline, accentink] (D) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    A/above right/{$\mathrm{A}$}, G/above/{$\Gamma$},
+    B/below right/{$\mathrm{B}$}, E/below right/{$\mathrm{E}$},
+    D/below/{$\Delta$}, Th/below right/{$\Theta$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.43：卷 IV 命题 43 —— 双曲线相反凸向各交对置截线两支于两点时，其另一支不交任一支（Heiberg II, p. 64）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFortyThree}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 对置截线 A（左支 ΓAE）与 B（右支 ΔB），上支 ΓABΔ 相反凸向各交两支于 Γ,A 与 B,Δ，下支 EZ 反证交左支于 E
+  \coordinate (G)  at (-1.75, 1.85);
+  \coordinate (A)  at (-1.05, 0.85);
+  \coordinate (B)  at (1.05, 0.85);
+  \coordinate (D)  at (1.75, 1.85);
+  % 直线 ΓA 与 ΔB 交于 Θ：斜率 ±(1.00 / 0.70) = ±1.4286 => Θ = (0, -0.65)
+  \coordinate (Th) at (0, -0.65);
+  \coordinate (E)  at (-2.35, -1.25);
+  \coordinate (Z)  at (-0.75, -1.85);
+
+  % 左支 A（经 Γ, A, E）
+  \draw[conic]
+    (G) .. controls (-1.35, 1.48) and (-1.12, 1.18) .. (A)
+        .. controls (-0.98, 0.25) and (-1.42, -0.58) .. (E);
+
+  % 右支 B（经 Δ, B）
+  \draw[conic]
+    (D) .. controls (1.35, 1.48) and (1.12, 1.18) .. (B)
+        .. controls (0.98, 0.30) and (1.28, -0.25) .. (1.82, -0.78);
+
+  % 上双曲线 ΓABΔ
+  \draw[conic]
+    (G) .. controls (-1.52, 1.24) and (-1.24, 0.96) .. (A)
+        .. controls (-0.42, 0.32) and (0.42, 0.32) .. (B)
+        .. controls (1.24, 0.96) and (1.52, 1.24) .. (D);
+
+  % 下对支 EZ（反证交左支于 E）
+  \draw[conic]
+    (E) .. controls (-1.75, -1.16) and (-1.12, -1.42) .. (Z);
+
+  % 连线 ΓAΘ, ΔBΘ 与 EΘ
+  \draw[mainline] (G) -- (Th) -- (D);
+  \draw[mainline, accentink] (E) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    G/above left/{$\Gamma$}, A/above right/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$}, D/above right/{$\Delta$},
+    Th/below right/{$\Theta$}, E/below left/{$\mathrm{E}$},
+    Z/below/{$\mathrm{Z}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.E43：欧托基奥斯古注 Eut.IV.43（命题 43 的严谨渐近线别证，Heiberg II, p. 359）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourEutFortyThree}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  % 精确解析模型：
+  % 上下对置截线 ΓABΔ 与 EZ：y^2 - x^2 = 1.50（中心 H=(0,0)，渐近线 KHΛ: y=-x, MHN: y=x）
+  % 左右对置截线 ΓAΞ 与 ΔBO：中心 (0, 1.15)，x^2 / 0.3700 - (y - 1.15)^2 / 0.1572 = 1
+  % 精确四交点：A=(-0.75, 1.436), Γ=(-2.25, 2.562), B=(0.75, 1.436), Δ=(2.25, 2.562)
+  % 弦 ΓA 与 ΔB 交于 Θ=(0, 0.873)；分别交渐近线 MHN 于 Π=(0.499, 0.499)、KHΛ 于 P=(-0.499, 0.499)
+  \coordinate (H)  at (0, 0);
+  \coordinate (Th) at (0, 0.873);
+  \coordinate (P)  at (-0.499, 0.499);
+  \coordinate (Pi) at (0.499, 0.499);
+  \coordinate (A)  at (-0.75, 1.436);
+  \coordinate (G)  at (-2.25, 2.562);
+  \coordinate (B)  at (0.75, 1.436);
+  \coordinate (D)  at (2.25, 2.562);
+  \coordinate (K)  at (-2.25, 2.25);
+  \coordinate (M)  at (2.25, 2.25);
+  \coordinate (N)  at (-2.05, -2.05);
+  \coordinate (Lam) at (2.05, -2.05);
+  \coordinate (E)  at (-1.65, -2.055);
+  \coordinate (Z)  at (1.65, -2.055);
+  \coordinate (Xi) at (-1.56, 0.22);
+  \coordinate (O)  at (1.56, 0.22);
+
+  % 上下对置截线 ΓABΔ 与 EZ
+  \draw[conic, domain=-2.35:2.35, samples=85, smooth, variable=\x]
+    plot ({\x}, {sqrt(1.50 + \x*\x)});
+  \draw[conic, domain=-1.72:1.72, samples=75, smooth, variable=\x]
+    plot ({\x}, {-sqrt(1.50 + \x*\x)});
+
+  % 左右对置截线 ΓAΞ 与 ΔBO（精确方程）
+  \draw[conic, domain=0.22:2.60, samples=75, smooth, variable=\y]
+    plot ({-sqrt(0.3700*(1 + (\y - 1.15)^2/0.1572))}, {\y});
+  \draw[conic, domain=0.22:2.60, samples=75, smooth, variable=\y]
+    plot ({sqrt(0.3700*(1 + (\y - 1.15)^2/0.1572))}, {\y});
+
+  % 两条渐近线 KHΛ 与 MHN
+  \draw[mainline] (K) -- (Lam);
+  \draw[mainline] (M) -- (N);
+
+  % 延长弦 ΓAΘΠ 与 ΔBΘP（严密包夹下渐近线角 NHΛ）
+  \draw[mainline, accentink] (G) -- (1.42, -0.193);
+  \draw[mainline, accentink] (D) -- (-1.42, -0.193);
+
+  \foreach \p/\pos/\lab in {
+    G/above/{$\Gamma$}, D/above/{$\Delta$},
+    A/left/{$\mathrm{A}$}, B/right/{$\mathrm{B}$},
+    K/below left/{$\mathrm{K}$}, M/below right/{$\mathrm{M}$},
+    Th/below/{$\Theta$}, P/left/{$\mathrm{P}$},
+    Pi/right/{$\Pi$}, H/below/{$\mathrm{H}$},
+    Xi/left/{$\Xi$}, O/right/{$\mathrm{O}$},
+    N/left/{$\mathrm{N}$}, Lam/right/{$\Lambda$},
+    E/below left/{$\mathrm{E}$}, Z/below right/{$\mathrm{Z}$}
+  } { \fill[pt] (\p) circle (0.74pt); \node[\pos=1.6pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}

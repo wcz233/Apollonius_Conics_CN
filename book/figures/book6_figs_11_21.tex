@@ -1,0 +1,1107 @@
+% =============================================================================
+% book/figures/book6_figs_11_21.tex
+% 第六卷 命题 11--21（圆锥截线与相似截段的相似理论）
+% 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Halley (1710) Book VI, pp. 71--80
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 6.11：卷 VI 命题 11 —— 一切抛物线都彼此相似（Halley pp. 71--72）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropEleven}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  % 左：较大抛物线 AB，p1 = 1.60，轴长 AK = 2.00（即 AK/p1 = 1.25）
+  \begin{scope}[shift={(-2.35, 0)}]
+    \pgfmathsetmacro{\pp}{1.60}
+    \pgfmathsetmacro{\yZ}{0.52}
+    \pgfmathsetmacro{\yTh}{1.24}
+    \pgfmathsetmacro{\yK}{2.00}
+    \coordinate (A) at (0, 0);
+    \coordinate (Pi) at (1.15, 0);
+    \coordinate (Z) at (0, -\yZ);
+    \coordinate (Th) at (0, -\yTh);
+    \coordinate (K) at (0, -\yK);
+    \coordinate (E) at ({sqrt(\pp*\yZ)}, -\yZ);
+    \coordinate (I) at ({-sqrt(\pp*\yZ)}, -\yZ);
+    \coordinate (H) at ({sqrt(\pp*\yTh)}, -\yTh);
+    \coordinate (P) at ({-sqrt(\pp*\yTh)}, -\yTh);
+    \coordinate (B) at ({sqrt(\pp*\yK)}, -\yK);
+    \coordinate (Xi) at ({-sqrt(\pp*\yK)}, -\yK);
+
+    \draw[conic, domain=-1.82:1.82, samples=80, smooth, variable=\x]
+      plot ({\x}, {-(\x*\x)/\pp});
+    \draw[mainline] (A) -- (0, -2.18);
+    \draw[mainline, accentink] (A) -- (Pi);
+    \draw[mainline] (I) -- (E);
+    \draw[mainline] (P) -- (H);
+    \draw[mainline] (Xi) -- (B);
+
+    \foreach \ptname/\pos/\lab in {
+      A/above/{$\mathrm{A}$}, Pi/right/{$\Pi$},
+      Z/above left/{$\mathrm{Z}$}, Th/above left/{$\Theta$}, K/below/{$\mathrm{K}$},
+      I/left/{$\mathrm{I}$}, E/right/{$\mathrm{E}$},
+      P/left/{$\mathrm{P}$}, H/right/{$\mathrm{H}$},
+      Xi/left/{$\Xi$}, B/right/{$\mathrm{B}$}
+    } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右：较小抛物线 ΓΔ（按比例 0.65 缩放），p2 = 1.04，轴长 ΓO = 1.30
+  \begin{scope}[shift={(2.15, -0.25)}]
+    \pgfmathsetmacro{\sc}{0.65}
+    \pgfmathsetmacro{\pp}{1.60*\sc}
+    \pgfmathsetmacro{\yM}{0.52*\sc}
+    \pgfmathsetmacro{\ySig}{1.24*\sc}
+    \pgfmathsetmacro{\yO}{2.00*\sc}
+    \coordinate (G) at (0, 0);
+    \coordinate (X) at ({1.15*\sc}, 0);
+    \coordinate (M) at (0, -\yM);
+    \coordinate (Sig) at (0, -\ySig);
+    \coordinate (O) at (0, -\yO);
+    \coordinate (L) at ({sqrt(\pp*\yM)}, -\yM);
+    \coordinate (tau) at ({-sqrt(\pp*\yM)}, -\yM);
+    \coordinate (N) at ({sqrt(\pp*\ySig)}, -\ySig);
+    \coordinate (U) at ({-sqrt(\pp*\ySig)}, -\ySig);
+    \coordinate (D) at ({sqrt(\pp*\yO)}, -\yO);
+    \coordinate (gam) at ({-sqrt(\pp*\yO)}, -\yO);
+
+    \draw[conic, domain=-1.20:1.20, samples=75, smooth, variable=\x]
+      plot ({\x}, {-(\x*\x)/\pp});
+    \draw[mainline] (G) -- (0, -1.48);
+    \draw[mainline, accentink] (G) -- (X);
+    \draw[mainline] (tau) -- (L);
+    \draw[mainline] (U) -- (N);
+    \draw[mainline] (gam) -- (D);
+
+    \foreach \ptname/\pos/\lab in {
+      G/above/{$\Gamma$}, X/right/{$\mathrm{X}$},
+      M/above left/{$\mathrm{M}$}, Sig/above left/{$\Sigma$}, O/below/{$\mathrm{O}$},
+      tau/left/{$\tau$}, L/right/{$\Lambda$},
+      U/left/{$\Upsilon$}, N/right/{$\mathrm{N}$},
+      gam/left/{$\gamma$}, D/right/{$\Delta$}
+    } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.12a/b：卷 VI 命题 12 —— 双曲线与椭圆相似当且仅当轴特征图形相似（Halley p. 72）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropTwelveHyp}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 左侧双曲线（a=0.75, b=0.85），右侧放大 1.28 倍相似双曲线
+  \begin{scope}[shift={(-3.15, 0)}]
+    \pgfmathsetmacro{\aa}{0.65}
+    \pgfmathsetmacro{\bb}{0.75}
+    \pgfmathsetmacro{\yZ}{0.38}
+    \pgfmathsetmacro{\yTh}{0.92}
+    \pgfmathsetmacro{\yK}{1.48}
+    \coordinate (Pi) at (0, {2*\aa});
+    \coordinate (A) at (0, 0);
+    \coordinate (Z) at (0, -\yZ);
+    \coordinate (Th) at (0, -\yTh);
+    \coordinate (K) at (0, -\yK);
+    \coordinate (E) at ({\bb*sqrt(((\aa+\yZ)/\aa)^2-1)}, -\yZ);
+    \coordinate (I) at ({-\bb*sqrt(((\aa+\yZ)/\aa)^2-1)}, -\yZ);
+    \coordinate (H) at ({\bb*sqrt(((\aa+\yTh)/\aa)^2-1)}, -\yTh);
+    \coordinate (P) at ({-\bb*sqrt(((\aa+\yTh)/\aa)^2-1)}, -\yTh);
+    \coordinate (B) at ({\bb*sqrt(((\aa+\yK)/\aa)^2-1)}, -\yK);
+    \coordinate (Xi) at ({-\bb*sqrt(((\aa+\yK)/\aa)^2-1)}, -\yK);
+
+    \draw[conic, domain=-1.85:1.85, samples=80, smooth, variable=\t]
+      plot ({\bb*sinh(\t)}, {\aa - \aa*cosh(\t)});
+    \draw[mainline] (Pi) -- (0, -1.65);
+    \draw[mainline] (I) -- (E);
+    \draw[mainline] (P) -- (H);
+    \draw[mainline] (Xi) -- (B);
+
+    \foreach \ptname/\pos/\lab in {
+      Pi/right/{$\Pi$}, A/above right/{$\mathrm{A}$},
+      Z/above left/{$\mathrm{Z}$}, Th/above left/{$\Theta$}, K/below/{$\mathrm{K}$},
+      I/left/{$\mathrm{I}$}, E/right/{$\mathrm{E}$},
+      P/left/{$\mathrm{P}$}, H/right/{$\mathrm{H}$},
+      Xi/left/{$\Xi$}, B/right/{$\mathrm{B}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  \begin{scope}[shift={(3.05, 0)}]
+    \pgfmathsetmacro{\sc}{1.25}
+    \pgfmathsetmacro{\aa}{0.65*\sc}
+    \pgfmathsetmacro{\bb}{0.75*\sc}
+    \pgfmathsetmacro{\yM}{0.38*\sc}
+    \pgfmathsetmacro{\ySig}{0.92*\sc}
+    \pgfmathsetmacro{\yO}{1.48*\sc}
+    \coordinate (X) at (0, {2*\aa});
+    \coordinate (G) at (0, 0);
+    \coordinate (M) at (0, -\yM);
+    \coordinate (Sig) at (0, -\ySig);
+    \coordinate (O) at (0, -\yO);
+    \coordinate (L) at ({\bb*sqrt(((\aa+\yM)/\aa)^2-1)}, -\yM);
+    \coordinate (tau) at ({-\bb*sqrt(((\aa+\yM)/\aa)^2-1)}, -\yM);
+    \coordinate (N) at ({\bb*sqrt(((\aa+\ySig)/\aa)^2-1)}, -\ySig);
+    \coordinate (U) at ({-\bb*sqrt(((\aa+\ySig)/\aa)^2-1)}, -\ySig);
+    \coordinate (D) at ({\bb*sqrt(((\aa+\yO)/\aa)^2-1)}, -\yO);
+    \coordinate (gam) at ({-\bb*sqrt(((\aa+\yO)/\aa)^2-1)}, -\yO);
+
+    \draw[conic, domain=-1.85:1.85, samples=80, smooth, variable=\t]
+      plot ({\bb*sinh(\t)}, {\aa - \aa*cosh(\t)});
+    \draw[mainline] (X) -- (0, {-1.65*\sc});
+    \draw[mainline] (tau) -- (L);
+    \draw[mainline] (U) -- (N);
+    \draw[mainline] (gam) -- (D);
+
+    \foreach \ptname/\pos/\lab in {
+      X/right/{$\mathrm{X}$}, G/above right/{$\Gamma$},
+      M/above left/{$\mathrm{M}$}, Sig/above left/{$\Sigma$}, O/below/{$\mathrm{O}$},
+      tau/left/{$\tau$}, L/right/{$\Lambda$},
+      U/left/{$\Upsilon$}, N/right/{$\mathrm{N}$},
+      gam/left/{$\gamma$}, D/right/{$\Delta$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookSixPropTwelveEll}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左侧椭圆 (竖直长半轴 a=1.55, 水平短半轴 b=1.05)，右侧缩小 0.72 倍相似椭圆
+  \begin{scope}[shift={(-2.35, 0)}]
+    \pgfmathsetmacro{\aa}{1.55}
+    \pgfmathsetmacro{\bb}{1.05}
+    \pgfmathsetmacro{\yZ}{\aa - 0.45}
+    \pgfmathsetmacro{\yTh}{\aa - 1.05}
+    \pgfmathsetmacro{\yK}{\aa - 1.75}
+    \coordinate (A) at (0, \aa);
+    \coordinate (Pi) at (0, -\aa);
+    \coordinate (Z) at (0, \yZ);
+    \coordinate (Th) at (0, \yTh);
+    \coordinate (K) at (0, \yK);
+    \coordinate (E) at ({\bb*sqrt(1-(\yZ/\aa)^2)}, \yZ);
+    \coordinate (I) at ({-\bb*sqrt(1-(\yZ/\aa)^2)}, \yZ);
+    \coordinate (H) at ({\bb*sqrt(1-(\yTh/\aa)^2)}, \yTh);
+    \coordinate (P) at ({-\bb*sqrt(1-(\yTh/\aa)^2)}, \yTh);
+    \coordinate (B) at ({\bb*sqrt(1-(\yK/\aa)^2)}, \yK);
+    \coordinate (Xi) at ({-\bb*sqrt(1-(\yK/\aa)^2)}, \yK);
+
+    \draw[conic, domain=0:360, samples=90, smooth, variable=\t]
+      plot ({\bb*cos(\t)}, {\aa*sin(\t)});
+    \draw[mainline] (A) -- (Pi);
+    \draw[mainline] (I) -- (E);
+    \draw[mainline] (P) -- (H);
+    \draw[mainline] (Xi) -- (B);
+
+    \foreach \ptname/\pos/\lab in {
+      A/above/{$\mathrm{A}$}, Pi/below/{$\Pi$},
+      Z/above right/{$\mathrm{Z}$}, Th/above right/{$\Theta$}, K/below right/{$\mathrm{K}$},
+      I/left/{$\mathrm{I}$}, E/right/{$\mathrm{E}$},
+      P/left/{$\mathrm{P}$}, H/right/{$\mathrm{H}$},
+      Xi/left/{$\Xi$}, B/right/{$\mathrm{B}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  \begin{scope}[shift={(2.15, 0)}]
+    \pgfmathsetmacro{\sc}{0.74}
+    \pgfmathsetmacro{\aa}{1.55*\sc}
+    \pgfmathsetmacro{\bb}{1.05*\sc}
+    \pgfmathsetmacro{\yM}{\aa - 0.45*\sc}
+    \pgfmathsetmacro{\ySig}{\aa - 1.05*\sc}
+    \pgfmathsetmacro{\yO}{\aa - 1.75*\sc}
+    \coordinate (G) at (0, \aa);
+    \coordinate (X) at (0, -\aa);
+    \coordinate (M) at (0, \yM);
+    \coordinate (Sig) at (0, \ySig);
+    \coordinate (O) at (0, \yO);
+    \coordinate (L) at ({\bb*sqrt(1-(\yM/\aa)^2)}, \yM);
+    \coordinate (tau) at ({-\bb*sqrt(1-(\yM/\aa)^2)}, \yM);
+    \coordinate (N) at ({\bb*sqrt(1-(\ySig/\aa)^2)}, \ySig);
+    \coordinate (U) at ({-\bb*sqrt(1-(\ySig/\aa)^2)}, \ySig);
+    \coordinate (D) at ({\bb*sqrt(1-(\yO/\aa)^2)}, \yO);
+    \coordinate (gam) at ({-\bb*sqrt(1-(\yO/\aa)^2)}, \yO);
+
+    \draw[conic, domain=0:360, samples=90, smooth, variable=\t]
+      plot ({\bb*cos(\t)}, {\aa*sin(\t)});
+    \draw[mainline] (G) -- (X);
+    \draw[mainline] (tau) -- (L);
+    \draw[mainline] (U) -- (N);
+    \draw[mainline] (gam) -- (D);
+
+    \foreach \ptname/\pos/\lab in {
+      G/above/{$\Gamma$}, X/below/{$\mathrm{X}$},
+      M/above right/{$\mathrm{M}$}, Sig/above right/{$\Sigma$}, O/below right/{$\mathrm{O}$},
+      tau/left/{$\tau$}, L/right/{$\Lambda$},
+      U/left/{$\Upsilon$}, N/right/{$\mathrm{N}$},
+      gam/left/{$\gamma$}, D/right/{$\Delta$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.13a/b：卷 VI 命题 13 —— 非轴斜直径相似准则与外接圆证明（Halley pp. 73--74）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropThirteenHyp}{%
+\begin{tikzpicture}[geom, scale=0.76]
+  % 左侧双曲线（左支，中心 Z(0,0)，顶点 A(-a,0)，a=1.15, b=0.88）
+  \begin{scope}[shift={(-2.75, 0)}]
+    \pgfmathsetmacro{\aa}{1.15}
+    \pgfmathsetmacro{\bb}{0.88}
+    \pgfmathsetmacro{\tG}{0.72}
+    \pgfmathsetmacro{\xG}{-\aa*cosh(\tG)}
+    \pgfmathsetmacro{\yG}{\bb*sinh(\tG)}
+    % 切线 ΓΘ 交轴于 Θ(xTh, 0)：xTh = -a^2 / abs(xG) = -a / cosh(tG)
+    \pgfmathsetmacro{\xTh}{-\aa/cosh(\tG)}
+    % 顶点切线 AH (x = -a) 交直径 ZΓ 于 H(-a, yH)
+    \pgfmathsetmacro{\yH}{\yG*(\aa/(-\xG))}
+    % 外接圆圆心 C(-a/2, yH/2)，半径 R = sqrt(a^2 + yH^2)/2
+    \pgfmathsetmacro{\xC}{-0.5*\aa}
+    \pgfmathsetmacro{\yC}{0.5*\yH}
+    \pgfmathsetmacro{\RR}{0.5*sqrt(\aa*\aa + \yH*\yH)}
+    % 过 A(-a,0) 平行切线 ΓΘ 的直线：斜率 mT = yG / (xG - xTh)
+    \pgfmathsetmacro{\mT}{\yG/(\xG - \xTh)}
+    % 与直径 ZΓ (y = (yG/xG)*x) 交点 ξ：mT*(x + a) = (yG/xG)*x
+    \pgfmathsetmacro{\xxi}{(-\mT*\aa)/(\mT - \yG/\xG)}
+    \pgfmathsetmacro{\yxi}{(\yG/\xG)*\xxi}
+    % 与圆另一交点 Υ：t = 2*(xC + a + mT*yC)/(1 + mT^2)
+    \pgfmathsetmacro{\tu}{2*((\xC + \aa) + \mT*\yC)/(1 + \mT*\mT)}
+    \pgfmathsetmacro{\xU}{-\aa + \tu}
+    \pgfmathsetmacro{\yU}{\mT*\tu}
+
+    \coordinate (Z) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (B) at (\aa, 0);
+    \coordinate (N) at (\xG, 0);
+    \coordinate (Th) at (\xTh, 0);
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (H) at (-\aa, \yH);
+    \coordinate (xi) at (\xxi, \yxi);
+    \coordinate (U) at (\xU, \yU);
+
+    \draw[conic, domain=-0.65:1.10, samples=70, smooth, variable=\t]
+      plot ({-\aa*cosh(\t)}, {\bb*sinh(\t)});
+    \draw[mainline, eutframe] (\xC, \yC) circle (\RR);
+    \draw[mainline] (-2.35, 0) -- (1.45, 0);
+    \draw[mainline] (A) -- (H);
+    \draw[mainline] ($(Z)!1.35!(G)$) -- ($(G)!1.45!(Z)$);
+    \draw[mainline] ($(G)!1.55!(Th)$) -- ($(Th)!1.35!(G)$);
+    \draw[thinaux] (G) -- (N);
+    \draw[thinaux, accentink] (A) -- (U);
+
+    \foreach \ptname/\pos/\lab in {
+      Z/above right/{$\mathrm{Z}$}, A/below right/{$\mathrm{A}$}, B/below/{$\mathrm{B}$},
+      N/below left/{$\mathrm{N}$}, Th/below/{$\Theta$}, G/above left/{$\Gamma$},
+      H/above right/{$\mathrm{H}$}, xi/left/{$\xi$}, U/below right/{$\Upsilon$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右侧相似双曲线（右支，中心 I(0,0)，顶点 Δ(a,0)，按 0.85 缩放）
+  \begin{scope}[shift={(2.45, 0)}]
+    \pgfmathsetmacro{\sc}{0.88}
+    \pgfmathsetmacro{\aa}{1.15*\sc}
+    \pgfmathsetmacro{\bb}{0.88*\sc}
+    \pgfmathsetmacro{\tE}{0.72}
+    \pgfmathsetmacro{\xE}{\aa*cosh(\tE)}
+    \pgfmathsetmacro{\yE}{\bb*sinh(\tE)}
+    \pgfmathsetmacro{\xO}{\aa/cosh(\tE)}
+    \pgfmathsetmacro{\yX}{\yE*(\aa/\xE)}
+    \pgfmathsetmacro{\xC}{0.5*\aa}
+    \pgfmathsetmacro{\yC}{0.5*\yX}
+    \pgfmathsetmacro{\RR}{0.5*sqrt(\aa*\aa + \yX*\yX)}
+    \pgfmathsetmacro{\mT}{\yE/(\xE - \xO)}
+    \pgfmathsetmacro{\xtau}{(\mT*\aa)/(\mT - \yE/\xE)}
+    \pgfmathsetmacro{\ytau}{(\yE/\xE)*\xtau}
+    \pgfmathsetmacro{\tu}{2*((\xC - \aa) + \mT*\yC)/(1 + \mT*\mT)}
+    \pgfmathsetmacro{\xu}{\aa + \tu}
+    \pgfmathsetmacro{\yu}{\mT*\tu}
+
+    \coordinate (I) at (0, 0);
+    \coordinate (D) at (\aa, 0);
+    \coordinate (K) at (-\aa, 0);
+    \coordinate (Sig) at (\xE, 0);
+    \coordinate (O) at (\xO, 0);
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (X) at (\aa, \yX);
+    \coordinate (tau) at (\xtau, \ytau);
+    \coordinate (u) at (\xu, \yu);
+
+    \draw[conic, domain=-0.65:1.10, samples=70, smooth, variable=\t]
+      plot ({\aa*cosh(\t)}, {\bb*sinh(\t)});
+    \draw[mainline, eutframe] (\xC, \yC) circle (\RR);
+    \draw[mainline] (-1.35, 0) -- (2.15, 0);
+    \draw[mainline] (D) -- (X);
+    \draw[mainline] ($(I)!1.35!(E)$) -- ($(E)!1.45!(I)$);
+    \draw[mainline] ($(E)!1.55!(O)$) -- ($(O)!1.35!(E)$);
+    \draw[thinaux] (E) -- (Sig);
+    \draw[thinaux, accentink] (D) -- (u);
+
+    \foreach \ptname/\pos/\lab in {
+      I/above left/{$\mathrm{I}$}, D/below left/{$\Delta$}, K/below/{$\mathrm{K}$},
+      Sig/below right/{$\Sigma$}, O/below/{$\mathrm{O}$}, E/above right/{$\mathrm{E}$},
+      X/above left/{$\mathrm{X}$}, tau/right/{$\tau$}, u/below left/{$\upsilon$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookSixPropThirteenEll}{%
+\begin{tikzpicture}[geom, scale=0.76]
+  % 左侧椭圆（中心 Z(0,0)，长轴 AB，a=1.95, b=1.22）
+  \begin{scope}[shift={(-2.75, 0)}]
+    \pgfmathsetmacro{\aa}{1.95}
+    \pgfmathsetmacro{\bb}{1.22}
+    \pgfmathsetmacro{\tG}{126}
+    \pgfmathsetmacro{\xG}{\aa*cos(\tG)}
+    \pgfmathsetmacro{\yG}{\bb*sin(\tG)}
+    \pgfmathsetmacro{\xTh}{\aa/cos(\tG)}
+    \pgfmathsetmacro{\yH}{\yG*(-\aa/\xG)}
+    \pgfmathsetmacro{\xC}{-0.5*\aa}
+    \pgfmathsetmacro{\yC}{0.5*\yH}
+    \pgfmathsetmacro{\RR}{0.5*sqrt(\aa*\aa + \yH*\yH)}
+    \pgfmathsetmacro{\mT}{\yG/(\xG - \xTh)}
+    \pgfmathsetmacro{\xxi}{(-\mT*\aa)/(\mT - \yG/\xG)}
+    \pgfmathsetmacro{\yxi}{(\yG/\xG)*\xxi}
+    \pgfmathsetmacro{\tu}{2*((\xC + \aa) + \mT*\yC)/(1 + \mT*\mT)}
+    \pgfmathsetmacro{\xU}{-\aa + \tu}
+    \pgfmathsetmacro{\yU}{\mT*\tu}
+
+    \coordinate (Z) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (B) at (\aa, 0);
+    \coordinate (N) at (\xG, 0);
+    \coordinate (Th) at (\xTh, 0);
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (L) at (-\xG, -\yG);
+    \coordinate (H) at (-\aa, \yH);
+    \coordinate (xi) at (\xxi, \yxi);
+    \coordinate (U) at (\xU, \yU);
+
+    \draw[conic, domain=0:360, samples=90, smooth, variable=\t]
+      plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+    \draw[mainline, eutframe] (\xC, \yC) circle (\RR);
+    \draw[mainline] (Th) -- (B);
+    \draw[mainline] (A) -- (H);
+    \draw[mainline] (H) -- (L);
+    \draw[mainline] (Th) -- ($(Th)!1.38!(G)$);
+    \draw[thinaux] (G) -- (N);
+    \draw[thinaux, accentink] (A) -- (U);
+
+    \foreach \ptname/\pos/\lab in {
+      Z/below/{$\mathrm{Z}$}, A/below left/{$\mathrm{A}$}, B/right/{$\mathrm{B}$},
+      N/below right/{$\mathrm{N}$}, Th/below left/{$\Theta$}, G/above/{$\Gamma$},
+      L/below right/{$\Lambda$}, H/above left/{$\mathrm{H}$}, xi/below right/{$\xi$}, U/above/{$\Upsilon$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右侧相似椭圆（按 0.80 缩放，中心 I(0,0)，长轴 ΔK）
+  \begin{scope}[shift={(2.55, 0)}]
+    \pgfmathsetmacro{\sc}{0.80}
+    \pgfmathsetmacro{\aa}{1.95*\sc}
+    \pgfmathsetmacro{\bb}{1.22*\sc}
+    \pgfmathsetmacro{\tE}{126}
+    \pgfmathsetmacro{\xE}{\aa*cos(\tE)}
+    \pgfmathsetmacro{\yE}{\bb*sin(\tE)}
+    \pgfmathsetmacro{\xO}{\aa/cos(\tE)}
+    \pgfmathsetmacro{\yX}{\yE*(-\aa/\xE)}
+    \pgfmathsetmacro{\xC}{-0.5*\aa}
+    \pgfmathsetmacro{\yC}{0.5*\yX}
+    \pgfmathsetmacro{\RR}{0.5*sqrt(\aa*\aa + \yX*\yX)}
+    \pgfmathsetmacro{\mT}{\yE/(\xE - \xO)}
+    \pgfmathsetmacro{\xtau}{(-\mT*\aa)/(\mT - \yE/\xE)}
+    \pgfmathsetmacro{\ytau}{(\yE/\xE)*\xtau}
+    \pgfmathsetmacro{\tu}{2*((\xC + \aa) + \mT*\yC)/(1 + \mT*\mT)}
+    \pgfmathsetmacro{\xu}{-\aa + \tu}
+    \pgfmathsetmacro{\yu}{\mT*\tu}
+
+    \coordinate (I) at (0, 0);
+    \coordinate (D) at (-\aa, 0);
+    \coordinate (K) at (\aa, 0);
+    \coordinate (Sig) at (\xE, 0);
+    \coordinate (O) at (\xO, 0);
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (M) at (-\xE, -\yE);
+    \coordinate (X) at (-\aa, \yX);
+    \coordinate (tau) at (\xtau, \ytau);
+    \coordinate (u) at (\xu, \yu);
+
+    \draw[conic, domain=0:360, samples=90, smooth, variable=\t]
+      plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+    \draw[mainline, eutframe] (\xC, \yC) circle (\RR);
+    \draw[mainline] (O) -- (K);
+    \draw[mainline] (D) -- (X);
+    \draw[mainline] (X) -- (M);
+    \draw[mainline] (O) -- ($(O)!1.38!(E)$);
+    \draw[thinaux] (E) -- (Sig);
+    \draw[thinaux, accentink] (D) -- (u);
+
+    \foreach \ptname/\pos/\lab in {
+      I/below/{$\mathrm{I}$}, D/below left/{$\Delta$}, K/right/{$\mathrm{K}$},
+      Sig/below right/{$\Sigma$}, O/below left/{$\mathrm{O}$}, E/above/{$\mathrm{E}$},
+      M/below right/{$\mathrm{M}$}, X/above left/{$\mathrm{X}$}, tau/below right/{$\tau$}, u/above/{$\upsilon$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.14：卷 VI 命题 14 —— 抛物线既不相似于双曲线也不相似于椭圆（Halley p. 75）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropFourteen}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 左：抛物线 AB（轴 AH）
+  \begin{scope}[shift={(-4.05, 0)}]
+    \pgfmathsetmacro{\pp}{1.25}
+    \coordinate (A) at (0, 0);
+    \coordinate (E) at (0, -0.78);
+    \coordinate (H) at (0, -1.48);
+    \coordinate (B) at ({-sqrt(\pp*0.78)}, -0.78);
+    \coordinate (Xi) at ({sqrt(\pp*0.78)}, -0.78);
+    \coordinate (Z) at ({-sqrt(\pp*1.48)}, -1.48);
+    \coordinate (N) at ({sqrt(\pp*1.48)}, -1.48);
+    \draw[conic, domain=-1.45:1.45, samples=75, smooth, variable=\x]
+      plot ({\x}, {-(\x*\x)/\pp});
+    \draw[mainline] (A) -- (0, -1.68);
+    \draw[mainline] (B) -- (Xi);
+    \draw[mainline] (Z) -- (N);
+    \foreach \ptname/\pos/\lab in {
+      A/above/{$\mathrm{A}$}, E/above right/{$\mathrm{E}$}, H/below/{$\mathrm{H}$},
+      B/left/{$\mathrm{B}$}, Xi/right/{$\Xi$}, Z/left/{$\mathrm{Z}$}, N/right/{$\mathrm{N}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 中：双曲线 ΓΔ（横轴 MΓ）
+  \begin{scope}[shift={(0, 0)}]
+    \pgfmathsetmacro{\aa}{0.55}
+    \pgfmathsetmacro{\bb}{0.68}
+    \coordinate (M) at (0, {2*\aa});
+    \coordinate (G) at (0, 0);
+    \coordinate (Th) at (0, -0.78);
+    \coordinate (L) at (0, -1.48);
+    \coordinate (D) at ({\bb*sqrt(((\aa+0.78)/\aa)^2-1)}, -0.78);
+    \coordinate (Sig) at ({-\bb*sqrt(((\aa+0.78)/\aa)^2-1)}, -0.78);
+    \coordinate (K) at ({\bb*sqrt(((\aa+1.48)/\aa)^2-1)}, -1.48);
+    \coordinate (O) at ({-\bb*sqrt(((\aa+1.48)/\aa)^2-1)}, -1.48);
+    \draw[conic, domain=-1.60:1.60, samples=75, smooth, variable=\t]
+      plot ({\bb*sinh(\t)}, {\aa - \aa*cosh(\t)});
+    \draw[mainline] (M) -- (0, -1.68);
+    \draw[mainline] (Sig) -- (D);
+    \draw[mainline] (O) -- (K);
+    \foreach \ptname/\pos/\lab in {
+      M/right/{$\mathrm{M}$}, G/above right/{$\Gamma$}, Th/below right/{$\Theta$}, L/below/{$\Lambda$},
+      Sig/left/{$\Sigma$}, D/right/{$\Delta$}, O/left/{$\mathrm{O}$}, K/right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右：椭圆 ΓΔ（横轴 ΓM）
+  \begin{scope}[shift={(3.85, -0.55)}]
+    \pgfmathsetmacro{\aa}{1.35}
+    \pgfmathsetmacro{\bb}{0.92}
+    \coordinate (G) at (0, \aa);
+    \coordinate (M) at (0, -\aa);
+    \coordinate (Th) at (0, 0.52);
+    \coordinate (L) at (0, -0.15);
+    \coordinate (D) at ({\bb*sqrt(1-(0.52/\aa)^2)}, 0.52);
+    \coordinate (Sig) at ({-\bb*sqrt(1-(0.52/\aa)^2)}, 0.52);
+    \coordinate (K) at ({\bb*sqrt(1-(0.15/\aa)^2)}, -0.15);
+    \coordinate (O) at ({-\bb*sqrt(1-(0.15/\aa)^2)}, -0.15);
+    \draw[conic, domain=0:360, samples=85, smooth, variable=\t]
+      plot ({\bb*cos(\t)}, {\aa*sin(\t)});
+    \draw[mainline] (G) -- (M);
+    \draw[mainline] (Sig) -- (D);
+    \draw[mainline] (O) -- (K);
+    \foreach \ptname/\pos/\lab in {
+      G/above/{$\Gamma$}, M/below/{$\mathrm{M}$}, Th/above right/{$\Theta$}, L/below right/{$\Lambda$},
+      Sig/left/{$\Sigma$}, D/right/{$\Delta$}, O/left/{$\mathrm{O}$}, K/right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.15：卷 VI 命题 15 —— 双曲线不相似于椭圆（Halley p. 75）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropFifteen}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  % 左：双曲线 AB（横轴 EA）
+  \begin{scope}[shift={(-2.15, 0)}]
+    \pgfmathsetmacro{\aa}{0.55}
+    \pgfmathsetmacro{\bb}{0.68}
+    \coordinate (E) at (0, {2*\aa});
+    \coordinate (A) at (0, 0);
+    \coordinate (H) at (0, -0.70);
+    \coordinate (K) at (0, -1.35);
+    \coordinate (B) at ({\bb*sqrt(((\aa+0.70)/\aa)^2-1)}, -0.70);
+    \coordinate (N) at ({-\bb*sqrt(((\aa+0.70)/\aa)^2-1)}, -0.70);
+    \coordinate (Th) at ({\bb*sqrt(((\aa+1.35)/\aa)^2-1)}, -1.35);
+    \coordinate (Xi) at ({-\bb*sqrt(((\aa+1.35)/\aa)^2-1)}, -1.35);
+    \draw[conic, domain=-1.85:1.85, samples=75, smooth, variable=\t]
+      plot ({\bb*sinh(\t)}, {\aa - \aa*cosh(\t)});
+    \draw[mainline] (E) -- (0, -1.55);
+    \draw[mainline] (N) -- (B);
+    \draw[mainline] (Xi) -- (Th);
+    \foreach \ptname/\pos/\lab in {
+      E/left/{$\mathrm{E}$}, A/above left/{$\mathrm{A}$}, H/below right/{$\mathrm{H}$}, K/below/{$\mathrm{K}$},
+      N/left/{$\mathrm{N}$}, B/right/{$\mathrm{B}$}, Xi/left/{$\Xi$}, Th/right/{$\Theta$}
+    } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右：椭圆 ΓΔ（横轴 ΓΛ）
+  \begin{scope}[shift={(2.15, -0.45)}]
+    \pgfmathsetmacro{\aa}{1.38}
+    \pgfmathsetmacro{\bb}{0.94}
+    \coordinate (G) at (0, \aa);
+    \coordinate (L) at (0, -\aa);
+    \coordinate (I) at (0, 0.56);
+    \coordinate (M) at (0, -0.22);
+    \coordinate (Z) at ({\bb*sqrt(1-(0.56/\aa)^2)}, 0.56);
+    \coordinate (O) at ({-\bb*sqrt(1-(0.56/\aa)^2)}, 0.56);
+    \coordinate (D) at ({\bb*sqrt(1-(0.22/\aa)^2)}, -0.22);
+    \coordinate (Pi) at ({-\bb*sqrt(1-(0.22/\aa)^2)}, -0.22);
+    \draw[conic, domain=0:360, samples=85, smooth, variable=\t]
+      plot ({\bb*cos(\t)}, {\aa*sin(\t)});
+    \draw[mainline] (G) -- (L);
+    \draw[mainline] (O) -- (Z);
+    \draw[mainline] (Pi) -- (D);
+    \foreach \ptname/\pos/\lab in {
+      G/above/{$\Gamma$}, L/below/{$\Lambda$}, I/above right/{$\mathrm{I}$}, M/below right/{$\mathrm{M}$},
+      O/left/{$\mathrm{O}$}, Z/right/{$\mathrm{Z}$}, Pi/left/{$\Pi$}, D/right/{$\Delta$}
+    } { \fill[pt] (\ptname) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.16：卷 VI 命题 16 —— 对置截线两支既相似又全等（Halley p. 75）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropSixteen}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  \pgfmathsetmacro{\aa}{1.15}
+  \pgfmathsetmacro{\bb}{0.78}
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (B) at (\aa, 0);
+  \draw[conic, domain=-1.15:1.15, samples=75, smooth, variable=\t]
+    plot ({-\aa*cosh(\t)}, {\bb*sinh(\t)});
+  \draw[conic, domain=-1.15:1.15, samples=75, smooth, variable=\t]
+    plot ({\aa*cosh(\t)}, {\bb*sinh(\t)});
+  \draw[mainline] (-2.25, 0) -- (2.25, 0);
+  \foreach \ptname/\pos/\lab in {
+    A/above left/{$\mathrm{A}$}, B/above right/{$\mathrm{B}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.17：卷 VI 命题 17 —— 两抛物线中相似斜截段的充要条件（Halley p. 76）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropSeventeen}{%
+\begin{tikzpicture}[geom, scale=0.82]
+  % 左侧抛物线 ABΓ（开口向下，轴 AZ 竖直，顶点 A(0,0)，p=1.6）
+  \begin{scope}[shift={(-2.55, 0)}]
+    \pgfmathsetmacro{\pp}{1.60}
+    \pgfmathsetmacro{\xG}{0.95}
+    \pgfmathsetmacro{\yG}{-\xG*\xG/\pp}
+    % 切线 ΓZ 交轴于 Z(0, +xG^2/p)，交顶点切线 AH (y=0) 于 Θ(xG/2, 0)
+    \pgfmathsetmacro{\yZ}{\xG*\xG/\pp}
+    \pgfmathsetmacro{\xTh}{0.5*\xG}
+    % 直径 ΓE 竖直向下 x = xG，交 AH 于 H(xG, 0)；取 E 在 Γ 下方 dE = 0.65
+    \pgfmathsetmacro{\yE}{\yG - 0.65}
+    % 过 E 平行切线 ΓZ 的弦 BA：切线斜率 mT = -2*xG/p
+    % 抛物线 y = -x^2/p 与 y - yE = mT*(x - xG) 交于 x = xG +- sqrt(p * 0.65)
+    \pgfmathsetmacro{\dx}{sqrt(\pp*0.65)}
+    \pgfmathsetmacro{\xB}{\xG - \dx}
+    \pgfmathsetmacro{\yB}{-\xB*\xB/\pp}
+    \pgfmathsetmacro{\xD}{\xG + \dx}
+    \pgfmathsetmacro{\yD}{-\xD*\xD/\pp}
+
+    \coordinate (A) at (0, 0);
+    \coordinate (Z) at (0, \yZ);
+    \coordinate (Th) at (\xTh, 0);
+    \coordinate (H) at (\xG, 0);
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (E) at (\xG, \yE);
+    \coordinate (B) at (\xB, \yB);
+    \coordinate (D) at (\xD, \yD);
+    \coordinate (P) at ({\xG + 1.05}, \yG);
+
+    \draw[conic, domain=-0.35:2.05, samples=75, smooth, variable=\x]
+      plot ({\x}, {-(\x*\x)/\pp});
+    \draw[mainline] (Z) -- (0, -2.55);
+    \draw[mainline] (A) -- (H);
+    \draw[mainline] (Z) -- ($(Z)!1.38!(G)$);
+    \draw[mainline] (H) -- (\xG, -2.55);
+    \draw[mainline, accentink] (B) -- (D);
+    \draw[thinaux] (G) -- (P);
+
+    \foreach \ptname/\pos/\lab in {
+      Z/above left/{$\mathrm{Z}$}, A/left/{$\mathrm{A}$}, Th/above/{$\Theta$},
+      H/above right/{$\mathrm{H}$}, G/above right/{$\Gamma$}, E/below left/{$\mathrm{E}$},
+      B/below left/{$\mathrm{B}$}, D/right/{$\Delta$}, P/right/{$\mathrm{P}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右侧相似抛物线 KΛM（按 0.72 缩放）
+  \begin{scope}[shift={(1.95, 0)}]
+    \pgfmathsetmacro{\sc}{0.74}
+    \pgfmathsetmacro{\pp}{1.60*\sc}
+    \pgfmathsetmacro{\xM}{0.95*\sc}
+    \pgfmathsetmacro{\yM}{-\xM*\xM/\pp}
+    \pgfmathsetmacro{\yO}{\xM*\xM/\pp}
+    \pgfmathsetmacro{\xPi}{0.5*\xM}
+    \pgfmathsetmacro{\yXi}{\yM - 0.65*\sc}
+    \pgfmathsetmacro{\dx}{sqrt(\pp*0.65*\sc)}
+    \pgfmathsetmacro{\xL}{\xM - \dx}
+    \pgfmathsetmacro{\yL}{-\xL*\xL/\pp}
+    \pgfmathsetmacro{\xN}{\xM + \dx}
+    \pgfmathsetmacro{\yN}{-\xN*\xN/\pp}
+
+    \coordinate (K) at (0, 0);
+    \coordinate (O) at (0, \yO);
+    \coordinate (Pi) at (\xPi, 0);
+    \coordinate (X) at (\xM, 0);
+    \coordinate (M) at (\xM, \yM);
+    \coordinate (Xi) at (\xM, \yXi);
+    \coordinate (L) at (\xL, \yL);
+    \coordinate (N) at (\xN, \yN);
+    \coordinate (xi) at ({\xM + 1.05*\sc}, \yM);
+
+    \draw[conic, domain=-0.28:1.55, samples=75, smooth, variable=\x]
+      plot ({\x}, {-(\x*\x)/\pp});
+    \draw[mainline] (O) -- (0, {-2.55*\sc});
+    \draw[mainline] (K) -- (X);
+    \draw[mainline] (O) -- ($(O)!1.38!(M)$);
+    \draw[mainline] (X) -- (\xM, {-2.55*\sc});
+    \draw[mainline, accentink] (L) -- (N);
+    \draw[thinaux] (M) -- (xi);
+
+    \foreach \ptname/\pos/\lab in {
+      O/above left/{$\mathrm{O}$}, K/left/{$\mathrm{K}$}, Pi/above/{$\Pi$},
+      X/above right/{$\mathrm{X}$}, M/above right/{$\mathrm{M}$}, Xi/below left/{$\Xi$},
+      L/below left/{$\Lambda$}, N/right/{$\mathrm{N}$}, xi/right/{$\xi$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.18a/b：卷 VI 命题 18 —— 相似双曲线与相似椭圆中相似斜截段的充要条件（Halley pp. 77--78）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropEighteenHyp}{%
+\begin{tikzpicture}[geom, scale=0.78]
+  % 上排：双曲线 ABΓ（中心 I(0,0)，左支，顶点 A(-a,0)）
+  \begin{scope}[shift={(-2.55, 0)}]
+    \pgfmathsetmacro{\aa}{1.05}
+    \pgfmathsetmacro{\bb}{0.82}
+    \pgfmathsetmacro{\tG}{0.75}
+    \pgfmathsetmacro{\xG}{-\aa*cosh(\tG)}
+    \pgfmathsetmacro{\yG}{\bb*sinh(\tG)}
+    \pgfmathsetmacro{\xZ}{-\aa/cosh(\tG)}
+    \pgfmathsetmacro{\yH}{\yG*(\aa/(-\xG))}
+    \pgfmathsetmacro{\yTh}{\yG*(-\aa - \xZ)/(\xG - \xZ)}
+    % 沿直径 IΓ 向外延取 E，引弦 AB 平行切线 ΓZ
+    \pgfmathsetmacro{\tOne}{0.15}
+    \pgfmathsetmacro{\tTwo}{1.35}
+    \pgfmathsetmacro{\xB}{-\aa*cosh(\tOne)}
+    \pgfmathsetmacro{\yB}{\bb*sinh(\tOne)}
+    \pgfmathsetmacro{\xD}{-\aa*cosh(\tTwo)}
+    \pgfmathsetmacro{\yD}{\bb*sinh(\tTwo)}
+    \pgfmathsetmacro{\xE}{0.5*(\xB + \xD)}
+    \pgfmathsetmacro{\yE}{0.5*(\yB + \yD)}
+
+    \coordinate (I) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (Z) at (\xZ, 0);
+    \coordinate (gam) at (\xG, 0);
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (H) at (-\aa, \yH);
+    \coordinate (Th) at (-\aa, \yTh);
+    \coordinate (B) at (\xB, \yB);
+    \coordinate (D) at (\xD, \yD);
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (del) at (-\xG, -\yG);
+
+    \draw[conic, domain=-0.45:1.45, samples=75, smooth, variable=\t]
+      plot ({-\aa*cosh(\t)}, {\bb*sinh(\t)});
+    \draw[conic, domain=-0.85:0.45, samples=50, smooth, variable=\t]
+      plot ({\aa*cosh(\t)}, {\bb*sinh(\t)});
+    \draw[mainline] (-2.65, 0) -- (1.45, 0);
+    \draw[mainline] (A) -- (H);
+    \draw[mainline] (E) -- (del);
+    \draw[mainline] (Z) -- ($(Z)!1.55!(G)$);
+    \draw[thinaux] (G) -- (gam);
+    \draw[mainline, accentink] (B) -- (D);
+
+    \foreach \ptname/\pos/\lab in {
+      I/below/{$\mathrm{I}$}, Z/below/{$\mathrm{Z}$}, A/below left/{$\mathrm{A}$},
+      gam/below/{$\gamma$}, G/above right/{$\Gamma$}, H/above right/{$\mathrm{H}$},
+      Th/right/{$\Theta$}, E/above/{$\mathrm{E}$}, B/left/{$\mathrm{B}$},
+      D/above left/{$\Delta$}, del/below right/{$\delta$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右侧：相似双曲线 KΛM（按 0.80 缩放，中心 T）
+  \begin{scope}[shift={(2.45, 0)}]
+    \pgfmathsetmacro{\sc}{0.82}
+    \pgfmathsetmacro{\aa}{1.05*\sc}
+    \pgfmathsetmacro{\bb}{0.82*\sc}
+    \pgfmathsetmacro{\tM}{0.75}
+    \pgfmathsetmacro{\xM}{-\aa*cosh(\tM)}
+    \pgfmathsetmacro{\yM}{\bb*sinh(\tM)}
+    \pgfmathsetmacro{\xO}{-\aa/cosh(\tM)}
+    \pgfmathsetmacro{\yX}{\yM*(\aa/(-\xM))}
+    \pgfmathsetmacro{\yPi}{\yM*(-\aa - \xO)/(\xM - \xO)}
+    \pgfmathsetmacro{\tOne}{0.15}
+    \pgfmathsetmacro{\tTwo}{1.35}
+    \pgfmathsetmacro{\xL}{-\aa*cosh(\tOne)}
+    \pgfmathsetmacro{\yL}{\bb*sinh(\tOne)}
+    \pgfmathsetmacro{\xN}{-\aa*cosh(\tTwo)}
+    \pgfmathsetmacro{\yN}{\bb*sinh(\tTwo)}
+    \pgfmathsetmacro{\xXi}{0.5*(\xL + \xN)}
+    \pgfmathsetmacro{\yXi}{0.5*(\yL + \yN)}
+
+    \coordinate (T) at (0, 0);
+    \coordinate (K) at (-\aa, 0);
+    \coordinate (O) at (\xO, 0);
+    \coordinate (u) at (\xM, 0);
+    \coordinate (M) at (\xM, \yM);
+    \coordinate (X) at (-\aa, \yX);
+    \coordinate (Pi) at (-\aa, \yPi);
+    \coordinate (L) at (\xL, \yL);
+    \coordinate (N) at (\xN, \yN);
+    \coordinate (Xi) at (\xXi, \yXi);
+    \coordinate (zeta) at (-\xM, -\yM);
+
+    \draw[conic, domain=-0.45:1.45, samples=75, smooth, variable=\t]
+      plot ({-\aa*cosh(\t)}, {\bb*sinh(\t)});
+    \draw[conic, domain=-0.85:0.45, samples=50, smooth, variable=\t]
+      plot ({\aa*cosh(\t)}, {\bb*sinh(\t)});
+    \draw[mainline] ({-2.65*\sc}, 0) -- ({1.45*\sc}, 0);
+    \draw[mainline] (K) -- (X);
+    \draw[mainline] (Xi) -- (zeta);
+    \draw[mainline] (O) -- ($(O)!1.55!(M)$);
+    \draw[thinaux] (M) -- (u);
+    \draw[mainline, accentink] (L) -- (N);
+
+    \foreach \ptname/\pos/\lab in {
+      T/below/{$\mathrm{T}$}, O/below/{$\mathrm{O}$}, K/below left/{$\mathrm{K}$},
+      u/below/{$\upsilon$}, M/above right/{$\mathrm{M}$}, X/above right/{$\mathrm{X}$},
+      Pi/right/{$\Pi$}, Xi/above/{$\Xi$}, L/left/{$\Lambda$},
+      N/above left/{$\mathrm{N}$}, zeta/below right/{$\zeta$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookSixPropEighteenEll}{%
+\begin{tikzpicture}[geom, scale=0.78]
+  % 左：椭圆（中心 I(0,0)，右顶点 A(a,0)，a=1.95, b=1.22）
+  \begin{scope}[shift={(-2.65, 0)}]
+    \pgfmathsetmacro{\aa}{1.95}
+    \pgfmathsetmacro{\bb}{1.22}
+    \pgfmathsetmacro{\tG}{50}
+    \pgfmathsetmacro{\xG}{\aa*cos(\tG)}
+    \pgfmathsetmacro{\yG}{\bb*sin(\tG)}
+    \pgfmathsetmacro{\xZ}{\aa/cos(\tG)}
+    \pgfmathsetmacro{\yH}{\yG*(\aa/\xG)}
+    \pgfmathsetmacro{\yTh}{\yG*(\xZ - \aa)/(\xZ - \xG)}
+    \pgfmathsetmacro{\tB}{10}
+    \pgfmathsetmacro{\tD}{90}
+    \pgfmathsetmacro{\xB}{\aa*cos(\tB)}
+    \pgfmathsetmacro{\yB}{\bb*sin(\tB)}
+    \pgfmathsetmacro{\xD}{\aa*cos(\tD)}
+    \pgfmathsetmacro{\yD}{\bb*sin(\tD)}
+    \pgfmathsetmacro{\xE}{0.5*(\xB + \xD)}
+    \pgfmathsetmacro{\yE}{0.5*(\yB + \yD)}
+
+    \coordinate (I) at (0, 0);
+    \coordinate (A) at (\aa, 0);
+    \coordinate (Z) at (\xZ, 0);
+    \coordinate (gam) at (\xG, 0);
+    \coordinate (G) at (\xG, \yG);
+    \coordinate (H) at (\aa, \yH);
+    \coordinate (Th) at (\aa, \yTh);
+    \coordinate (B) at (\xB, \yB);
+    \coordinate (D) at (\xD, \yD);
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (del) at (-\xG, -\yG);
+
+    \draw[conic, domain=0:360, samples=90, smooth, variable=\t]
+      plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+    \draw[mainline] (-\aa, 0) -- (Z);
+    \draw[mainline] (A) -- (H);
+    \draw[mainline] (H) -- (del);
+    \draw[mainline] (Z) -- ($(Z)!1.42!(G)$);
+    \draw[thinaux] (G) -- (gam);
+    \draw[mainline, accentink] (B) -- (D);
+
+    \foreach \ptname/\pos/\lab in {
+      I/above left/{$\mathrm{I}$}, gam/below/{$\gamma$}, A/below/{$\mathrm{A}$},
+      Z/below/{$\mathrm{Z}$}, G/above right/{$\Gamma$}, H/above/{$\mathrm{H}$},
+      Th/right/{$\Theta$}, E/left/{$\mathrm{E}$}, B/right/{$\mathrm{B}$},
+      D/above/{$\Delta$}, del/below left/{$\delta$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右：相似椭圆（按 0.80 缩放，中心 T）
+  \begin{scope}[shift={(2.65, 0)}]
+    \pgfmathsetmacro{\sc}{0.80}
+    \pgfmathsetmacro{\aa}{1.95*\sc}
+    \pgfmathsetmacro{\bb}{1.22*\sc}
+    \pgfmathsetmacro{\tM}{50}
+    \pgfmathsetmacro{\xM}{\aa*cos(\tM)}
+    \pgfmathsetmacro{\yM}{\bb*sin(\tM)}
+    \pgfmathsetmacro{\xO}{\aa/cos(\tM)}
+    \pgfmathsetmacro{\yX}{\yM*(\aa/\xM)}
+    \pgfmathsetmacro{\yPi}{\yM*(\xO - \aa)/(\xO - \xM)}
+    \pgfmathsetmacro{\tL}{10}
+    \pgfmathsetmacro{\tN}{90}
+    \pgfmathsetmacro{\xL}{\aa*cos(\tL)}
+    \pgfmathsetmacro{\yL}{\bb*sin(\tL)}
+    \pgfmathsetmacro{\xN}{\aa*cos(\tN)}
+    \pgfmathsetmacro{\yN}{\bb*sin(\tN)}
+    \pgfmathsetmacro{\xXi}{0.5*(\xL + \xN)}
+    \pgfmathsetmacro{\yXi}{0.5*(\yL + \yN)}
+
+    \coordinate (T) at (0, 0);
+    \coordinate (K) at (\aa, 0);
+    \coordinate (O) at (\xO, 0);
+    \coordinate (u) at (\xM, 0);
+    \coordinate (M) at (\xM, \yM);
+    \coordinate (X) at (\aa, \yX);
+    \coordinate (Pi) at (\aa, \yPi);
+    \coordinate (L) at (\xL, \yL);
+    \coordinate (N) at (\xN, \yN);
+    \coordinate (Xi) at (\xXi, \yXi);
+    \coordinate (zeta) at (-\xM, -\yM);
+
+    \draw[conic, domain=0:360, samples=90, smooth, variable=\t]
+      plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+    \draw[mainline] (-\aa, 0) -- (O);
+    \draw[mainline] (K) -- (X);
+    \draw[mainline] (X) -- (zeta);
+    \draw[mainline] (O) -- ($(O)!1.42!(M)$);
+    \draw[thinaux] (M) -- (u);
+    \draw[mainline, accentink] (L) -- (N);
+
+    \foreach \ptname/\pos/\lab in {
+      T/above left/{$\mathrm{T}$}, u/below/{$\upsilon$}, K/below/{$\mathrm{K}$},
+      O/below/{$\mathrm{O}$}, M/above right/{$\mathrm{M}$}, X/above/{$\mathrm{X}$},
+      Pi/right/{$\Pi$}, Xi/left/{$\Xi$}, L/right/{$\Lambda$},
+      N/above/{$\mathrm{N}$}, zeta/below left/{$\zeta$}
+    } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.19：卷 VI 命题 19 —— 同抛物线/双曲线中无其余截段与轴对称截段相似（Halley p. 79）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropNineteen}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 抛物线 ΓAK（开口向下，顶点 A(0,0)，轴 AΛ，p=1.25）
+  \pgfmathsetmacro{\pp}{1.25}
+  \pgfmathsetmacro{\xB}{-0.55}
+  \pgfmathsetmacro{\xG}{-1.55}
+  \pgfmathsetmacro{\yB}{-\xB*\xB/\pp}
+  \pgfmathsetmacro{\yG}{-\xG*\xG/\pp}
+  \pgfmathsetmacro{\mC}{(\yB - \yG)/(\xB - \xG)}
+  % 平行弦 ΔE（斜率同 mC = -(xB+xG)/p）：中点横坐标 xm = (xB+xG)/2 = -1.05
+  \pgfmathsetmacro{\xM}{0.5*(\xB + \xG)}
+  \pgfmathsetmacro{\yM}{-\xM*\xM/\pp}
+  \pgfmathsetmacro{\xE}{-0.18}
+  \pgfmathsetmacro{\xD}{2*\xM - \xE}
+  \pgfmathsetmacro{\yE}{-\xE*\xE/\pp}
+  \pgfmathsetmacro{\yD}{-\xD*\xD/\pp}
+  % 弦 BΓ 延长交轴于 H，弦 ΔE 延长交轴于 Z，切线 MI 交轴于 I
+  \pgfmathsetmacro{\yH}{\yB - \mC*\xB}
+  \pgfmathsetmacro{\yZ}{\yE - \mC*\xE}
+  \pgfmathsetmacro{\yI}{\yM - \mC*\xM}
+
+  \coordinate (A) at (0, 0);
+  \coordinate (L) at (0, \yG);
+  \coordinate (B) at (\xB, \yB);
+  \coordinate (Th) at (-\xB, \yB);
+  \coordinate (G) at (\xG, \yG);
+  \coordinate (K) at (-\xG, \yG);
+  \coordinate (M) at (\xM, \yM);
+  \coordinate (E) at (\xE, \yE);
+  \coordinate (D) at (\xD, \yD);
+  \coordinate (H) at (0, \yH);
+  \coordinate (Z) at (0, \yZ);
+  \coordinate (I) at (0, \yI);
+  \coordinate (Xi) at (\xM, {0.5*(\yB + \yG)});
+  \coordinate (N) at (\xM, {0.5*(\yD + \yE)});
+
+  \draw[conic, domain=-2.02:1.75, samples=80, smooth, variable=\x]
+    plot ({\x}, {-(\x*\x)/\pp});
+  \draw[mainline] (I) -- (L);
+  \draw[mainline] (B) -- (Th);
+  \draw[mainline] (G) -- (K);
+  \draw[mainline, accentink] (G) -- (H);
+  \draw[mainline, accentink] (D) -- (Z);
+  \draw[mainline] (M) -- (I);
+  \draw[thinaux] (M) -- (\xM, \yG);
+
+  \foreach \ptname/\pos/\lab in {
+    I/right/{$\mathrm{I}$}, Z/right/{$\mathrm{Z}$}, H/right/{$\mathrm{H}$},
+    A/above right/{$\mathrm{A}$}, L/below/{$\Lambda$},
+    B/below left/{$\mathrm{B}$}, Th/above right/{$\Theta$},
+    G/below left/{$\Gamma$}, K/below right/{$\mathrm{K}$},
+    M/above left/{$\mathrm{M}$}, E/above left/{$\mathrm{E}$}, D/left/{$\Delta$},
+    Xi/right/{$\Xi$}, N/left/{$\mathrm{N}$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.20：卷 VI 命题 20 —— 同椭圆中无其余截段与四重对称截段相似（Halley p. 79）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropTwenty}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \pgfmathsetmacro{\aa}{2.05}
+  \pgfmathsetmacro{\bb}{1.35}
+  \pgfmathsetmacro{\xOne}{0.88}
+  \pgfmathsetmacro{\xTwo}{1.60}
+  \pgfmathsetmacro{\yOne}{\bb*sqrt(1-(\xOne/\aa)^2)}
+  \pgfmathsetmacro{\yTwo}{\bb*sqrt(1-(\xTwo/\aa)^2)}
+  % 弦 BΓ 中点 Ξ，设 M 在左上象限，作平行弦 ΔE 与中心直径 MΞN
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (L) at (\aa, 0);
+  \coordinate (B) at (-\xTwo, \yTwo);
+  \coordinate (Th) at (-\xTwo, -\yTwo);
+  \coordinate (G) at (-\xOne, \yOne);
+  \coordinate (K) at (-\xOne, -\yOne);
+  \coordinate (Z) at (\xOne, \yOne);
+  \coordinate (I) at (\xOne, -\yOne);
+  \coordinate (H) at (\xTwo, \yTwo);
+  \coordinate (O) at (\xTwo, -\yTwo);
+  % 弦 BΓ 方向，求其共轭直径顶点 M：若椭圆上 B(t1), Γ(t2)，中点方向角 tm = (t1+t2)/2
+  \pgfmathsetmacro{\tB}{180 - acos(\xTwo/\aa)}
+  \pgfmathsetmacro{\tG}{180 - acos(\xOne/\aa)}
+  \pgfmathsetmacro{\tm}{0.5*(\tB + \tG)}
+  \coordinate (M) at ({\aa*cos(\tm)}, {\bb*sin(\tm)});
+  % 平行弦 ΔE（角 tm +- 36°）
+  \coordinate (D) at ({\aa*cos(\tm - 38)}, {\bb*sin(\tm - 38)});
+  \coordinate (E) at ({\aa*cos(\tm + 38)}, {\bb*sin(\tm + 38)});
+  \coordinate (Xi) at ($0.5*(B)+0.5*(G)$);
+  \coordinate (N) at ($0.5*(D)+0.5*(E)$);
+
+  \draw[conic, domain=0:360, samples=95, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+  \draw[mainline] (A) -- (L);
+  \draw[mainline] (B) -- (Th);
+  \draw[mainline] (G) -- (K);
+  \draw[mainline] (Z) -- (I);
+  \draw[mainline] (H) -- (O);
+  \draw[mainline, accentink] (B) -- (G);
+  \draw[mainline, accentink] (D) -- (E);
+  \draw[thinaux] (M) -- (0, 0);
+
+  \foreach \ptname/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, L/right/{$\Lambda$},
+    B/above left/{$\mathrm{B}$}, Th/below left/{$\Theta$},
+    G/above/{$\Gamma$}, K/below/{$\mathrm{K}$},
+    Z/above/{$\mathrm{Z}$}, I/below/{$\mathrm{I}$},
+    H/above right/{$\mathrm{H}$}, O/below right/{$\mathrm{O}$},
+    M/above left/{$\mathrm{M}$}, D/above/{$\Delta$}, E/left/{$\mathrm{E}$},
+    Xi/below right/{$\Xi$}, N/below/{$\mathrm{N}$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 6.21：卷 VI 命题 21 —— 两抛物线中与直边成比例截距的对应截段彼此相似（Halley p. 80）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookSixPropTwentyOne}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左：抛物线 AB（顶点 A(0,0)，轴 AZ 向下，直边 AΠ，p=1.50）
+  \begin{scope}[shift={(-2.55, 0)}]
+    \pgfmathsetmacro{\pp}{1.50}
+    \pgfmathsetmacro{\yM}{0.48}
+    \pgfmathsetmacro{\yZ}{1.95}
+    \pgfmathsetmacro{\xB}{-sqrt(\pp*\yM)}
+    \pgfmathsetmacro{\xD}{-sqrt(\pp*\yZ)}
+    % 弦 ΔB 延长交轴于 K：slope = (yB - yD)/(xB - xD) = (-yM + yZ)/(xB - xD)
+    \pgfmathsetmacro{\mC}{(-\yM + \yZ)/(\xB - \xD)}
+    \pgfmathsetmacro{\yK}{-\yM - \mC*\xB}
+    \pgfmathsetmacro{\xTh}{0.5*(\xB + \xD)}
+    \pgfmathsetmacro{\yTh}{0.5*(-\yM - \yZ)}
+    \pgfmathsetmacro{\yG}{-\xTh*\xTh/\pp}
+    \pgfmathsetmacro{\yI}{\yG}
+    \pgfmathsetmacro{\xI}{(\yI - \yK)/\mC}
+
+    \coordinate (A) at (0, 0);
+    \coordinate (Pi) at (1.15, 0);
+    \coordinate (K) at (0, \yK);
+    \coordinate (M) at (0, -\yM);
+    \coordinate (N) at (0, \yG);
+    \coordinate (Z) at (0, -\yZ);
+    \coordinate (B) at (\xB, -\yM);
+    \coordinate (O) at (-\xB, -\yM);
+    \coordinate (D) at (\xD, -\yZ);
+    \coordinate (G) at (\xTh, \yG);
+    \coordinate (Th) at (\xTh, \yTh);
+    \coordinate (L) at (\xTh, -\yZ);
+    \coordinate (I) at (\xI, \yG);
+
+    \draw[conic, domain=-1.80:1.25, samples=80, smooth, variable=\x]
+      plot ({\x}, {-(\x*\x)/\pp});
+    \draw[mainline] (K) -- (Z);
+    \draw[mainline] (A) -- (Pi);
+    \draw[mainline] (B) -- (O);
+    \draw[mainline] (D) -- (Z);
+    \draw[mainline, accentink] (D) -- (K);
+    \draw[thinaux] (G) -- (L);
+    \draw[thinaux] (G) -- (N);
+
+    \foreach \ptname/\pos/\lab in {
+      K/right/{$\mathrm{K}$}, A/above right/{$\mathrm{A}$}, Pi/right/{$\Pi$},
+      M/below right/{$\mathrm{M}$}, N/right/{$\mathrm{N}$}, Z/below/{$\mathrm{Z}$},
+      B/above left/{$\mathrm{B}$}, O/right/{$\mathrm{O}$}, D/below left/{$\Delta$},
+      G/left/{$\Gamma$}, Th/below right/{$\Theta$}, L/below/{$\Lambda$}, I/above right/{$\mathrm{I}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+
+  % 右：相似比例缩放抛物线 EZ（按 0.78 缩放，顶点 E，轴 Eδ，直边 EP）
+  \begin{scope}[shift={(2.25, 0)}]
+    \pgfmathsetmacro{\sc}{0.78}
+    \pgfmathsetmacro{\pp}{1.50*\sc}
+    \pgfmathsetmacro{\ygam}{0.48*\sc}
+    \pgfmathsetmacro{\ydel}{1.95*\sc}
+    \pgfmathsetmacro{\xZ}{-sqrt(\pp*\ygam)}
+    \pgfmathsetmacro{\xX}{-sqrt(\pp*\ydel)}
+    \pgfmathsetmacro{\mC}{(-\ygam + \ydel)/(\xZ - \xX)}
+    \pgfmathsetmacro{\ysig}{-\ygam - \mC*\xZ}
+    \pgfmathsetmacro{\xxi}{0.5*(\xZ + \xX)}
+    \pgfmathsetmacro{\yxi}{0.5*(-\ygam - \ydel)}
+    \pgfmathsetmacro{\yH}{-\xxi*\xxi/\pp}
+    \pgfmathsetmacro{\xT}{(\yH - \ysig)/\mC}
+
+    \coordinate (E) at (0, 0);
+    \coordinate (P) at ({1.15*\sc}, 0);
+    \coordinate (sig) at (0, \ysig);
+    \coordinate (gam) at (0, -\ygam);
+    \coordinate (oo) at (0, \yH);
+    \coordinate (del) at (0, -\ydel);
+    \coordinate (Z) at (\xZ, -\ygam);
+    \coordinate (Sig) at (-\xZ, -\ygam);
+    \coordinate (X) at (\xX, -\ydel);
+    \coordinate (H) at (\xxi, \yH);
+    \coordinate (xi) at (\xxi, \yxi);
+    \coordinate (tau) at (\xxi, -\ydel);
+    \coordinate (T) at (\xT, \yH);
+
+    \draw[conic, domain=-1.45:1.05, samples=80, smooth, variable=\x]
+      plot ({\x}, {-(\x*\x)/\pp});
+    \draw[mainline] (sig) -- (del);
+    \draw[mainline] (E) -- (P);
+    \draw[mainline] (Z) -- (Sig);
+    \draw[mainline] (X) -- (del);
+    \draw[mainline, accentink] (X) -- (sig);
+    \draw[thinaux] (H) -- (tau);
+    \draw[thinaux] (H) -- (oo);
+
+    \foreach \ptname/\pos/\lab in {
+      sig/right/{$\sigma$}, E/above right/{$\mathrm{E}$}, P/right/{$\mathrm{P}$},
+      gam/below right/{$\gamma$}, oo/right/{$o$}, del/below/{$\delta$},
+      Z/above left/{$\mathrm{Z}$}, Sig/right/{$\Sigma$}, X/below left/{$\mathrm{X}$},
+      H/left/{$\mathrm{H}$}, xi/below right/{$\xi$}, tau/below/{$\tau$}, T/above right/{$\mathrm{T}$}
+    } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+  \end{scope}
+\end{tikzpicture}%
+}

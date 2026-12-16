@@ -1,0 +1,567 @@
+% =============================================================================
+% book/figures/book2_figs_24_33.tex
+% 第二卷 命题 24--33 及欧托基奥斯古注 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 236--249 与 (1893) Vol. 2 pp. 306--307
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 2.24：卷 II 命题 24 —— 抛物线两非套叠割线必在截线外部相交（Heiberg I, p. 237）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwentyFour}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 抛物线 y^2 = 1.4 x => x = y^2 / 1.4
+  \draw[conic, domain=-1.55:1.55, samples=80, smooth, variable=\t]
+    plot ({\t*\t/1.40}, {\t});
+  % 上弦 AB: B=(0.95^2/1.4, 0.95) = (0.645, 0.95), A=(1.40^2/1.4, 1.40) = (1.40, 1.40)
+  % 下弦 ΓΔ: Γ=(0.80^2/1.4, -0.80) = (0.457, -0.80), Δ=(1.35^2/1.4, -1.35) = (1.302, -1.35)
+  \coordinate (B) at ({0.95*0.95/1.40}, 0.95);
+  \coordinate (A) at ({1.40*1.40/1.40}, 1.40);
+  \coordinate (G) at ({0.80*0.80/1.40}, -0.80);
+  \coordinate (D) at ({1.35*1.35/1.40}, -1.35);
+
+  % 交点计算
+  \path[name path=lAB] ($(A)!3.4!(B)$) -- (A);
+  \path[name path=lGD] ($(D)!3.4!(G)$) -- (D);
+  \path[name intersections={of=lAB and lGD, by=P}];
+
+  % 过 B, Γ 的水平直径 EBZ 与 HΓΘ
+  \coordinate (E) at (-1.15, 0.95);
+  \coordinate (Z) at (1.95, 0.95);
+  \coordinate (H) at (-1.15, -0.80);
+  \coordinate (Th) at (1.95, -0.80);
+
+  \draw[mainline] (E) -- (Z);
+  \draw[mainline] (H) -- (Th);
+  \draw[mainline] (A) -- (P) -- (D);
+  \draw[thinaux] (B) -- (G);
+
+  \foreach \p/\pos/\lab in {
+    A/above right/{$\mathrm{A}$},
+    B/below right/{$\mathrm{B}$},
+    G/below left/{$\Gamma$},
+    D/above right/{$\Delta$},
+    E/below/{$\mathrm{E}$},
+    Z/below/{$\mathrm{Z}$},
+    H/below/{$\mathrm{H}$},
+    Th/below/{$\Theta$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.1pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.25：卷 II 命题 25 —— 双曲线两非套叠割线（或切线）在截线外、渐近线夹角内相交（Heiberg I, p. 236）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwentyFive}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.25}
+  \def\b{0.78}
+  \coordinate (A) at (0, 0);
+  % 双曲线上取四点（非套叠）：Z(t=0.65), E(t=1.22) 在上支，Θ(t=-0.62), H(t=-1.18) 在下支
+  \coordinate (Z) at ({\a*cosh(0.65)}, {\b*sinh(0.65)});
+  \coordinate (E) at ({\a*cosh(1.22)}, {\b*sinh(1.22)});
+  \coordinate (Th) at ({\a*cosh(-0.62)}, {\b*sinh(-0.62)});
+  \coordinate (H) at ({\a*cosh(-1.18)}, {\b*sinh(-1.18)});
+
+  \path[name path=lEZ] ($(E)!2.8!(Z)$) -- (E);
+  \path[name path=lHTh] ($(H)!2.8!(Th)$) -- (H);
+  \path[name intersections={of=lEZ and lHTh, by=P}];
+
+  % 渐近线 AΓ, AB 与过 Z, Θ 的竖直线交渐近线于 Γ, B
+  \draw[mainline] (A) -- (2.75, {2.75*\b/\a});
+  \draw[mainline] (A) -- (2.75, {-2.75*\b/\a});
+  \node[lbl, above left] at (1.55, {1.55*\b/\a}) {$\Gamma$};
+  \node[lbl, below left] at (1.55, {-1.55*\b/\a}) {$\mathrm{B}$};
+
+  % 精确双曲线
+  \draw[conic, domain=-1.35:1.35, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 割线 EZ, HΘ 延交于 P，辅助线 AZ, AΘ, ZΘ
+  \draw[mainline] (E) -- (P) -- (H);
+  \draw[thinaux] (A) -- ($(A)!1.45!(Z)$);
+  \draw[thinaux] (A) -- ($(A)!1.45!(Th)$);
+  \draw[thinaux] (Z) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    E/above/{$\mathrm{E}$},
+    Z/below right/{$\mathrm{Z}$},
+    Th/above right/{$\Theta$},
+    H/below/{$\mathrm{H}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.1pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.26：卷 II 命题 26 —— 椭圆或圆中两非过心弦不能互相平分（Heiberg I, p. 239）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwentySix}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{2.15}
+  \def\b{1.22}
+  \coordinate (Th) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (H) at (-0.82, 0);
+
+  % 椭圆
+  \draw[conic] (0,0) ellipse (\a cm and \b cm);
+  \draw[mainline] (A) -- (B);
+
+  % 过 H 的两条斜弦 ΓΔ 与 EZ
+  \path[name path=ell] (0,0) ellipse (\a cm and \b cm);
+  \path[name path=lGD] ($(H)+(-1.1, 1.65)$) -- ($(H)+(1.3, -1.95)$);
+  \path[name path=lEZ] ($(H)+(1.0, 1.95)$) -- ($(H)+(-1.0, -1.95)$);
+  \path[name intersections={of=ell and lGD, by={G, D}}];
+  \path[name intersections={of=ell and lEZ, by={E, Z}}];
+
+  \draw[mainline] (G) -- (D);
+  \draw[mainline] (E) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$},
+    Th/above/{$\Theta$},
+    H/below left/{$\mathrm{H}$},
+    G/above left/{$\Gamma$},
+    D/below right/{$\Delta$},
+    E/above/{$\mathrm{E}$},
+    Z/below left/{$\mathrm{Z}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.1pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.27：卷 II 命题 27 —— 椭圆或圆两切线的平行与相交判别（双图，Heiberg I, p. 241）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwentySeven}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  \def\a{1.00}
+  \def\b{1.75}
+  % 左图：AB 过中心 => ΓΔ ∥ EZ
+  \begin{scope}[xshift=0cm]
+    \draw[conic] (0,0) ellipse (\a cm and \b cm);
+    \coordinate (A) at (0, \b);
+    \coordinate (B) at (0, -\b);
+    \coordinate (G) at (-1.35, \b);
+    \coordinate (D) at (1.35, \b);
+    \coordinate (E) at (-1.35, -\b);
+    \coordinate (Z) at (1.35, -\b);
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (G) -- (D);
+    \draw[mainline] (E) -- (Z);
+    \foreach \p/\pos/\lab in {
+      A/above/{$\mathrm{A}$}, B/below/{$\mathrm{B}$},
+      G/below/{$\Gamma$}, D/below/{$\Delta$},
+      E/below/{$\mathrm{E}$}, Z/below/{$\mathrm{Z}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0, -2.25) {（一）$\gseg{AB}$ 经过中心};
+  \end{scope}
+
+  % 右图：AB 不过中心 => EZ 与 ΓΔ 在中心同侧相交
+  \begin{scope}[xshift=3.85cm]
+    \draw[conic] (0,0) ellipse (\a cm and \b cm);
+    \coordinate (Th) at (0, \b);
+    \coordinate (A) at (0, -\b);
+    \coordinate (Lam) at (-1.35, \b);
+    \coordinate (K) at (1.35, \b);
+    \coordinate (G) at (-1.35, -\b);
+    \coordinate (D) at (1.35, -\b);
+    % B 在右半弧 θ = 18°
+    \pgfmathsetmacro{\xB}{\a*cos(18)}
+    \pgfmathsetmacro{\yB}{\b*sin(18)}
+    \coordinate (B) at (\xB, \yB);
+    % 切线方向: (-a sin 18, b cos 18) = (-0.309, 1.664)
+    \coordinate (E) at ({\xB - 0.55*\a*sin(18)}, {\yB + 0.55*\b*cos(18)});
+    \coordinate (Z) at ({\xB + 0.65*\a*sin(18)}, {\yB - 0.65*\b*cos(18)});
+
+    \draw[mainline] (Th) -- (A);
+    \draw[mainline] (Lam) -- (K);
+    \draw[mainline] (G) -- (D);
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (E) -- (Z);
+    \foreach \p/\pos/\lab in {
+      Th/above/{$\Theta$}, A/below/{$\mathrm{A}$},
+      Lam/above/{$\Lambda$}, K/above/{$\mathrm{K}$},
+      G/below/{$\Gamma$}, D/below/{$\Delta$},
+      B/right/{$\mathrm{B}$}, E/right/{$\mathrm{E}$}, Z/right/{$\mathrm{Z}$}
+    } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0, -2.25) {（二）$\gseg{AB}$ 不经过中心};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.28：卷 II 命题 28 —— 平分两平行弦的直线必为直径（Heiberg I, p. 240 点标）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwentyEight}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 抛物线 y^2 = 1.6 x，平行弦 AB (x=1.25, 中点 Z) 与 ΓΔ (x=2.05, 中点 E)
+  \draw[conic, domain=-1.92:1.92, samples=80, smooth, variable=\t]
+    plot ({\t*\t/1.60}, {\t});
+  \pgfmathsetmacro{\yA}{sqrt(1.60*1.25)}
+  \pgfmathsetmacro{\yG}{sqrt(1.60*2.05)}
+  \coordinate (A) at (1.25, \yA);
+  \coordinate (B) at (1.25, -\yA);
+  \coordinate (Z) at (1.25, 0);
+  \coordinate (G) at (2.05, \yG);
+  \coordinate (D) at (2.05, -\yG);
+  \coordinate (E) at (2.05, 0);
+  % 反证直径 HZΘ：取 H 在上弧 (x=0.36, y=0.759)，连 HZ 延至 ΓΔ 交于 Θ
+  \coordinate (H) at ({0.76*0.76/1.60}, 0.76);
+  \path[name path=lHZ] (H) -- ($(H)!2.6!(Z)$);
+  \path[name path=lGD] (G) -- (D);
+  \path[name intersections={of=lHZ and lGD, by=Th}];
+
+  \draw[mainline] (0, 0) -- (2.25, 0);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (G) -- (D);
+  \draw[thinaux] (H) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    B/below/{$\mathrm{B}$},
+    G/above/{$\Gamma$},
+    D/below/{$\Delta$},
+    Z/below left/{$\mathrm{Z}$},
+    E/right/{$\mathrm{E}$},
+    H/above left/{$\mathrm{H}$},
+    Th/right/{$\Theta$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.1pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.29：卷 II 命题 29 —— 两切线交点与切点弦中点的连线必为直径（Heiberg I, p. 242）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwentyNine}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 抛物线 y^2 = 1.6 x，切点 B=(1.6, 1.6), Γ=(1.6, -1.6)，两切线交于 A=(-1.6, 0)，中点 Δ=(1.6, 0)
+  \draw[conic, domain=-1.68:1.68, samples=80, smooth, variable=\t]
+    plot ({\t*\t/1.60}, {\t});
+  \coordinate (A) at (-1.60, 0);
+  \coordinate (B) at (1.60, 1.60);
+  \coordinate (G) at (1.60, -1.60);
+  \coordinate (D) at (1.60, 0);
+  % 反证：E 在 AB 上 (x=-0.75, y=0.425)，连 EΔ 交曲线于 Λ，连 EΓ 交曲线于 Z
+  \coordinate (E) at (-0.75, 0.425);
+  \path[name path=curve] plot[domain=-1.68:1.68, samples=80] ({\x*\x/1.60}, {\x});
+  \path[name path=lED] (E) -- (D);
+  \path[name path=lEG] (E) -- (G);
+  \path[name intersections={of=curve and lED, by=Lam}];
+  \path[name intersections={of=curve and lEG, by={Z, dummyG}}];
+  % 过 Z 作平行于 BΓ 的竖直线 ZΘKH，交 ΔE 于 Θ、交曲线上弧于 K、交 AB 于 H
+  \path[name path=lVert] (Z) -- ($(Z)+(0, 3.2)$);
+  \path[name path=lAB] (A) -- (B);
+  \path[name intersections={of=lVert and lED, by=Th}];
+  \path[name intersections={of=lVert and lAB, by=H}];
+  \path[name intersections={of=lVert and curve, by={dummyZ, K}}];
+
+  \draw[mainline] (B) -- (A) -- (G) -- (B);
+  \draw[mainline] (A) -- (D);
+  \draw[thinaux] (E) -- (D);
+  \draw[thinaux] (E) -- (G);
+  \draw[thinaux] (Z) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    B/above right/{$\mathrm{B}$},
+    G/below right/{$\Gamma$},
+    D/right/{$\Delta$},
+    E/above left/{$\mathrm{E}$},
+    Lam/above left/{$\Lambda$},
+    Z/below left/{$\mathrm{Z}$},
+    Th/below right/{$\Theta$},
+    K/below right/{$\mathrm{K}$},
+    H/above left/{$\mathrm{H}$}
+  } {
+    \fill[pt] (\p) circle (0.88pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.30：卷 II 命题 30 —— 过两切线交点的直径必平分切点弦（Heiberg I, p. 244）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropThirty}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \draw[conic, domain=-1.60:1.60, samples=80, smooth, variable=\t]
+    plot ({\t*\t/1.60}, {\t});
+  \coordinate (A) at (-1.60, 0);
+  \coordinate (B) at (1.60, 1.60);
+  \coordinate (G) at (1.60, -1.60);
+  \coordinate (D) at (1.60, 0);
+  \coordinate (E) at (1.60, -0.58);
+
+  \draw[mainline] (B) -- (A) -- (G) -- (B);
+  \draw[mainline] (A) -- (D);
+  \draw[thinaux] (A) -- (E);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    B/above right/{$\mathrm{B}$},
+    G/below right/{$\Gamma$},
+    D/right/{$\Delta$},
+    E/right/{$\mathrm{E}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.1pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.31：卷 II 命题 31 —— 对置截线两支各作一条切线的平行与相交判别（双图，Heiberg I, p. 247）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropThirtyOne}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  \def\a{1.00}
+  \def\b{0.78}
+  % 左图：AB 过中心 => ΓΔ ∥ EZ
+  \begin{scope}[xshift=0cm]
+    \draw[conic, domain=-1.08:1.08, samples=60, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-1.08:1.08, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (-\a, 1.25) -- (-\a, -1.25);
+    \draw[mainline] (\a, 1.25) -- (\a, -1.25);
+    \node[lbl, left] at (A) {$\mathrm{A}$};
+    \node[lbl, right] at (B) {$\mathrm{B}$};
+    \node[lbl, right] at (-\a, 1.15) {$\Gamma$};
+    \node[lbl, right] at (-\a, -1.15) {$\Delta$};
+    \node[lbl, right] at (\a, 1.15) {$\mathrm{E}$};
+    \node[lbl, right] at (\a, -1.15) {$\mathrm{Z}$};
+    \fill[pt] (A) circle (0.85pt) (B) circle (0.85pt);
+    \node[below, font=\footnotesize] at (0, -1.55) {（一）$\gseg{AB}$ 经过中心};
+  \end{scope}
+
+  % 右图：AB 不过中心 => ΓΔ 与 EZ 在 AB 的与中心同侧相交
+  \begin{scope}[xshift=4.65cm]
+    \draw[conic, domain=-1.15:1.15, samples=60, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-1.15:1.15, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (A) at (-\a, 0);
+    \coordinate (H) at (\a, 0);
+    \def\tb{0.92}
+    \coordinate (B) at ({\a*cosh(\tb)}, {\b*sinh(\tb)});
+    % B 处切线斜率 dy/dx = (b/a) coth(tb) ≈ 1.07
+    \pgfmathsetmacro{\mB}{(\b/\a)*cosh(\tb)/sinh(\tb)}
+    \coordinate (E) at ({\a*cosh(\tb) + 0.55}, {\b*sinh(\tb) + 0.55*\mB});
+    \coordinate (Z) at ({\a*cosh(\tb) - 1.10}, {\b*sinh(\tb) - 1.10*\mB});
+
+    \draw[mainline] (A) -- (H);
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (-\a, 1.35) -- (-\a, -1.25);
+    \draw[mainline] (\a, 0.50) -- (\a, -1.25);
+    \draw[mainline] (E) -- (Z);
+
+    \node[lbl, left] at (A) {$\mathrm{A}$};
+    \node[lbl, below left] at (H) {$\mathrm{H}$};
+    \node[lbl, below right] at (B) {$\mathrm{B}$};
+    \node[lbl, right] at (-\a, 1.25) {$\Gamma$};
+    \node[lbl, right] at (-\a, -1.15) {$\Delta$};
+    \node[lbl, left] at (\a, 0.35) {$\Theta$};
+    \node[lbl, right] at (\a, -1.15) {$\mathrm{K}$};
+    \node[lbl, right] at (E) {$\mathrm{E}$};
+    \node[lbl, below left] at (Z) {$\mathrm{Z}$};
+    \fill[pt] (A) circle (0.85pt) (H) circle (0.85pt) (B) circle (0.85pt);
+    \node[below, font=\footnotesize] at (0.3, -1.55) {（二）$\gseg{AB}$ 不经过中心};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.32：卷 II 命题 32 —— 交对置两支的两直线的交点落在渐近线邻补角内（Heiberg I, p. 248）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropThirtyTwo}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\a{1.15}
+  \def\b{0.72}
+  \coordinate (Lam) at (0, 0);
+  % 公共渐近线 ZH 与 ΘK
+  \draw[mainline] (-2.10, {2.10*\b/\a}) -- (2.10, {-2.10*\b/\a});
+  \draw[mainline] (-2.10, {-2.10*\b/\a}) -- (2.10, {2.10*\b/\a});
+
+  % 对置截线两支
+  \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 左支割线 ΘABH (x=-1.45)
+  \def\xL{-1.45}
+  \pgfmathsetmacro{\yTh}{-\xL*\b/\a}
+  \pgfmathsetmacro{\yA}{\b*sqrt((\xL/\a)^2 - 1)}
+  \coordinate (Th) at (\xL, \yTh);
+  \coordinate (H) at (\xL, -\yTh);
+  \coordinate (A) at (\xL, \yA);
+  \coordinate (B) at (\xL, -\yA);
+
+  % 右支倾斜割线 ZΓΔK：斜线过 (1.42, 0) 向右下偏斜以便两线在下方或上方相交
+  \coordinate (Z) at (1.32, {1.32*\b/\a});
+  \coordinate (K) at (1.68, {-1.68*\b/\a});
+  \path[name path=lZK] (Z) -- (K);
+  \path[name path=rbranch] plot[domain=-1.18:1.18, samples=70] ({\a*cosh(\x)}, {\b*sinh(\x)});
+  \path[name intersections={of=lZK and rbranch, by={G, D}}];
+
+  \draw[mainline] (Th) -- (H);
+  \draw[mainline] (Z) -- (K);
+
+  \foreach \p/\pos/\lab in {
+    Lam/below/{$\Lambda$},
+    Th/above right/{$\Theta$},
+    H/below right/{$\mathrm{H}$},
+    A/left/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    Z/above left/{$\mathrm{Z}$},
+    K/below left/{$\mathrm{K}$},
+    G/right/{$\Gamma$},
+    D/right/{$\Delta$}
+  } {
+    \fill[pt] (\p) circle (0.88pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.33：卷 II 命题 33 —— 交一支且两端落外的直线绝不交对置另一支（Heiberg I, p. 249）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropThirtyThree}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\a{1.15}
+  \def\b{0.72}
+  % 公共渐近线 EZ 与 HΘ
+  \draw[mainline] (-2.05, {2.05*\b/\a}) -- (2.05, {-2.05*\b/\a});
+  \draw[mainline] (-2.05, {-2.05*\b/\a}) -- (2.05, {2.05*\b/\a});
+  \node[lbl, above left] at (1.85, {1.85*\b/\a}) {$\mathrm{H}$};
+  \node[lbl, below left] at (1.85, {-1.85*\b/\a}) {$\mathrm{Z}$};
+
+  % 对置截线两支 A, B
+  \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  \def\xL{-1.52}
+  \pgfmathsetmacro{\yE}{-\xL*\b/\a}
+  \pgfmathsetmacro{\yG}{\b*sqrt((\xL/\a)^2 - 1)}
+  \coordinate (E) at (\xL, \yE);
+  \coordinate (Th) at (\xL, -\yE);
+  \coordinate (G) at (\xL, \yG);
+  \coordinate (D) at (\xL, -\yG);
+
+  \draw[mainline] ($(E)+(0,0.32)$) -- ($(Th)+(0,-0.32)$);
+
+  \node[lbl, right] at (-\a, 0) {$\mathrm{A}$};
+  \node[lbl, left] at (\a, 0) {$\mathrm{B}$};
+  \foreach \p/\pos/\lab in {
+    E/above right/{$\mathrm{E}$},
+    Th/below right/{$\Theta$},
+    G/left/{$\Gamma$},
+    D/left/{$\Delta$}
+  } {
+    \fill[pt] (\p) circle (0.88pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 欧托基奥斯古注图 · 卷 II 命题 28 判别给定平面曲线类型四图（Heiberg II, pp. 306--307）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusBookTwoPropTwentyEight}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  % 图 1：抛物线（两直径 ΘK, ΛM 彼此平行）
+  \begin{scope}[xshift=0cm]
+    \draw[conic, domain=-1.45:1.45, samples=50, smooth, variable=\t]
+      plot ({\t*\t/1.35}, {\t});
+    \coordinate (G) at ({1.40*1.40/1.35}, 1.40);
+    \coordinate (B) at ({1.40*1.40/1.35}, -1.40);
+    \coordinate (D) at ({0.92*0.92/1.35}, 0.92);
+    \coordinate (E) at ({0.92*0.92/1.35}, -0.92);
+    \coordinate (Th) at ({1.40*1.40/1.35}, 0);
+    \coordinate (K) at ({0.92*0.92/1.35}, 0);
+    \coordinate (A) at (0, 0);
+    % 第二组平行弦（斜率 m = 1.6），顶点处斜率 1.6 对应 y = 1.35/(2*1.6) = 0.422
+    \coordinate (N) at ({0.42*0.42/1.35}, 0.42);
+    \coordinate (H) at ({0.56*0.56/1.35}, -0.56);
+    \coordinate (Z) at ({0.08*0.08/1.35}, -0.08);
+    \draw[mainline] (G) -- (B) (D) -- (E);
+    \draw[thinaux] (G) -- (H) (D) -- (Z);
+    \draw[mainline] (A) -- (Th);
+    \draw[mainline] (N) -- (1.45, 0.42);
+    \node[above, lbl] at (G) {$\Gamma$}; \node[below, lbl] at (B) {$\mathrm{B}$};
+    \node[above left, lbl] at (D) {$\Delta$}; \node[below left, lbl] at (E) {$\mathrm{E}$};
+    \node[left, lbl] at (A) {$\mathrm{A}$}; \node[right, lbl] at (Th) {$\Theta$};
+    \node[above left, lbl] at (N) {$\mathrm{N}$};
+    \node[below, font=\scriptsize] at (0.85, -1.78) {（一）抛物线：两直径平行};
+  \end{scope}
+
+  % 图 2：双曲线（两直径在截线外侧交于中心 Ξ）
+  \begin{scope}[xshift=3.8cm]
+    \def\a{0.85} \def\b{0.72}
+    \draw[conic, domain=-1.28:1.28, samples=50, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \coordinate (Xi) at (0, 0);
+    \coordinate (A) at (\a, 0);
+    \coordinate (Th) at (1.58, 0);
+    \coordinate (K) at (1.22, 0);
+    \draw[mainline] (Xi) -- (Th);
+    \draw[mainline] (1.58, 1.15) -- (1.58, -1.15);
+    \draw[mainline] (1.22, 0.74) -- (1.22, -0.74);
+    \draw[mainline] (Xi) -- (1.58, 0.56);
+    \node[left, lbl] at (Xi) {$\Xi$}; \node[below left, lbl] at (A) {$\mathrm{A}$};
+    \node[right, lbl] at (Th) {$\Theta$};
+    \node[above, lbl] at (1.58, 1.15) {$\Gamma$}; \node[below, lbl] at (1.58, -1.15) {$\mathrm{B}$};
+    \node[below, font=\scriptsize] at (0.90, -1.78) {（二）双曲线：外侧交于 $\Xi$};
+  \end{scope}
+
+  % 图 3：椭圆（两直径在内侧交于中心 Ξ，距曲线不等）
+  \begin{scope}[xshift=8.2cm]
+    \draw[conic] (0,0) ellipse (1.55cm and 1.05cm);
+    \coordinate (Xi) at (0, 0);
+    \draw[mainline] (-1.55, 0) -- (1.55, 0);
+    \draw[mainline] (-0.30, 1.03) -- (-0.30, -1.03);
+    \draw[mainline] (-0.82, 0.89) -- (-0.82, -0.89);
+    \draw[mainline] (-1.45, 0.37) -- (Xi);
+    \node[below right, lbl] at (Xi) {$\Xi$};
+    \node[left, lbl] at (-1.55, 0) {$\mathrm{A}$};
+    \node[above, lbl] at (-0.30, 1.03) {$\Gamma$};
+    \node[below, lbl] at (-0.30, -1.03) {$\mathrm{B}$};
+    \node[below, font=\scriptsize] at (0, -1.78) {（三）椭圆：内侧交于 $\Xi$（不等距）};
+  \end{scope}
+
+  % 图 4：圆（两直径在内侧交于中心 Ξ，距曲线恒相等）
+  \begin{scope}[xshift=12.3cm]
+    \draw[conic] (0,0) circle (1.25cm);
+    \coordinate (Xi) at (0, 0);
+    \draw[mainline] (-1.25, 0) -- (1.25, 0);
+    \draw[mainline] (-0.28, 1.22) -- (-0.28, -1.22);
+    \draw[mainline] (-0.75, 1.00) -- (-0.75, -1.00);
+    \draw[mainline] (-1.18, 0.42) -- (Xi);
+    \node[below right, lbl] at (Xi) {$\Xi$};
+    \node[left, lbl] at (-1.25, 0) {$\mathrm{A}$};
+    \node[above, lbl] at (-0.28, 1.22) {$\Gamma$};
+    \node[below, lbl] at (-0.28, -1.22) {$\mathrm{B}$};
+    \node[below, font=\scriptsize] at (0, -1.78) {（四）圆：内侧交于 $\Xi$（等距）};
+  \end{scope}
+\end{tikzpicture}%
+}

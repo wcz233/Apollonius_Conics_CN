@@ -1,0 +1,128 @@
+% !TEX program = xelatex
+% =============================================================================
+% book/main_public_domain.tex — 【人类公有全本独立版主入口】
+% 100% 公有领域源文与自主矢量图，严禁引入 copyrighted_chapters/
+% =============================================================================
+\PassOptionsToPackage{no-math}{fontspec}
+\documentclass[zihao=5, oneside, openany, a4paper, fontset=none]{ctexbook}
+
+\input{macros/apollstyle.tex}
+\input{figures/book1_pilot_figs.tex}
+\input{figures/book1_figs_01_10.tex}
+\input{figures/book1_figs_15_16.tex}
+\input{figures/book1_figs_17_31.tex}
+\input{figures/book1_figs_32_41.tex}
+\input{figures/book1_figs_42_51.tex}
+\input{figures/book1_figs_52_60.tex}
+\input{figures/book2_figs_01_14.tex}
+\input{figures/book2_figs_15_23.tex}
+\input{figures/book2_figs_24_33.tex}
+\input{figures/book2_figs_34_43.tex}
+\input{figures/book2_figs_44_49.tex}
+\input{figures/book2_figs_50_53.tex}
+\input{figures/book3_figs_01_15.tex}
+\input{figures/book3_figs_16_29.tex}
+\input{figures/book3_figs_30_40.tex}
+\input{figures/book3_figs_41_44.tex}
+\input{figures/book3_figs_45_52.tex}
+\input{figures/book3_figs_53_56.tex}
+\input{figures/book4_figs_01_14.tex}
+\input{figures/book4_figs_15_23.tex}
+\input{figures/book4_figs_24_35.tex}
+\input{figures/book4_figs_36_43.tex}
+\input{figures/book4_figs_44_57.tex}
+\input{figures/book5_figs_01_12.tex}
+\input{figures/book5_figs_13_26.tex}
+\input{figures/book5_figs_27_43.tex}
+\input{figures/book5_figs_44_54.tex}
+\input{figures/book5_figs_55_63.tex}
+\input{figures/book5_figs_64_77.tex}
+\input{figures/book6_figs_01_10.tex}
+\input{figures/book6_figs_11_21.tex}
+\input{figures/book6_figs_22_33.tex}
+\input{figures/book7_figs_01_11.tex}
+\input{figures/book7_figs_12_23.tex}
+\input{figures/book7_figs_24_37.tex}
+\input{figures/book7_figs_38_51.tex}
+\input{figures/book8_figs_01_10.tex}
+\input{figures/book8_figs_11_18.tex}
+\input{figures/book8_figs_19_26.tex}
+\input{figures/book8_figs_27_33.tex}
+
+\begin{document}
+
+% ---- 书名扉页 ----
+\begin{titlepage}
+  \centering
+  \vspace*{2.6cm}
+  {\heiti\Huge\bfseries 圆 锥 曲 线 论\par}
+  \vspace{0.7cm}
+  {\Large\itshape Conica \quad $\cdot$ \quad \greek{Κωνικά}\par}
+  \vspace{0.45cm}
+  {\kaishu\Large （人类公有原典现代译注本 $\cdot$ 全八卷合璧：命题 I.1--60、II.1--53、III.1--56、IV.1--57、V.1--77、VI.1--33、VII.1--51 及卷 VIII 哈雷重构本 VIII.1--33）\par}
+  \vspace{2.0cm}
+  {\Large [古希腊]\,佩尔格的阿波罗尼奥斯（Apollonius of Perga）\quad 著\par}
+  \vspace{0.55cm}
+  {\kaishu\normalsize 附：欧托基奥斯（Eutocius）卷 I--IV 古注、帕普斯卷 VII 引理随文参注及哈雷 1710 卷 VIII 重构\par}
+  \vfill
+  {\kaishu\normalsize
+    卷 I--IV 主据 J.\,L.\,Heiberg 校勘 Teubner 希拉对页标准本（1891--1893）直译\\
+    卷 V--VIII 主据 Edmond Halley 牛津拉丁全本（1710）并直核牛津 1070 年阿拉伯原抄本 MS.\,Marsh\,667\\
+    参校 Commandino（1566）、Borelli（1661）、Balsam（1861）、Zeuthen（1886）与 Heath（1896）\\
+    采用现代学术书面汉语，遵循古希腊语/拉丁语审校规范与国家标点/数字标准\\
+    全部几何插图均为自主 TikZ 参数化矢量源码重绘\par}
+  \vspace{1.1cm}
+  {\normalsize \today\par}
+\end{titlepage}
+
+% ---- 卷首与目录 ----
+\frontmatter
+\tableofcontents
+\input{public_chapters/frontmatter_conventions.tex}
+
+% ---- 正文（100% 公有领域章节，严格遵循 Heiberg 原书次序） ----
+\mainmatter
+\input{public_chapters/book1_preface_defs.tex}
+\input{public_chapters/book1_props_01_10.tex}
+\input{public_chapters/book1_props_11_14.tex}
+\input{public_chapters/book1_props_15_16_defs2.tex}
+\input{public_chapters/book1_props_17_31.tex}
+\input{public_chapters/book1_props_32_41.tex}
+\input{public_chapters/book1_props_42_51.tex}
+\input{public_chapters/book1_props_52_60.tex}
+\input{public_chapters/book2_preface_01_14.tex}
+\input{public_chapters/book2_props_15_23.tex}
+\input{public_chapters/book2_props_24_33.tex}
+\input{public_chapters/book2_props_34_43.tex}
+\input{public_chapters/book2_props_44_49.tex}
+\input{public_chapters/book2_props_50_53.tex}
+\input{public_chapters/book3_props_01_15.tex}
+\input{public_chapters/book3_props_16_29.tex}
+\input{public_chapters/book3_props_30_40.tex}
+\input{public_chapters/book3_props_41_44.tex}
+\input{public_chapters/book3_props_45_52.tex}
+\input{public_chapters/book3_props_53_56.tex}
+\input{public_chapters/book4_preface_01_14.tex}
+\input{public_chapters/book4_props_15_23.tex}
+\input{public_chapters/book4_props_24_35.tex}
+\input{public_chapters/book4_props_36_43.tex}
+\input{public_chapters/book4_props_44_57.tex}
+\input{public_chapters/book5_preface_01_12.tex}
+\input{public_chapters/book5_props_13_26.tex}
+\input{public_chapters/book5_props_27_43.tex}
+\input{public_chapters/book5_props_44_54.tex}
+\input{public_chapters/book5_props_55_63.tex}
+\input{public_chapters/book5_props_64_77.tex}
+\input{public_chapters/book6_preface_01_10.tex}
+\input{public_chapters/book6_props_11_21.tex}
+\input{public_chapters/book6_props_22_33.tex}
+\input{public_chapters/book7_preface_01_11.tex}
+\input{public_chapters/book7_props_12_23.tex}
+\input{public_chapters/book7_props_24_37.tex}
+\input{public_chapters/book7_props_38_51.tex}
+\input{public_chapters/book8_preface_01_10.tex}
+\input{public_chapters/book8_props_11_18_scholion.tex}
+\input{public_chapters/book8_props_19_26.tex}
+\input{public_chapters/book8_props_27_33.tex}
+
+\end{document}

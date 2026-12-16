@@ -1,0 +1,659 @@
+% =============================================================================
+% book/public_chapters/book5_props_44_54.tex
+% 第五卷 命题 44--54（多法线交点定理、渐屈线 / 曲率中心分界定理及阿拉伯古注）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book V, pp. 27--42）
+% 现代学术书面汉语风格，遵循 la-to-zh / grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+% =============================================================================
+\section{多条法线的交点限制与法线条数上界（命题 44--50）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 V.44
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.44}{抛物线两法线交点处不能再引第三条同侧法线}{Halley 1710, pp.\,27--28}
+\halleypage{27--28}%
+
+\begin{protasis}
+如果向圆锥截线的主轴引出两条极小线段，延长使它们相交于一点，并从该交点另引任意一条直线穿越主轴与截线相交，那么这条直线夹在截线与主轴之间的部分必然不是极小线段。而且：如果所引直线位于两条极小线段之外，那么从该直线在曲线上的端点向主轴所作的真正极小线段，将在主轴上截出（邻接截线顶点的）比原直线所截更长的一段；如果所引直线介于两条极小线段之间，那么从该端点向主轴所作的真正极小线段将在主轴上截出更短的一段。如果截线是椭圆，那么两条极小线段与第三条直线都必须交于同一半长轴。（本命题先证明抛物线情形。）
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB\Gamma}$，主轴 $\gseg{\Delta H}$（顶点 $\Delta$）；同侧两条极小线段 $\gseg{BZ},\gseg{\Gamma E}$，延长交于轴另一侧的点 $\mathrm{O}$；垂线 $\gseg{OH}\perp\gseg{\Delta H}$，取 $\gseg{\Theta H}=\frac{1}{2}p$；纵坐标线 $\gseg{B\Pi},\gseg{\Gamma N}$；弦 $\gseg{B\Gamma}$ 延长交轴于 $\gamma$；从 $\mathrm{O}$ 引出的三条测试射线 $\gseg{O\Lambda K}$（外侧近顶点，纵坐标线 $\gseg{KM}$ 延长交弦于 $\Sigma$）、$\gseg{OTA}$（外侧远顶点，纵坐标线 $\gseg{AX}$ 延长交弦于 $\mathrm{P}$）以及 $\gseg{O\tau\Upsilon}$（介于两条法线之间，纵坐标线 $\gseg{\Upsilon\xi}$ 交弦于 $\Xi$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFortyFour
+  \caption{卷 V 命题 44：抛物线两法线 $\gseg{BZ},\gseg{\Gamma E}$ 交点 $\mathrm{O}$ 处的第三射线分析与矩形不变式 $\grect{B\Pi}{\Pi\Theta}=\grect{\Gamma N}{N\Theta}=\grect{OH}{H\Theta}$（Halley pp.\,27--28 点标）}
+  \label{fig:V.44}
+\end{figure}
+
+\begin{apollproof}
+先设截线是抛物线 $\gseg{AB\Gamma}$，主轴为 $\gseg{\Delta H}$，同侧两条极小线段 $\gseg{BZ},\gseg{\Gamma E}$ 延长交于点 $\mathrm{O}$；从 $\mathrm{O}$ 引出射线 $\gseg{O\Lambda K}$，先设它落在 $\gseg{O\Gamma},\gseg{OB}$ 之外（靠近顶点 $\Delta$）。我断言：$\gseg{K\Lambda}$ 不是极小线段，并且从点 $\mathrm{K}$ 向主轴所作的极小线段在主轴上截出邻接顶点 $\Delta$ 的一段大于 $\gseg{\Delta\Lambda}$。
+
+作垂线 $\gseg{OH},\gseg{B\Pi},\gseg{\Gamma N},\gseg{KM}$，并在轴上向顶点方向截取 $\gseg{\Theta H}$ 等于直边的一半。因为 $\gseg{BZ}$ 是极小线段且 $\gseg{B\Pi}$ 是纵坐标线，由本卷命题 13\apollref{V.13} 可知 $\gseg{\Pi Z}=\frac{1}{2}p=\gseg{\Theta H}$，从而 $\gseg{\Pi\Theta}=\gseg{ZH}$。于是
+\[
+\gseg{H\Theta}:\gseg{\Theta\Pi}=\gseg{\Pi Z}:\gseg{ZH}=\gseg{\Pi B}:\gseg{OH},
+\]
+所以 $\grect{OH}{H\Theta}=\grect{B\Pi}{\Pi\Theta}$。同理可证 $\grect{\Gamma N}{N\Theta}=\grect{OH}{H\Theta}$。因此
+\[
+\grect{\Pi B}{\Theta\Pi}=\grect{\Gamma N}{N\Theta}\implies \gseg{\Pi B}:\gseg{\Gamma N}=\gseg{N\Theta}:\gseg{\Theta\Pi}.
+\]
+连接弦 $\gseg{B\Gamma}$ 并延长交主轴 $\gseg{\Delta H}$ 于点 $\gamma$，同时延长 $\gseg{KM}$ 交弦于 $\Sigma$。由相似三角形得 $\gseg{\Pi B}:\gseg{\Gamma N}=\gseg{\Pi\gamma}:\gseg{\gamma N}$，于是 $\gseg{\Pi\gamma}:\gseg{\gamma N}=\gseg{N\Theta}:\gseg{\Theta\Pi}$，取分比得 $\gseg{\Pi N}:\gseg{\gamma N}=\gseg{\Pi N}:\gseg{\Theta\Pi}$，因此 $\gseg{\gamma N}=\gseg{\Pi\Theta}$。
+
+由此立刻可知 $\gseg{\gamma M}<\gseg{\Pi\Theta}$，所以 $\gseg{\Pi M}:\gseg{M\gamma}>\gseg{\Pi M}:\gseg{\Pi\Theta}$；取合比得
+\[
+\gseg{\Pi\gamma}:\gseg{\gamma M}=\gseg{\Pi B}:\gseg{M\Sigma}>\gseg{M\Theta}:\gseg{\Theta\Pi},
+\]
+从而 $\grect{B\Pi}{\Pi\Theta}>\grect{\Sigma M}{M\Theta}$；又因为抛物线上的点 $\mathrm{K}$ 落在弦延长线上的点 $\Sigma$ 下方（$\gseg{KM}<\gseg{\Sigma M}$），所以更加有 $\grect{B\Pi}{\Pi\Theta}>\grect{KM}{M\Theta}$。代换 $\grect{B\Pi}{\Pi\Theta}=\grect{OH}{H\Theta}$，得到 $\grect{OH}{H\Theta}>\grect{KM}{M\Theta}$，从而
+\[
+\gseg{OH}:\gseg{KM}=\gseg{H\Lambda}:\gseg{\Lambda M}>\gseg{M\Theta}:\gseg{\Theta H}.
+\]
+取合比推得 $\gseg{H\Theta}>\gseg{M\Lambda}$。但 $\gseg{H\Theta}$ 等于直边的一半，所以 $\gseg{M\Lambda}$ 小于直边的一半。因此从点 $\mathrm{K}$ 向主轴所作的极小线段截出的轴段大于 $\gseg{\Delta\Lambda}$，而且由本卷命题 24\apollref{V.24} 可知 $\gseg{K\Lambda}$ 不是极小线段。
+
+其次，设从 $\mathrm{O}$ 向 $\gseg{OB},\gseg{O\Gamma}$ 外侧（远离顶点 $\Delta$ 的一侧）引出另一条射线 $\gseg{OTA}$，作纵坐标线 $\gseg{AX}$ 并延长交弦 $\gseg{B\Gamma}$ 的延长线于 $\mathrm{P}$。因为 $\gseg{\Pi\Theta}=\gseg{\gamma N}$，所以 $\gseg{\gamma X}>\gseg{\Pi\Theta}$，从而 $\gseg{\Pi X}:\gseg{X\gamma}<\gseg{X\Pi}:\gseg{\Pi\Theta}$；在两比后项中分别减去前项得到 $\gseg{X\Pi}:\gseg{\Pi\gamma}<\gseg{X\Pi}:\gseg{X\Theta}$，再取合比得
+\[
+\gseg{X\gamma}:\gseg{\gamma\Pi}=\gseg{XP}:\gseg{\Pi B}<\gseg{\Pi\Theta}:\gseg{\Theta X},
+\]
+于是 $\grect{\Theta X}{XP}<\grect{B\Pi}{\Pi\Theta}$；又因为 $\gseg{AX}<\gseg{XP}$，更加有 $\grect{AX}{X\Theta}<\grect{B\Pi}{\Pi\Theta}=\grect{OH}{H\Theta}$。从而 $\gseg{AX}:\gseg{OH}=\gseg{XT}:\gseg{TH}<\gseg{H\Theta}:\gseg{\Theta X}$，由此得到 $\gseg{H\Theta}>\gseg{XT}$，即 $\gseg{XT}$ 小于直边的一半。因此从点 $\mathrm{A}$ 所作的极小线段截出的轴段大于 $\gseg{\Delta T}$，而且 $\gseg{AT}$ 不是极小线段。
+
+最后，设从 $\mathrm{O}$ 在 $\gseg{OB}$ 与 $\gseg{O\Gamma}$ 之间引出中间射线 $\gseg{O\tau\Upsilon}$，作纵坐标线 $\gseg{\Upsilon\xi}$ 交弦 $\gseg{B\Gamma}$ 于 $\Xi$。因为 $\gseg{\Pi\Theta}=\gseg{\gamma N}$，所以 $\gseg{\xi\gamma}>\gseg{\Pi\Theta}$，从而 $\gseg{\Pi\xi}:\gseg{\xi\gamma}<\gseg{\Pi\xi}:\gseg{\Pi\Theta}$；取合比得
+\[
+\gseg{\Pi\gamma}:\gseg{\gamma\xi}=\gseg{B\Pi}:\gseg{\Xi\xi}<\gseg{\xi\Theta}:\gseg{\Theta\Pi},
+\]
+于是 $\grect{B\Pi}{\Pi\Theta}<\grect{\Xi\xi}{\xi\Theta}$；因为曲线上的点 $\Upsilon$ 高于弦上的点 $\Xi$（$\gseg{\Upsilon\xi}>\gseg{\Xi\xi}$），更加有 $\grect{OH}{H\Theta}=\grect{B\Pi}{\Pi\Theta}<\grect{\Upsilon\xi}{\xi\Theta}$。由此得
+\[
+\gseg{OH}:\gseg{\Upsilon\xi}=\gseg{H\tau}:\gseg{\tau\xi}<\gseg{\xi\Theta}:\gseg{\Theta H},
+\]
+从而 $\gseg{H\Theta}<\gseg{\tau\xi}$，即 $\gseg{\tau\xi}$ 大于直边的一半。因此从点 $\Upsilon$ 所作的极小线段截出的轴段小于 $\gseg{\Delta\tau}$，而且 $\gseg{\Upsilon\tau}$ 不是极小线段。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop44}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.45
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.45}{双曲线与椭圆两法线交点处不能再引第三条同侧法线}{Halley 1710, pp.\,28--32}
+\halleypage{28--32}%
+
+\begin{protasis}
+如果截线 $\gseg{AB\Gamma\Delta}$ 是双曲线或椭圆（主轴为 $\gseg{M\Delta}$、中心为 $\mathrm{N}$），并且引出两条同侧极小线段 $\gseg{BE},\gseg{\Gamma Z}$ 延长交于点 $\Theta$（在椭圆中两条极小线段都交于同一半长轴），那么从点 $\Theta$ 引出的任何第三条射线，其夹在截线与主轴之间的部分都不是极小线段，而且其曲线端点所对应的真正极小线段在主轴上截出的线段大小关系与前题完全相同。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线或椭圆 $\gseg{AB\Gamma\Delta}$，主轴 $\gseg{M\Delta}$（顶点 $\Delta$、中心 $\mathrm{N}$）；同侧两条极小线段 $\gseg{BE},\gseg{\Gamma Z}$ 交于 $\Theta$；垂线 $\gseg{\Theta M}\perp\gseg{M\Delta}$，平行线 $\gseg{N\Xi}\parallel\gseg{M\Theta}$ 与 $\gseg{\Theta\Xi}\parallel\gseg{MN}$；分点 $\Pi$ 在 $\gseg{N\Xi}$ 所在直线上、$\mathrm{O}$ 在主轴上，使 $\gseg{\Xi\Pi}:\gseg{\Pi N}=\gseg{NO}:\gseg{OM}=d:p$；过 $\Pi$ 作水平线 $\gseg{\Pi X}\parallel\gseg{\Delta N}$，过 $\mathrm{O}$ 作垂线 $\gseg{OP}\parallel\gseg{M\Theta}$，两线交于点 $\xi$（即阿波罗尼奥斯辅助等轴双曲线的中心）；弦 $\gseg{\Gamma B}$ 延长交 $\gseg{\Pi X}$ 于 $\mathrm{T}$；曲线上外侧测试点 $\mathrm{K}$（近顶点，射线 $\gseg{\Theta\Lambda K}$）、$\mathrm{A}$（远顶点，射线 $\gseg{\Theta\lambda A}$）及中间测试点 $\Phi$（射线 $\gseg{\Theta\omega\Phi}$），以及各点向主轴与 $\gseg{\Pi X}$ 所作的纵坐标垂线。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropFortyFiveHyp
+    \par\smallskip{\small （a）双曲线情形}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropFortyFiveEll
+    \par\smallskip{\small （b）椭圆情形}
+  \end{minipage}
+  \caption{卷 V 命题 45：双曲线与椭圆两法线交点 $\Theta$ 处的矩形不变式 $\grect{B\Upsilon}{\Upsilon\xi}=\grect{\Gamma\delta}{\delta\xi}=\text{矩形 }\gseg{N\Pi\xi O}=\text{矩形 }\gseg{X\Theta P\xi}$（Halley pp.\,29--31 点标）}
+  \label{fig:V.45}
+\end{figure}
+
+\begin{apollproof}
+首先考察在两条法线外侧靠近顶点 $\Delta$ 所引的射线 $\gseg{\Theta\Lambda K}$。我断言：$\gseg{K\Lambda}$ 不是极小线段，并且从点 $\mathrm{K}$ 向主轴所作的极小线段在主轴上截出邻接顶点 $\Delta$ 的一段大于 $\gseg{\Delta\Lambda}$。
+
+从 $\Theta$ 向主轴作垂线 $\gseg{\Theta M}$，过中心 $\mathrm{N}$ 作 $\gseg{N\Xi}\parallel\gseg{M\Theta}$，过 $\Theta$ 作 $\gseg{\Theta\Xi}\parallel\gseg{MN}$，并延长 $\gseg{N\Xi}$ 交射线 $\gseg{\Theta\Gamma},\gseg{\Theta B}$ 于点 $\beta,\theta$（以及交其他测试射线于 $\eta,o,\alpha$）。在 $\gseg{N\Xi}$ 与 $\gseg{NM}$ 所在直线上分别取点 $\Pi,\mathrm{O}$，使
+\[
+\gseg{\Xi\Pi}:\gseg{\Pi N}=\gseg{NO}:\gseg{OM}=\text{横直径}:\text{直边}
+\]
+（在双曲线中 $\Pi$ 落在 $\mathrm{N},\Xi$ 之间且 $\mathrm{O}$ 落在 $\mathrm{N},\mathrm{M}$ 之间；在椭圆中 $\mathrm{N}$ 落在 $\Pi,\Xi$ 之间且 $\mathrm{M}$ 落在 $\mathrm{N},\mathrm{O}$ 之间）。过 $\Pi$ 作 $\gseg{\Pi X}\parallel\gseg{\Delta N}$，过 $\mathrm{O}$ 作 $\gseg{OP}\parallel\gseg{M\Theta}$，设这两条直线交于点 $\xi$；再作曲线各点向主轴及 $\gseg{\Pi X}$ 的垂线 $\gseg{B\Sigma\Upsilon},\gseg{\Gamma H\delta},\gseg{K\tau\gamma}$，并连接弦 $\gseg{\Gamma B}$ 延长交 $\gseg{\Pi X}$ 于点 $\mathrm{T}$。
+
+\textbf{第一步：建立阿波罗尼奥斯矩形不变式。}因为 $\gseg{BE}$ 是极小线段，由本卷命题 14 与命题 15\apollref{V.14, V.15}\halleynote{Halley 1710（p.\,29）此处援引命题 9 与命题 10（充分定理），从已知极小线段反推比例关系实际直接援引逆定理命题 14 与命题 15。}可知 $\gseg{N\Sigma}:\gseg{\Sigma E}=d:p=\gseg{NO}:\gseg{OM}$。在双曲线中取合比、在椭圆中取分比，得
+\[
+\gseg{MN}:\gseg{NO}=\gseg{EN}:\gseg{N\Sigma}.
+\]
+在两比的前后项中以较大项减去较小项（在双曲线中 $\gseg{ME}=\gseg{MN}-\gseg{EN}$、$\gseg{O\Sigma}=\gseg{NO}-\gseg{N\Sigma}$，在椭圆中 $\gseg{ME}=\gseg{EN}-\gseg{MN}$、$\gseg{O\Sigma}=\gseg{N\Sigma}-\gseg{NO}$），就得到 $\gseg{ME}:\gseg{O\Sigma}=\gseg{MN}:\gseg{NO}$；又 $\gseg{O\Sigma}=\gseg{\xi\Upsilon}$，所以 $\gseg{EM}:\gseg{\xi\Upsilon}=\gseg{MN}:\gseg{NO}$。
+
+同理，由 $\gseg{\Xi\Pi}:\gseg{\Pi N}=\gseg{N\Sigma}:\gseg{\Sigma E}$，在双曲线中取合比、在椭圆中取分比，得
+\[
+\gseg{\Xi N}:\gseg{N\Pi}=\gseg{NE}:\gseg{E\Sigma}=\gseg{N\theta}:\gseg{B\Sigma}
+\]
+（由相似三角形）；注意到 $\gseg{N\Pi}=\gseg{\Sigma\Upsilon}$，于是双曲线中将前后项分别相加、椭圆中以较大项减去较小项，立即得到 $\gseg{\Xi\theta}:\gseg{B\Upsilon}=\gseg{\Xi N}:\gseg{N\Pi}$。
+
+现在考察矩形 $\gseg{\Xi NM\Theta}$ 与矩形 $\gseg{N\Pi\xi O}$ 的面积之比：该比由 $\gseg{\Xi N}:\gseg{N\Pi}$ 与 $\gseg{MN}:\gseg{NO}$ 复合而成，因而等价于由 $\gseg{\Xi\theta}:\gseg{B\Upsilon}$ 与 $\gseg{EM}:\gseg{\xi\Upsilon}$ 复合而成。然而由相似三角形可知 $\gseg{\Xi\theta}:\gseg{\Theta\Xi}=\gseg{\Theta M}:\gseg{ME}$，所以矩形 $\gseg{NM\Theta\Xi}$ 等于 $\grect{\Xi\theta}{EM}$；由此立即推得
+\[
+\text{矩形 }\gseg{N\Pi\xi O}=\grect{B\Upsilon}{\Upsilon\xi}.
+\]
+完全同理可证 $\text{矩形 }\gseg{N\Pi\xi O}=\grect{\Gamma\delta}{\delta\xi}$，从而 $\grect{B\Upsilon}{\Upsilon\xi}=\grect{\Gamma\delta}{\delta\xi}$。进而 $\gseg{B\Upsilon}:\gseg{\Gamma\delta}=\gseg{\delta\xi}:\gseg{\xi\Upsilon}$。但由弦 $\gseg{T\Gamma B}$ 的相似三角形可知 $\gseg{B\Upsilon}:\gseg{\Gamma\delta}=\gseg{T\Upsilon}:\gseg{T\delta}$，于是 $\gseg{T\Upsilon}:\gseg{T\delta}=\gseg{\delta\xi}:\gseg{\xi\Upsilon}$，取分比就得到 $\gseg{T\delta}=\gseg{\xi\Upsilon}$。
+
+\textbf{第二步：外侧近顶点射线 $\gseg{\Theta\Lambda K}$。}由 $\gseg{T\delta}=\gseg{\xi\Upsilon}$ 可知 $\gseg{T\gamma}<\gseg{\Upsilon\xi}$，与前题一样通过取合比并利用点 $\mathrm{K}$ 落在弦延长线下方，推得
+\[
+\text{矩形 }\gseg{N\Pi\xi O}=\grect{B\Upsilon}{\Upsilon\xi}>\grect{K\gamma}{\gamma\xi}.
+\]
+又由 $\gseg{NO}:\gseg{OM}=\gseg{\Xi\Pi}:\gseg{\Pi N}$ 可知 $\text{矩形 }\gseg{N\Pi\xi O}=\text{矩形 }\gseg{X\Theta P\xi}=\grect{\Theta X}{X\xi}$，因此 $\grect{\Theta X}{X\xi}>\grect{K\gamma}{\gamma\xi}$。设射线 $\gseg{\Theta K}$ 交 $\gseg{\Pi X}$ 于 $\zeta$，由 $\gseg{\Theta X}:\gseg{K\gamma}=\gseg{X\zeta}:\gseg{\zeta\gamma}$ 推得 $\gseg{X\zeta}:\gseg{\zeta\gamma}>\gseg{\gamma\xi}:\gseg{\xi X}$，取合比就得到 $\gseg{\xi X}>\gseg{\zeta\gamma}$。进而
+\[
+\gseg{\Xi\Theta}:\gseg{\xi X}<\gseg{\Xi\Theta}:\gseg{\zeta\gamma}=\gseg{\Xi\eta}:\gseg{K\gamma},
+\]
+因为 $\gseg{\Xi\Theta}=\gseg{MN}$ 且 $\gseg{X\xi}=\gseg{MO}$，就有 $\gseg{\Xi N}:\gseg{N\Pi}=\gseg{MN}:\gseg{MO}<\gseg{\Xi\eta}:\gseg{K\gamma}$。在双曲线中取差、在椭圆中取和，得到 $\gseg{N\eta}:\gseg{K\tau}>\gseg{\Xi N}:\gseg{N\Pi}$；而 $\gseg{N\eta}:\gseg{K\tau}=\gseg{N\Lambda}:\gseg{\Lambda\tau}$，所以 $\gseg{N\Lambda}:\gseg{\Lambda\tau}>\gseg{\Xi N}:\gseg{N\Pi}$。再在双曲线中取分比、在椭圆中取合比，得
+\[
+\gseg{N\tau}:\gseg{\tau\Lambda}>\gseg{\Xi\Pi}:\gseg{\Pi N}=\text{横直径}:\text{直边}.
+\]
+因此，如果在轴上求一点使 $\gseg{N\tau}$ 与之成横直径对直边之比，所得截段必然大于 $\gseg{\Lambda\tau}$，从而由本卷命题 9、10 与命题 25\apollref{V.9, V.10, V.25}，从点 $\mathrm{K}$ 所作的真正极小线段截出邻接顶点 $\Delta$ 的轴段大于 $\gseg{\Delta\Lambda}$，而且 $\gseg{K\Lambda}$ 不是极小线段。
+
+\textbf{第三步：外侧远顶点射线 $\gseg{\Theta\lambda A}$ 与中间射线 $\gseg{\Theta\omega\Phi}$。}对外侧远顶点射线 $\gseg{\Theta\lambda A}$（垂足 $\sigma$ 在轴上、$\mathrm{I}$ 在 $\gseg{\Pi X}$ 上），同理因为 $\gseg{T\delta}=\gseg{\Upsilon\xi}$ 得到 $\gseg{T\delta}>\gseg{\xi I}$，并由曲线低于弦延长线推得 $\grect{AI}{I\xi}<\grect{\Gamma\delta}{\delta\xi}=\text{矩形 }\gseg{X\Theta P\xi}$，随后沿完全相同的比例链得出 $\gseg{N\sigma}:\gseg{\sigma\lambda}>\text{横直径}:\text{直边}$，所以从点 $\mathrm{A}$ 所作的真正极小线段截出的轴段大于 $\gseg{\Delta\lambda}$，而且 $\gseg{A\lambda}$ 不是极小线段。
+
+反之，对介于 $\gseg{BE}$ 与 $\gseg{\Gamma Z}$ 之间的射线 $\gseg{\Theta\omega\Phi}$（垂足 $\mu$ 在轴上、$\nu$ 在 $\gseg{\Pi X}$ 上），因为曲线高于弦 $\gseg{\Gamma B}$，不等号全程反向，推得 $\grect{\Phi\nu}{\nu\xi}>\text{矩形 }\gseg{X\Theta P\xi}$，最终得出
+\[
+\gseg{N\mu}:\gseg{\mu\omega}<\text{横直径}:\text{直边}.
+\]
+因此从点 $\Phi$ 所作的真正极小线段截出的轴段小于 $\gseg{\Delta\omega}$，而且 $\gseg{\Phi\omega}$ 也不是极小线段。
+\end{apollproof}
+
+\begin{modernnote}[现代解析解读 · 命题 44--45：阿波罗尼奥斯辅助等轴双曲线的诞生]
+命题 44 与 45 是整部《圆锥曲线论》最核心的技术引擎之一。从现代解析几何来看，给定平面上任意一点 $\Theta=(x_{M},-y_{\Theta})$，有心圆锥曲线 $\frac{x^{2}}{a^{2}}\mp\frac{y^{2}}{b^{2}}=1$（上负下正分别对应双曲线与椭圆）上点 $(x,y)$ 处的法线经过 $\Theta$ 的充要条件是
+\[
+\left(x-\frac{a^{2}}{a^{2}\pm b^{2}}\,x_{M}\right)\left(y\pm\frac{b^{2}}{a^{2}\pm b^{2}}\,y_{\Theta}\right)
+=\mp\frac{a^{2}b^{2}}{(a^{2}\pm b^{2})^{2}}\,x_{M}y_{\Theta}.
+\]
+阿波罗尼奥斯在命题 45 第一步所构造的矩形 $\gseg{N\Pi\xi O}$ 及其两条延长边 $\gseg{\Pi X},\gseg{OP}$，\textbf{分毫不差地给出了这条被称为“阿波罗尼奥斯双曲线（Hyperbola of Apollonius）”的辅助等轴双曲线的中心 $\xi$、两条渐近线与常面积 $\text{矩形 }\gseg{N\Pi\xi O}$}。凡是满足 $\grect{B\Upsilon}{\Upsilon\xi}=\text{矩形 }\gseg{N\Pi\xi O}$ 的曲线点，恰好就是过 $\Theta$ 的法线的垂足；而当测试点落在该双曲线外侧（矩形偏小）或内侧（矩形偏大）时，该点处真正法线的轴截距便随之确定地大于或小于射线截距——这一套精妙的面积不等式，正是紧接着命题 51--52 推出圆锥曲线\textbf{渐屈线}的直接利器。
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop45}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.46
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.46}{椭圆含半短轴在内的两法线交点处不能再引同象限第三法线}{Halley 1710, p.\,32}
+\halleypage{32}%
+
+\begin{protasis}
+如果在椭圆的任一象限内向长轴引出两条极小线段，其中一条经过截线中心（即半短轴），并延长使它们相交，那么从该交点向同一象限不能再引任何其他直线使其被长轴截出极小线段。而且：如果所引直线位于该斜极小线段与长轴顶点之间，那么从其端点向长轴所作的真正极小线段截出的（邻接顶点的）长轴段大于原直线所截；如果所引直线位于另一侧（朝向短轴），那么真正极小线段截出的长轴段小于原直线所截。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{\Delta E}$、中心 $\mathrm{Z}$；过中心的极小线段 $\gseg{ZA}$（半短轴）与同象限斜极小线段 $\gseg{BH}$，延长交于点 $\mathrm{K}$；测试射线 $\gseg{K\Theta\Gamma}$（靠近顶点 $\Delta$）与 $\gseg{KM\Lambda}$（靠近短轴 $\gseg{ZA}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFortySix
+  \caption{卷 V 命题 46：椭圆半短轴 $\gseg{ZA}$ 与同象限法线 $\gseg{BH}$ 交于 $\mathrm{K}$，则同象限内无第三法线过 $\mathrm{K}$（Halley p.\,32 点标）}
+  \label{fig:V.46}
+\end{figure}
+
+\begin{apollproof}
+设椭圆 $\gseg{AB\Gamma}$ 的长轴为 $\gseg{\Delta E}$，中心为 $\mathrm{Z}$；过中心作垂线 $\gseg{ZA}$ 延长交同象限极小线段 $\gseg{BH}$ 的延长线于点 $\mathrm{K}$，并从 $\mathrm{K}$ 引出射线 $\gseg{K\Theta\Gamma}$（落在 $\gseg{BH}$ 与顶点 $\Delta$ 之间）。我断言：$\gseg{\Theta\Gamma}$ 不是极小线段，并且从点 $\Gamma$ 所作的极小线段截出邻接顶点 $\Delta$ 的长轴段大于 $\gseg{\Delta\Theta}$。
+
+如果 $\gseg{\Gamma\Theta}$ 是极小线段，那么根据本卷命题 40\apollref{V.40}，它延长后必与极小线段 $\gseg{BH}$ 相交于象限角 $\gang{\Delta ZK}$ 内部；然而 $\gseg{\Gamma\Theta}$ 仅在短轴延长线上的点 $\mathrm{K}$ 处与 $\gseg{BH}$ 相交，矛盾。所以 $\gseg{\Theta\Gamma}$ 不是极小线段。又因为从点 $\Gamma$ 所作的真正极小线段必与极小线段 $\gseg{BH}$ 交于角 $\gang{HZK}$ 内部\apollref{V.40}，所以它必在 $\Theta$ 右侧（即比 $\Theta$ 更远离顶点 $\Delta$ 处）与长轴相交，从而截出大于 $\gseg{\Delta\Theta}$ 的长轴段。
+
+反之，如果在 $\gseg{BH}$ 的另一侧（靠近短轴）引出射线 $\gseg{\Lambda MK}$，同理根据本卷命题 40\apollref{V.40}，$\gseg{\Lambda M}$ 不是极小线段，而且从点 $\Lambda$ 所作的真正极小线段因为必与 $\gseg{BH}$ 交于角 $\gang{HZK}$ 内部，所以必在 $\mathrm{M}$ 左侧与长轴相交，截出小于 $\gseg{\Delta M}$ 的长轴段。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop46}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.47
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.47}{半椭圆内四条极小线段不能共点}{Halley 1710, pp.\,32--33}
+\halleypage{32--33}%
+
+\begin{protasis}
+在同一个半椭圆内引向长轴的四条极小线段（延长后），不可能相交于同一点。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma\Delta}$，长轴 $\gseg{A\Delta}$；反证假设四条半椭圆极小线段 $\gseg{K\Gamma},\gseg{\Lambda E},\gseg{MZ},\gseg{\Theta B}$ 共交于点 $\mathrm{H}$；按是否包含过中心的垂线以及中心 $\Pi$ 的位置分三图考察（图（c）中作 $\gseg{\Pi X}\perp\gseg{A\Delta}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.32\linewidth}
+    \centering
+    \figBookFivePropFortySevenA
+    \par\smallskip{\small （a）一条过中心 $\Theta$}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.32\linewidth}
+    \centering
+    \figBookFivePropFortySevenB
+    \par\smallskip{\small （b）三条落在同一半轴}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.32\linewidth}
+    \centering
+    \figBookFivePropFortySevenC
+    \par\smallskip{\small （c）左右象限各两条}
+  \end{minipage}
+  \caption{卷 V 命题 47：同一半椭圆内四条极小线段不能共点的三类穷举反证（Halley p.\,33 点标）}
+  \label{fig:V.47}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma\Delta}$ 是椭圆，其长轴为 $\gseg{A\Delta}$。如果可能，设四条极小线段 $\gseg{K\Gamma},\gseg{\Lambda E},\gseg{MZ},\gseg{\Theta B}$ 延长后共交于同一点 $\mathrm{H}$。这四条极小线段中，要么有一条垂直于长轴 $\gseg{A\Delta}$，要么没有一条垂直于长轴。
+
+\textbf{情形一（图（a））：}设其中一条 $\gseg{B\Theta}$ 垂直于长轴 $\gseg{A\Delta}$。由本卷命题 15\apollref{V.15} 可知点 $\Theta$ 必为椭圆中心。其余三条极小线段中至少有两条落在同一象限（例如 $\gseg{K\Gamma}$ 与 $\gseg{E\Lambda}$），延长 $\gseg{K\Gamma}$ 交 $\gseg{B\Theta}$ 于 $\mathrm{H}$；那么根据本卷命题 46\apollref{V.46}，过 $\mathrm{H}$ 的第三条射线 $\gseg{EH}$ 的截段 $\gseg{E\Lambda}$ 不可能是极小线段，与假设矛盾。
+
+\textbf{情形二（图（b））：}设四条线段没有一条垂直于长轴，且椭圆中心 $\Pi$ 落在 $\gseg{B\Theta}$ 与 $\gseg{\Gamma K}$ 之间（于是同一半长轴上聚集了三条极小线段 $\gseg{\Gamma K},\gseg{E\Lambda},\gseg{ZM}$ 共交于 $\mathrm{H}$）。这直接与本卷命题 45\apollref{V.45} 相矛盾。
+
+\textbf{情形三（图（c））：}设中心 $\Pi$ 恰好介于 $\gseg{K\Gamma}$ 与 $\gseg{\Lambda E}$ 之间（左右两象限各两条）。过中心 $\Pi$ 向长轴作垂线 $\gseg{\Pi X}$；根据本卷命题 40\apollref{V.40}，左象限两条极小线段 $\gseg{E\Lambda},\gseg{ZM}$ 的交点必位于直角象限 $\gang{A\Pi X}$ 内部，而右象限两条极小线段 $\gseg{B\Theta},\gseg{\Gamma K}$ 的交点必位于直角象限 $\gang{\Delta\Pi X}$ 内部；两者分处垂线 $\gseg{\Pi X}$ 两侧，绝不可能重合于同一点 $\mathrm{H}$。
+
+综上，四条半椭圆极小线段绝不可能相交于同一点。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop47}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.48
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.48}{椭圆同象限的三条极大线段不能共点}{Halley 1710, p.\,33}
+\halleypage{33}%
+
+\begin{protasis}
+引向椭圆同一象限的三条极大线段不可能相交于同一点。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、短轴 $\gseg{B\Delta}$；反证假设同一象限 $\gseg{AB}$ 内的三条极大线段 $\gseg{E\Lambda},\gseg{ZK},\gseg{H\Theta}$ 共交于点 $\mathrm{M}$，并交长轴于 $\mathrm{N},\Xi,\mathrm{X}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFortyEight
+  \caption{卷 V 命题 48：椭圆同象限三条极大线段 $\gseg{E\Lambda},\gseg{ZK},\gseg{H\Theta}$ 不能共点（Halley p.\,33 点标）}
+  \label{fig:V.48}
+\end{figure}
+
+\begin{apollproof}
+设椭圆 $\gseg{AB\Gamma}$ 的长轴为 $\gseg{A\Gamma}$、短轴为 $\gseg{B\Delta}$。如果可能，设引向同一象限的三条极大线段 $\gseg{E\Lambda},\gseg{ZK},\gseg{H\Theta}$ 共交于点 $\mathrm{M}$。根据本卷命题 23\apollref{V.23}，它们夹在曲线与长轴之间的三段 $\gseg{EN},\gseg{Z\Xi},\gseg{HX}$ 全都是引向同一半长轴的极小线段，并且共交于同一点 $\mathrm{M}$。但这与本卷命题 45 及命题 46\apollref{V.45, V.46} 相矛盾。因此，引向椭圆同一象限的三条极大线段不可能相交于同一点。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop48}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.49
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.49}{抛物线距顶点不超过半直边的轴垂线上无对侧法线}{Halley 1710, p.\,33}
+\halleypage{33}%
+
+\begin{protasis}
+在任意圆锥截线中，如果在主轴上距截线顶点不超过直边一半的任意一点处作主轴的垂线，并在该垂线上（轴外）任取一点，从这一点向垂线与顶点之间的截线另一侧引出任意一条直线，那么从该直线在曲线上的端点向主轴所作的极小线段绝不是原直线的一部分，而且它在主轴上截出（邻接顶点的）线段大于原直线所截出的轴段。（本命题先证明抛物线情形。）
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB}$，主轴 $\gseg{B\Gamma}$（顶点 $\mathrm{B}$）；轴上点 $\mathrm{E}$ 满足 $\gseg{EB}\le\frac{1}{2}p$；垂线 $\gseg{E\Delta}\perp\gseg{B\Gamma}$，轴外点 $\Delta$；射线 $\gseg{\Delta\Theta A}$ 交轴于 $\Theta$、交曲线于 $\mathrm{A}$；纵坐标线 $\gseg{AH}$ 及真实极小线段 $\gseg{A\Gamma}$（$\gseg{H\Gamma}=\frac{1}{2}p$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFortyNine
+  \caption{卷 V 命题 49：抛物线轴上 $\gseg{BE}\le p/2$ 处垂线上任意点 $\Delta$ 至对侧曲线均无法线（Halley p.\,33 点标）}
+  \label{fig:V.49}
+\end{figure}
+
+\begin{apollproof}
+先设 $\gseg{AB}$ 是抛物线，其轴为 $\gseg{B\Gamma}$，垂线为 $\gseg{E\Delta}$ 且 $\gseg{EB}\le\frac{1}{2}p$；在 $\gseg{\Delta E}$ 上取轴外点 $\Delta$ 并引直线 $\gseg{\Delta\Theta A}$。我断言：$\gseg{A\Theta}$ 不是极小线段，并且从点 $\mathrm{A}$ 所作的极小线段截出的轴段大于 $\gseg{B\Theta}$。
+
+作纵坐标线 $\gseg{AH}$。因为 $\gseg{EB}\le\frac{1}{2}p$ 且点 $\mathrm{H}$ 在 $\mathrm{B},\mathrm{E}$ 之间，所以 $\gseg{EH}<\frac{1}{2}p$，更加有 $\gseg{\Theta H}<\frac{1}{2}p$。截取 $\gseg{H\Gamma}=\frac{1}{2}p$ 并连接 $\gseg{A\Gamma}$；由本卷命题 8\apollref{V.8} 可知 $\gseg{A\Gamma}$ 是极小线段，所以由命题 24\apollref{V.24} 可知 $\gseg{A\Theta}$ 不是极小线段，而且真正的极小线段 $\gseg{A\Gamma}$ 截出大于 $\gseg{BE}$（更加大于 $\gseg{B\Theta}$）的轴段。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop49}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.50
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.50}{双曲线与椭圆距顶点不超过半直边的轴垂线上无对侧法线}{Halley 1710, p.\,34}
+\halleypage{34}%
+
+\begin{protasis}
+如果截线 $\gseg{AB}$ 是双曲线或椭圆（主轴为 $\gseg{B\Gamma}$、中心为 $\Gamma$），作轴垂线 $\gseg{\Delta E}$ 使 $\gseg{BE}\le\frac{1}{2}p$，并从垂线上点 $\Delta$ 引出直线 $\gseg{\Delta ZA}$（在椭圆中必须落在同一半长轴内），那么 $\gseg{AZ}$ 不是极小线段，而且从点 $\mathrm{A}$ 所作的真正极小线段截出邻接顶点 $\mathrm{B}$ 的轴段大于 $\gseg{BZ}$。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线或椭圆 $\gseg{AB}$，主轴 $\gseg{B\Gamma}$（顶点 $\mathrm{B}$、中心 $\Gamma$）；垂线 $\gseg{\Delta E}\perp\gseg{B\Gamma}$ 且 $\gseg{BE}\le\frac{1}{2}p$；射线 $\gseg{\Delta ZA}$；纵坐标线 $\gseg{AH}$ 及真实极小线段 $\gseg{A\Theta}$（$\gseg{\Gamma H}:\gseg{H\Theta}=d:p$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropFiftyHyp
+    \par\smallskip{\small （a）双曲线情形}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropFiftyEll
+    \par\smallskip{\small （b）椭圆情形}
+  \end{minipage}
+  \caption{卷 V 命题 50：双曲线与椭圆轴上 $\gseg{BE}\le p/2$ 处垂线上点 $\Delta$ 至对侧（同半轴）均无法线（Halley p.\,34 点标）}
+  \label{fig:V.50}
+\end{figure}
+
+\begin{apollproof}
+作纵坐标线 $\gseg{AH}$。因为 $\gseg{BE}\le\frac{1}{2}p$ 且 $\gseg{\Gamma B}$ 是半横轴，所以比 $\gseg{\Gamma B}:\gseg{BE}$ 不小于横直径对直边之比。又因为点 $\mathrm{H}$ 落在 $\mathrm{B},\mathrm{E}$ 之间，在双曲线中 $\gseg{\Gamma H}>\gseg{\Gamma B}$ 且 $\gseg{HE}<\gseg{BE}$，在椭圆中（注意 $\gseg{\Gamma B}-\gseg{BH}=\gseg{\Gamma H}$、$\gseg{BE}-\gseg{BH}=\gseg{HE}$ 且 $\gseg{\Gamma B}>\gseg{BE}$）同样有
+\[
+\gseg{\Gamma H}:\gseg{HE}>\gseg{\Gamma B}:\gseg{BE}\ge\text{横直径}:\text{直边}.
+\]
+因此，在轴上取点 $\Theta$ 使 $\gseg{H\Gamma}:\gseg{H\Theta}=\text{横直径}:\text{直边}$，必然有 $\gseg{H\Theta}>\gseg{HE}>\gseg{HZ}$。根据本卷命题 9 与命题 10\apollref{V.9, V.10}，连线 $\gseg{A\Theta}$ 是极小线段，所以由命题 25\apollref{V.25} 可知 $\gseg{AZ}$ 不是极小线段，而且真正的极小线段 $\gseg{A\Theta}$ 截出大于 $\gseg{BZ}$ 的轴段。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop50}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+\section{圆锥曲线的渐屈线与曲率中心分界定理（命题 51--54）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 V.51
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.51}{抛物线渐屈线分界定理：对侧可引 0 条、1 条或 2 条法线的临界高度}{Halley 1710, pp.\,34--36}
+\halleypage{34--36}%
+
+\begin{protasis}
+如果向主轴所作垂线截出的（邻接顶点的）轴段大于直边的一半，那么可以指派一条确定的临界线段：将垂线上所取点到主轴的距离（即垂线段长）与该临界线段相比较——
+\begin{enumerate}
+  \item 如果垂线段长\textbf{大于}临界线段，那么从该点向截线（另一侧）不能引出任何可被主轴截出极小线段的直线；而且从该点引向截线的任意一条直线，其端点处真正极小线段截出的（邻接顶点的）轴段都大于原直线所截；
+  \item 如果垂线段长\textbf{等于}临界线段，那么从该点向截线\textbf{恰好只能引出一条}可被主轴截出极小线段的直线；而其余一切射线端点处的真正极小线段截出的轴段都大于原射线所截；
+  \item 如果垂线段长\textbf{小于}临界线段，那么从该点向截线\textbf{恰好可以引出两条}可被主轴截出极小线段的直线；凡是介于这两条直线之间的射线，其端点处真正极小线段截出的轴段小于原射线所截，而位于这两条直线之外的射线，其端点处真正极小线段截出的轴段大于原射线所截。
+\end{enumerate}
+（如果截线是椭圆，垂线必须落在长轴上。本命题先证明抛物线情形。）
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB\Gamma}$，主轴 $\gseg{\Gamma Z}$（顶点 $\Gamma$），轴垂线 $\gseg{EZ}$ 且 $\gseg{\Gamma Z}>\frac{1}{2}p$；截段 $\gseg{ZH}=\frac{1}{2}p$；三等分点 $\Theta$ 分 $\gseg{\Gamma H}$ 使 $\gseg{\Theta H}=2\,\gseg{\Theta\Gamma}$；纵坐标线 $\gseg{\Theta B}$ 及切线 $\gseg{BO}$（交轴延长线于 $\mathrm{O}$）；临界长度 $\mathrm{K}$ 满足 $\mathrm{K}:\gseg{\Theta B}=\gseg{\Theta H}:\gseg{HZ}$；测试射线 $\gseg{E\Lambda B},\gseg{EIM},\gseg{EXA}$ 及其纵坐标线 $\gseg{MN},\gseg{AP}$（延长交切线于 $\Sigma,\Pi$）；情形三中过点 $\mathrm{T}$（满足 $\grect{T\Theta}{\Theta H}=\grect{EZ}{ZH}$）以 $\gseg{\xi H},\gseg{H\Gamma}$ 为渐近线所作的辅助等轴双曲线 $\gseg{ATM}$（交抛物线于 $\mathrm{A},\mathrm{M}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFiftyOne
+  \caption{卷 V 命题 51：抛物线渐屈线临界高 $\mathrm{K}$ 的三等分构造，以及 $\gseg{ZE}<\mathrm{K}$ 时借辅助等轴双曲线 $\gseg{ATM}$ 精确作出两条法线 $\gseg{AX},\gseg{MI}$（Halley pp.\,35--36 点标）}
+  \label{fig:V.51}
+\end{figure}
+
+\begin{apollproof}
+先设 $\gseg{AB\Gamma}$ 是抛物线，其轴为 $\gseg{\Gamma Z}$，作垂线 $\gseg{EZ}\perp\gseg{\Gamma Z}$ 且 $\gseg{\Gamma Z}>\frac{1}{2}p$。从 $\mathrm{Z}$ 向顶点方向截取 $\gseg{ZH}$ 等于直边的一半；将剩余段 $\gseg{\Gamma H}$ 分割于点 $\Theta$，使 $\gseg{\Theta H}=2\,\gseg{\Theta\Gamma}$；作纵坐标线 $\gseg{\Theta B}$，并作临界线段 $\mathrm{K}$ 满足
+\[
+\mathrm{K}:\gseg{\Theta B}=\gseg{\Theta H}:\gseg{HZ}.
+\]
+
+\textbf{情形一：$\gseg{ZE}>\mathrm{K}$。}我断言：从点 $\mathrm{E}$ 不能引出任何可被主轴截出极小线段的直线。首先连接 $\gseg{E\Lambda B}$，因为 $\mathrm{K}<\gseg{ZE}$，有
+\[
+\gseg{Z\Lambda}:\gseg{\Lambda\Theta}=\gseg{ZE}:\gseg{B\Theta}>\mathrm{K}:\gseg{B\Theta}=\gseg{\Theta H}:\gseg{HZ}.
+\]
+取合比得 $\gseg{Z\Theta}:\gseg{\Theta\Lambda}>\gseg{\Theta Z}:\gseg{ZH}$，从而 $\gseg{\Theta\Lambda}<\gseg{ZH}=\frac{1}{2}p$；于是从点 $\mathrm{B}$ 所作的真正极小线段落在更靠近 $\mathrm{Z}$ 的位置\apollref{V.8}，所以 $\gseg{B\Lambda}$ 不是极小线段\apollref{V.24}。
+
+其次考察位于 $\mathrm{B}$ 与顶点 $\Gamma$ 之间的任意射线 $\gseg{EIM}$。过点 $\mathrm{B}$ 作抛物线的切线 $\gseg{BO}$，作纵坐标线 $\gseg{MN}$ 并延长交切线于 $\Sigma$。由卷 I 命题 35\apollref{I.35} 可知 $\gseg{\Gamma O}=\gseg{\Gamma\Theta}$，所以 $\gseg{\Theta O}=2\,\gseg{\Theta\Gamma}=\gseg{\Theta H}$。因此 $\gseg{\Theta H}>\gseg{ON}$，从而 $\gseg{\Theta N}:\gseg{NO}>\gseg{N\Theta}:\gseg{\Theta H}$；取合比得
+\[
+\gseg{\Theta O}:\gseg{ON}=\gseg{B\Theta}:\gseg{N\Sigma}>\gseg{NH}:\gseg{H\Theta},
+\]
+于是 $\grect{B\Theta}{\Theta H}>\grect{\Sigma N}{NH}$，又因为曲线位于切线下方（$\gseg{MN}<\gseg{\Sigma N}$），更加有 $\grect{B\Theta}{\Theta H}>\grect{MN}{NH}$。另一方面，已经证明 $\gseg{EZ}:\gseg{B\Theta}>\gseg{\Theta H}:\gseg{ZH}$，即 $\grect{EZ}{ZH}>\grect{B\Theta}{\Theta H}$。两式相接得到 $\grect{EZ}{ZH}>\grect{MN}{NH}$，从而
+\[
+\gseg{ZI}:\gseg{IN}=\gseg{ZE}:\gseg{MN}>\gseg{NH}:\gseg{HZ}.
+\]
+取合比得 $\gseg{ZN}:\gseg{NI}>\gseg{NZ}:\gseg{ZH}$，所以 $\gseg{NI}<\gseg{HZ}=\frac{1}{2}p$。因此 $\gseg{MI}$ 不是极小线段，而且从 $\mathrm{M}$ 所作的真正极小线段更靠近点 $\mathrm{Z}$。
+
+再考察位于 $\mathrm{B}$ 远离顶点一侧的任意射线 $\gseg{AXE}$。作纵坐标线 $\gseg{AP}$ 并延长交切线 $\gseg{BO}$ 于 $\Pi$。由 $\gseg{\Theta O}=\gseg{\Theta H}$ 可知 $\gseg{\Theta O}>\gseg{PH}$，所以 $\gseg{P\Theta}:\gseg{\Theta O}<\gseg{P\Theta}:\gseg{PH}$；取合比得 $\gseg{PO}:\gseg{\Theta O}=\gseg{P\Pi}:\gseg{B\Theta}<\gseg{\Theta H}:\gseg{PH}$，从而 $\grect{P\Pi}{PH}<\grect{B\Theta}{\Theta H}$，进而 $\grect{AP}{PH}<\grect{B\Theta}{\Theta H}<\grect{EZ}{ZH}$。由此得 $\gseg{PX}:\gseg{XZ}=\gseg{AP}:\gseg{EZ}<\gseg{ZH}:\gseg{HP}$，取反比后再取合比得 $\gseg{ZP}:\gseg{PX}>\gseg{PZ}:\gseg{ZH}$，所以 $\gseg{PX}<\gseg{ZH}=\frac{1}{2}p$。因此 $\gseg{AX}$ 不是极小线段，而且从 $\mathrm{A}$ 所作的真正极小线段更靠近点 $\mathrm{Z}$。
+
+\textbf{情形二：$\gseg{ZE}=\mathrm{K}$。}此时 $\gseg{Z\Lambda}:\gseg{\Lambda\Theta}=\gseg{EZ}:\gseg{B\Theta}=\mathrm{K}:\gseg{B\Theta}=\gseg{\Theta H}:\gseg{HZ}$，取合比立即得到 $\gseg{\Lambda\Theta}=\gseg{ZH}=\frac{1}{2}p$，所以根据本卷命题 8\apollref{V.8}，线段 $\gseg{\Lambda B}$ 确为极小线段。而对于其余任意射线 $\gseg{EIM}$ 或 $\gseg{AXE}$，因为已有等式 $\grect{EZ}{ZH}=\grect{B\Theta}{\Theta H}$，沿用情形一的切线放缩仍有严格不等式 $\grect{MN}{NH}<\grect{B\Theta}{\Theta H}=\grect{EZ}{ZH}$ 与 $\grect{AP}{PH}<\grect{B\Theta}{\Theta H}=\grect{EZ}{ZH}$，所以仍得 $\gseg{IN}<\frac{1}{2}p$ 与 $\gseg{XP}<\frac{1}{2}p$。因此 $\gseg{\Lambda B}$ 是唯一一条被主轴截出极小线段的直线，而且其余一切射线端点处的真正极小线段都更远离顶点 $\Gamma$。
+
+\textbf{情形三：$\gseg{ZE}<\mathrm{K}$。}此时 $\gseg{EZ}:\gseg{\Theta B}<\mathrm{K}:\gseg{\Theta B}=\gseg{\Theta H}:\gseg{HZ}$，所以 $\grect{EZ}{HZ}<\grect{B\Theta}{\Theta H}$。于是可以在 $\gseg{B\Theta}$ 内部取点 $\mathrm{T}$ 使
+\[
+\grect{T\Theta}{\Theta H}=\grect{EZ}{ZH}.
+\]
+过点 $\mathrm{H}$ 作垂线 $\gseg{\xi H}\perp\gseg{ZH}$，根据卷 II 命题 4\apollref{II.4}，以 $\gseg{\xi H},\gseg{H\Gamma}$ 为渐近线、过点 $\mathrm{T}$ 作一条等轴双曲线。因为点 $\mathrm{T}$ 位于抛物线内部，而该双曲线无限趋近于竖直渐近线 $\gseg{\xi H}$ 与水平轴 $\gseg{H\Gamma}$（所以两端都伸出抛物线之外），它必然与抛物线相交于 $\mathrm{B}$ 两侧的两点 $\mathrm{A},\mathrm{M}$。
+
+连接 $\gseg{EA},\gseg{EM}$（交轴于 $\mathrm{X},\mathrm{I}$），并作纵坐标线 $\gseg{AP},\gseg{MN}$。根据卷 II 命题 12\apollref{II.12}，等轴双曲线上各点到两条渐近线所围的矩形面积相等，所以
+\[
+\grect{MN}{NH}=\grect{T\Theta}{\Theta H}=\grect{EZ}{ZH}.
+\]
+于是 $\gseg{NI}:\gseg{IZ}=\gseg{MN}:\gseg{EZ}=\gseg{ZH}:\gseg{HN}$，取合比得 $\gseg{ZN}:\gseg{NI}=\gseg{ZN}:\gseg{HZ}$，从而 $\gseg{NI}=\gseg{ZH}=\frac{1}{2}p$。由本卷命题 8\apollref{V.8} 可知 $\gseg{MI}$ 是极小线段。完全同理可证 $\gseg{AX}$ 也是极小线段。这样就得到了共交于点 $\mathrm{E}$ 的两条极小线段 $\gseg{MI},\gseg{AX}$；至于其余介于二者之间或位于二者之外的一切射线，它们既不可能给出第三条极小线段，其截段大小关系也全由本卷命题 44\apollref{V.44} 证明完毕。
+\end{apollproof}
+
+\begin{modernnote}[现代微分几何解读 · 命题 51：古代数学首次精确导出抛物线的渐屈线]
+将阿波罗尼奥斯的纯几何三等分作图直接翻译成现代坐标：设抛物线为 $y^{2}=px$（直边 $p$ 在现代解析几何中常称通径，主轴情形也称正焦弦），点 $\mathrm{Z}$ 横坐标为 $x_{Z}>p/2$。于是 $\gseg{\Gamma H}=x_{Z}-\frac{p}{2}$，三等分点 $\Theta$ 满足 $\gseg{\Gamma\Theta}=\frac{1}{3}(x_{Z}-\frac{p}{2})$ 与 $\gseg{\Theta H}=\frac{2}{3}(x_{Z}-\frac{p}{2})$，因此 $\gseg{\Theta B}=\sqrt{\frac{p}{3}(x_{Z}-\frac{p}{2})}$。代入阿波罗尼奥斯的临界高度定义 $\mathrm{K}:\gseg{\Theta B}=\gseg{\Theta H}:\gseg{HZ}$，立刻得到
+\[
+\mathrm{K}=\frac{\frac{2}{3}(x_{Z}-p/2)}{p/2}\sqrt{\frac{p}{3}\left(x_{Z}-\frac{p}{2}\right)}
+=\frac{4}{3\sqrt{3p}}\left(x_{Z}-\frac{p}{2}\right)^{3/2}
+\iff \mathbf{27\,p\,\mathrm{K}^{2}=4\left(x_{Z}-\frac{p}{2}\right)^{3}}.
+\]
+这正是现代微分几何中抛物线的\textbf{渐屈线（evolute）}——著名的\textbf{半立方抛物线（semicubical parabola）}，即抛物线全部法线的包络线与全部曲率中心的轨迹。当点 $\mathrm{E}=(x_{Z},-y_{E})$ 落在渐屈线上（$|y_{E}|=\mathrm{K}$）时，$\mathrm{E}$ 恰好就是点 $\mathrm{B}$ 处的\textbf{曲率中心}，两条对侧法线在此汇合为一（二重根）；落在渐屈线内部（$|y_{E}|<\mathrm{K}$）时，对侧有 $2$ 条法线、同侧有 $1$ 条法线，共 $3$ 条法线；落在渐屈线外部（$|y_{E}|>\mathrm{K}$）时，对侧有 $0$ 条法线、同侧仍有 $1$ 条法线。
+\begin{center}
+  \figBookFivePropFiftyOneEvolute
+  \captionof{figure}{现代微分几何透视：命题 51 临界高度 $\mathrm{K}(x)$ 绘出的正是抛物线的半立方渐屈线 $27py^{2}=4(x-p/2)^{3}$}
+  \label{fig:V.51.evolute}
+\end{center}
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop51}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.52
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.52}{双曲线与椭圆渐屈线分界定理：借两比例中项确定临界高度}{Halley 1710, pp.\,37--40}
+\halleypage{37--40}%
+
+\begin{protasis}
+如果所给圆锥截线 $\gseg{AB\Gamma}$ 是双曲线或椭圆（主轴为 $\gseg{E\Gamma\Delta}$、中心为 $\Delta$），垂线 $\gseg{ZE}\perp\gseg{E\Gamma\Delta}$ 且 $\gseg{E\Gamma}>\frac{1}{2}p$（在椭圆中必须落在长轴上），那么与前题抛物线情形完全相同的三态分界定理全部成立（其临界高度 $\Lambda$ 通过在 $\gseg{\Delta H}$ 与 $\gseg{\Delta\Gamma}$ 之间插入两个比例中项加以确定）。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线或椭圆 $\gseg{AB\Gamma}$，主轴 $\gseg{E\Gamma\Delta}$（顶点 $\Gamma$、中心 $\Delta$），轴垂线 $\gseg{ZE}$ 且 $\gseg{\Gamma E}>\frac{1}{2}p$；分点 $\mathrm{H}$ 介于 $\Gamma,\mathrm{E}$ 之间使 $\gseg{\Delta H}:\gseg{HE}=d:p$；两个比例中项 $\gseg{\Delta\Theta},\gseg{\Delta K}$ 介于 $\gseg{\Delta H},\gseg{\Delta\Gamma}$ 之间；纵坐标线 $\gseg{KB}$ 及切线 $\gseg{\upsilon B\delta}$（交主轴于 $\upsilon$）；临界长度 $\Lambda$ 满足 $\Lambda:\gseg{KB}=(\gseg{\Delta E}:\gseg{EH})\gcomp(\gseg{HK}:\gseg{K\Delta})$；点 $\mathrm{N}$ 分 $\gseg{EZ}$ 使 $\gseg{ZN}:\gseg{NE}=d:p$；平行线 $\gseg{Z\sigma O},\gseg{N\Sigma\Xi}\parallel\gseg{E\Gamma\Delta}$ 及 $\gseg{H\Sigma\sigma},\gseg{\Delta O}\parallel\gseg{EZ}$；曲线测试点 $\mathrm{X},\mathrm{A}$（纵坐标线分别交 $\gseg{N\Sigma}$ 于 $\eta,\theta$，其中 $\mathrm{X}$ 的纵坐标线交主轴于 $\Pi$，两纵坐标线延长后分别交切线于 $\mathrm{P},\delta$）；情形三中过点 $\mathrm{I}$（$\grect{\gamma I}{\gamma\Sigma}=\text{矩形 }\gseg{\Sigma NZ\sigma}$）以 $\gseg{\Xi\Sigma},\gseg{\Sigma H}$ 为渐近线所作的辅助等轴双曲线 $\gseg{AIX}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropFiftyTwoHyp
+    \par\smallskip{\small （a）双曲线情形}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropFiftyTwoEll
+    \par\smallskip{\small （b）椭圆情形}
+  \end{minipage}
+  \caption{卷 V 命题 52：双曲线与椭圆渐屈线临界高 $\Lambda$ 的两比例中项构造及辅助双曲线 $\gseg{AIX}$ 作出两条法线（Halley pp.\,37--40 点标）}
+  \label{fig:V.52}
+\end{figure}
+
+\begin{apollproof}
+因为 $\gseg{\Delta\Gamma}$ 是半横轴而 $\gseg{\Gamma E}>\frac{1}{2}p$，所以比 $\gseg{\Delta\Gamma}:\gseg{\Gamma E}$ 小于横直径对直边之比；因此，取点 $\mathrm{H}$ 使 $\gseg{\Delta H}:\gseg{HE}=\text{横直径}:\text{直边}$，点 $\mathrm{H}$ 必然落在 $\Gamma,\mathrm{E}$ 之间。
+
+在两条线段 $\gseg{\Delta H}$ 与 $\gseg{\Delta\Gamma}$ 之间插入两个比例中项 $\gseg{\Delta\Theta},\gseg{\Delta K}$（即满足 $\gseg{\Delta H}:\gseg{\Delta\Theta}=\gseg{\Delta\Theta}:\gseg{\Delta K}=\gseg{\Delta K}:\gseg{\Delta\Gamma}$），在点 $\mathrm{K}$ 处作纵坐标线 $\gseg{KB}$，并作临界线段 $\Lambda$ 使它满足复合比关系
+\[
+\Lambda:\gseg{KB}=(\gseg{\Delta E}:\gseg{EH})\gcomp(\gseg{HK}:\gseg{K\Delta}).
+\]
+
+\textbf{情形一：$\gseg{EZ}>\Lambda$。}我断言：从点 $\mathrm{Z}$ 向截线不能引出任何可被主轴截出极小线段的直线，而且每条射线端点处的真正极小线段截出的轴段都大于原射线所截。先连接 $\gseg{ZMB}$；在 $\gseg{ZE}$ 所在直线上取点 $\mathrm{N}$ 使 $\gseg{ZN}:\gseg{NE}=\text{横直径}:\text{直边}$，并作平行于主轴的两条直线 $\gseg{Z\sigma O},\gseg{N\Sigma\Xi}$ 与平行于 $\gseg{EZ}$ 的两条直线 $\gseg{H\Sigma\sigma},\gseg{\Delta O}$（记 $\gseg{BK}$ 延长交 $\gseg{N\Sigma\Xi}$ 于 $\gamma$）。
+
+因为 $\gseg{EZ}>\Lambda$，有 $\gseg{EZ}:\gseg{KB}>\Lambda:\gseg{KB}$。而 $\gseg{EZ}:\gseg{KB}$ 可分解为复合比 $(\gseg{ZE}:\gseg{EN})\gcomp(\gseg{K\gamma}:\gseg{KB})$（因为 $\gseg{K\gamma}=\gseg{EN}$），且按作法 $\Lambda:\gseg{KB}=(\gseg{\Delta E}:\gseg{EH})\gcomp(\gseg{HK}:\gseg{K\Delta})$。由于 $\gseg{ZN}:\gseg{NE}=\gseg{\Delta H}:\gseg{HE}$，第一分比相等：$\gseg{ZE}:\gseg{EN}=\gseg{\Delta E}:\gseg{EH}$；约去这一相等分比，就得到第二分比的不等式
+\[
+\gseg{K\gamma}:\gseg{KB}>\gseg{HK}:\gseg{K\Delta},
+\]
+从而 $\grect{K\gamma}{K\Delta}>\grect{KB}{HK}$。将公共矩形 $\grect{K\gamma}{KH}$ 在双曲线中加到两边、在椭圆中从两边减去，得到
+\[
+\grect{B\gamma}{\gamma\Sigma}<\text{矩形 }\gseg{\Delta H\Sigma}=\text{矩形 }\gseg{\sigma N\Sigma Z}.
+\]
+由本卷命题 45\apollref{V.45} 的证明已经知道，凡是法线都必须满足等式 $\grect{B\gamma}{\gamma\Sigma}=\text{矩形 }\gseg{\sigma N\Sigma Z}$，而此处严格小于它，所以 $\gseg{BM}$ 不是极小线段，而且从 $\mathrm{B}$ 所作的真正极小线段截出邻接顶点的轴段大于 $\gseg{\Gamma M}$。
+
+其次考察位于 $\mathrm{B}$ 外侧靠近顶点 $\Gamma$ 的任意射线 $\gseg{Z\tau X}$。过点 $\mathrm{B}$ 作截线的切线 $\gseg{\upsilon B\delta}$（交轴于 $\upsilon$、交 $\gseg{N\Sigma}$ 于 $\Xi$），作纵坐标线 $\gseg{X\Pi}$ 并延长交切线于 $\mathrm{P}$。因为 $\gseg{K\gamma}:\gseg{KB}>\gseg{HK}:\gseg{K\Delta}$，可以在 $\gseg{K\gamma}$ 上取点 $\mathrm{T}$ 使 $\gseg{TK}:\gseg{KB}=\gseg{HK}:\gseg{K\Delta}$，并过 $\mathrm{T}$ 作平行于主轴的直线 $\gseg{\xi T\rho}$（交切线于 $\xi$、交 $\gseg{H\Sigma}$ 于 $\rho$、交 $\gseg{X\Pi}$ 于 $\beta$）。\halleynote{Halley 1710（p.\,38）此处同时用小写字母 $\tau$ 标记射线 $\gseg{ZX}$ 与主轴的交点以及过 $\mathrm{T}$ 平行线与 $\gseg{H\Sigma}$ 的交点；为避免符号重名，本译文将后者改记作 $\rho$。}根据卷 I 命题 37\apollref{I.37}，$\grect{K\Delta}{\Delta\upsilon}=\gsq{\Delta\Gamma}$，所以 $\gseg{\Delta\upsilon}$ 是 $\gseg{K\Delta},\gseg{\Delta\Gamma}$ 的第三比例项；而 $\gseg{\Delta\Theta},\gseg{\Delta K}$ 是 $\gseg{\Delta H},\gseg{\Delta\Gamma}$ 之间的两个比例中项，所以
+\[
+\gseg{\Delta H}:\gseg{\Delta K}=\gseg{\Delta K}:\gseg{\Delta\upsilon}.
+\]
+两项取差得 $\gseg{HK}:\gseg{K\upsilon}=\gseg{H\Delta}:\gseg{\Delta K}$；又由 $\gseg{TK}:\gseg{KB}=\gseg{HK}:\gseg{K\Delta}$ 取合比（双曲线）或分比（椭圆）可知 $\gseg{H\Delta}:\gseg{\Delta K}=\gseg{TB}:\gseg{BK}=\gseg{T\xi}:\gseg{K\upsilon}$。于是 $\gseg{HK}:\gseg{K\upsilon}=\gseg{T\xi}:\gseg{K\upsilon}$，所以
+\[
+\gseg{T\xi}=\gseg{HK}=\gseg{T\rho}.
+\]
+由此得到 $\gseg{\xi\beta}<\gseg{T\rho}$，进而 $\gseg{T\beta}:\gseg{\beta\xi}>\gseg{T\beta}:\gseg{T\rho}$；取合比得 $\gseg{T\xi}:\gseg{\xi\beta}=\gseg{BT}:\gseg{P\beta}>\gseg{\beta\rho}:\gseg{T\rho}$，从而
+\[
+\grect{BT}{T\rho}>\grect{P\beta}{\beta\rho}>\grect{X\beta}{\beta\rho}.
+\]
+又由 $\gseg{HK}:\gseg{K\Delta}=\gseg{TK}:\gseg{KB}$ 可知 $\grect{BT}{T\rho}=\text{矩形 }\gseg{\Delta HT}$，所以 $\text{矩形 }\gseg{\Delta HT}>\grect{X\beta}{\beta\rho}$。记 $\eta$ 为 $\gseg{X\Pi}$ 与 $\gseg{N\Sigma}$ 的交点：在双曲线中将公共矩形 $\grect{\beta\eta}{\eta\Sigma}$ 加到两边，可得 $\grect{X\eta}{\eta\Sigma}<\text{矩形 }\gseg{\Delta HT}+\grect{\beta\eta}{\eta\Sigma}<\text{矩形 }\gseg{\Delta H\Sigma}$；在椭圆中从两边减去矩形 $\grect{\beta\eta}{\eta\Sigma}$，则更加有 $\grect{X\eta}{\eta\Sigma}<\text{矩形 }\gseg{\Delta HT}-\grect{\beta\eta}{\eta\Sigma}<\text{矩形 }\gseg{\Delta H\Sigma}$；无论哪种情形都有 $\grect{X\eta}{\eta\Sigma}<\text{矩形 }\gseg{\Delta H\Sigma}=\text{矩形 }\gseg{\Sigma NZ\sigma}$。由本卷命题 45\apollref{V.45} 立即断定 $\gseg{X\tau}$ 不是极小线段，而且从 $\mathrm{X}$ 所作的真正极小线段截出的轴段大于 $\gseg{\Gamma\tau}$。
+
+再考察位于 $\mathrm{B}$ 远离顶点一侧的任意射线 $\gseg{Z\iota A}$（垂线 $\gseg{A\zeta}$ 延长交切线于 $\delta$），由已经证明的关键等式 $\gseg{T\rho}=\gseg{T\xi}$ 完全同理推得 $\grect{BT}{T\rho}>\grect{\delta\zeta}{\zeta\rho}>\grect{A\zeta}{\zeta\rho}$，从而 $\grect{A\theta}{\theta\Sigma}<\text{矩形 }\gseg{\Sigma NZ\sigma}$，所以 $\gseg{A\iota}$ 也不是极小线段，而且从 $\mathrm{A}$ 所作的真正极小线段截出的轴段大于 $\gseg{\Gamma\iota}$。
+
+\textbf{情形二：$\gseg{ZE}=\Lambda$。}此时前述复合比严格相等，推得 $\gseg{K\gamma}:\gseg{KB}=\gseg{HK}:\gseg{K\Delta}$，从而 $\grect{B\gamma}{\gamma\Sigma}=\text{矩形 }\gseg{\Delta H\Sigma}=\text{矩形 }\gseg{\Sigma NZ\sigma}$。由命题 45\apollref{V.45} 的充分性可知 $\gseg{BM}$ 确为极小线段。此时点 $\mathrm{T}$ 与点 $\gamma$ 重合，$\gseg{\gamma\Sigma}=\gseg{\gamma\Xi}$，所以对点 $\mathrm{B}$ 两侧的任意其他射线 $\gseg{Z\tau X}$ 与 $\gseg{Z\iota A}$，由切线放缩仍然严格成立 $\grect{X\eta}{\eta\Sigma}<\grect{B\gamma}{\gamma\Sigma}=\text{矩形 }\gseg{\Sigma NZ\sigma}$ 与 $\grect{A\theta}{\theta\Sigma}<\text{矩形 }\gseg{\Sigma NZ\sigma}$，从而 $\gseg{BM}$ 是唯一能被主轴截出极小线段的直线，而且其余一切射线端点处的真正极小线段都截出更大的轴段。
+
+\textbf{情形三：$\gseg{ZE}<\Lambda$。}此时由上文比例立刻得到 $\gseg{K\gamma}:\gseg{KB}<\gseg{HK}:\gseg{K\Delta}$，所以 $\text{矩形 }\gseg{\Sigma NZ\sigma}<\grect{B\gamma}{\gamma\Sigma}$。在 $\gseg{B\gamma}$ 内部取点 $\mathrm{I}$，使
+\[
+\grect{\gamma I}{\gamma\Sigma}=\text{矩形 }\gseg{\Sigma NZ\sigma}.
+\]
+根据卷 II 命题 4\apollref{II.4}，以 $\gseg{\Xi\Sigma},\gseg{\Sigma H}$ 为渐近线、过点 $\mathrm{I}$ 作辅助等轴双曲线 $\gseg{AIX}$，该双曲线必交原双曲线或椭圆于点 $\mathrm{B}$ 两侧的两点 $\mathrm{A},\mathrm{X}$。作纵坐标线交 $\gseg{N\Sigma}$ 于 $\theta,\eta$，由卷 II 命题 12\apollref{II.12} 得
+\[
+\grect{A\theta}{\theta\Sigma}=\grect{X\eta}{\eta\Sigma}=\text{矩形 }\gseg{\Sigma NZ\sigma}.
+\]
+由此可知，连线 $\gseg{ZA},\gseg{ZX}$ 被主轴截出的 $\gseg{A\iota},\gseg{X\tau}$ 正是共交于点 $\mathrm{Z}$ 的两条极小线段。至于其余介于二者之间或位于二者之外的一切射线，它们不能再给出第三条极小线段以及轴上截段的大小关系，全都由本卷命题 45\apollref{V.45} 证明完毕。
+\end{apollproof}
+
+\begin{eutociuscomment}[阿拉伯文译者古注（{\sffamily Halley 1710, p.\,40}）：两比例中项的圆与等轴双曲线作图法\boxid{Arab.V.52}]
+\halleytag{40}在本卷后续各命题中，常需要在两条给定线段之间求作两个比例中项，阿波罗尼奥斯在本命题（命题 52）中就已经直接使用了这一作法。下面录出其作图与证明方法\transnote{此古注在牛津阿拉伯抄本 MS.\,Marsh 667 中紧附于命题 52 之后，Halley 1710 题作 \emph{Interpretis Arabis Scholion}。其构造方法（以圆周与等轴双曲线求交解决“倍立方 / 两比例中项”问题）源出希腊化时期梅奈克缪斯（Menaechmus）至阿波罗尼奥斯、斐洛（Philo）一脉，在巴格达智慧宫巴努·穆萨（Banū Mūsā）的几何著作中也有系统阐述。}：
+
+设给定两条线段 $\gseg{AB},\gseg{B\Gamma}$。如果两者相等，那么两个比例中项显然也等于它们。如果不相等，设 $\gseg{AB}>\gseg{B\Gamma}$，令两者在点 $\mathrm{B}$ 成直角并无限延长。补全矩形 $\gseg{AB\Gamma\Delta}$，连接对角线 $\gseg{A\Gamma}$ 并取其中点 $\mathrm{E}$，以 $\mathrm{E}$ 为圆心作矩形 $\gseg{AB\Gamma\Delta}$ 的外接圆。过点 $\Delta$ 作直线 $\gseg{Z\Delta H}\parallel\gseg{A\Gamma}$（交延长线于 $\mathrm{Z},\mathrm{H}$）；因为 $\gseg{AE}=\gseg{E\Gamma}$，点 $\Delta$ 必平分 $\gseg{ZH}$，而且因为 $\gseg{\Gamma\Delta}>\gseg{A\Delta}$，$\gseg{Z\Delta H}$ 必交圆弧 $\gseg{A\Gamma}$ 于点 $\mathrm{N}$。再根据卷 II 命题 4\apollref{II.4}，以 $\gseg{BZ},\gseg{BH}$ 为渐近线、过点 $\Delta$ 作等轴双曲线 $\gseg{\Theta\Delta M}$；由卷 II 命题 9\apollref{II.9}（因为 $\gseg{Z\Delta}=\gseg{\Delta H}$）可知 $\gseg{ZH}$ 在点 $\Delta$ 与该双曲线相切。于是该双曲线必然穿入圆内并在弧 $\gseg{\Delta N}$ 上与圆周相交于另一点 $\Theta$（根据卷 I 命题 32\apollref{I.32} 与卷 II 命题 33\halleynote{Halley 1710（p.\,40）阿拉伯文译者古注此处印作“\emph{per 33\textsuperscript{am} II\textsuperscript{di}}”；然而卷 II 命题 33 实为对置截线割线定理，关于凸向相反的两条圆锥截线或圆周至多交于两点，实际应对应卷 IV 命题 35\apollref{IV.35}。}，不可能不相交，也不多于两个交点）。连接 $\gseg{\Delta\Theta}$ 并向两方延长，分别交 $\gseg{BZ},\gseg{BH}$ 于 $\mathrm{K},\Lambda$；根据卷 II 命题 8\apollref{II.8} 有 $\gseg{\Delta K}=\gseg{\Theta\Lambda}$。我断言：$\gseg{\Lambda\Gamma}$ 与 $\gseg{KA}$ 就是 $\gseg{AB},\gseg{B\Gamma}$ 之间的两个比例中项。
+
+\textbf{证明：}因为 $\gseg{\Delta K}=\gseg{\Theta\Lambda}$，所以 $\grect{\Delta\Lambda}{\Lambda\Theta}=\grect{\Theta K}{K\Delta}$。由圆周的割线性质\euclidref{III.36}，前者等于 $\grect{B\Lambda}{\Lambda\Gamma}$，后者等于 $\grect{BK}{KA}$；因此 $\grect{B\Lambda}{\Lambda\Gamma}=\grect{BK}{KA}$，即
+\[
+\gseg{\Lambda\Gamma}:\gseg{KA}=\gseg{BK}:\gseg{B\Lambda}.
+\]
+但由相似直角三角形 $\gtri{\Lambda BK}\sim\gtri{\Lambda\Gamma\Delta}\sim\gtri{\Delta AK}$ 得
+\[
+\gseg{BK}:\gseg{B\Lambda}=\gseg{\Delta\Gamma}:\gseg{\Lambda\Gamma}\text{（即 }\gseg{AB}:\gseg{\Lambda\Gamma}\text{）}
+=\gseg{KA}:\gseg{A\Delta}\text{（即 }\gseg{KA}:\gseg{B\Gamma}\text{）}.
+\]
+连成连比就得到 $\gseg{AB}:\gseg{\Lambda\Gamma}=\gseg{\Lambda\Gamma}:\gseg{KA}=\gseg{KA}:\gseg{B\Gamma}$。因此 $\gseg{\Lambda\Gamma},\gseg{KA}$ 确为 $\gseg{AB},\gseg{B\Gamma}$ 之间的两个比例中项。（证毕）
+\begin{center}
+  \figBookFivePropFiftyTwoSchol
+  \captionof{figure}{阿拉伯文译者古注：以外接圆 $\gseg{AB\Gamma\Delta}$ 与等轴双曲线 $\gseg{\Theta\Delta M}$ 求两比例中项 $\gseg{\Lambda\Gamma},\gseg{KA}$（Halley p.\,40 点标）}
+  \label{fig:V.52.schol}
+\end{center}
+\end{eutociuscomment}
+
+\begin{modernnote}[现代微分几何解读 · 命题 52：椭圆四尖点渐屈线与双曲线渐屈线的精确方程]
+将命题 52 的纯几何构造直接翻译为坐标方程：设中心在原点 $\Delta$，有心曲线为 $\frac{x^{2}}{a^{2}}\mp\frac{y^{2}}{b^{2}}=1$（上负为双曲线，下正为椭圆；$c^{2}=a^{2}\pm b^{2}$）。给定横坐标 $x_{E}$，阿波罗尼奥斯的三个构造步骤依次为：
+\begin{enumerate}
+  \item 分点 $\mathrm{H}$：$x_{H}=\frac{a^{2}}{a^{2}\pm b^{2}}x_{E}=\frac{a^{2}}{c^{2}}x_{E}$；
+  \item 两比例中项 $\gseg{\Delta\Theta},\gseg{\Delta K}$：$x_{K}=a^{2/3}x_{H}^{1/3}=a\left(\frac{ax_{E}}{c^{2}}\right)^{1/3}$，相应纵坐标 $y_{B}=b\sqrt{\pm\bigl((x_{K}/a)^{2}-1\bigr)}$；
+  \item 临界高度 $\Lambda$：$\Lambda = y_{B}\cdot\frac{x_{E}}{|x_{E}-x_{H}|}\cdot\frac{|x_{H}-x_{K}|}{x_{K}} = \frac{c^{2}}{b^{2}}\,y_{B}\left|\frac{x_{H}}{x_{K}}-1\right|=\frac{c^{2}}{b^{2}}\,y_{B}\cdot\frac{y_{B}^{2}}{b^{2}}=\frac{c^{2}}{b^{4}}\,y_{B}^{3}$。
+\end{enumerate}
+两边取 $2/3$ 次幂消去中间变量 $x_{K},y_{B}$，立刻得到现代微分几何中\textbf{双曲线与椭圆渐屈线的精确拉梅（Lamé）星形曲线方程}：
+\[
+\mathbf{(ax_{E})^{2/3}-(b\Lambda)^{2/3}=(a^{2}+b^{2})^{2/3}}\quad(\text{双曲线}),
+\qquad
+\mathbf{(ax_{E})^{2/3}+(b\Lambda)^{2/3}=(a^{2}-b^{2})^{2/3}}\quad(\text{椭圆}).
+\]
+整整一千九百年后，近代数学家借助微积分与包络线理论重新发现的正是这一对不朽方程。
+\begin{center}
+  \figBookFivePropFiftyTwoEvolute
+  \captionof{figure}{现代微分几何透视：命题 52 临界高度 $\Lambda(x)$ 刻画的椭圆四尖点星形渐屈线与双曲线双支渐屈线}
+  \label{fig:V.52.evolute}
+\end{center}
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop52}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.53
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.53}{椭圆过中心短轴延长线上位于渐屈线尖点及外侧处无斜法线}{Halley 1710, p.\,41}
+\halleypage{41}%
+
+\begin{protasis}
+如果在被长轴平分的半椭圆之外取一点，从该点向长轴所作的垂线恰好落在截线中心（即该点在短轴延长线上），而且“此垂线段加上半短轴之和”对半短轴之比不小于横直径（长轴）对其直边之比，那么从该点向此半椭圆不能引出任何可被长轴截出极小线段的斜直线，而且所引任意直线端点处的真正极小线段都落在比该直线更远离长轴顶点的一侧。
+\end{protasis}
+
+\begin{geomobjects}
+半椭圆 $\gseg{BA\Gamma}$，长轴 $\gseg{B\Gamma}$、中心 $\mathrm{E}$、半短轴 $\gseg{AE}$；短轴延长线上点 $\Delta$（满足 $\gseg{\Delta A}:\gseg{AE}\ge d:p$）；曲线上任一点 $\mathrm{K}$，射线 $\gseg{\Delta\Theta K}$（交长轴于 $\Theta$）；垂线 $\gseg{KH}\perp\gseg{B\Gamma}$ 与 $\gseg{KZ}\perp\gseg{AE}$；真实极小线段 $\gseg{K\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFiftyThree
+  \caption{卷 V 命题 53：椭圆短轴上点 $\Delta$ 满足 $\gseg{\Delta A}:\gseg{AE}\ge d:p$（位于短轴渐屈线尖点及之外）时无斜法线（Halley p.\,41 点标）}
+  \label{fig:V.53}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{BA\Gamma}$ 是半椭圆，长轴为 $\gseg{B\Gamma}$，中心为 $\mathrm{E}$；在半椭圆之外短轴延长线上取点 $\Delta$（$\gseg{\Delta E}\perp\gseg{\Gamma B}$），满足 $\gseg{\Delta A}:\gseg{AE}\ge\text{横直径}:\text{直边}$。从 $\Delta$ 向半椭圆引出任意斜直线 $\gseg{\Delta\Theta K}$。我断言：$\gseg{K\Theta}$ 不是极小线段，而且从点 $\mathrm{K}$ 所作的极小线段比 $\gseg{\Delta K}$ 更靠近中心 $\mathrm{E}$。
+
+作垂线 $\gseg{KH}\perp\gseg{B\Gamma}$ 与 $\gseg{KZ}\perp\gseg{AE}$。因为点 $\mathrm{Z}$ 位于 $\mathrm{A},\mathrm{E}$ 之间，有 $\gseg{\Delta Z}:\gseg{ZE}>\gseg{\Delta A}:\gseg{AE}\ge\text{横直径}:\text{直边}$。但由相似三角形可知 $\gseg{\Delta Z}:\gseg{ZE}=\gseg{EH}:\gseg{H\Theta}$，所以 $\gseg{EH}:\gseg{H\Theta}>\text{横直径}:\text{直边}$。在轴上取点 $\Lambda$ 使 $\gseg{EH}:\gseg{H\Lambda}=\text{横直径}:\text{直边}$，则 $\gseg{H\Lambda}>\gseg{H\Theta}$。根据本卷命题 10\apollref{V.10}，$\gseg{K\Lambda}$ 是极小线段，所以由命题 25\apollref{V.25} 可知 $\gseg{K\Theta}$ 不是极小线段，而且从 $\mathrm{K}$ 所作的真正极小线段比 $\gseg{K\Delta}$ 更靠近中心 $\mathrm{E}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop53}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.54
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.54}{椭圆短轴上位于渐屈线尖点之内处向每象限恰有一条斜法线}{Halley 1710, pp.\,41--42}
+\halleypage{41--42}%
+
+\begin{protasis}
+沿用前题条件，但改设“该垂线段与半短轴之和”对半短轴之比严格小于横直径（长轴）对其直边之比，那么从该点向半椭圆的每一个象限，恰好只能引出一条可被长轴截出极小线段的直线；而向同一象限所引其余一切直线都不能被截出极小线段：凡是比该唯一极小线段更靠近长轴顶点的直线，其端点处的真正极小线段更远离该顶点；反之，比它更远离长轴顶点的直线，其端点处的真正极小线段更靠近该顶点。
+\end{protasis}
+
+\begin{geomobjects}
+半椭圆 $\gseg{BA\Gamma}$，长轴 $\gseg{B\Gamma}$、中心 $\mathrm{E}$、半短轴 $\gseg{AE}$；短轴（或延长线）上点 $\Delta$ 满足 $\gseg{\Delta A}:\gseg{AE}<d:p$；分点 $\mathrm{H}$ 在 $\gseg{AE}$ 内使 $\gseg{\Delta H}:\gseg{HE}=d:p$；水平线 $\gseg{H\Theta}\parallel\gseg{B\Gamma}$ 交曲线于 $\Theta$，垂线 $\gseg{\Theta K}\perp\gseg{B\Gamma}$；唯一法线 $\gseg{\Theta\Lambda\Delta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFiftyFour
+  \caption{卷 V 命题 54：椭圆短轴上点 $\Delta$ 满足 $\gseg{\Delta A}:\gseg{AE}<d:p$（严格落在短轴渐屈线尖点内）时向每象限恰有一条斜法线 $\gseg{\Theta\Lambda}$（Halley pp.\,41--42 点标）}
+  \label{fig:V.54}
+\end{figure}
+
+\begin{apollproof}
+因为 $\gseg{\Delta A}:\gseg{AE}<\text{横直径}:\text{直边}$，所以可以在半短轴 $\gseg{AE}$ 内部取点 $\mathrm{H}$，使
+\[
+\gseg{\Delta H}:\gseg{HE}=\text{横直径}:\text{直边}.
+\]
+接着作 $\gseg{H\Theta}\parallel\gseg{B\Gamma}$ 交象限弧于 $\Theta$，作 $\gseg{\Theta K}\parallel\gseg{AE}$ 交长轴于 $\mathrm{K}$，并连接 $\gseg{\Theta\Delta}$ 交长轴于 $\Lambda$。\halleynote{Nix 1889（p.\,16）指出，牛津阿拉伯抄本在“使 $\gseg{\Delta H}:\gseg{HE}=\text{横直径}:\text{直边}$”之后脱漏了“作 $\gseg{H\Theta}\parallel\gseg{B\Gamma}$”一句，阿卜杜勒-马利克（‘Abd al-Malik）节本则完整保留；Halley 1710（p.\,42）已按文义补全。}我断言：截段 $\gseg{\Theta\Lambda}$ 是极小线段。
+
+因为由平行线比例可知 $\gseg{\Delta H}:\gseg{HE}=\gseg{EK}:\gseg{K\Lambda}$，所以 $\gseg{EK}:\gseg{K\Lambda}=\text{横直径}:\text{直边}$；又 $\mathrm{E}$ 是椭圆中心且 $\gseg{\Theta K}\perp\gseg{B\Gamma}$，所以根据本卷命题 10\apollref{V.10}，$\gseg{\Theta\Lambda}$ 确为极小线段。\halleynote{Halley 1710（p.\,42）此处与命题 23 类似地将引标误印为“\emph{per 15\textsuperscript{am} hujus}”（命题 15），实际调用的直接充分定理是命题 10，这里予以订正。}
+
+又因为 $\gseg{\Theta\Lambda}$ 与过中心的极小线段 $\gseg{AE}$ 延长交于短轴上的点 $\Delta$，所以根据本卷命题 46\apollref{V.46}，从点 $\Delta$ 向同一象限不可能再引出第二条被长轴截出极小线段的直线；并且，凡是比 $\gseg{\Delta\Theta}$ 更远离顶点 $\mathrm{B}$ 的射线，其端点处的真正极小线段比该射线更靠近顶点 $\mathrm{B}$；凡是比 $\gseg{\Delta\Theta}$ 更靠近顶点 $\mathrm{B}$ 的射线，其端点处的真正极小线段比该射线更远离顶点 $\mathrm{B}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop54}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

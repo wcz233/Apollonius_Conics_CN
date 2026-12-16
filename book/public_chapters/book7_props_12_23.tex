@@ -1,0 +1,378 @@
+% =============================================================================
+% book/public_chapters/book7_props_12_23.tex
+% 第七卷：命题 12--23（阿波罗尼奥斯不变量、斜直径直边比例与双曲线直径比单调性）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book VII, pp. 106--111）
+% =============================================================================
+
+\section{共轭直径平方和不变量与直边比例（命题 12--23）}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.12
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.12}{椭圆任意一对共轭直径的平方和等于两主轴的平方和}{Halley 1710, pp.\,106--107}
+\halleypage{106--107}%
+
+\begin{protasis}
+在任意椭圆中，任意一对共轭直径上的正方形之和，等于该椭圆两主轴上的正方形之和。
+\end{protasis}
+
+\begin{apollproof}
+沿用本卷命题 7 的椭圆图形（见图~\ref{fig:VII.7}）：设 $\gseg{A\Gamma}$ 为椭圆的一条主轴，$\gseg{BK},\gseg{ZH}$ 为任意一对共轭直径，$\gseg{AN},\gseg{\Gamma\Xi}$ 为两条相等的同源线。
+
+由卷 I 命题 15\apollref{I.15} 可知，主轴 $\gseg{A\Gamma}$ 的平方与椭圆另一主轴的平方之比，等于主轴 $\gseg{A\Gamma}$ 与其直边之比；而按同源线的定义\apollref{VII.3}，$\gseg{A\Gamma}$ 与其直边之比等于 $\gseg{\Gamma N} : \gseg{NA}$，又 $\gseg{AN}=\gseg{\Gamma\Xi}$，所以
+\[
+\gsq{A\Gamma} : \gsq{\text{另一主轴}} = \gseg{N\Gamma} : \gseg{\Gamma\Xi}.
+\]
+由合比定理，得
+\[
+\gsq{A\Gamma} : \bigl(\gsq{A\Gamma} + \gsq{\text{另一主轴}}\bigr) = \gseg{N\Gamma} : \gseg{N\Xi}.
+\]
+
+另一方面，由本卷命题 8\apollref{VII.8} 已知 $\gsq{A\Gamma} : \gsq{BK} = \gseg{N\Gamma} : \gseg{M\Xi}$；又由本卷命题 7\apollref{VII.7} 已知 $\gsq{BK} : \gsq{ZH} = \gseg{M\Xi} : \gseg{MN}$，合比得
+\[
+\gsq{BK} : (\gsq{BK} + \gsq{ZH}) = \gseg{M\Xi} : (\gseg{M\Xi} + \gseg{MN}) = \gseg{M\Xi} : \gseg{N\Xi},
+\]
+因为无论在长轴还是短轴情形，点 $\mathrm{M}$ 始终落在线段 $\gseg{N\Xi}$ 内部，所以 $\gseg{M\Xi} + \gseg{MN} = \gseg{N\Xi}$。将上述两式首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : (\gsq{BK} + \gsq{ZH}) = \gseg{N\Gamma} : \gseg{N\Xi}.
+\]
+将其与前面已证得的 $\gsq{A\Gamma} : \bigl(\gsq{A\Gamma} + \gsq{\text{另一主轴}}\bigr) = \gseg{N\Gamma} : \gseg{N\Xi}$ 相比，前项相同而比值相等，因此后项必然相等：
+\[
+\gsq{BK} + \gsq{ZH} = \gsq{A\Gamma} + \gsq{\text{另一主轴}}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.13
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.13}{双曲线任意一对共轭直径的平方差等于两主轴的平方差}{Halley 1710, p.\,107}
+\halleypage{107}%
+
+\begin{protasis}
+在任意双曲线中，两主轴上的正方形之差，等于该截线任意一对共轭直径上的正方形之差。
+\end{protasis}
+
+\begin{apollproof}
+沿用本卷命题 6 的双曲线图形（见图~\ref{fig:VII.6}）：设 $\gseg{A\Gamma}$ 为横轴，$\gseg{BK},\gseg{ZH}$ 为任意一对共轭直径，$\gseg{AN},\gseg{\Gamma\Xi}$ 为两条相等的同源线。
+
+由卷 I 命题 16\apollref{I.16} 可知，横轴 $\gseg{A\Gamma}$ 的平方与另一主轴（共轭轴）的平方之比，等于 $\gseg{A\Gamma}$ 与其直边之比，也就是等于 $\gseg{\Gamma N} : \gseg{NA} = \gseg{\Gamma N} : \gseg{\Gamma\Xi}$。由分比取差，就得到
+\[
+\gsq{A\Gamma} : \bigl|\gsq{A\Gamma} - \gsq{\text{另一主轴}}\bigr| = \gseg{\Gamma N} : \gseg{N\Xi}.
+\]
+
+另一方面，由本卷命题 8\apollref{VII.8} 已知 $\gsq{A\Gamma} : \gsq{BK} = \gseg{\Gamma N} : \gseg{M\Xi}$；又由本卷命题 6\apollref{VII.6} 已知 $\gsq{BK} : \gsq{ZH} = \gseg{M\Xi} : \gseg{MN}$，取差（比例转换）得
+\[
+\gsq{BK} : |\gsq{BK} - \gsq{ZH}| = \gseg{M\Xi} : |\gseg{M\Xi} - \gseg{MN}| = \gseg{M\Xi} : \gseg{N\Xi},
+\]
+因为点 $\mathrm{M}$ 位于横轴顶点 $\mathrm{A}$ 之外、从而位于线段 $\gseg{N\Xi}$ 之外，所以 $|\gseg{M\Xi} - \gseg{MN}| = \gseg{N\Xi}$。将两式首尾相联（首末比），得
+\[
+\gsq{A\Gamma} : |\gsq{BK} - \gsq{ZH}| = \gseg{\Gamma N} : \gseg{N\Xi}.
+\]
+比较两式，就得到
+\[
+|\gsq{BK} - \gsq{ZH}| = \bigl|\gsq{A\Gamma} - \gsq{\text{另一主轴}}\bigr|.
+\]
+\end{apollproof}
+\end{apollprop}
+
+\begin{modernnote}[现代数学注记 · 阿波罗尼奥斯第一定理的矩阵迹不变量本质]
+命题 12 与命题 13 即解析几何中赫赫有名的\textbf{阿波罗尼奥斯第一定理}：对任意一对共轭半直径 $a',b'$，椭圆总有 $a'^2 + b'^2 = a^2 + b^2$，双曲线总有 $a'^2 - b'^2 = a^2 - b^2$。在线性代数视角下，二次曲线方程 $\mathbf{x}^{\mathsf{T}} Q \mathbf{x} = 1$ 的二次型矩阵 $Q$ 在任意正交变换（旋转）下保持迹 $\operatorname{tr}(Q^{-1})$ 不变；而对于任一对共轭半直径向量 $\mathbf{u},\mathbf{v}$，椭圆的 $\mathbf{u}\mathbf{u}^{\mathsf{T}} + \mathbf{v}\mathbf{v}^{\mathsf{T}} = Q^{-1}$ 取迹就得到 $\|\mathbf{u}\|^2 + \|\mathbf{v}\|^2 = a^2 + b^2$，双曲线的 $\mathbf{u}\mathbf{u}^{\mathsf{T}} - \mathbf{v}\mathbf{v}^{\mathsf{T}} = Q^{-1}$ 取迹就得到 $\|\mathbf{u}\|^2 - \|\mathbf{v}\|^2 = a^2 - b^2$。阿波罗尼奥斯仅凭两同源线端点之间的定长 $\gseg{N\Xi}$，用寥寥数行综合比例就证出了这一正交不变量。
+\end{modernnote}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.14
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.14}{椭圆主轴平方与两共轭直径平方差之比}{Halley 1710, p.\,107}
+\halleypage{107}%
+
+\begin{protasis}
+仍沿用命题 7 的椭圆图形（见图~\ref{fig:VII.7}）：设 $\gseg{A\Lambda}\parallel\gseg{ZH}$，$\gseg{\Lambda M}$ 为向主轴 $\gseg{A\Gamma}$ 所作垂线，$\Theta$ 为中心。那么主轴 $\gseg{A\Gamma}$ 上的正方形，与两共轭直径 $\gseg{BK},\gseg{ZH}$ 上两个正方形之差之比，等于 $\gseg{N\Gamma}$ 与 $2\gseg{M\Theta}$ 之比。
+\end{protasis}
+
+\begin{apollproof}
+由本卷命题 8\apollref{VII.8} 已知 $\gsq{A\Gamma} : \gsq{BK} = \gseg{\Gamma N} : \gseg{M\Xi}$；又由本卷命题 7\apollref{VII.7} 已知 $\gsq{BK} : \gsq{ZH} = \gseg{M\Xi} : \gseg{MN}$，取差（比例转换）得
+\[
+\gsq{BK} : |\gsq{BK} - \gsq{ZH}| = \gseg{M\Xi} : |\gseg{M\Xi} - \gseg{MN}|.
+\]
+由于两条同源线相等（$\gseg{AN}=\gseg{\Gamma\Xi}$），中心 $\Theta$ 也是线段 $\gseg{N\Xi}$ 的中点，所以点 $\mathrm{M}$ 到两端点距离之差恰好是点 $\mathrm{M}$ 到中点 $\Theta$ 距离的两倍：$|\gseg{M\Xi} - \gseg{MN}| = 2\gseg{M\Theta}$。将两比例首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : |\gsq{BK} - \gsq{ZH}| = \gseg{\Gamma N} : 2\gseg{M\Theta}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.15
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.15}{主轴平方与斜直径直边平方之比}{Halley 1710, p.\,108}
+\halleypage{108}%
+
+\begin{protasis}
+沿用命题 6（双曲线）与命题 7（椭圆）的同一作图设定，设线段 $\xi$ 为与直径 $\gseg{BK}$ 共同围成截线特征图形的直线段（即直径 $\gseg{BK}$ 对应的直边）。那么主轴 $\gseg{A\Gamma}$ 上的正方形与直边 $\xi$ 上的正方形之比，等于矩形 $\grect{N\Gamma}{M\Xi}$ 与正方形 $\gsq{MN}$ 之比。
+\end{protasis}
+
+\begin{geomobjects}
+同图~\ref{fig:VII.6}、图~\ref{fig:VII.7}，并增绘与直径 $\gseg{BK}$ 对应的直边线段 $\xi$（满足 $\gseg{BK}:\xi = \gseg{M\Xi}:\gseg{MN}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropFifteenEll
+  \caption{卷 VII 命题 15--20：椭圆中斜直径 $\gseg{BK}$ 及其直边 $\xi$ 的比例（Halley p.\,108 点标；双曲线情形见图~\ref{fig:VII.19}）}
+  \label{fig:VII.15}
+\end{figure}
+
+\begin{apollproof}
+取线段 $\xi$ 满足 $\gseg{BK} : \xi = \gseg{M\Xi} : \gseg{MN}$。根据本卷命题 6 与命题 7\apollref{VII.6}\apollref{VII.7}，$\gseg{M\Xi} : \gseg{MN}$ 恰好等于直径 $\gseg{KB}$ 与其直边之比，所以 $\xi$ 就是与 $\gseg{KB}$ 围成特征图形的直边。于是，由本卷命题 8\apollref{VII.8} 已知
+\[
+\gsq{A\Gamma} : \gsq{KB} = \grect{\Gamma N}{M\Xi} : \gsq{M\Xi},
+\]
+而由 $\gseg{BK} : \xi = \gseg{M\Xi} : \gseg{MN}$ 两边平方得
+\[
+\gsq{BK} : \xi^2 = \gsq{M\Xi} : \gsq{MN}.
+\]
+将两式首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : \xi^2 = \grect{N\Gamma}{M\Xi} : \gsq{MN}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.16
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.16}{主轴平方与斜直径及其直边之差的平方之比}{Halley 1710, p.\,108}
+\halleypage{108}%
+
+\begin{protasis}
+沿用前题设定（见图~\ref{fig:VII.15} 与图~\ref{fig:VII.19}），设 $\xi$ 为直径 $\gseg{BK}$ 的直边。那么主轴 $\gseg{A\Gamma}$ 上的正方形与 $\gseg{BK},\xi$ 二者之差上的正方形之比，等于矩形 $\grect{N\Gamma}{M\Xi}$ 与 $\gseg{MN},\gseg{M\Xi}$ 二者之差上的正方形之比。
+\end{protasis}
+
+\begin{apollproof}
+由本卷命题 6 与命题 7\apollref{VII.6}\apollref{VII.7}，有 $\gseg{BK} : \xi = \gseg{M\Xi} : \gseg{MN}$。由比例转换（取差）并平方，得
+\[
+\gsq{BK} : (\gseg{BK} - \xi)^2 = \gsq{M\Xi} : (\gseg{M\Xi} - \gseg{MN})^2.
+\]
+又由本卷命题 8\apollref{VII.8} 已知 $\gsq{A\Gamma} : \gsq{BK} = \grect{N\Gamma}{M\Xi} : \gsq{M\Xi}$。将两比例首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : (\gseg{BK} - \xi)^2 = \grect{N\Gamma}{M\Xi} : (\gseg{M\Xi} - \gseg{MN})^2.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.17
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.17}{主轴平方与斜直径及其直边之和的平方之比}{Halley 1710, p.\,108}
+\halleypage{108}%
+
+\begin{protasis}
+沿用前题设定（见图~\ref{fig:VII.15} 与图~\ref{fig:VII.19}）。那么主轴 $\gseg{A\Gamma}$ 上的正方形与直径 $\gseg{BK}$ 及其直边 $\xi$ 之和上的正方形之比，等于矩形 $\grect{\Gamma N}{M\Xi}$ 与线段 $\gseg{M\Xi},\gseg{MN}$ 之和上的正方形之比。
+\end{protasis}
+
+\begin{apollproof}
+由本卷命题 6 与命题 7\apollref{VII.6}\apollref{VII.7}，$\gseg{BK} : \xi = \gseg{M\Xi} : \gseg{MN}$；由合比定理并平方，得
+\[
+\gsq{BK} : (\gseg{BK} + \xi)^2 = \gsq{M\Xi} : (\gseg{M\Xi} + \gseg{MN})^2.
+\]
+又由本卷命题 8\apollref{VII.8} 已知 $\gsq{A\Gamma} : \gsq{BK} = \grect{\Gamma N}{M\Xi} : \gsq{M\Xi}$。首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : (\gseg{BK} + \xi)^2 = \grect{\Gamma N}{M\Xi} : (\gseg{M\Xi} + \gseg{MN})^2.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.18
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.18}{主轴平方与斜直径特征图形之比}{Halley 1710, p.\,108}
+\halleypage{108}%
+
+\begin{protasis}
+沿用前题设定（见图~\ref{fig:VII.15} 与图~\ref{fig:VII.19}）。那么主轴 $\gseg{A\Gamma}$ 上的正方形，与直径 $\gseg{BK}$ 同其直边 $\xi$ 所围成的矩形（即建在 $\gseg{BK}$ 上的特征图形，也等于共轭直径的平方 $\gsq{ZH}$）之比，等于线段 $\gseg{N\Gamma}$ 与线段 $\gseg{MN}$ 之比。
+\end{protasis}
+
+\begin{apollproof}
+由本卷命题 8\apollref{VII.8}，有 $\gsq{A\Gamma} : \gsq{BK} = \gseg{N\Gamma} : \gseg{M\Xi}$；又以 $\gseg{BK}$ 为公边，结合本卷命题 6 与命题 7\apollref{VII.6}\apollref{VII.7} 得
+\[
+\gsq{BK} : \grect{BK}{\xi} = \gseg{BK} : \xi = \gseg{M\Xi} : \gseg{MN}.
+\]
+首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : \grect{BK}{\xi} = \gseg{N\Gamma} : \gseg{MN}.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.19
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.19}{主轴平方与斜直径及其直边平方和之比}{Halley 1710, p.\,109}
+\halleypage{109}%
+
+\begin{protasis}
+沿用前题设定。那么主轴 $\gseg{A\Gamma}$ 上的正方形，与直径 $\gseg{BK}$ 及其直边 $\xi$ 上两个正方形之和之比，等于矩形 $\grect{N\Gamma}{M\Xi}$ 与线段 $\gseg{MN},\gseg{M\Xi}$ 上两个正方形之和之比。
+\end{protasis}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropNineteenHyp
+  \caption{卷 VII 命题 15--20：双曲线中斜直径 $\gseg{BK}$ 及其直边 $\xi$ 的比例（Halley p.\,109 点标）}
+  \label{fig:VII.19}
+\end{figure}
+
+\begin{apollproof}
+由本卷命题 8\apollref{VII.8} 已知 $\gsq{A\Gamma} : \gsq{BK} = \grect{N\Gamma}{M\Xi} : \gsq{M\Xi}$；又由本卷命题 6 与命题 7\apollref{VII.6}\apollref{VII.7} 已知 $\gseg{BK} : \xi = \gseg{M\Xi} : \gseg{MN}$，从而平方合比得
+\[
+\gsq{BK} : (\gsq{BK} + \xi^2) = \gsq{M\Xi} : (\gsq{MN} + \gsq{M\Xi}).
+\]
+首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : (\gsq{BK} + \xi^2) = \grect{\Gamma N}{M\Xi} : (\gsq{MN} + \gsq{M\Xi}).
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.20
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.20}{主轴平方与斜直径及其直边平方差之比}{Halley 1710, p.\,109}
+\halleypage{109}%
+
+\begin{protasis}
+沿用前题设定（见图~\ref{fig:VII.15} 与图~\ref{fig:VII.19}）。那么主轴 $\gseg{A\Gamma}$ 上的正方形，与直径 $\gseg{BK}$ 及其直边 $\xi$ 上两个正方形之差之比，等于矩形 $\grect{N\Gamma}{M\Xi}$ 与线段 $\gseg{MN},\gseg{M\Xi}$ 上两个正方形之差之比。
+\end{protasis}
+
+\begin{apollproof}
+由本卷命题 8\apollref{VII.8} 已知 $\gsq{A\Gamma} : \gsq{BK} = \grect{N\Gamma}{M\Xi} : \gsq{M\Xi}$；又由 $\gseg{BK} : \xi = \gseg{M\Xi} : \gseg{MN}$\apollref{VII.6}\apollref{VII.7} 平方取差，得
+\[
+\gsq{BK} : |\gsq{BK} - \xi^2| = \gsq{M\Xi} : |\gsq{M\Xi} - \gsq{MN}|.
+\]
+首尾相联（首末比），就得到
+\[
+\gsq{A\Gamma} : |\gsq{BK} - \xi^2| = \grect{\Gamma N}{M\Xi} : |\gsq{MN} - \gsq{M\Xi}|.
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.21
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.21}{双曲线横轴大于共轭轴时，横直径总大于共轭直径且其比随远离横轴而严格递减}{Halley 1710, pp.\,109--110}
+\halleypage{109--110}%
+
+\begin{protasis}
+在双曲线中，如果横轴大于共轭轴（直立轴，\greek{ὀρθία}），那么截线任意一对共轭直径中的横直径都大于其共轭直径；长轴与短轴之比大于任意其他横直径与其共轭直径之比；并且，较靠近横轴的横直径与其共轭直径之比，大于较远离横轴的横直径与其共轭直径之比。\transnote{Halley 1710 pp.\,109--111 承袭希腊原文术语，称双曲线的第二主轴（现代称虚轴/共轭轴）为 \textit{Axis rectus} 或直接印希腊词 \greek{ὀρθία}（“直立的”），与“横轴/横直径”（\textit{transversus}）相对。本译本按现代数学规范统一译为“共轭轴 / 共轭直径”。}
+\end{protasis}
+
+\begin{geomobjects}
+双曲线两主轴 $\gseg{A\Gamma} > \gseg{IO}$，中心 $\Theta$；两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$（$\mathrm{N}$ 在 $\Theta$ 左侧，$\Xi$ 在 $\Theta$ 右侧）；两条横直径 $\gseg{BK}$（较靠近横轴）与 $\gseg{ZH}$（较远离横轴）；从顶点 $\mathrm{A}$ 分别作弦 $\gseg{A\Delta}$ 平行于 $\mathrm{B}$ 处切线、弦 $\gseg{A\Lambda}$ 平行于 $\mathrm{Z}$ 处切线，并作垂线 $\gseg{\Delta E},\gseg{\Lambda M}\perp\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropTwentyOne
+  \caption{卷 VII 命题 21：当 $\gseg{A\Gamma} > \gseg{IO}$ 时，横直径与共轭直径之比沿曲线单调递减（Halley p.\,110 点标）}
+  \label{fig:VII.21}
+\end{figure}
+
+\begin{apollproof}
+设双曲线的两主轴为 $\gseg{A\Gamma},\gseg{IO}$，且 $\gseg{A\Gamma} > \gseg{IO}$；设 $\gseg{BK},\gseg{ZH}$ 为两条横直径，其中 $\gseg{BK}$ 较 $\gseg{ZH}$ 更靠近横轴 $\gseg{A\Gamma}$。我断言：
+\begin{enumerate}[label=（\arabic*）, itemsep=1pt, topsep=2pt]
+  \item $\gseg{BK}$ 大于其共轭直径，且 $\gseg{ZH}$ 大于其共轭直径；
+  \item $\gseg{A\Gamma} : \gseg{IO}$ 大于 $\gseg{BK}$ 与其共轭直径之比，也大于 $\gseg{ZH}$ 与其共轭直径之比；
+  \item $\gseg{BK}$ 与其共轭直径之比大于 $\gseg{ZH}$ 与其共轭直径之比。
+\end{enumerate}
+
+在横轴 $\gseg{A\Gamma}$ 上取两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$，满足 $\gseg{\Gamma N}:\gseg{AN} = \gseg{A\Xi}:\gseg{\Gamma\Xi} = \gseg{A\Gamma}:p$（其中 $p$ 为横轴直边）。因为 $\gseg{A\Gamma}>\gseg{IO}$，所以 $\gseg{A\Gamma}>p$，从而 $\gseg{AN}=\gseg{\Gamma\Xi}<\tfrac{1}{2}\gseg{A\Gamma}$，即点 $\mathrm{N}$ 在 $\mathrm{A},\Theta$ 之间，点 $\Xi$ 在 $\Theta,\Gamma$ 之间。从 $\mathrm{A}$ 作弦 $\gseg{A\Delta}$ 平行于 $\mathrm{B}$ 处切线、作弦 $\gseg{A\Lambda}$ 平行于 $\mathrm{Z}$ 处切线，并作垂线 $\gseg{\Delta E},\gseg{\Lambda M}$ 垂直于横轴延长线（因为 $\gseg{BK}$ 更靠近横轴，所以 $\mathrm{E}$ 介于 $\mathrm{M},\mathrm{A}$ 之间）。
+
+根据本卷命题 6\apollref{VII.6}，有
+\[
+\gsq{BK} : \gsq{\text{共轭}(\gseg{BK})} = \gseg{\Xi E} : \gseg{EN}, \qquad
+\gsq{ZH} : \gsq{\text{共轭}(\gseg{ZH})} = \gseg{\Xi M} : \gseg{MN}.
+\]
+显然 $\gseg{\Xi E}>\gseg{EN}$ 且 $\gseg{\Xi M}>\gseg{MN}$，因此 $\gseg{BK}$ 与 $\gseg{ZH}$ 都大于各自的共轭直径。
+
+其次，由于 $\gseg{A\Gamma}:p = \gseg{\Gamma N}:\gseg{AN} = \gseg{A\Xi}:\gseg{\Xi\Gamma}$，且 $\gseg{\Gamma N}=\gseg{A\Xi}$、$\gseg{AN}=\gseg{\Gamma\Xi}$，所以 $\gseg{\Xi A}:\gseg{AN} = \gseg{A\Gamma}:p$；而由卷 I 命题 16\apollref{I.16}，$\gseg{A\Gamma}:p = \gsq{A\Gamma}:\gsq{IO}$，因此
+\[
+\gsq{A\Gamma} : \gsq{IO} = \gseg{\Xi A} : \gseg{AN}.
+\]
+又因为 $\gseg{\Xi A} > \gseg{AN}$，对分子分母同加正线段 $\gseg{AE}$ 会严格减小比值，再加正线段 $\gseg{EM}$ 又进一步减小比值，所以
+\[
+\gseg{\Xi A} : \gseg{AN} > \gseg{\Xi E} : \gseg{EN} > \gseg{\Xi M} : \gseg{MN}.
+\]
+代入前述平方比就得到
+\[
+\gsq{A\Gamma} : \gsq{IO} > \gsq{BK} : \gsq{\text{共轭}(\gseg{BK})} > \gsq{ZH} : \gsq{\text{共轭}(\gseg{ZH})}.
+\]
+两边开方，就得到
+\[
+\gseg{A\Gamma} : \gseg{IO} > \gseg{BK} : \text{共轭}(\gseg{BK}) > \gseg{ZH} : \text{共轭}(\gseg{ZH}).
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.22
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.22}{双曲线横轴小于共轭轴时，横直径总小于共轭直径且其比随远离横轴而严格递增}{Halley 1710, pp.\,110--111}
+\halleypage{110--111}%
+
+\begin{protasis}
+如果双曲线的横轴小于共轭轴，那么截线任意一条横直径都小于其共轭直径；短轴（横轴）与长轴（共轭轴）之比小于任意其他横直径与其共轭直径之比；并且，较靠近横轴的横直径与其共轭直径之比，小于较远离横轴的横直径与其共轭直径之比。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线两主轴 $\gseg{A\Gamma} < \gseg{IO}$，中心 $\Theta$；两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$ 交错越过中心（$\Xi$ 在 $\Theta$ 左侧，$\mathrm{N}$ 在 $\Theta$ 右侧）；横直径 $\gseg{BK}$（较靠近横轴）与 $\gseg{ZH}$（较远离横轴）；平行于两条切线的弦 $\gseg{A\Delta},\gseg{A\Lambda}$ 及垂线 $\gseg{\Delta E},\gseg{\Lambda M}\perp\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSevenPropTwentyTwo
+  \caption{卷 VII 命题 22：当 $\gseg{A\Gamma} < \gseg{IO}$ 时，横直径与共轭直径之比沿曲线单调递增（Halley p.\,111 点标）}
+  \label{fig:VII.22}
+\end{figure}
+
+\begin{apollproof}
+设双曲线的两主轴为 $\gseg{A\Gamma},\gseg{OI}$，中心为 $\Theta$，且 $\gseg{A\Gamma} < \gseg{IO}$；设 $\gseg{BK},\gseg{ZH}$ 为两条横直径，$\gseg{BK}$ 较靠近横轴。如前题一样取两条同源线 $\gseg{AN},\gseg{\Gamma\Xi}$ 满足 $\gseg{\Gamma N}:\gseg{NA} = \gseg{A\Xi}:\gseg{\Xi\Gamma} = \gseg{A\Gamma}:p$；因为 $\gseg{A\Gamma} < p$，所以 $\gseg{AN}=\gseg{\Gamma\Xi} > \tfrac{1}{2}\gseg{A\Gamma}$，点 $\Xi$ 落在 $\mathrm{A},\Theta$ 之间而点 $\mathrm{N}$ 落在 $\Theta,\Gamma$ 之间。作弦 $\gseg{A\Delta},\gseg{A\Lambda}$ 分别平行于 $\mathrm{B},\mathrm{Z}$ 处切线，并作垂线 $\gseg{\Delta E},\gseg{\Lambda M}\perp\gseg{A\Gamma}$。
+
+根据本卷命题 6\apollref{VII.6}，有
+\[
+\gsq{BK} : \gsq{\text{共轭}(\gseg{BK})} = \gseg{\Xi E} : \gseg{EN}, \qquad
+\gsq{ZH} : \gsq{\text{共轭}(\gseg{ZH})} = \gseg{\Xi M} : \gseg{MN}.
+\]
+因为 $\Xi$ 较 $\mathrm{N}$ 更靠近 $\mathrm{E},\mathrm{M}$，所以 $\gseg{\Xi E} < \gseg{EN}$ 且 $\gseg{\Xi M} < \gseg{MN}$，由此立即得出 $\gseg{BK},\gseg{ZH}$ 都小于各自的共轭直径。
+
+又因为 $\gseg{\Xi A} < \gseg{AN}$，对真分数的分子分母同加正线段 $\gseg{AE}$ 会严格增大比值，再加 $\gseg{EM}$ 会继续增大，因此
+\[
+\gseg{\Xi A} : \gseg{AN} < \gseg{\Xi E} : \gseg{EN} < \gseg{\Xi M} : \gseg{MN}.
+\]
+而由卷 I 命题 16\apollref{I.16}，$\gseg{\Xi A} : \gseg{AN} = \gseg{\Gamma N} : \gseg{NA} = \gsq{A\Gamma} : \gsq{IO}$。代入前式并开方，就得到
+\[
+\gseg{A\Gamma} : \gseg{IO} < \gseg{BK} : \text{共轭}(\gseg{BK}) < \gseg{ZH} : \text{共轭}(\gseg{ZH}).
+\]
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VII.23
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VII.23}{等轴双曲线的任意一对共轭直径都彼此相等}{Halley 1710, p.\,111}
+\halleypage{111}%
+
+\begin{protasis}
+如果双曲线的两主轴相等（即等轴双曲线），那么该截线任意一对共轭直径也必然彼此相等。
+\end{protasis}
+
+\begin{apollproof}
+沿用命题 21 的图形（见图~\ref{fig:VII.21}）：如果 $\gseg{A\Gamma} = \gseg{OI}$，那么根据卷 I 命题 16\apollref{I.16}，横轴 $\gseg{A\Gamma}$ 也等于其直边。因为 $\gseg{A\Theta} = \gseg{\Theta\Gamma}$，二者之比等于 $1 = \gseg{A\Gamma}:p$，所以 $\gseg{A\Theta}$ 与 $\gseg{\Theta\Gamma}$ 恰好是两条同源线（即两条同源线的端点 $\mathrm{N},\Xi$ 都与中心 $\Theta$ 重合）。
+
+于是根据本卷命题 6\apollref{VII.6}，有
+\[
+\gsq{BK} : \gsq{\text{共轭}(\gseg{BK})} = \gseg{\Theta E} : \gseg{E\Theta} = 1, \qquad
+\gsq{ZH} : \gsq{\text{共轭}(\gseg{ZH})} = \gseg{\Theta M} : \gseg{M\Theta} = 1.
+\]
+因此，每一条横直径 $\gseg{BK},\gseg{ZH}$ 都等于其共轭直径，从而也等于各自对应的直边。
+\end{apollproof}
+\end{apollprop}

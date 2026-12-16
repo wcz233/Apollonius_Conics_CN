@@ -1,0 +1,629 @@
+% =============================================================================
+% 阿波罗尼奥斯《圆锥曲线论》第四卷 命题 IV.24--35 及欧托基奥斯古注 Eut.IV.24 矢量图形
+% 所有图形均严格基于公有领域原始底本（Heiberg 1893, Vol. II, pp. 39--55, 356--357）自主参数化重绘
+% 注意：TikZ/TeX 宏名禁止包含阿拉伯数字（避免 TeX 参数解析冲突）
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 4.24：卷 IV 命题 24 —— 两圆锥曲线不能部分重合而部分分离（Heiberg II, p. 39）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentyFour}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  % 公共弧 A B Θ Γ：抛物线 x = 0.55 y^2，y in [-1.78, 0.90]
+  % 外支 AΔ：继续沿抛物线 x = 0.55 y^2 至 y = 1.85；内支 AE：在 A 处相切并向内弯曲
+  \coordinate (B)  at (0, 0);
+  \coordinate (A)  at (0.4455, 0.90);
+  \coordinate (Th) at (0.4455, -0.90);
+  \coordinate (H)  at (0.4455, 0);
+  \coordinate (G)  at (1.5895, -1.70);
+  \coordinate (D)  at (1.5895, 1.70);
+  \coordinate (Z)  at (1.5895, 0);
+  \coordinate (E)  at (1.5895, 1.36);
+
+  % 公共弧 + 外支 ΔABΘΓ
+  \draw[conic, domain=-1.80:1.82, samples=90, smooth, variable=\y]
+    plot ({0.55*\y*\y}, {\y});
+  % 非公共内支 AE（在 A(0.4455, 0.90) 处斜率 dx/dy = 0.99 与抛物线相切，经 E(1.5895, 1.36)）
+  \draw[conic] (A) .. controls (0.88, 1.24) and (1.26, 1.34) .. (E)
+                   .. controls (1.82, 1.38) and (2.02, 1.37) .. (2.15, 1.35);
+
+  % 直径 BHZ 与两条平行弦 AΘ、ΔEΓ
+  \draw[mainline] (B) -- (2.55, 0);
+  \draw[mainline] (A) -- (Th);
+  \draw[mainline] (D) -- (G);
+
+  \foreach \p/\pos/\lab in {
+    B/left/{$\mathrm{B}$}, A/above left/{$\mathrm{A}$},
+    Th/below left/{$\Theta$}, H/below left/{$\mathrm{H}$},
+    Z/above right/{$\mathrm{Z}$}, G/below left/{$\Gamma$},
+    D/above/{$\Delta$}, E/below left/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.E24A：欧托基奥斯古注 Eut.IV.24（别证一，Heiberg II, p. 356）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourEutTwentyFourA}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 公共弧 ABΓ（左凸圆弧/抛物线），在 A 处分出外支 AΔ 与内支 AE
+  \coordinate (A)  at (0, 0);
+  \coordinate (B)  at (0.04, -0.60);
+  \coordinate (G)  at (0.36, -1.30);
+  \coordinate (D)  at (1.58, 1.56);
+  \coordinate (E)  at (1.16, 0.58);
+  % 过 A 切线 AΘ 平行于 ΔEΓ（斜率 dy/dx = (1.56 - (-1.30))/(1.58 - 0.36) = 2.86 / 1.22 = 2.344）
+  \coordinate (Th) at (-0.68, -1.59);
+  % 过 A 直径交 ΔEΓ 于 Z
+  \coordinate (Z)  at (0.836, -0.186);
+
+  % 公共弧 A B Γ 及延长
+  \draw[conic] (A) .. controls (-0.06, -0.35) and (0.02, -0.82) .. (G)
+                   .. controls (0.52, -1.52) and (0.72, -1.66) .. (0.95, -1.78);
+  % 外支 AΔ
+  \draw[conic] (A) .. controls (0.28, 0.62) and (0.88, 1.20) .. (D)
+                   .. controls (1.72, 1.66) .. (1.84, 1.72);
+  % 内支 AE
+  \draw[conic] (A) .. controls (0.34, 0.36) and (0.78, 0.50) .. (E)
+                   .. controls (1.36, 0.64) .. (1.52, 0.66);
+
+  \draw[mainline] (Th) -- (0.76, 1.78);
+  \draw[mainline] (G) -- (D);
+  \draw[mainline, accentink] (A) -- (1.32, -0.294);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, B/below left/{$\mathrm{B}$},
+    G/below left/{$\Gamma$}, Th/left/{$\Theta$},
+    D/above right/{$\Delta$}, E/below right/{$\mathrm{E}$},
+    Z/below right/{$\mathrm{Z}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.E24B：欧托基奥斯古注 Eut.IV.24（别证二，Heiberg II, p. 357）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourEutTwentyFourB}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 公共弧 A H B Γ；弦 AB 中点 Z；直径 HZΘ；过 Γ 作 ΓΔE || AB
+  \coordinate (A)  at (0.08, 0.65);
+  \coordinate (H)  at (0.00, 0.00);
+  \coordinate (B)  at (0.58, -0.80);
+  \coordinate (G)  at (2.25, -1.35);
+  \coordinate (Z)  at (0.33, -0.075);
+  % 弦 AB 方向 (0.50, -1.45)，过 Γ 作平行线：参数 s
+  % 直径 HZ 方向 (0.33, -0.075) 稍上倾以便图面舒展：重设 H=(-0.08, -0.22), Z=(0.33, -0.075)
+  \coordinate (H)  at (-0.08, -0.22);
+  % 直径 HZ 延长交 ΓE 于 Θ：
+  % 过 H(-0.08,-0.22) 与 Z(0.33,-0.075)，方向 (0.41, 0.145)
+  % 过 Γ(2.25,-1.35) 平行 AB 方向 (-0.50, 1.45)
+  % 求交点：-0.08 + 0.41 t = 2.25 - 0.50 s, -0.22 + 0.145 t = -1.35 + 1.45 s
+  % => 0.41 t + 0.50 s = 2.33, 0.145 t - 1.45 s = -1.13
+  % => t = 4.217, s = 1.202 => Θ = (1.649, 0.392)
+  \coordinate (Th) at (1.649, 0.392);
+  % Δ（内支）取 s = 2.00 => (1.25, 1.55); E（外支）取 s = 2.45 => (1.025, 2.202)
+  \coordinate (D)  at (1.250, 1.550);
+  \coordinate (E)  at (1.025, 2.202);
+
+  % 公共弧 A H B Γ
+  \draw[conic] (A) .. controls (-0.12, 0.25) and (-0.14, -0.02) .. (H)
+                   .. controls (0.00, -0.52) and (0.28, -0.68) .. (B)
+                   .. controls (1.05, -1.04) and (1.65, -1.24) .. (G);
+  % 外支 AE
+  \draw[conic] (A) .. controls (0.26, 1.25) and (0.62, 1.82) .. (E);
+  % 内支 AΔ
+  \draw[conic] (A) .. controls (0.38, 1.06) and (0.82, 1.38) .. (D);
+
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (G) -- (E);
+  \draw[mainline, accentink] (H) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, H/left/{$\mathrm{H}$},
+    B/below left/{$\mathrm{B}$}, G/below right/{$\Gamma$},
+    Z/above right/{$\mathrm{Z}$}, Th/below left/{$\Theta$},
+    D/right/{$\Delta$}, E/above right/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.25A：卷 IV 命题 25（情形一：割线 AB, ΓΔ 相交于 Λ，Heiberg II, p. 41 上）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentyFiveA}{%
+\begin{tikzpicture}[geom, scale=1.05]
+  % 基准椭圆 (x - 2.2)^2 / 2.2^2 + y^2 / 1.4^2 = 1，极点 Λ = (-1.10, 0)，极线 x = 0.7333
+  % 切点 P = (0.7333, 1.0435), Θ = (0.7333, -1.0435)
+  % 割线1 (m=0.45): B = (0.202, 0.586), O = (0.7333, 0.825), A = (1.998, 1.394)
+  % 割线2 (m=-0.45): Γ = (0.202, -0.586), Π = (0.7333, -0.825), Δ = (1.998, -1.394)
+  % 割线3 (m=-0.24): M = (-0.28, -0.197), H = (0.043, -0.274), N = (0.7333, -0.440), E = (3.535, -1.112)
+  \coordinate (Lam) at (-1.10, 0);
+  \coordinate (P)   at (0.7333, 1.0435);
+  \coordinate (Th)  at (0.7333, -1.0435);
+  \coordinate (B)   at (0.202, 0.586);
+  \coordinate (O)   at (0.7333, 0.825);
+  \coordinate (A)   at (1.998, 1.394);
+  \coordinate (G)   at (0.202, -0.586);
+  \coordinate (Pi)  at (0.7333, -0.825);
+  \coordinate (D)   at (1.998, -1.394);
+  \coordinate (H)   at (0.043, -0.274);
+  \coordinate (M)   at (-0.280, -0.197);
+  \coordinate (N)   at (0.7333, -0.440);
+  \coordinate (E)   at (3.535, -1.112);
+
+  % 曲线 1（精确椭圆弧：经 A, P, B, H, Γ, Θ, Δ, E）
+  \draw[conic, domain=92:308, samples=100, smooth, variable=\t]
+    plot ({2.2 + 2.2*cos(\t)}, {1.4*sin(\t)});
+
+  % 曲线 2（反证曲线：在 A, B, Γ, Δ, E 五点相交，在 P, Θ 处与同切线相切，在 B, Γ 间外凸经 M）
+  \draw[conic]
+    (A) .. controls (1.42, 1.34) and (1.06, 1.22) .. (P)
+        .. controls (0.48, 0.90) and (0.34, 0.72) .. (B)
+        .. controls (-0.12, 0.34) and (-0.30, 0.04) .. (M)
+        .. controls (-0.26, -0.38) and (-0.04, -0.52) .. (G)
+        .. controls (0.36, -0.72) and (0.50, -0.90) .. (Th)
+        .. controls (1.05, -1.22) and (1.45, -1.36) .. (D)
+        .. controls (2.55, -1.52) and (3.12, -1.38) .. (E);
+
+  % 切线 ΛP, ΛΘ，割线 ΛBA, ΛΓΔ, ΛMHE，极线 PΘ
+  \draw[mainline] (Lam) -- ($(Lam)!1.38!(P)$);
+  \draw[mainline] (Lam) -- ($(Lam)!1.38!(Th)$);
+  \draw[mainline] (Lam) -- ($(Lam)!1.06!(A)$);
+  \draw[mainline] (Lam) -- ($(Lam)!1.06!(D)$);
+  \draw[mainline] (Lam) -- (E);
+  \draw[mainline, accentink] (P) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    Lam/left/{$\Lambda$}, P/above/{$\mathrm{P}$},
+    Th/below/{$\Theta$}, A/above right/{$\mathrm{A}$},
+    B/above left/{$\mathrm{B}$}, O/below right/{$\mathrm{O}$},
+    G/below left/{$\Gamma$}, Pi/above right/{$\Pi$},
+    D/below/{$\Delta$}, M/above left/{$\mathrm{M}$},
+    H/above right/{$\mathrm{H}$}, N/above right/{$\mathrm{N}$},
+    E/right/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.74pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.25B：卷 IV 命题 25（情形二：割线 AB || ΓΔ，Heiberg II, p. 41 下）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentyFiveB}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 圆 x^2 + y^2 = 1.65^2，水平平行弦 BA (y=1.05), ΓΔ (y=-1.05)，直径 P O N Π Θ (x=0)
+  % x_A = sqrt(1.65^2 - 1.05^2) = 1.2728
+  % E 在圆右弧 y = -0.15 => x_E = sqrt(1.65^2 - 0.15^2) = 1.6432
+  % M 在圆左弧 y = -0.15 => x_M = -1.6432; 反证曲线左端 H = (-2.95, -0.15)
+  \coordinate (P)  at (0, 1.65);
+  \coordinate (Th) at (0, -1.65);
+  \coordinate (A)  at (1.2728, 1.05);
+  \coordinate (B)  at (-1.2728, 1.05);
+  \coordinate (O)  at (0, 1.05);
+  \coordinate (D)  at (1.2728, -1.05);
+  \coordinate (G)  at (-1.2728, -1.05);
+  \coordinate (Pi) at (0, -1.05);
+  \coordinate (E)  at (1.6432, -0.15);
+  \coordinate (M)  at (-1.6432, -0.15);
+  \coordinate (N)  at (0, -0.15);
+  \coordinate (H)  at (-2.95, -0.15);
+
+  % 曲线 1（圆）
+  \draw[conic] (0, 0) circle (1.65);
+
+  % 曲线 2（反证卵形线：在 A, B, Γ, Δ, E 五点交圆，在 B, Γ 间向左突出至 H）
+  \draw[conic]
+    (B) .. controls (-0.65, 1.26) and (0.65, 1.26) .. (A)
+        .. controls (1.50, 0.72) and (1.62, 0.30) .. (E)
+        .. controls (1.76, -0.58) and (1.62, -0.88) .. (D)
+        .. controls (0.65, -1.26) and (-0.65, -1.26) .. (G)
+        .. controls (-2.12, -0.92) and (-2.95, -0.66) .. (H)
+        .. controls (-2.95, 0.42) and (-2.12, 0.88) .. (B);
+
+  \draw[mainline] (B) -- (A);
+  \draw[mainline] (G) -- (D);
+  \draw[mainline] (H) -- (E);
+  \draw[mainline, accentink] (P) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    P/above/{$\mathrm{P}$}, Th/below/{$\Theta$},
+    A/above right/{$\mathrm{A}$}, B/above left/{$\mathrm{B}$},
+    O/below left/{$\mathrm{O}$}, D/below right/{$\Delta$},
+    G/below left/{$\Gamma$}, Pi/above right/{$\Pi$},
+    E/right/{$\mathrm{E}$}, N/above right/{$\mathrm{N}$},
+    M/above right/{$\mathrm{M}$}, H/above right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.26：卷 IV 命题 26 —— 两圆锥曲线相切于一点时至多另交于两点（Heiberg II, p. 42）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentySix}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 公共切线 ΛA 位于上方水平，两曲线在 A 处相切，并反证另交于 B, Γ, Δ
+  \coordinate (Lam) at (0, 2.35);
+  \coordinate (A)   at (2.55, 2.35);
+  \coordinate (B)   at (0.36, 1.24);
+  \coordinate (Pi)  at (0.52, 0.75);
+  \coordinate (G)   at (1.05, -0.88);
+  \coordinate (D)   at (3.15, -1.18);
+  % 直线 AΠ 延长交内曲线于 Θ、外曲线于 P
+  % 向量 A->Π = (-2.03, -1.60)
+  % Θ 取 t = 1.38 => (-0.25, 0.14); P 取 t = 1.66 => (-0.82, -0.31)
+  \coordinate (Th)  at (-0.25, 0.14);
+  \coordinate (P)   at (-0.82, -0.31);
+
+  % 外曲线：A - B - P - Γ - Δ（在 A 处水平切于 ΛA，在 P 处切于 ΛP）
+  \draw[conic]
+    (A) .. controls (1.60, 2.35) and (0.90, 1.72) .. (B)
+        .. controls (-0.22, 0.72) and (-0.84, 0.16) .. (P)
+        .. controls (-0.78, -0.64) and (0.12, -0.84) .. (G)
+        .. controls (1.65, -1.04) and (2.35, -1.24) .. (D);
+
+  % 内曲线：A - B - Θ - Γ - Δ（在 A 处水平切于 ΛA，在 Θ 处切于 ΛΘ）
+  \draw[conic]
+    (A) .. controls (1.72, 2.35) and (1.12, 1.92) .. (B)
+        .. controls (0.04, 0.88) and (-0.24, 0.44) .. (Th)
+        .. controls (-0.26, -0.22) and (0.35, -0.66) .. (G)
+        .. controls (1.72, -1.18) and (2.48, -1.06) .. (D);
+
+  \draw[mainline] (Lam) -- (A);
+  \draw[mainline] (Lam) -- (G);
+  \draw[mainline] (Lam) -- (D);
+  \draw[mainline] (Lam) -- (P);
+  \draw[mainline] (Lam) -- (Th);
+  \draw[mainline, accentink] (A) -- (P);
+
+  \foreach \p/\pos/\lab in {
+    Lam/above/{$\Lambda$}, A/right/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$}, Pi/below right/{$\Pi$},
+    Th/below/{$\Theta$}, P/left/{$\mathrm{P}$},
+    G/above right/{$\Gamma$}, D/right/{$\Delta$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.27：卷 IV 命题 27 —— 两圆锥曲线相切于两点且切线相交，不能另交于切点外（Heiberg II, p. 45 上）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentySeven}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \coordinate (Lam) at (0, 2.0);
+  \coordinate (A)   at (2.35, 2.0);
+  \coordinate (B)   at (0.95, 0.05);
+  \coordinate (G)   at (2.95, -0.95);
+  % 弦 AB 与直线 ΛΓ 交于 N：
+  % ΛΓ 方程：y = 2 - x; AB：过 (2.35, 2.0) 与 (0.95, 0.05)，方向 (-1.40, -1.95)
+  % 求交点：0.95 + 1.40 t = x, 0.05 + 1.95 t = 2 - x => 3.35 t = 1.00 => t = 0.2985
+  % => N = (1.368, 0.632)
+  \coordinate (N)   at (1.368, 0.632);
+  % H 在 ΛN 上靠 Λ 一侧（外曲线），M 靠 N 一侧（内曲线）
+  \coordinate (H)   at (0.85, 1.15);
+  \coordinate (M)   at (1.10, 0.90);
+
+  % 外曲线 A - H - B - Γ（在 A 处水平切于 ΛA，在 B 处切于 ΛB）
+  \draw[conic]
+    (A) .. controls (1.65, 2.00) and (1.15, 1.55) .. (H)
+        .. controls (0.64, 0.82) and (0.74, 0.34) .. (B)
+        .. controls (1.28, -0.45) and (2.05, -1.25) .. (G);
+
+  % 内曲线 A - M - B - Γ（在 A 处水平切于 ΛA，在 B 处切于 ΛB）
+  \draw[conic]
+    (A) .. controls (1.82, 2.00) and (1.42, 1.38) .. (M)
+        .. controls (0.92, 0.64) and (0.82, 0.26) .. (B)
+        .. controls (1.32, -0.46) and (2.25, -0.82) .. (G);
+
+  \draw[mainline] (Lam) -- (A);
+  \draw[mainline] (Lam) -- (B);
+  \draw[mainline] (Lam) -- (G);
+  \draw[mainline, accentink] (A) -- (B);
+
+  \foreach \p/\pos/\lab in {
+    Lam/left/{$\Lambda$}, A/right/{$\mathrm{A}$},
+    B/below left/{$\mathrm{B}$}, G/right/{$\Gamma$},
+    H/above/{$\mathrm{H}$}, M/above right/{$\mathrm{M}$},
+    N/right/{$\mathrm{N}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=1.8pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.28：卷 IV 命题 28 —— 两椭圆相切于两点且切线平行，不能另交于其他点（Heiberg II, p. 45 下）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentyEight}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 外椭圆 x^2/1.75^2 + y^2/1.25^2 = 1，内椭圆（与外椭圆同切于 A(0,1.25), B(0,-1.25) 且反证交于 Γ）
+  \coordinate (A) at (0, 1.25);
+  \coordinate (B) at (0, -1.25);
+  \coordinate (N) at (0, -0.45);
+  % y = -0.45 在外椭圆上：x = ±1.75 * sqrt(1 - (0.45/1.25)^2) = ±1.632
+  \coordinate (G) at (1.632, -0.45);
+  \coordinate (H) at (-1.632, -0.45);
+  \coordinate (M) at (-0.90, -0.45);
+
+  % 外椭圆
+  \draw[conic] (0, 0) ellipse (1.75 and 1.25);
+
+  % 反证内椭圆（在 A, B 相切，右侧经 Γ，左侧经 M）
+  \draw[conic]
+    (A) .. controls (1.15, 1.25) and (1.68, 0.35) .. (G)
+        .. controls (1.58, -0.92) and (0.85, -1.25) .. (B)
+        .. controls (-0.55, -1.25) and (-0.90, -0.90) .. (M)
+        .. controls (-0.90, 0.35) and (-0.55, 1.25) .. (A);
+
+  % 两条平行切线、公共直径 AB 与平行弦 HMNG
+  \draw[mainline] (-2.0, 1.25) -- (2.0, 1.25);
+  \draw[mainline] (-2.0, -1.25) -- (2.0, -1.25);
+  \draw[mainline, accentink] (A) -- (B);
+  \draw[mainline] (H) -- (G);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$}, B/below/{$\mathrm{B}$},
+    H/above right/{$\mathrm{H}$}, M/above right/{$\mathrm{M}$},
+    N/above right/{$\mathrm{N}$}, G/below right/{$\Gamma$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.29：卷 IV 命题 29 —— 两圆锥曲线相切于两点，不能另交于两切点之间（Heiberg II, p. 46）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentyNine}{%
+\begin{tikzpicture}[geom, scale=0.96]
+  % 切线 ΛA, ΛB 交于 Λ；弦 AB 中点 Z；直径 ΛZ；两曲线相切于 A, B 并反证交于其间的 Γ
+  \coordinate (Lam) at (-2.4, 0);
+  \coordinate (A)   at (2.15, 1.40);
+  \coordinate (B)   at (2.00, -1.20);
+  \coordinate (Z)   at (2.075, 0.10);
+  % 过 Γ 作平行于 AB 的弦 ΓKHM（方向与 AB = (-0.15, -2.60) 平行）
+  % 取 K 在 ΛZ 上 t = 0.72 => K = (-2.4 + 0.72*4.475, 0.72*0.10) = (0.822, 0.072)
+  \coordinate (K)   at (0.822, 0.072);
+  % 沿 AB 方向单位向量 (-0.0576, -0.9983)
+  \coordinate (G)   at (0.862, -0.627);
+  \coordinate (H)   at (0.795, 0.540);
+  \coordinate (M)   at (0.778, 0.835);
+
+  % 曲线 1（经 A, M, Γ, B）
+  \draw[conic]
+    (A) .. controls (1.50, 1.20) and (1.05, 1.02) .. (M)
+        .. controls (0.48, 0.56) and (0.42, -0.32) .. (G)
+        .. controls (1.12, -0.82) and (1.55, -1.04) .. (B);
+
+  % 曲线 2（经 A, H, Γ, B）
+  \draw[conic]
+    (A) .. controls (1.62, 1.18) and (1.16, 0.86) .. (H)
+        .. controls (0.62, 0.34) and (0.62, -0.36) .. (G)
+        .. controls (1.18, -0.94) and (1.60, -1.10) .. (B);
+
+  \draw[mainline] (Lam) -- (A);
+  \draw[mainline] (Lam) -- (B);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline, accentink] (Lam) -- (Z);
+  \draw[mainline] (G) -- (M);
+
+  \foreach \p/\pos/\lab in {
+    Lam/left/{$\Lambda$}, A/above right/{$\mathrm{A}$},
+    B/below right/{$\mathrm{B}$}, Z/right/{$\mathrm{Z}$},
+    K/below right/{$\mathrm{K}$}, G/below left/{$\Gamma$},
+    H/right/{$\mathrm{H}$}, M/above left/{$\mathrm{M}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.30：卷 IV 命题 30 —— 两抛物线不能相切于两点（Heiberg II, p. 48）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropThirty}{%
+\begin{tikzpicture}[geom, scale=0.96]
+  \coordinate (Lam) at (-2.20, 0);
+  \coordinate (A)   at (1.55, 1.65);
+  \coordinate (B)   at (2.05, -0.55);
+  \coordinate (Z)   at (1.80, 0.55);
+  % 中线 ΛZ 上 H 靠 Λ，M 靠 Z
+  \coordinate (H)   at ($(Lam)!0.50!(Z)$);
+  \coordinate (M)   at ($(Lam)!0.66!(Z)$);
+
+  % 外抛物线 AHB（在 A, B 处分别切于 ΛA, ΛB）
+  \draw[conic]
+    (A) .. controls (0.62, 1.24) and (-0.28, 0.62) .. (H)
+        .. controls (-0.12, -0.08) and (0.95, -0.40) .. (B);
+
+  % 内抛物线 AMB（在 A, B 处同样切于 ΛA, ΛB）
+  \draw[conic]
+    (A) .. controls (0.86, 1.32) and (0.42, 0.78) .. (M)
+        .. controls (0.48, 0.02) and (1.16, -0.42) .. (B);
+
+  \draw[mainline] (Lam) -- (A);
+  \draw[mainline] (Lam) -- (B);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline, accentink] (Lam) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    Lam/left/{$\Lambda$}, A/above/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$}, Z/right/{$\mathrm{Z}$},
+    H/below left/{$\mathrm{H}$}, M/above right/{$\mathrm{M}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.31：卷 IV 命题 31 —— 抛物线不能在外侧与双曲线相切于两点（Heiberg II, p. 49）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropThirtyOne}{%
+\begin{tikzpicture}[geom, scale=0.94]
+  \coordinate (Lam) at (-1.55, 0);
+  \coordinate (A)   at (2.15, 1.48);
+  \coordinate (B)   at (2.35, -0.82);
+  \coordinate (Z)   at (2.25, 0.33);
+  \coordinate (D)   at ($(Lam)!-0.36!(Z)$);
+  \coordinate (H)   at ($(Lam)!0.58!(Z)$);
+  \coordinate (M)   at ($(Lam)!0.74!(Z)$);
+
+  % 外抛物线 AHB
+  \draw[conic]
+    (A) .. controls (1.28, 1.12) and (0.62, 0.62) .. (H)
+        .. controls (0.68, -0.18) and (1.42, -0.62) .. (B);
+
+  % 内双曲线 AMB
+  \draw[conic]
+    (A) .. controls (1.48, 1.20) and (1.22, 0.68) .. (M)
+        .. controls (1.28, -0.12) and (1.62, -0.66) .. (B);
+
+  \draw[mainline] (Lam) -- (A);
+  \draw[mainline] (Lam) -- (B);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline, accentink] (D) -- ($(Lam)!1.18!(Z)$);
+
+  \foreach \p/\pos/\lab in {
+    D/below left/{$\Delta$}, Lam/above left/{$\Lambda$},
+    A/above/{$\mathrm{A}$}, B/below/{$\mathrm{B}$},
+    Z/above right/{$\mathrm{Z}$}, H/below left/{$\mathrm{H}$},
+    M/below right/{$\mathrm{M}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.32：卷 IV 命题 32 —— 抛物线不能在内侧与椭圆或圆相切于两点（Heiberg II, p. 51）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropThirtyTwo}{%
+\begin{tikzpicture}[geom, scale=0.94]
+  \coordinate (Lam) at (-2.35, 0);
+  \coordinate (A)   at (1.55, 1.55);
+  \coordinate (B)   at (1.95, -0.55);
+  \coordinate (Z)   at (1.75, 0.50);
+  \coordinate (D)   at ($(Lam)!1.32!(Z)$);
+  \coordinate (H)   at ($(Lam)!0.58!(Z)$);
+  \coordinate (M)   at ($(Lam)!0.75!(Z)$);
+
+  % 外椭圆/圆 AHB
+  \draw[conic]
+    (A) .. controls (0.72, 1.22) and (0.00, 0.68) .. (H)
+        .. controls (0.06, -0.16) and (0.95, -0.44) .. (B);
+
+  % 内抛物线 AMB
+  \draw[conic]
+    (A) .. controls (0.96, 1.28) and (0.70, 0.78) .. (M)
+        .. controls (0.76, -0.08) and (1.16, -0.46) .. (B);
+
+  \draw[mainline] (Lam) -- (A);
+  \draw[mainline] (Lam) -- (B);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline, accentink] (Lam) -- (D);
+
+  \foreach \p/\pos/\lab in {
+    Lam/left/{$\Lambda$}, A/above/{$\mathrm{A}$},
+    B/below right/{$\mathrm{B}$}, Z/below right/{$\mathrm{Z}$},
+    D/right/{$\Delta$}, H/below left/{$\mathrm{H}$},
+    M/below left/{$\mathrm{M}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.33：卷 IV 命题 33 —— 同心双曲线不能相切于两点（Heiberg II, p. 52）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropThirtyThree}{%
+\begin{tikzpicture}[geom, scale=0.94]
+  \coordinate (Lam) at (-1.50, 0);
+  \coordinate (A)   at (2.10, 1.48);
+  \coordinate (B)   at (2.30, -0.82);
+  \coordinate (Z)   at (2.20, 0.33);
+  \coordinate (D)   at ($(Lam)!-0.38!(Z)$);
+  \coordinate (H)   at ($(Lam)!0.58!(Z)$);
+  \coordinate (M)   at ($(Lam)!0.74!(Z)$);
+
+  % 外双曲线 AHB
+  \draw[conic]
+    (A) .. controls (1.26, 1.12) and (0.62, 0.62) .. (H)
+        .. controls (0.68, -0.18) and (1.40, -0.62) .. (B);
+
+  % 内双曲线 AMB
+  \draw[conic]
+    (A) .. controls (1.46, 1.20) and (1.20, 0.68) .. (M)
+        .. controls (1.26, -0.12) and (1.60, -0.66) .. (B);
+
+  \draw[mainline] (Lam) -- (A);
+  \draw[mainline] (Lam) -- (B);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline, accentink] (D) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    D/left/{$\Delta$}, Lam/above left/{$\Lambda$},
+    A/above/{$\mathrm{A}$}, B/below/{$\mathrm{B}$},
+    Z/right/{$\mathrm{Z}$}, H/below left/{$\mathrm{H}$},
+    M/below right/{$\mathrm{M}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.34：卷 IV 命题 34 —— 同心椭圆（或圆）相切于两点时切点连线必过中心（Heiberg II, p. 53）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropThirtyFour}{%
+\begin{tikzpicture}[geom, scale=0.94]
+  \coordinate (Lam) at (-2.30, 0);
+  \coordinate (A)   at (1.50, 1.50);
+  \coordinate (B)   at (1.90, -0.65);
+  \coordinate (Z)   at (1.70, 0.425);
+  \coordinate (D)   at ($(Lam)!1.32!(Z)$);
+  \coordinate (H)   at ($(Lam)!0.58!(Z)$);
+  \coordinate (M)   at ($(Lam)!0.74!(Z)$);
+
+  % 外椭圆 AHB
+  \draw[conic]
+    (A) .. controls (0.68, 1.18) and (0.00, 0.62) .. (H)
+        .. controls (0.06, -0.22) and (0.94, -0.50) .. (B);
+
+  % 内椭圆 AMB
+  \draw[conic]
+    (A) .. controls (0.94, 1.24) and (0.64, 0.72) .. (M)
+        .. controls (0.70, -0.16) and (1.16, -0.54) .. (B);
+
+  \draw[mainline] (Lam) -- (A);
+  \draw[mainline] (Lam) -- (B);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline, accentink] (Lam) -- (D);
+
+  \foreach \p/\pos/\lab in {
+    Lam/left/{$\Lambda$}, A/above/{$\mathrm{A}$},
+    B/below/{$\mathrm{B}$}, Z/above right/{$\mathrm{Z}$},
+    D/right/{$\Delta$}, H/below left/{$\mathrm{H}$},
+    M/above right/{$\mathrm{M}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.35：卷 IV 命题 35 —— 凸向不相同的两条圆锥曲线至多交于两点（Heiberg II, p. 55）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropThirtyFive}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  \coordinate (B) at (0, 0);
+  \coordinate (A) at (1.55, 1.38);
+  \coordinate (G) at (1.55, -1.38);
+  \coordinate (D) at (1.18, 0.64);
+  \coordinate (E) at (1.18, -0.64);
+
+  % 曲线 ABΓ（向右凹、向左凸）
+  \draw[conic]
+    (A) .. controls (0.48, 0.92) and (0.00, 0.42) .. (B)
+        .. controls (0.00, -0.42) and (0.48, -0.92) .. (G);
+
+  % 反证曲线 AΔBEΓ（在 A, B 间与 B, Γ 间偏向右侧，形成交于 A, B, Γ 的两弧）
+  \draw[conic]
+    (A) .. controls (1.42, 0.98) and (1.32, 0.78) .. (D)
+        .. controls (0.94, 0.40) and (0.42, 0.16) .. (B)
+        .. controls (0.42, -0.16) and (0.94, -0.40) .. (E)
+        .. controls (1.32, -0.78) and (1.42, -0.98) .. (G);
+
+  % 弦 AB, BΓ（夹角 ∠ABΓ 朝向曲线凹侧）
+  \draw[mainline, accentink] (A) -- (B) -- (G);
+
+  \foreach \p/\pos/\lab in {
+    A/above right/{$\mathrm{A}$}, B/left/{$\mathrm{B}$},
+    G/below right/{$\Gamma$}, D/below right/{$\Delta$},
+    E/above right/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}

@@ -1,0 +1,419 @@
+% =============================================================================
+% book/public_chapters/book2_props_24_33.tex
+% 第二卷：命题 24--33（割线与切线交点位置、平行弦中点连线为直径及双切线定理）暨欧托基奥斯古注
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 234--251 & 1893 Vol. 2 pp. 304--309）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{割线交点、切线交点与直径的判定性质（命题 24--33）}
+
+% -----------------------------------------------------------------------------
+% 命题 II.24
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.24}{抛物线两条互不套叠的割线必在截线外部相交}{Heiberg I, 234--237}
+\heibergpage{I, 234--237}%
+
+\begin{protasis}
+如果两条直线各自与抛物线相交于两点，且任一条直线与截线的交点都不被另一条直线与截线的交点所夹含，那么这两条直线必在截线外部彼此相交。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\mathrm{AB}\Gamma\Delta$；两条互不套叠的割线 $\gseg{AB},\gseg{\Gamma\Delta}$（弧上四点顺次为 $\mathrm{A},\mathrm{B},\Gamma,\Delta$）；过 $\mathrm{B},\Gamma$ 的平行直径 $\gseg{EBZ}$ 与 $\gseg{H\Gamma\Theta}$；连线 $\gseg{B\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwentyFour
+  \caption{卷 II 命题 24：抛物线两非套叠割线 $\gseg{AB},\gseg{\Gamma\Delta}$ 向外部延长必相交（Heiberg I, p.\,237 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 236--237}%
+设抛物线为 $\mathrm{AB}\Gamma\Delta$，两条直线 $\gseg{AB},\gseg{\Gamma\Delta}$ 各自与抛物线交于两点，且任一条直线的交点都不被另一条直线的交点所夹含（即弦 $\gseg{AB}$ 与弦 $\gseg{\Gamma\Delta}$ 所跨弧段彼此分离、互不交叠）。我要证明：它们延长后必在截线外部彼此相交。
+
+分别过内侧两点 $\mathrm{B},\Gamma$ 作抛物线的直径 $\gseg{EBZ}$ 与 $\gseg{H\Gamma\Theta}$；这两条直径彼此平行\apollref{I.51 推论}，且各自仅在一点上割切截线\apollref{I.26}。连接 $\gseg{B\Gamma}$。由平行线同旁内角互补\euclidref{I.29}，有
+\begin{equation*}
+  \gang{EB\Gamma} + \gang{B\Gamma H} = 2\text{ 直角}.
+\end{equation*}
+然而，因为点 $\mathrm{A}$ 落在射线 $\gseg{BZ}$ 上方（外部侧），所以 $\gseg{BA}$ 延长线进入角 $\gang{EB\Gamma}$ 内部；同理 $\gseg{\Delta\Gamma}$ 延长线进入角 $\gang{B\Gamma H}$ 内部。于是 $\gseg{\Delta\Gamma}$ 与 $\gseg{BA}$ 的延长线和截线 $\gseg{B\Gamma}$ 所成同旁内角之和严格小于两直角；根据平行公设\euclidref{I.公设 5}，这两条直线必在截线外部彼此相交。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop24}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 24 术语与切线推论（{\sffamily Heib.\,II,\,304--307}）\boxid{Eut.II.24}]
+\heibtag{II, 304--307}这里应当留意：阿波罗尼奥斯把直线 $\gseg{AB},\gseg{\Gamma\Delta}$ 与截线相交的点称为\textbf{交点}（\greek{συμπτώσεις}）。他说，必须注意使两组交点彼此分离落在外部，而不是$\langle$使 $\mathrm{A},\mathrm{B}$ 落在 $\Gamma,\Delta$ 之间，或者使 $\Gamma,\Delta$ 落在 $\mathrm{A},\mathrm{B}$ 之间$\rangle$\heibnote{Heiberg II, p.\,306 校勘注：手稿 W 与 p 在“\greek{ἀλλὰ μὴ τὰ Α, Β}”之后脱漏半句，Heiberg 拟补为 $\langle$\greek{μεταξὺ τῶν Γ, Δ ἢ τὰ Γ, Δ μεταξὺ τῶν Α, Β}$\rangle$。}。此外应当知道，对于抛物线的两条\textbf{切线}，同样的结论也成立（即抛物线的任意两条切线必在截线外部相交）。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 抛物线凸性与斜率严格单调]
+在抛物线 $y^2 = px$ 上，割线斜率（对 $y$ 关于 $x$ 的倒斜率 $\frac{dx}{dy} = \frac{y_1+y_2}{p}$）随弧段区间单调递增：两分离弧段满足 $y_\Delta < y_\Gamma \le y_B < y_A$，所以两割线绝不平行，必在曲线凸侧（外部）相交。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.25
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.25}{双曲线两条互不套叠的割线或切线必在截线外、渐近线夹角内相交}{Heiberg I, 236--239}
+\heibergpage{I, 236--239}%
+
+\begin{protasis}
+如果两条直线各自与双曲线相交于两点，且任一条直线与截线的交点都不被另一条直线与截线的交点所夹含，那么这两条直线必彼此相交，且交点位于截线外部、包含双曲线的渐近线夹角内部。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线，中心 $\mathrm{A}$，渐近线 $\gseg{AB},\gseg{A\Gamma}$；两条互不套叠的割线 $\gseg{EZ},\gseg{H\Theta}$（内侧两点为 $\mathrm{Z},\Theta$）；射线 $\gseg{AZ},\gseg{A\Theta}$ 及连线 $\gseg{Z\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwentyFive
+  \caption{卷 II 命题 25：双曲线两非套叠割线 $\gseg{EZ},\gseg{H\Theta}$ 延长后交于截线外部且落在渐近线夹角 $\gang{\Gamma AB}$ 内部（Heiberg I, p.\,236 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一条双曲线，其渐近线为 $\gseg{AB},\gseg{A\Gamma}$；两条直线 $\gseg{EZ},\gseg{H\Theta}$ 各自割切截线于两点，且任一条直线的交点都不被另一条直线的交点所夹含。我要证明：$\gseg{EZ},\gseg{H\Theta}$ 延长后必彼此相交，且交点落在截线外部、角 $\gang{\Gamma AB}$ 内部。
+
+\heibergpage{I, 238--239}%
+连接 $\gseg{AZ},\gseg{A\Theta}$ 并向外延长，再连接 $\gseg{Z\Theta}$。因为直线 $\gseg{EZ},\gseg{H\Theta}$ 向内侧延长时分别截割 $\gtri{AZ\Theta}$ 的两个底角 $\gang{AZ\Theta}$ 与 $\gang{A\Theta Z}$，而三角形任意两内角之和严格小于两直角\euclidref{I.17}，所以两延长线与 $\gseg{Z\Theta}$ 所夹内角之和更小于两直角，从而必在 $\gtri{AZ\Theta}$ 内部相交\euclidref{I.公设 5}——即交点位于截线外部、且落在角 $\gang{BA\Gamma}$ 内部。
+
+完全同理可证，即使 $\gseg{EZ},\gseg{H\Theta}$ 是双曲线的两条\textbf{切线}，上述结论依然成立。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop25}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 三角形 $\gtri{AZ\Theta}$ 内的精确凸域定位]
+这一证明的精妙令人赞叹：过渐近线交点（中心）$\mathrm{A}$ 引出的射线 $\gseg{AZ},\gseg{A\Theta}$ 都是双曲线的直径，因而割线 $\gseg{EZ}$ 必从角 $\gang{AZ\Theta}$ 内部穿过！由此不仅立即得出两直线相交，而且将交点精准锁死在紧致三角形 $\gtri{AZ\Theta}$ 内部——从而自动位于渐近线夹角 $\gang{BA\Gamma}$ 内部（绝不会越过渐近线或落到中心 $\mathrm{A}$ 上），这一精确定位在命题 II.30 中立下大功！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.26
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.26}{椭圆或圆中两条不经过中心的弦不能互相平分}{Heiberg I, 238--239}
+\heibergpage{I, 238--239}%
+
+\begin{protasis}
+如果在椭圆或圆周内有两条不经过中心的直线段相交，那么它们不能互相平分。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆或圆周，中心 $\Theta$；两条不经过中心的相交弦 $\gseg{\Gamma\Delta},\gseg{EZ}$（反证假设互相平分于 $\mathrm{H}$）；过中心直径 $\gseg{AH\Theta B}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwentySix
+  \caption{卷 II 命题 26：椭圆或圆中不经过中心 $\Theta$ 的两相交弦 $\gseg{\Gamma\Delta},\gseg{EZ}$ 不可能互相平分于 $\mathrm{H}$（Heiberg I, p.\,239 点标）}
+\end{figure}
+
+\begin{apollproof}
+如果可能，设在椭圆或圆周内有两条不经过中心的弦 $\gseg{\Gamma\Delta},\gseg{EZ}$ 在点 $\mathrm{H}$ 处互相平分；设截线中心为 $\Theta$，连接 $\gseg{H\Theta}$ 并向两端延长交截线于 $\mathrm{A},\mathrm{B}$。
+
+因为 $\gseg{AB}$ 是截线的直径且平分不经过中心的弦 $\gseg{EZ}$，所以根据命题 6\apollref{II.6}，在 $\mathrm{A}$ 处与截线相切的直线必平行于 $\gseg{EZ}$。完全同理可证，同一条在 $\mathrm{A}$ 处相切的直线也平行于 $\gseg{\Gamma\Delta}$。因此 $\gseg{EZ} \parallel \gseg{\Gamma\Delta}$\euclidref{I.30}；然而已知它们相交于 $\mathrm{H}$，矛盾！所以 $\gseg{\Gamma\Delta},\gseg{EZ}$ 不可能互相平分。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop26}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 欧几里得 III.4 向椭圆的直接推广]
+《几何原本》III.4 证明了“圆内不过圆心的两弦不能互相平分”；命题 II.26 借助 II.6（唯一纵坐标方向）用四行就将其无条件推广到了一般椭圆！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.27
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.27}{椭圆或圆两条切线的平行与相交判别}{Heiberg I, 238--241}
+\heibergpage{I, 238--241}%
+
+\begin{protasis}
+如果两条直线与椭圆或圆周相切，那么：当连接两切点的直线段经过截线中心时，两切线彼此平行；如果不经过中心，那么两切线必在切点连线位于中心的同一侧相交。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆或圆周 $\mathrm{AB}$；两切线 $\gseg{\Gamma A\Delta}$ 与 $\gseg{EBZ}$（切点 $\mathrm{A},\mathrm{B}$）；切点连线 $\gseg{AB}$；情形二中过 $\mathrm{A}$ 的直径 $\gseg{A\Theta}$ 及 $\Theta$ 处切线 $\gseg{K\Theta\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwentySeven
+  \caption{卷 II 命题 27：椭圆两切线 $\gseg{\Gamma\Delta},\gseg{EZ}$ 当切点弦 $\gseg{AB}$ 过心时平行（左），不过心时在中心同侧相交（右）（Heiberg I, p.\,241 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 240--241}%
+设椭圆或圆周为 $\mathrm{AB}$，两直线 $\gseg{\Gamma A\Delta},\gseg{EBZ}$ 分别在 $\mathrm{A},\mathrm{B}$ 处与之相切，连接 $\gseg{AB}$。
+
+\textbf{情形一}：先设 $\gseg{AB}$ 经过中心。因为 $\gseg{AB}$ 是截线的直径，而 $\gseg{\Gamma\Delta}$ 在顶点 $\mathrm{A}$ 处相切，所以 $\gseg{\Gamma\Delta}$ 平行于引向 $\gseg{AB}$ 的各条纵坐标线\apollref{I.17}。同理，$\gseg{BZ}$ 也平行于同一组纵坐标线。因此 $\gseg{\Gamma\Delta} \parallel \gseg{EZ}$\euclidref{I.30}。
+
+\textbf{情形二}：再设 $\gseg{AB}$ 不经过中心（如右图所示）。过 $\mathrm{A}$ 作截线的直径 $\gseg{A\Theta}$，过另一端点 $\Theta$ 作切线 $\gseg{K\Theta\Lambda}$；由情形一已知 $\gseg{K\Lambda} \parallel \gseg{\Gamma\Delta}$。然而在 $\mathrm{B}$ 处的切线 $\gseg{EZ}$ 落在椭圆外部、不平行于 $\gseg{\Gamma\Delta}$（否则 $\mathrm{B}$ 将是对径点 $\Theta$），且与过 $\mathrm{A}$ 的切线在弦 $\gseg{AB}$ 所在一侧所成两同旁内角之和小于两直角\erratanote{此处原文径引《几何原本》平行公设断言 $\gseg{EZ}$ 与 $\gseg{\Gamma\Delta}$ 在弦 $\gseg{AB}$ 位于中心同侧相交，隐含了椭圆切线斜率沿半周单调性（即 $\gang{\Delta AB} + \gang{ABZ} < 2\text{ 直角}$）。第三阶段 Lean 4 验证时可直接由平行切线 $\gseg{K\Lambda}\parallel\gseg{\Gamma\Delta}$ 与过 $\mathrm{B}$ 的直径被 $\gseg{K\Lambda},\gseg{\Gamma\Delta}$ 所截及凸性补全。}；因此 $\gseg{EZ}$ 延长后必与 $\gseg{\Gamma\Delta}$ 相交，且交点与弦 $\gseg{AB}$ 位于中心的同一侧\euclidref{I.公设 5}。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop27}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 椭圆对径点的切线刻画]
+命题 II.27 清晰刻画了封闭二次曲线（椭圆与圆）的两条切线位置关系：两切线平行 $\iff$ 切点弦经过中心（两切点互为对径点）。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.28（附欧托基奥斯古注）
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.28}{平分两条平行弦的直线必为截线的直径}{Heiberg I, 240--243}
+\heibergpage{I, 240--243}%
+
+\begin{protasis}
+如果在圆锥截线或圆周内，某条直线平分两条彼此平行的直线段，那么这条直线必是该截线的直径。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线或圆周；两条平行弦 $\gseg{AB} \parallel \gseg{\Gamma\Delta}$（中点分别为 $\mathrm{Z},\mathrm{E}$）；中点连线 $\gseg{EZ}$；反证另一直径 $\gseg{HZ\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwentyEight
+  \caption{卷 II 命题 28：平分两平行弦 $\gseg{AB},\gseg{\Gamma\Delta}$ 的中点连线 $\gseg{EZ}$ 必为截线直径（Heiberg I, p.\,240 点标）}
+\end{figure}
+
+\begin{apollproof}
+设在圆锥截线或圆周内有两条彼此平行的弦 $\gseg{AB},\gseg{\Gamma\Delta}$，它们各自的中点分别为 $\mathrm{Z},\mathrm{E}$\heibnote{Heiberg I, p.\,240 校勘注：第 19--20 行希腊原文并列写作“\greek{αἱ ΑΒ, ΓΔ δίχα τετμήσθωσαν κατὰ τὰ Ε, Ζ}”（字面顺序将 $\mathrm{E},\mathrm{Z}$ 写于 $\gseg{AB},\gseg{\Gamma\Delta}$ 之后），但随文图版与第 24--27 行推演均以 $\mathrm{Z}$ 为 $\gseg{AB}$ 中点、$\mathrm{E}$ 为 $\gseg{\Gamma\Delta}$ 中点（反证直径作 $\gseg{HZ\Theta}$，主手稿 V 误作 $\gseg{H\Theta Z}$，手稿 p 已校正）。本译文按图版与推演保持点标完全一致。}；连接 $\gseg{EZ}$ 并延长。我要证明：$\gseg{EZ}$ 是该截线的直径。
+
+如果不然，设过中点 $\mathrm{Z}$ 的某条不同直线 $\gseg{HZ\Theta}$ 是平分弦 $\gseg{AB}$ 的直径（交截线于 $\mathrm{H}$，交 $\gseg{\Gamma\Delta}$ 于 $\Theta$）。\heibergpage{I, 242--243}根据命题 5 与命题 6\apollref{II.5, II.6}\erratanote{在椭圆或圆中调用命题 II.6 时须注意两平行弦中至多有一条经过中心；此处不妨选不过中心的那条弦 $\gseg{AB}$ 作为出发弦（如果 $\gseg{AB}$ 恰好过中心，那么另一平行弦 $\gseg{\Gamma\Delta}$ 必不过中心，互换角色即可得到）。第三阶段 Lean 4 形式化时显式区分此情形。}，在 $\mathrm{H}$ 处与截线相切的直线必平行于 $\gseg{AB}$；但已知 $\gseg{AB} \parallel \gseg{\Gamma\Delta}$，所以该切线同样平行于 $\gseg{\Gamma\Delta}$\euclidref{I.30}。既然 $\gseg{H\Theta}$ 是直径，它就必平分平行于顶点切线的弦 $\gseg{\Gamma\Delta}$\apollref{I.Def4}，即 $\gseg{\Gamma\Theta} = \gseg{\Theta\Delta}$。然而这是荒谬的，因为已知 $\gseg{\Gamma E} = \gseg{E\Delta}$！因此 $\gseg{H\Theta}$ 不可能是截线的直径。完全同理可证，除 $\gseg{EZ}$ 之外，没有任何其他直线可能是该直径。所以 $\gseg{EZ}$ 必是截线的直径。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop28}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 28 判别任意平面曲线类型的方法（{\sffamily Heib.\,II,\,306--309}）\boxid{Eut.II.28}]
+\heibtag{II, 306--309}值得探讨一个问题：给定平面内一条任意曲线，如何判断它是圆弧、三种圆锥截线中的哪一种，还是这四者之外的其他曲线？
+
+设给定曲线为 $\mathrm{AB}\Gamma$，下面按上述方法判别其种类：
+
+\begin{center}
+  \figEutociusBookTwoPropTwentyEight
+\end{center}
+
+在曲线上任取两点 $\Gamma,\Delta$，过 $\Gamma,\Delta$ 引一组落在曲线内部的彼此平行弦 $\gseg{\Gamma B},\gseg{\Delta E}$，再过 $\Gamma,\Delta$ 引另一组平行弦 $\gseg{\Gamma H},\gseg{\Delta Z}$；分别平分 $\gseg{\Gamma B},\gseg{\Delta E}$ 于 $\Theta,\mathrm{K}$，平分 $\gseg{\Gamma H},\gseg{\Delta Z}$ 于 $\Lambda,\mathrm{M}$，并连接 $\gseg{\Theta K},\gseg{\Lambda M}$（延交曲线于 $\mathrm{A},\mathrm{N}$）。
+\begin{enumerate}
+  \item \textbf{是否为圆锥截线或圆}：如果曲线内所有平行于 $\gseg{B\Gamma}$ 的弦均被 $\gseg{K\Theta}$ 平分，且所有平行于 $\gseg{\Gamma H}$ 的弦均被 $\gseg{M\Lambda}$ 平分，那么 $\mathrm{BA}\Gamma$ 就是圆锥截线（或圆）之一，且以 $\gseg{\Theta K},\gseg{M\Lambda}$ 为两条直径；否则就不是。
+  \item \textbf{区分四种曲线（直径交点法）}：将 $\gseg{\Theta K}$ 与 $\gseg{\Lambda M}$ 向两端无限延长：
+  \begin{itemize}
+    \item 如果两直径彼此平行，那么是\textbf{抛物线}；
+    \item 如果两直径在 $\Theta,\Lambda$ 一侧（曲线内部）相交于中心 $\Xi$，那么是\textbf{椭圆或圆}——进一步检验从中心 $\Xi$ 引至曲线的各线段是否全部相等：如果全相等就是\textbf{圆}，如果不全相等就是\textbf{椭圆}；
+    \item 如果两直径在相反一侧（曲线外部）相交于中心 $\Xi$，那么是\textbf{双曲线}。
+  \end{itemize}
+  \item \textbf{另法（纵坐标平方比法与切线法）}：也可借助引向同一条直径的纵坐标线（如 $\gseg{\Gamma\Theta},\gseg{\Delta K}$）加以区分——比较 $\gsq{\Gamma\Theta}:\gsq{\Delta K}$ 与 $\gseg{\Theta A}:\gseg{AK}$：两者相等就是\textbf{抛物线}，前者更大就是\textbf{双曲线}，前者更小就是\textbf{椭圆}\transnote{由卷 I 命题 20--21：抛物线满足 $y_1^2:y_2^2 = x_1:x_2$；双曲线满足 $y_1^2:y_2^2 = x_1(d+x_1):x_2(d+x_2) > x_1:x_2$（当 $x_1 > x_2$）；椭圆满足 $y_1^2:y_2^2 = x_1(d-x_1):x_2(d-x_2) < x_1:x_2$（当 $x_1 > x_2$）。}。同样地，也可以根据前文所述的切线特征来加以辨别。
+\end{enumerate}
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 尺规求直径的直接原理]
+命题 II.28 立即给出了用直尺圆规寻找任何给定圆锥截线直径的方法（正是后面命题 II.44 的全部内容）：任作两条平行弦，连接其中点即可！而欧托基奥斯在此借题发挥，写出了古代几何中罕见的“曲线分类判定算法”，不仅涵盖了直径法，还结合卷 I 特征比给出了清晰的圆锥曲线识别准则。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.29
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.29}{两切线交点与切点弦中点的连线必为直径}{Heiberg I, 242--243}
+\heibergpage{I, 242--243}%
+
+\begin{protasis}
+如果在圆锥截线或圆周上有两条切线相交，那么从两切线的交点引向切点连线中点的直线，必是该截线的直径。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线或圆周；两相交切线 $\gseg{AB},\gseg{A\Gamma}$（交于 $\mathrm{A}$，切点为 $\mathrm{B},\Gamma$）；切点弦 $\gseg{B\Gamma}$（中点 $\Delta$）；连线 $\gseg{A\Delta}$；反证直径 $\gseg{\Delta E}$（交 $\gseg{AB}$ 于 $\mathrm{E}$、交曲线于 $\Lambda$）；割线 $\gseg{E\Gamma}$（交曲线于 $\mathrm{Z}$）；平行线 $\gseg{Z\Theta KH}\parallel\gseg{B\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropTwentyNine
+  \caption{卷 II 命题 29：两切线 $\gseg{AB},\gseg{A\Gamma}$ 交点 $\mathrm{A}$ 与切点弦 $\gseg{B\Gamma}$ 中点 $\Delta$ 的连线 $\gseg{A\Delta}$ 必为直径（Heiberg I, p.\,242 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一条圆锥截线或圆周，两条切线 $\gseg{AB},\gseg{A\Gamma}$ 相交于点 $\mathrm{A}$；连接切点弦 $\gseg{B\Gamma}$，平分 $\gseg{B\Gamma}$ 于 $\Delta$，并连接 $\gseg{A\Delta}$。我要证明：$\gseg{A\Delta}$ 是截线的直径。
+
+如果可能，设过 $\Delta$ 的某条异于 $\gseg{A\Delta}$ 的直线 $\gseg{\Delta E}$（交切线 $\gseg{AB}$ 于 $\mathrm{E}$、交截线于 $\Lambda$）是截线的直径。连接 $\gseg{E\Gamma}$；由于 $\mathrm{E}$ 落在切线 $\gseg{AB}$ 上异于 $\mathrm{A}$，直线 $\gseg{E\Gamma}$ 必割切截线\apollref{I.35, I.36}。设交于点 $\mathrm{Z}$，过 $\mathrm{Z}$ 作 $\gseg{ZKH} \parallel \gseg{\Gamma\Delta B}$\heibnote{Heiberg I, p.\,242 校勘注：第 16 行主手稿 V 写作 \greek{ΖΗΚ}，手稿 p 与 Commandino 写作 \greek{ΖΘΗ}，Halley 校订为 \greek{ΖΚΗ}（依次交直径 $\gseg{\Delta E}$ 于 $\Theta$、交曲线于 $\mathrm{K}$、交切线 $\gseg{AB}$ 于 $\mathrm{H}$）。第 17--18 行“\greek{ἐστίν — ἴση}”为主手稿 V 脱文，Memus 校补。}（交 $\gseg{\Delta E}$ 于 $\Theta$、交截线另一侧于 $\mathrm{K}$、交 $\gseg{AB}$ 于 $\mathrm{H}$）。
+
+因为 $\gseg{\Gamma\Delta} = \gseg{\Delta B}$，在 $\gtri{EB\Gamma}$ 中由平行线分线段成比例\euclidref{VI.4}得到 $\gseg{Z\Theta} = \gseg{\Theta H}$。另一方面，因为 $\gseg{\Delta E}$ 是平分弦 $\gseg{B\Gamma}$ 的直径，在 $\Lambda$ 处的切线必平行于 $\gseg{B\Gamma}$\apollref{II.5, II.6}，又因 $\gseg{ZH} \parallel \gseg{B\Gamma}$，所以 $\gseg{ZH}$ 平行于 $\Lambda$ 处的切线；由此 $\gseg{\Delta E}$ 也平分弦 $\gseg{ZK}$\apollref{I.46, I.47}，即 $\gseg{Z\Theta} = \gseg{\Theta K}$！于是 $\gseg{\Theta H} = \gseg{\Theta K}$，而 $\mathrm{H}$ 落在切线外侧、$\mathrm{K}$ 落在截线上，绝不可能重合，矛盾！所以 $\gseg{\Delta E}$ 不可能是直径。完全同理可证，除 $\gseg{A\Delta}$ 之外，没有任何其他直线可能是该直径。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop29}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 极点与极线的对称核心]
+在现代射影几何语言中，切点弦 $\gseg{B\Gamma}$ 正是点 $\mathrm{A}$ 的\textbf{极线}；命题 II.29 表明，极点 $\mathrm{A}$ 与极线弦中点 $\Delta$ 的连线必是过 $\mathrm{A}$ 的直径（且共轭于极线方向）。紧接着的命题 II.30 则是它的直接逆定理。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.30
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.30}{过两切线交点的直径必平分切点弦}{Heiberg I, 244--245}
+\heibergpage{I, 244--245}%
+
+\begin{protasis}
+如果两条切线与圆锥截线或圆周相切并相交，那么从两切线交点引出的直径必平分连接两切点的直线段。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线或圆周 $\mathrm{B}\Gamma$；两切线 $\gseg{BA},\gseg{A\Gamma}$（交于 $\mathrm{A}$）；切点弦 $\gseg{B\Gamma}$；过 $\mathrm{A}$ 的直径 $\gseg{A\Delta}$；反证中点 $\mathrm{E}$ 及直径 $\gseg{AE}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropThirty
+  \caption{卷 II 命题 30：过两切线 $\gseg{BA},\gseg{A\Gamma}$ 交点 $\mathrm{A}$ 的直径 $\gseg{A\Delta}$ 必平分切点弦 $\gseg{B\Gamma}$（Heiberg I, p.\,244 点标）}
+\end{figure}
+
+\begin{apollproof}
+设圆锥截线或圆周为 $\mathrm{B}\Gamma$，两条切线 $\gseg{BA},\gseg{A\Gamma}$ 相交于点 $\mathrm{A}$；连接 $\gseg{B\Gamma}$，并过 $\mathrm{A}$ 作截线的直径 $\gseg{A\Delta}$。我要证明：$\gseg{\Delta B} = \gseg{\Delta\Gamma}$。
+
+如果不然，设 $\gseg{B\Gamma}$ 的中点为另一点 $\mathrm{E}$（$\gseg{BE} = \gseg{E\Gamma}$），并连接 $\gseg{AE}$。根据前题\apollref{II.29}，$\gseg{AE}$ 必是截线的直径；但已知 $\gseg{A\Delta}$ 也是截线的直径，这就对所有三种圆锥截线都导出矛盾：
+\begin{itemize}
+  \item 如果截线是\textbf{椭圆}（或圆），那么两直径的交点 $\mathrm{A}$ 必是截线中心，然而两切线的交点 $\mathrm{A}$ 落在截线外部，中心落在外部是荒谬的；
+  \item 如果截线是\textbf{抛物线}，那么所有直径彼此平行\apollref{I.51 推论}，绝不可能相交于 $\mathrm{A}$；
+  \item 如果截线是\textbf{双曲线}，由于两切线 $\gseg{BA},\gseg{A\Gamma}$ 交于 $\mathrm{A}$，根据命题 25 末句\apollref{II.25}，点 $\mathrm{A}$ 必严格落在包含双曲线的渐近线夹角\textbf{内部}；但如果 $\gseg{\Delta A},\gseg{AE}$ 都是直径，它们的交点 $\mathrm{A}$ 必是中心，即落在渐近线夹角的\textbf{顶点}上，矛盾！
+\end{itemize}
+因此不可能有 $\gseg{BE}=\gseg{E\Gamma}$，必有 $\gseg{\Delta B} = \gseg{\Delta\Gamma}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop30}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 命题 II.25 的精妙回响]
+注意双曲线情形中为何必须调用命题 II.25：“交点 $\mathrm{A}$ 严格位于渐近线夹角内部”直接排除了 $\mathrm{A}$ 恰好是双曲线中心的可能！整个卷 II 的逻辑链环环相扣、严丝合缝。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.31
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.31}{对置截线两支各一条切线的平行与相交判别}{Heiberg I, 244--247}
+\heibergpage{I, 244--247}%
+
+\begin{protasis}
+如果两条直线分别与一对对置截线的两支相切，那么：当连接两切点的直线段经过中心时，这两条切线彼此平行；如果不经过中心，那么两切线必相交，且交点与中心位于切点连线的同一侧。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线两支 $\mathrm{A},\mathrm{B}$；两切线 $\gseg{\Gamma A\Delta}$ 与 $\gseg{EBZ}$（切点 $\mathrm{A},\mathrm{B}$）；切点连线 $\gseg{AB}$；情形二中过 $\mathrm{A}$ 的直径 $\gseg{AH}$ 及 $\mathrm{H}$ 处的切线 $\gseg{\Theta K}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropThirtyOne
+  \caption{卷 II 命题 31：对置截线两支各作一条切线 $\gseg{\Gamma\Delta},\gseg{EZ}$，当 $\gseg{AB}$ 过心时平行（左），不过心时交点与中心位于 $\gseg{AB}$ 的同一侧（右）（Heiberg I, p.\,247 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 246--247}%
+设对置截线为 $\mathrm{A},\mathrm{B}$，直线 $\gseg{\Gamma A\Delta},\gseg{EBZ}$ 分别在点 $\mathrm{A},\mathrm{B}$ 处与两支相切。
+
+\textbf{情形一}：先设连线 $\gseg{AB}$ 经过对置截线的中心。因为 $\gseg{AB}$ 是对置截线的直径，而 $\gseg{\Gamma\Delta}$ 在 $\mathrm{A}$ 处与一支相切，所以过另一顶点 $\mathrm{B}$ 平行于 $\gseg{\Gamma\Delta}$ 所引的直线必与另一支相切\apollref{I.17, I.32}\heibnote{Heiberg I, p.\,247 拉丁译文此处括号误引为 \texttt{[I, 44]}（卷 I 命题 44 为对置截线面积定理）；由卷 I 命题 17 与 32 可知，两顶点处平行于纵坐标线的直线都是切线，且过同一点切线唯一（I.35--36），所以 $\gseg{EZ}\parallel\gseg{\Gamma\Delta}$。}。但已知 $\gseg{EZ}$ 也在 $\mathrm{B}$ 处与之相切，所以必有 $\gseg{\Gamma\Delta} \parallel \gseg{EZ}$。
+
+\textbf{情形二}：再设连线 $\gseg{AB}$ 不经过中心（如右图所示）。过 $\mathrm{A}$ 作对置截线的直径 $\gseg{AH}$（交支 $\mathrm{B}$ 于 $\mathrm{H}$），过 $\mathrm{H}$ 作支 $\mathrm{B}$ 的切线 $\gseg{\Theta K}$；由情形一已知 $\gseg{\Theta K} \parallel \gseg{\Gamma\Delta}$。然而直线 $\gseg{EZ}$ 与 $\gseg{\Theta K}$ 是同一支双曲线 $\mathrm{B}$ 的两条切线，根据命题 25 末句\apollref{II.25}它们必相交（且交点落在支 $\mathrm{B}$ 的渐近线夹角内）；既然 $\gseg{\Theta K} \parallel \gseg{\Gamma\Delta}$，那么 $\gseg{\Gamma\Delta}$ 与 $\gseg{EZ}$ 延长后也必相交；而且显然，交点与中心位于切点连线 $\gseg{AB}$ 的同一侧（如右图所示，交点落在 $\gseg{AB}$ 下方与中心同侧的邻补角区域内）。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop31}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 对置截线版的命题 II.27]
+命题 II.31 是命题 II.27（椭圆与圆）在对置截线中的完全平行版本：两支各取一点作切线，平行 $\iff$ 切点连线过中心！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.32
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.32}{与对置截线两支各自相切或双点相割的两直线交点位于邻补角内}{Heiberg I, 246--249}
+\heibergpage{I, 246--249}%
+
+\begin{protasis}
+如果两条直线分别与一对对置截线的两支各自相切于一点或相交于两点，且这两条直线延长后彼此相交，那么它们的交点必位于与包含截线的角相邻互补的角内。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线两支，中心 $\Lambda$，公共渐近线 $\gseg{ZH},\gseg{\Theta K}$；左支割线（或切线）$\gseg{AB}$（延交渐近线于 $\Theta,\mathrm{H}$）与右支割线（或切线）$\gseg{\Gamma\Delta}$（延交渐近线于 $\mathrm{Z},\mathrm{K}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropThirtyTwo
+  \caption{卷 II 命题 32：左支割线 $\gseg{\Theta ABH}$ 与右支割线 $\gseg{Z\Gamma\Delta K}$ 如果相交，交点必落入邻补角 $\gang{\Theta\Lambda Z}$ 或 $\gang{K\Lambda H}$ 区域内（Heiberg I, p.\,248 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 248--249}%
+设有一对对置截线，两条直线 $\gseg{AB},\gseg{\Gamma\Delta}$ 分别与两支各自相切于一点或相交于两点，并且延长后彼此相交。我要证明：它们的交点必落在与包含截线的角相邻互补的角内。
+
+设对置截线的公共渐近线为 $\gseg{ZH},\gseg{\Theta K}$（交于中心 $\Lambda$）。根据命题 8\apollref{II.8}（相割情形）或命题 3\apollref{II.3}（相切情形），$\gseg{AB}$ 延长后必与两渐近线相交于 $\Theta,\mathrm{H}$，同理 $\gseg{\Gamma\Delta}$ 延长后必与两渐近线相交于 $\mathrm{Z},\mathrm{K}$。既然已知直线 $\gseg{ZK}$ 与 $\gseg{\Theta H}$ 相交\heibnote{Heiberg I, p.\,248 校勘注：第 6 行主手稿 V 误将 $\gseg{ZK}$ 抄作 $\gseg{ZH}$，Halley 校订为 $\gseg{ZK}$。}，而且线段 $\gseg{\Theta H}$ 与 $\gseg{ZK}$ 分别完全封锁在各自的对顶渐近线夹角 $\gang{\Theta\Lambda H}$ 与 $\gang{Z\Lambda K}$ 内部互不相交，所以它们的延长线显然只能在两个邻补角区域 $\gang{\Theta\Lambda Z}$ 或 $\gang{K\Lambda H}$ 之中相交！相切情形完全同理。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop32}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 渐近线对四象限的天然隔离]
+两条渐近线将整个平面划分为四个角域：两个对顶的“内域”（包含对置两支）和两个对顶的“邻补域”（包含共轭两支）。凡穿切左支的直线，离开左支角域后立刻进入上下两个邻补角域，永不再进入右支角域（这正是下一题 II.33 的内容），因此左右两支的切线或双点割线如果相交，交点必然落在上下两个邻补角域中！
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 II.33
+% -----------------------------------------------------------------------------
+\begin{apollprop}{II.33}{与对置截线一支相交且两端落外的直线绝不交另一支}{Heiberg I, 248--251}
+\heibergpage{I, 248--251}%
+
+\begin{protasis}
+如果一条与对置截线其中一支相交的直线，向两端延长后都落在该支截线的外部，那么它不会与另一支截线相交，而是穿过三个区域——其中一个是包含该支截线的角域，另外两个是与包含截线的角相邻互补的两个角域。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线两支 $\mathrm{A},\mathrm{B}$；公共渐近线 $\gseg{EZ},\gseg{H\Theta}$；与支 $\mathrm{A}$ 相交且两端落外的直线 $\gseg{\Gamma\Delta}$（延交两渐近线于 $\mathrm{E},\Theta$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookTwoPropThirtyThree
+  \caption{卷 II 命题 33：直线 $\gseg{E\Gamma\Delta\Theta}$ 仅在 $\mathrm{E},\Theta$ 处交两渐近线，因此穿过三个角域且永不进入支 $\mathrm{B}$ 所在角域（Heiberg I, p.\,249 点标）}
+\end{figure}
+
+\begin{apollproof}
+设对置截线为 $\mathrm{A},\mathrm{B}$，直线 $\gseg{\Gamma\Delta}$ 割切（或相切于）支 $\mathrm{A}$，且向两端延长后都落在支 $\mathrm{A}$ 的外部。我要证明：$\gseg{\Gamma\Delta}$ 不会与支 $\mathrm{B}$ 相交。
+
+作两支的公共渐近线 $\gseg{EZ},\gseg{H\Theta}$\apollref{II.15}。根据命题 8 或命题 3\apollref{II.8, II.3}，$\gseg{\Gamma\Delta}$ 延长后必与两渐近线相交于 $\mathrm{E},\Theta$；然而一条直线与另一条相交直线至多只有一个交点，所以 $\gseg{\Gamma\Delta}$ 除 $\mathrm{E},\Theta$ 两点外再不与两渐近线相交。\heibergpage{I, 250--251}因此，它不可能跨越两渐近线进入包含支 $\mathrm{B}$ 的对顶角域，从而绝不会与支 $\mathrm{B}$ 相交，并且显然恰好穿过那三个角域（支 $\mathrm{A}$ 所在角域及其两侧的两个邻补角域）。
+
+\textbf{【附论】}由此可见：如果一条直线同时与对置截线的两支相交，那么它与任何一支都不可能交于两点；因为如果它与其中一支交于两点，根据上文所证，它就不可能与另一支相交了。
+\end{apollproof}
+
+\leanref{Apollonius.Book2.Prop33}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 二次曲线 Bezout 交点上限的先声]
+命题 II.33 末尾附论实际上用极简的综合几何方法证明了“一条直线与双曲线（含两支）至多只有两个交点”的贝祖（Bézout）界——任何与一支交于两点的直线都已被两渐近线挡在另一支角域之外，绝无第三个交点！
+\end{modernnote}
+\end{apollprop}

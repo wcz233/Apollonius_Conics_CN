@@ -1,0 +1,222 @@
+% =============================================================================
+% book/figures/book1_figs_15_16.tex
+% 卷 I 命题 15（椭圆共轭直径）与命题 16（对置截线共轭直径）参数化矢量几何图库
+% 100% 自主 TikZ 源码重绘，点标严格遵循 Heiberg 1891 希腊标准本（pp. 59, 65）
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 1.15：卷 I 命题 15 —— 椭圆第二直径的完整面积贴合与平分构造（Heiberg I, p. 59）
+% 点标：A, B(主径), Γ(中心), Δ, E(共轭直径), ΔZ(第三比例项直边),
+%       H(曲线上点), Θ(HΘ∥AB交ΔE), Λ, M, K(ΔZ上亏缺矩形构造),
+%       AN(主径直边), BN, Ξ, O, Π, P, Σ, T, Υ(主径面积贴合矩形阵),
+%       Φ(ΘH延线交椭圆另一侧), X(ΦX∥ΔE), Ψ(XΨ∥AN交BN)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFifteen}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  % ---- 1. 严格参数化的斜共轭直径椭圆 ----
+  % 中心 Γ=(0,0)，主径 AB=(-2.0,0)..(2.0,0)，共轭径向量 v=(0.26, 1.38)
+  \def\ax{2.05}
+  \def\vx{0.26}
+  \def\vy{1.38}
+  \coordinate (G) at (0, 0);
+  \coordinate (A) at (-\ax, 0);
+  \coordinate (B) at (\ax, 0);
+  \coordinate (Delta) at (\vx, \vy);
+  \coordinate (E) at (-\vx, -\vy);
+
+  % 椭圆上对称两点 H (t=124°) 与 Φ (t=56°)，保证 HΘ = ΘΦ 且 HΘ ∥ AB
+  \pgfmathsetmacro{\th}{124}
+  \coordinate (H) at ({\ax*cos(\th)+\vx*sin(\th)}, {\vy*sin(\th)});
+  \coordinate (Phi) at ({-\ax*cos(\th)+\vx*sin(\th)}, {\vy*sin(\th)});
+  \coordinate (Theta) at ({\vx*sin(\th)}, {\vy*sin(\th)});
+  % 过 H, Φ 平行于 ΔE 的纵坐标线落在 AB 上于 Ξ, X
+  \coordinate (Xi) at ({\ax*cos(\th)}, 0);
+  \coordinate (Chi) at ({-\ax*cos(\th)}, 0);
+
+  % ---- 2. 主径 AB 对应的直边 AN（向下垂直于 AB）及矩形阵 ----
+  \def\pAB{3.05}
+  \coordinate (N) at (-\ax, -\pAB);
+  % 斜边 BN 上的交点 Π(x=0), O(x=x_Xi), Ψ(x=x_Chi)
+  \pgfmathsetmacro{\xXi}{\ax*cos(\th)}
+  \pgfmathsetmacro{\xChi}{-\ax*cos(\th)}
+  \pgfmathsetmacro{\yPi}{-\pAB*0.5}
+  \pgfmathsetmacro{\yO}{-\pAB*(\ax-\xXi)/(2*\ax)}
+  \pgfmathsetmacro{\yPsi}{-\pAB*(\ax-\xChi)/(2*\ax)}
+
+  \coordinate (Pi) at (0, \yPi);
+  \coordinate (O) at (\xXi, \yO);
+  \coordinate (Psi) at (\xChi, \yPsi);
+  \coordinate (T) at (-\ax, \yPi);
+  \coordinate (Rho) at (0, -\pAB);
+  \coordinate (Ups) at (\xXi, -\pAB);
+  \coordinate (Sigma) at (0, \yO);
+
+  % ---- 3. 共轭径 ΔE 对应的直边 ΔZ（垂直于 ΔE 向右延伸）及亏缺构造 ----
+  \begin{pgfinterruptboundingbox}
+    \coordinate (Z) at ($(Delta)!3.55cm!90:(E)$);
+    \coordinate (ThRight) at ($(Theta)!4.5cm!90:(E)$);
+    \path[name path=lEZ] (E) -- (Z);
+    \path[name path=lThL] (Theta) -- (ThRight);
+    \path[name intersections={of=lEZ and lThL, by=Lam}];
+    % 过 Z, Λ 平行于 ΘΔ 作 ZK, ΛM
+    \coordinate (K) at ($(Z) + (Theta) - (Delta)$);
+    \coordinate (M) at ($(Lam) + (Delta) - (Theta)$);
+  \end{pgfinterruptboundingbox}
+
+  % ---- 4. 淡色面积填充（突出关键矩形 AO, OΠ 与亏缺贴合 ΔΛ） ----
+  \fill[rectfill, opacity=0.45] (Delta) -- (M) -- (Lam) -- (Theta) -- cycle;
+  \fill[excessfill, opacity=0.55] (M) -- (Z) -- (K) -- (Lam) -- cycle;
+  \fill[rectfill, opacity=0.35] (A) -- (Xi) -- (O) -- (-\ax, \yO) -- cycle;
+  \fill[excessfill, opacity=0.45] (O) -- (Sigma) -- (Pi) -- (\xXi, \yPi) -- cycle;
+
+  % ---- 5. 绘制椭圆（精确参数曲线） ----
+  \draw[conic, domain=0:360, samples=120, smooth, variable=\t]
+    plot ({\ax*cos(\t)+\vx*sin(\t)}, {\vy*sin(\t)});
+
+  % ---- 6. 直径、弦与所有辅助直线 ----
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (Delta) -- (E);
+  \draw[mainline] (H) -- (Phi);
+  \draw[thinaux] (H) -- (Xi);
+  \draw[thinaux] (Phi) -- (Chi);
+
+  % 下方矩形阵与对角线 BN
+  \draw[mainline] (A) -- (N) -- (Rho) -- (G);
+  \draw[mainline] (B) -- (N);
+  \draw[thinaux] (Xi) -- (Ups);
+  \draw[thinaux] (Chi) -- (Psi);
+  \draw[thinaux] (T) -- (Pi);
+  \draw[thinaux] (O) -- (Sigma);
+
+  % 右上方 ΔZ 亏缺贴合框架
+  \draw[mainline] (Delta) -- (Z) -- (K) -- (Theta);
+  \draw[mainline] (E) -- (Z);
+  \draw[thinaux] (Lam) -- (M);
+
+  % ---- 7. 全部 22 个 Heiberg 希腊大写点标（合理避让，零重叠） ----
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    B/above right/{$\mathrm{B}$},
+    G/below left/{$\Gamma$},
+    Delta/above/{$\Delta$},
+    E/below left/{$\mathrm{E}$},
+    Z/above right/{$\mathrm{Z}$},
+    H/above left/{$\mathrm{H}$},
+    Theta/below left/{$\Theta$},
+    Phi/above right/{$\Phi$},
+    M/above/{$\mathrm{M}$},
+    Lam/below/{$\Lambda$},
+    K/below right/{$\mathrm{K}$},
+    Xi/above right/{$\Xi$},
+    Chi/above left/{$\mathrm{X}$},
+    Psi/below right/{$\Psi$},
+    T/left/{$\mathrm{T}$},
+    Pi/below right/{$\Pi$},
+    O/left/{$\mathrm{O}$},
+    Sigma/right/{$\Sigma$},
+    N/below left/{$\mathrm{N}$},
+    Ups/below/{$\Upsilon$},
+    Rho/below right/{$\mathrm{P}$}
+  } {
+    \fill[pt] (\p) circle (1.0pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.16：卷 I 命题 16 —— 对置截线的共轭直径平分两支间平行弦（Heiberg I, p. 65）
+% 谨遵欧托基奥斯卷 I 命题 16 注：直边 AE, BZ 及平行线 KM, ΛN 严格垂直于 AB，
+% 而纵坐标线 HK, ΘΛ 与共轭直径 ΞΓΔ 以锐角斜绘，以便读者一眼区分！
+% 点标：A, B(横边顶点), Γ(中心), ΞΓΔ(共轭直径), AE, BZ(相等直边),
+%       H, Θ(两支上点, HΘ∥AB), K, Λ(纵坐标足), M, N(KM∥AE, ΛN∥BZ交BE,AZ延线)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropSixteen}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  % 横边 AB（A 在左，B 在右，中心 Γ=(0,0)）
+  \def\a{1.05}
+  \def\pH{2.15}
+  % 纵坐标斜向单位偏移（遵循欧托基奥斯古注，略微向右倾斜成锐角）
+  \def\slx{0.28}
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (G) at (0, 0);
+
+  % 相等直边 AE, BZ 向下严格垂直于 AB
+  \coordinate (E) at (-\a, -\pH);
+  \coordinate (Z) at (\a, -\pH);
+
+  % 选定纵坐标足 K（A 左侧）与对称点 Λ（B 右侧），使 AK = ΛB = d
+  \def\dseg{0.78}
+  \coordinate (K) at ({-\a-\dseg}, 0);
+  \coordinate (Lam) at ({\a+\dseg}, 0);
+
+  % 在双曲线上精确确定 y 高度（满足对称特征关系 y^2 = p*d + (p/(2a))*d^2）
+  \pgfmathsetmacro{\yH}{1.62}
+  % 沿斜向 (\slx, 1) 从 K, Γ, Λ 引出纵坐标线与共轭直径，确保 HΞΘ 严格平行于 AB 且 HΞ = ΞΘ
+  \coordinate (H) at ({-\a-\dseg+\slx*\yH}, \yH);
+  \coordinate (Xi) at ({\slx*\yH}, \yH);
+  \coordinate (Theta) at ({\a+\dseg+\slx*\yH}, \yH);
+  \coordinate (Delta) at ({-\slx*1.45}, -1.45);
+
+  % 过 K, Λ 垂直向下作 KM ∥ AE, ΛN ∥ BZ，分别交 BE 延线与 AZ 延线于 M, N
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lBE] (B) -- ($(B)!2.2!(E)$);
+    \path[name path=lAZ] (A) -- ($(A)!2.2!(Z)$);
+    \path[name path=lKM] (K) -- ($(K)+(0,-4.5)$);
+    \path[name path=lLN] (Lam) -- ($(Lam)+(0,-4.5)$);
+    \path[name intersections={of=lBE and lKM, by=M}];
+    \path[name intersections={of=lAZ and lLN, by=N}];
+  \end{pgfinterruptboundingbox}
+
+  % 淡色填充：两个相等的贴合矩形 AKM 与 BΛN
+  \fill[rectfill, opacity=0.35] (A) -- (K) -- (M) -- (A |- M) -- cycle;
+  \fill[rectfill, opacity=0.35] (B) -- (Lam) -- (N) -- (B |- N) -- cycle;
+
+  % 绘制左右两支精确斜双曲线（参数化 x(t) = ±a*cosh(t) + \slx * b*sinh(t), y(t) = b*sinh(t)）
+  % 调整 b 使得过 H, Θ：cosh(t0) = (\a+\dseg)/\a = 1.7429 => sinh(t0) = 1.4275 => b = 1.62/1.4275 = 1.135
+  \def\bhyp{1.135}
+  \draw[conic, domain=-1.18:1.18, samples=80, smooth, variable=\t]
+    plot ({-\a*cosh(\t)+\slx*\bhyp*sinh(\t)}, {\bhyp*sinh(\t)});
+  \draw[conic, domain=-1.18:1.18, samples=80, smooth, variable=\t]
+    plot ({\a*cosh(\t)+\slx*\bhyp*sinh(\t)}, {\bhyp*sinh(\t)});
+
+  % 横径直线（贯穿 K, A, Γ, B, Λ）、平行弦 HΞΘ、共轭径 ΞΓΔ 与纵坐标线 HK, ΘΛ
+  \draw[mainline] ($(K)+(-0.45,0)$) -- ($(Lam)+(0.45,0)$);
+  \draw[mainline] (H) -- (Theta);
+  \draw[mainline] (Xi) -- (Delta);
+  \draw[thinaux] (H) -- (K);
+  \draw[thinaux] (Theta) -- (Lam);
+
+  % 垂直直边 AE, BZ，延伸线 BM, AN，及垂线 KM, ΛN
+  \draw[mainline] (A) -- (E);
+  \draw[mainline] (B) -- (Z);
+  \draw[mainline] (B) -- (M);
+  \draw[mainline] (A) -- (N);
+  \draw[mainline] (K) -- (M);
+  \draw[mainline] (Lam) -- (N);
+  \draw[thinaux] (E) -- (K |- E);
+  \draw[thinaux] (Z) -- (Lam |- Z);
+  \draw[thinaux] (M) -- (A |- M);
+  \draw[thinaux] (N) -- (B |- N);
+
+  \foreach \p/\pos/\lab in {
+    A/above left/{$\mathrm{A}$},
+    B/above right/{$\mathrm{B}$},
+    G/above left/{$\Gamma$},
+    Delta/right/{$\Delta$},
+    Xi/above/{$\Xi$},
+    H/above left/{$\mathrm{H}$},
+    Theta/above right/{$\Theta$},
+    K/below left/{$\mathrm{K}$},
+    Lam/below right/{$\Lambda$},
+    E/below left/{$\mathrm{E}$},
+    Z/below right/{$\mathrm{Z}$},
+    M/below left/{$\mathrm{M}$},
+    N/below right/{$\mathrm{N}$}
+  } {
+    \fill[pt] (\p) circle (1.05pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}

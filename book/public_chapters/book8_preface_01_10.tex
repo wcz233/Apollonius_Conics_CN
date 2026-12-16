@@ -1,0 +1,410 @@
+% =============================================================================
+% book/public_chapters/book8_preface_01_10.tex
+% 第八卷（已佚 · 哈雷 1710 重构本）：致奥尔德里奇序言与命题 1--10
+% 100% 纯公有领域直译（主据 Edmond Halley 1710 Oxford 拉丁原本
+% Conicorum Liber Octavus Restitutus, pp. 137--145）
+% 现代学术书面汉语风格，遵循 la-to-zh / grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\chapter[给定条件的圆锥曲线作图（哈雷重构本）]{给定条件的圆锥曲线作图问题（哈雷重构本）}
+\booksubtitle{\textit{Conicorum Liber VIII Restitutus} \quad $\cdot$ \quad \textit{De Problematis Determinatis Divinatio}（哈雷致奥尔德里奇序、命题 1--33 及附注全本）}
+
+% -----------------------------------------------------------------------------
+% 哈雷致奥尔德里奇序言
+% -----------------------------------------------------------------------------
+\section*{埃德蒙·哈雷致亨利·奥尔德里奇序言}
+\addcontentsline{toc}{section}{第八卷序言（哈雷致奥尔德里奇书）}
+\markright{第八卷序言（哈雷致奥尔德里奇书）}
+\halleypage{137}%
+\apollid{VIII.Praef}\quad\textbf{哈雷（Halley）向奥尔德里奇（Aldrich）致意：}\transnote{亨利·奥尔德里奇（Henry Aldrich, 1647--1710），牛津基督堂学院院长，正是他力主并资助牛津大学出版社刊行 1710 年《阿波罗尼奥斯〈圆锥曲线论〉八卷全本》，并直接启发埃德蒙·哈雷据帕普斯引理与第七卷限定条件复原失传的第八卷。}
+
+当初我与您商议刊行阿波罗尼奥斯这部著作时，得知连阿拉伯文抄本中也缺失《圆锥曲线论》的最后一卷，这令我们深感惋惜。然而，凭着您敏锐过人的才智，您立刻意识到，这件事未必毫无挽回的余地，或许还可以在相当程度上加以复原——线索正出自帕普斯《数学汇编》中为《圆锥曲线论》第七卷与第八卷提供的是\textbf{完全同一组引理}，而为其他各卷所配的引理却各不相同。您由此确信，这两卷的论题必然紧密相连，\textbf{第八卷的作图问题}正是从\textbf{第七卷的限定定理}中获得各自的\textbf{限定条件}（\greek{διορισμοί}）。经过我仔细权衡推敲，这一见解不仅合乎情理，而且还有若干文本线索可以佐证。因此，在您的指引下，我尽己所能，着手弥补这一缺憾。无论这份尝试的成色如何，恳请您宽容雅正。祝安好。
+
+\begin{modernnote}[历史与数学导览 · 哈雷 1710 重构本的“分析—综合”范式]
+阿波罗尼奥斯原著第八卷在古希腊与阿拉伯流传史中均已散佚。埃德蒙·哈雷在 1710 年牛津标准本中，严格依照阿波罗尼奥斯第七卷序言的预告（“第八卷相当于第七卷的附录，收载由第七卷提供限定条件的圆锥曲线作图问题”）以及帕普斯《数学汇编》卷 VII 为卷 VII--VIII 共同保存的引理，重构了全卷 \textbf{33 道作图问题}（外加一篇精彩的平面二次面积贴合附注四引理）：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item \textbf{第一部（命题 1--18）}：解决关于\textbf{直径与共轭直径}的逆向作图问题——已知主轴与直边（现代解析几何常称通径 $p$，主轴情形也称正焦弦；甚至\textbf{不必预先画出圆锥曲线}），依据给定的斜直径长度、共轭直径之比、之和、之差、之积、平方和及夹角，仅用直尺与圆规精准定位斜共轭直径的位置与长度，其限定条件与卷 VII 命题 1--31 一一对应；
+  \item \textbf{平面二次方程附注（Scholion）}：系统归纳古希腊几何学家用圆规直尺求解四种标准二次方程（对应面积超出或亏缺正方形）的四个引理；
+  \item \textbf{第二部（命题 19--33）}：解决关于\textbf{斜直径直边与特征图形}的逆向作图问题——依据给定的直边、特征图形边差、边和、面积、边平方和与边平方差定位直径，其解的存在性、重解条件与极值边界与卷 VII 命题 32--51 紧密呼应。
+\end{itemize}
+\end{modernnote}
+
+\needspace{12\baselineskip}
+% =============================================================================
+\section{直径与共轭直径的尺规作图（命题 1--10）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.1
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.1}{作图题：已知抛物线任一直径的直边，求作任意其他直径的直边}{Halley 1710, pp.\,137--138}
+\halleypage{137--138}%
+
+\begin{protasis}
+在给定的抛物线中，已知任意一条直径的直边，求作该截线任意另一条直径的直边。
+\end{protasis}
+
+\begin{geomobjects}
+给定抛物线 $\gseg{AB\Gamma}$，主顶点 $\mathrm{B}$、主轴 $\gseg{B\Delta}$；向外延长主轴至 $\mathrm{E}$ 使 $\gseg{EB}$ 等于主轴直边的四分之一；准线 $\gseg{EKO}\perp\gseg{B\Delta}$；斜直径 $\gseg{\Gamma H},\gseg{AN}$（向外延长交准线于 $\mathrm{K},\mathrm{O}$），垂线 $\gseg{\Gamma\Theta}\perp\gseg{B\Delta}$ 与 $\gseg{AM}\perp\gseg{\Gamma H}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropOne
+  \caption{卷 VIII 命题 1 与 2：利用准线 $\gseg{EKO}$ 求作抛物线任一斜直径的直边及其逆作图（Halley p.\,138 点标）}
+  \label{fig:VIII.1}
+\end{figure}
+
+\begin{apollproof}[作毕]
+根据卷 VII 命题 5\apollref{VII.5} 已经证明：抛物线任意一条斜直径的直边，等于主轴的直边加上从该直径顶点向主轴所作垂足到截线主顶点之间截段的四倍。由此显然可知：如果在主轴顶点之外截取一点，使它与主顶点的距离等于主轴直边的四分之一，那么该点到任意其他直径顶点在主轴上垂足之间的轴截段，恰好等于该斜直径直边的四分之一。
+
+\textbf{情形一（已知为主轴的直边）}：设抛物线 $\gseg{AB\Gamma}$ 的主顶点为 $\mathrm{B}$，主轴为 $\gseg{B\Delta}$。向外延长主轴至 $\mathrm{E}$，使 $\gseg{EB}$ 等于主轴直边的四分之一；过截线上任意一点 $\Gamma$ 作 $\gseg{\Gamma H}\parallel\gseg{B\Delta}$（根据卷 I 命题 46\apollref{I.46}，这是一条直径），并从 $\Gamma$ 向主轴作垂线 $\gseg{\Gamma\Theta}$。我断言，直径 $\gseg{\Gamma H}$ 的直边恰好等于截段 $\gseg{E\Theta}$ 的四倍。
+
+\textbf{情形二（已知为一般斜直径 $\gseg{\Gamma H}$ 的直边）}：将已知斜直径 $\gseg{\Gamma H}$ 从其顶点 $\Gamma$ 向外延长至 $\mathrm{K}$，使 $\gseg{\Gamma K}$ 等于其已知直边的四分之一；再从截线上任意一点 $\mathrm{A}$ 向直线 $\gseg{KH}$ 作垂线 $\gseg{AM}$。那么过 $\mathrm{A}$ 所作直径 $\gseg{AN}$ 的直边恰好等于线段 $\gseg{KM}$ 的四倍。
+
+以上两种情形都由卷 VII 命题 5\apollref{VII.5} 显然成立（因为过 $\mathrm{E}$ 垂直于主轴的直线 $\gseg{EKO}$ 正是抛物线的准线，端点 $\mathrm{K},\mathrm{O}$ 都落在它上面，所以 $\gseg{KM}=\gseg{AO}$ 始终等于点 $\mathrm{A}$ 到准线的距离）。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.2
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.2}{作图题：已知抛物线任一直径的直边，求作直边等于给定线段的直径}{Halley 1710, p.\,138}
+\halleypage{138}%
+
+\begin{protasis}
+反之，在给定的抛物线中，已知任意一条直径的直边，求作另一条直径，使其直边等于给定的线段。
+\end{protasis}
+
+\begin{apollproof}[作毕]
+沿用图~\ref{fig:VIII.1}：设给定抛物线为 $\gseg{AB\Gamma}$，已知直径 $\gseg{\Gamma H}$ 的直边。向外延长 $\gseg{\Gamma H}$ 至 $\mathrm{K}$，使 $\gseg{\Gamma K}$ 等于该已知直边的四分之一；在射线 $\gseg{KH}$ 上截取 $\gseg{KM}$ 等于给定直边的四分之一；过 $\mathrm{M}$ 作 $\gseg{AM}\perp\gseg{\Gamma H}$ 交截线于 $\mathrm{A}$，再过 $\mathrm{A}$ 作 $\gseg{AN}\parallel\gseg{\Gamma H}$（反向延长交准线于 $\mathrm{O}$）。我断言：$\gseg{AN}$ 就是所求的直径。
+
+或者等价地，过 $\mathrm{K}$ 作直径的垂线（即准线）$\gseg{EKO}$，在距 $\gseg{EKO}$ 等于给定直边四分之一（即 $\gseg{OA}$）的位置作平行线 $\gseg{MA}\parallel\gseg{EKO}$，它与截线的交点 $\mathrm{A}$ 就是所求直径的顶点。事实上，因为 $\gseg{\Gamma K}$ 等于直径 $\gseg{\Gamma H}$ 直边的四分之一，$\gseg{KM}=\gseg{AO}$ 等于给定直边的四分之一，而根据卷 VII 命题 5\apollref{VII.5}，$\gseg{AO}$ 恰好等于直径 $\gseg{AN}$ 直边的四分之一，所以 $\gseg{AN}$ 的直边必然等于给定线段。
+
+\textbf{限定条件}：根据卷 VII 命题 32\apollref{VII.32}，给定的直边不得小于该抛物线主轴的直边。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.3
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.3}{作图题：已知双曲线任一直径的直边，用辅助圆法求作任意其他直径的直边}{Halley 1710, p.\,138}
+\halleypage{138}%
+
+\begin{protasis}
+在给定的双曲线中，已知任意一条直径的直边，求作任意另一条直径的直边。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线及其中心 $\mathrm{A}$，已知直径 $\gseg{\Gamma B}$；在直径直线上从 $\mathrm{B}$ 向中心 $\mathrm{A}$ 方向截取 $\gseg{BZ}$ 等于其已知直边的一半（图（a）为直径大于直边，$\mathrm{Z}$ 落在 $\mathrm{A},\mathrm{B}$ 之间；图（b）为直径小于直边，$\mathrm{Z}$ 越过 $\mathrm{A}$ 落在反侧）；另一条任给直径 $\gseg{AE}$；过三点 $\mathrm{E,B,Z}$ 所作圆 $\mathrm{EBZH}$ 交直线 $\gseg{AE}$ 于 $\mathrm{H}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropThree
+  \caption{卷 VIII 命题 3：双曲线由已知直径 $\gseg{\Gamma B}$ 直边的一半 $\gseg{BZ}$，作圆 $\mathrm{EBZH}$ 截得任一直径 $\gseg{AE}$ 直边的一半 $\gseg{EH}$（Halley p.\,138 点标）}
+  \label{fig:VIII.3}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定双曲线为 $\gseg{BE}$，中心为 $\mathrm{A}$，已知直径 $\gseg{\Gamma B}$ 的直边，在直线 $\gseg{BA}$ 上从 $\mathrm{B}$ 朝 $\mathrm{A}$ 方向截取 $\gseg{BZ}$ 等于该直边的一半；现在要求作另一条任意直径 $\gseg{AE}$ 的直边。
+
+\textbf{作图}：根据《几何原本》卷 IV 命题 5\euclidref{IV.5}，过已知三点 $\mathrm{B,E,Z}$ 作圆 $\mathrm{EBZH}$，交直线 $\gseg{AE}$ 于另一点 $\mathrm{H}$。我断言：线段 $\gseg{EH}$ 恰好等于所求直径 $\gseg{AE}$ 直边的一半。
+
+\textbf{证明}：根据卷 VII 命题 29\apollref{VII.29}，双曲线任意直径的平方与其上特征图形之差处处相等；也就是说，任意直径与“该直径同其直边之差”所围成的矩形始终为定值，从而它们各自的一半所围成的矩形也始终相等。因此，矩形 $\grect{BA}{AZ}$ 等于“半直径 $\gseg{AE}$ 与 $\gseg{AE}$ 同其半直边之差”所围成的矩形。另一方面，因为四点共圆，由《几何原本》卷 III 命题 35 或命题 36\euclidref{III.35}\euclidref{III.36} 可得
+\[
+\grect{EA}{AH} = \grect{BA}{AZ}.
+\]
+由此推得 $\gseg{AH}$ 恰好为半直径 $\gseg{AE}$ 与其半直边之差，所以线段 $\gseg{EH}$ 就是所求直边的一半。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.4
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.4}{作图题：已知椭圆任一直径的直边，用辅助圆法求作任意其他直径的直边}{Halley 1710, p.\,139}
+\halleypage{139}%
+
+\begin{protasis}
+在给定的椭圆中，如果已知任意一条直径及其直边，求作任意另一条直径的直边。
+\end{protasis}
+
+\begin{geomobjects}
+给定椭圆 $\gseg{\Gamma E B\Delta}$，中心 $\mathrm{A}$；已知直径 $\gseg{\Gamma B}$ 向外延长 $\gseg{BZ}$ 等于其已知直边的一半；任意另一条直径 $\gseg{\Delta E}$；过三点 $\mathrm{E,B,Z}$ 所作圆交 $\gseg{AE}$ 延长线于 $\mathrm{H}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropFour
+  \caption{卷 VIII 命题 4：椭圆由已知直径 $\gseg{\Gamma B}$ 直边的一半 $\gseg{BZ}$，作圆 $\mathrm{EBZH}$ 截得任一直径 $\gseg{\Delta E}$ 直边的一半 $\gseg{EH}$（Halley p.\,139 点标）}
+  \label{fig:VIII.4}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定椭圆为 $\gseg{\Gamma EB\Delta}$，中心为 $\mathrm{A}$；已知直径 $\gseg{\Gamma B}$ 的直边，在 $\gseg{\Gamma B}$ 的延长线上截取 $\gseg{BZ}$ 等于该直边的一半；另任取一条直径 $\gseg{\Delta E}$。过三点 $\mathrm{E,B,Z}$ 作圆，交 $\gseg{\Delta E}$ 的延长线于点 $\mathrm{H}$。我断言：$\gseg{EH}$ 等于所求直边的一半，即所求直边等于 $\gseg{EH}$ 的两倍。
+
+事实上，根据卷 VII 命题 30\apollref{VII.30}，在椭圆中任意直径的平方与其上特征图形之和始终相等；也就是说，任意直径与“该直径同其直边之和”所围成的矩形处处相等，它们各自一半所围成的矩形也处处相等。因此，矩形 $\grect{BA}{AZ}$ 等于“半直径 $\gseg{EA}$ 与 $\gseg{EA}$ 同其半直边之和”所围成的矩形。另一方面，因为四点共圆，由《几何原本》卷 III 命题 36\euclidref{III.36} 可得 $\grect{EA}{AH} = \grect{BA}{AZ}$；所以 $\gseg{AH}$ 等于半直径 $\gseg{EA}$ 与其半直边之和，从而 $\gseg{EH} = \gseg{AH} - \gseg{EA}$ 恰好为所求直边的一半，其两倍即为所求直边。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.5
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.5}{作图题：已知双曲线横轴、直边及某斜直径的长度，求作该直径的位置及其共轭直径与直边}{Halley 1710, pp.\,139--140}
+\halleypage{139--140}%
+
+\begin{protasis}
+已知双曲线横轴特征图形的两边（横轴及其直边），又已知该截线某一条直径的长度：求确定该直径在截线中的位置，以及与其共轭的直径的位置、长度和它的直边。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线横轴 $\gseg{A\Gamma}$、中心 $\Theta$；向外延长 $\gseg{A\Delta}$ 与向内截取 $\gseg{A\delta}$ 都等于横轴直边（记横轴长为 $d$、直边长为 $p$，于是 $\gseg{\Gamma\Delta}=d+p$，$\gseg{\Gamma\delta}=|d-p|$）；两同源线端点 $\mathrm{N},\Xi$；垂足 $\mathrm{M}$、纵坐标线 $\gseg{M\Lambda}$ 与连线 $\gseg{\Lambda A},\gseg{\Lambda\Gamma}$；平行共轭直径 $\gseg{BK}\parallel\gseg{\Lambda\Gamma}$ 与 $\gseg{ZH}\parallel\gseg{\Lambda A}$。图（b）为仅求长度的直角三角形辅助构图 $\mathrm{O\Pi PT\Sigma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropFive
+  \caption{卷 VIII 命题 5：双曲线由给定直径长 $\gseg{BK}$ 经同源线点 $\mathrm{M}$ 确定其位置与共轭直径（a）及直角三角形求长捷法（b）（Halley pp.\,139--140 点标）}
+  \label{fig:VIII.5}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析（Analysis）}：设双曲线的横轴为 $\gseg{A\Gamma}$（记其长为 $d$），直边为 $\gseg{A\Delta}$（记其长为 $p$）；在横轴直线上从 $\mathrm{A}$ 向外延长 $\gseg{A\Delta}=p$、向内截取 $\gseg{A\delta}=p$（于是 $\gseg{\Gamma\Delta}=d+p$，$\gseg{\Gamma\delta}=|d-p|$），并根据卷 VII 命题 2\apollref{VII.2} 截出两同源线端点 $\mathrm{N},\Xi$（满足 $\gseg{\Gamma N}:\gseg{NA}=\gseg{A\Xi}:\gseg{\Xi\Gamma}=\gseg{\Gamma A}:\gseg{A\Delta}$）。
+
+由合比定理，$\gseg{\Gamma A}:\gseg{AN} = (d+p):p = \gseg{\Gamma\Delta}:\gseg{A\Delta}$；再由比例转换（取差），$\gseg{AN}:\gseg{N\Xi} = p:|d-p| = \gseg{A\Delta}:\gseg{\Gamma\delta}$。利用首末比，就得到 $\gseg{\Gamma A}:\gseg{N\Xi} = \gseg{\Gamma\Delta}:\gseg{\Gamma\delta}$，从而
+\[
+\grect{N\Xi}{\Gamma\Delta} = \grect{A\Gamma}{\Gamma\delta} = \bigl|\gsq{A\Gamma} - \text{特征图形}(\gseg{A\Gamma})\bigr|.
+\]
+根据卷 VII 命题 13 与命题 29\apollref{VII.13}\apollref{VII.29}，右端始终等于任意一对共轭直径的平方差 $|\gsq{BK}-\gsq{ZH}|$，因此 $\grect{N\Xi}{\Gamma\Delta} = |\gsq{BK}-\gsq{ZH}|$。
+
+现在设 $\gseg{BK}$ 为所求的直径，$\gseg{ZH}$ 为其共轭直径，沿用卷 VII 命题 6\apollref{VII.6} 的构图，就有 $\gsq{BK}:\gsq{ZH}=\gseg{\Xi M}:\gseg{MN}$。取差得到
+\[
+\gsq{BK} : |\gsq{BK} - \gsq{ZH}| = \gsq{BK} : \grect{N\Xi}{\Gamma\Delta} = \gseg{\Xi M} : \gseg{N\Xi}.
+\]
+由此消去公因子 $\gseg{N\Xi}$，立刻得到核心关系式：
+\[
+\gsq{BK} = \grect{\Xi M}{\Gamma\Delta},
+\]
+即所给直径 $\gseg{BK}$ 为 $\gseg{\Gamma\Delta}$ 与 $\gseg{M\Xi}$ 的比例中项。由于 $\gseg{BK}$ 与 $\gseg{\Gamma\Delta}$ 都已知，所以线段 $\gseg{M\Xi}$ 已知；又因为定点 $\Xi$ 已知，所以垂足 $\mathrm{M}$ 唯一确定。
+
+\textbf{综合（Compositio / 作图）}：保持上述同源线端点 $\mathrm{N},\Xi$ 及和段 $\gseg{\Gamma\Delta}=d+p$，作第三比例项 $\gseg{M\Xi}$ 满足 $\gseg{\Gamma\Delta}:\gseg{BK}=\gseg{BK}:\gseg{M\Xi}$（从 $\Xi$ 向 $\mathrm{A}$ 外侧截取 $\mathrm{M}$）。在 $\mathrm{M}$ 处作垂线 $\gseg{\Lambda M}\perp\gseg{A\Gamma}$，使 $\gsq{\Lambda M}:\grect{AM}{M\Gamma} = p:d$（根据卷 I 命题 21\apollref{I.21}，点 $\Lambda$ 必落在该双曲线上）。连接 $\gseg{\Lambda A},\gseg{\Lambda\Gamma}$，过中心 $\Theta$ 分别作 $\gseg{BK}\parallel\gseg{\Lambda\Gamma}$ 与 $\gseg{ZH}\parallel\gseg{\Lambda A}$：根据卷 VII 命题 6\apollref{VII.6}，这两条直线就给出所求一对共轭直径的精确位置；在 $\gseg{BK}$ 上从中心 $\Theta$ 向两侧各截取半长等于 $\tfrac{1}{2}\gseg{BK}$，端点 $\mathrm{B},\mathrm{K}$ 即落在截线上；再按 $\gsq{\Theta Z}:\gsq{\Theta B}=\gseg{MN}:\gseg{M\Xi}$ 定出共轭直径 $\gseg{ZH}$ 的长度，并按 $\gseg{BK}:p'=\gseg{M\Xi}:\gseg{MN}$ 定出其直边 $p'$。
+
+\textbf{哈雷注记}：至此，我们甚至在\textbf{尚未画出双曲线曲线本身}的情况下，就已经完整确定了直径 $\gseg{BK}$ 的位置及其共轭直径的位置、长度与直边。这一点在后续所有命题中都值得留意：阿波罗尼奥斯撰写第七卷的深意，正是为了在不预先画出曲线的前提下，铺平求解共轭直径或特征图形之和、差、平方和差等一切作图问题及其限定条件的道路，并以高超巧思在每道题中定位出点 $\mathrm{M}$，从而求得所求直径的精确位置。
+
+\textbf{仅求长度的直角三角形捷法（图（b））}：如果不求位置而只求共轭直径长度与直边，那么作法更为简便。取线段 $\gseg{\Pi O}$ 为 $\gseg{A\Gamma}$ 与 $\gseg{\Gamma\delta}$ 的比例中项（于是 $\gsq{\Pi O} = |\gsq{A\Gamma}-\text{特征图形}(\gseg{A\Gamma})| = |\gsq{BK}-\gsq{ZH}|$），并在 $\Pi$ 处作垂线 $\gseg{\Pi P}\perp\gseg{O\Pi}$：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item 如果 $p < d$：截取斜边 $\gseg{OP}$ 等于给定直径，那么直角边 $\gseg{\Pi P}$ 就是所求共轭直径；再作斜边垂线 $\gseg{\Pi T}\perp\gseg{OP}$，那么 $\gseg{PT}$ 就是直径 $\gseg{OP}$ 的直边（因为 $\gsq{\Pi P}=\grect{OP}{PT}$）；
+  \item 如果 $p > d$：截取直角边 $\gseg{\Pi P}$ 等于给定直径，那么斜边 $\gseg{OP}$ 就是所求共轭直径；再过 $\mathrm{O}$ 作 $\gseg{O\Sigma}\perp\gseg{OP}$ 交 $\gseg{\Pi P}$ 延长线于 $\Sigma$，那么 $\gseg{P\Sigma}$ 就是直径 $\gseg{\Pi P}$ 的直边。
+\end{itemize}
+
+\textbf{限定条件}：显然，给定直径的长度不得小于已知双曲线的横轴 $\gseg{A\Gamma}$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.6
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.6}{作图题：已知椭圆主轴、直边及某斜直径的长度，求作该直径的位置及其共轭直径与直边}{Halley 1710, pp.\,140--141}
+\halleypage{140--141}%
+
+\begin{protasis}
+已知椭圆的主轴及其直边，又已知该截线某一条直径的长度：求确定该直径的位置，以及与其共轭的直径的位置、长度和它的直边。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆长轴 $\gseg{A\Gamma}$（长 $d$）、中心 $\Theta$；向外延长 $\gseg{A\Delta}$ 与向内截取 $\gseg{A\delta}$ 都等于直边 $p$（于是 $\gseg{\Gamma\Delta}=d+p$，$\gseg{\Gamma\delta}=d-p$）；两同源线端点 $\mathrm{N},\Xi$；垂足 $\mathrm{M}$、纵坐标线 $\gseg{M\Lambda}$ 及连线 $\gseg{\Lambda\Gamma},\gseg{\Lambda A}$；平行共轭直径 $\gseg{B\Theta K},\gseg{Z\Theta H}$。图（b）为仅求长度的半圆辅助构图 $\mathrm{AB\Delta\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropSix
+  \caption{卷 VIII 命题 6：椭圆由给定直径长 $\gseg{BK}$ 经同源线点 $\mathrm{M}$ 确定其位置与共轭直径（a）及半圆求长捷法（b）（Halley pp.\,140--141 点标）}
+  \label{fig:VIII.6}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析}：设椭圆长轴为 $\gseg{A\Gamma}$（长 $d$），向两侧分别截取 $\gseg{A\Delta}=\gseg{A\delta}=p$（长轴的直边），并根据卷 VII 命题 3\apollref{VII.3} 作出两同源线 $\gseg{AN},\gseg{\Gamma\Xi}$（满足 $\gseg{\Gamma N}:\gseg{NA}=\gseg{A\Xi}:\gseg{\Xi\Gamma}=\gseg{A\Gamma}:\gseg{A\Delta}$）。
+
+由分比定理，$\gseg{\Gamma A}:\gseg{AN} = (d-p):p = \gseg{\Gamma\delta}:\gseg{A\Delta}$；再由合比定理，$\gseg{AN}:\gseg{N\Xi} = p:(d+p) = \gseg{A\Delta}:\gseg{\Gamma\Delta}$。利用首末比得到 $\gseg{\Gamma A}:\gseg{N\Xi}=\gseg{\Gamma\delta}:\gseg{\Gamma\Delta}$，所以
+\[
+\grect{N\Xi}{\Gamma\delta} = \grect{A\Gamma}{\Gamma\Delta} = \gsq{A\Gamma} + \text{特征图形}(\gseg{A\Gamma}) = \gsq{BK} + \gsq{ZH}
+\]
+（根据卷 VII 命题 12 与命题 30\apollref{VII.12}\apollref{VII.30}）。又根据卷 VII 命题 7\apollref{VII.7}，$\gsq{BK}:\gsq{ZH}=\gseg{\Xi M}:\gseg{MN}$，合比得到
+\[
+\gsq{BK} : (\gsq{BK} + \gsq{ZH}) = \gsq{BK} : \grect{N\Xi}{\Gamma\delta} = \gseg{\Xi M} : \gseg{N\Xi}.
+\]
+消去公因子 $\gseg{N\Xi}$，立刻得到椭圆的核心关系式：
+\[
+\gsq{BK} = \grect{M\Xi}{\Gamma\delta},
+\]
+即给定直径 $\gseg{BK}$ 为 $\gseg{\Gamma\delta}$ 与 $\gseg{M\Xi}$ 的比例中项，从而垂足 $\mathrm{M}$ 唯一确定。
+
+\textbf{综合（作图）}：作第三比例项 $\gseg{\Xi M}$ 满足 $\gseg{\Gamma\delta}:\gseg{BK}=\gseg{BK}:\gseg{\Xi M}$（从 $\Xi$ 向 $\mathrm{N}$ 方向截取 $\mathrm{M}$）。在 $\mathrm{M}$ 处作垂线 $\gseg{M\Lambda}$ 使 $\gsq{M\Lambda}:\grect{AM}{M\Gamma}=p:d$（根据卷 I 命题 21\apollref{I.21}，$\Lambda$ 落在椭圆上）；连接 $\gseg{\Lambda\Gamma},\gseg{\Lambda A}$，过中心 $\Theta$ 作平行线 $\gseg{B\Theta K}\parallel\gseg{\Lambda\Gamma}$ 与 $\gseg{Z\Theta H}\parallel\gseg{\Lambda A}$，就得到两共轭直径的精确位置（无需预先画出椭圆）。按 $\gseg{\Theta B}=\gseg{\Theta K}=\tfrac{1}{2}\gseg{BK}$ 定出端点 $\mathrm{B},\mathrm{K}$，再由 $\gseg{M\Xi}:\gseg{MN}=\gseg{BK}:p'=\gsq{BK}:\gsq{ZH}$ 定出共轭直径 $\gseg{ZH}$ 的长度与直边 $p'$。
+
+\textbf{仅求长度的半圆捷法（图（b））}：取 $\gseg{A\Delta}$ 为 $\gseg{A\Gamma}$ 与 $\gseg{\Gamma\Delta}$ 的比例中项（于是 $\gsq{A\Delta}=\gsq{A\Gamma}+\text{特征图形}(\gseg{A\Gamma})=\gsq{BK}+\gsq{ZH}$）。以 $\gseg{A\Delta}$ 为直径作半圆，在半圆内作弦 $\gseg{AB}$ 等于给定直径 $\gseg{BK}$，连接 $\gseg{B\Delta}$，那么 $\gseg{B\Delta}$ 就等于共轭直径 $\gseg{ZH}$；再过 $\Delta$ 作垂线 $\gseg{\Delta\Gamma}\perp\gseg{A\Delta}$ 交 $\gseg{AB}$ 延长线于 $\Gamma$，那么 $\gseg{B\Gamma}$ 为 $\gseg{AB},\gseg{B\Delta}$ 的第三比例项，即等于所求直边。
+
+\textbf{限定条件}：给定直径 $\gseg{BK}$ 不得大于长轴，也不得小于短轴（即长轴与其直边的比例中项）。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.7
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.7}{作图题：已知双曲线横轴与直边，求作具有给定比值的一对共轭直径}{Halley 1710, pp.\,141--142}
+\halleypage{141--142}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，又给定一对共轭直径的比值：求作该对共轭直径的长度与位置。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$；给定比值线段 $\gseg{P\Sigma}:\gseg{\Sigma T}$，第三比例项 $\gseg{\Sigma\Upsilon}$（使 $\gseg{P\Sigma}:\gseg{\Sigma T}=\gseg{\Sigma T}:\gseg{\Sigma\Upsilon}$），截段 $\gseg{\Sigma\Phi}=\gseg{P\Sigma}$；垂足 $\mathrm{M}$、纵坐标线 $\gseg{M\Lambda}$ 及所求共轭直径 $\gseg{BK},\gseg{ZH}$。图（b）为仅求长度的圆弧捷法构图 $\Sigma\mathrm{TPX}\Psi\Phi\Upsilon$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropSeven
+  \caption{卷 VIII 命题 7：双曲线由给定共轭直径比 $\gseg{P\Sigma}:\gseg{\Sigma T}$ 求作共轭直径（a）及圆弧求长捷法（b）（Halley pp.\,141--142 点标）}
+  \label{fig:VIII.7}
+\end{figure}
+
+\begin{apollproof}[作毕]
+如命题 5 作出两同源线端点 $\Xi,\mathrm{N}$（记横轴长为 $d$、共轭轴长为 $c$、横轴直边为 $p$）。首先设横轴大于其直边（$d>p$），那么根据卷 VII 命题 21\apollref{VII.21}，所给比值 $\gseg{P\Sigma}:\gseg{\Sigma T}$（前项大于后项）必须小于两主轴之比。
+
+\textbf{分析}：作第三比例项 $\gseg{\Sigma\Upsilon}$ 使 $\gseg{P\Sigma}:\gseg{\Sigma T}=\gseg{\Sigma T}:\gseg{\Sigma\Upsilon}$，于是 $\gseg{P\Sigma}:\gseg{\Sigma\Upsilon} = \gsq{P\Sigma}:\gsq{\Sigma T} = \gsq{BK}:\gsq{ZH}$。根据卷 VII 命题 6\apollref{VII.6}，$\gsq{BK}:\gsq{ZH}=\gseg{M\Xi}:\gseg{MN}$，因此 $\gseg{M\Xi}:\gseg{MN}=\gseg{P\Sigma}:\gseg{\Sigma\Upsilon}$。在射线 $\gseg{\Sigma\Upsilon}$ 上截取 $\gseg{\Sigma\Phi}=\gseg{P\Sigma}$，由分比定理得到
+\[
+\gseg{\Xi N} : \gseg{M\Xi} = \gseg{\Phi\Upsilon} : \gseg{\Sigma P}.
+\]
+因为 $\gseg{\Phi\Upsilon}:\gseg{\Sigma P}$ 与 $\gseg{\Xi N}$ 都已知，所以 $\gseg{M\Xi}$ 与垂足 $\mathrm{M}$ 唯一确定。再由命题 5，$\gseg{BK}$ 为 $\gseg{M\Xi}$ 与 $d+p$ 的比例中项，从而 $\gseg{BK}$ 及 $\gseg{ZH}$ 的长度与位置全部确定。
+
+\textbf{综合（作图）}：作第四比例项 $\gseg{M\Xi}$ 满足 $\gseg{\Phi\Upsilon}:\gseg{\Sigma P}=\gseg{\Xi N}:\gseg{M\Xi}$；在 $\mathrm{M}$ 处作垂线 $\gseg{M\Lambda}$ 使 $\gsq{M\Lambda}:\grect{AM}{M\Gamma}=p:d$；连接 $\gseg{\Lambda\Gamma},\gseg{\Lambda A}$ 并过中心 $\Theta$ 作平行直径 $\gseg{B\Theta K},\gseg{Z\Theta H}$，就得到位置。再取 $\gseg{BK}$ 为 $\gseg{\Gamma\Delta}=d+p$ 与 $\gseg{M\Xi}$ 的比例中项，截取 $\gseg{\Theta B}=\gseg{\Theta K}=\tfrac{1}{2}\gseg{BK}$，并按 $\gseg{P\Sigma}:\gseg{\Sigma T}=\gseg{\Theta B}:\gseg{\Theta H}$ 截出共轭直径 $\gseg{ZH}$。
+
+\textbf{仅求长度的圆弧捷法（图（b））}：以 $\Sigma$ 为圆心、$\gseg{\Sigma P}$ 为半径作圆弧；在射线 $\gseg{\Sigma P}$ 上截取 $\gseg{\Sigma T}$（比值小项），作垂线 $\gseg{TX}$ 交圆弧于 $\mathrm{X}$ 并引射线 $\gseg{\Sigma X}$；再在射线 $\gseg{TX}$ 上截取 $\gseg{T\Psi}=\sqrt{|d^2-c^2|}$（两主轴平方差的平方根），过 $\Psi$ 作 $\gseg{\Psi\Phi}\parallel\gseg{\Sigma T}$ 交 $\gseg{\Sigma X}$ 于 $\Phi$，并作 $\gseg{\Phi\Upsilon}\parallel\gseg{TX}$ 交 $\gseg{\Sigma P}$ 于 $\Upsilon$。那么 $\gseg{\Sigma\Phi},\gseg{\Sigma\Upsilon}$ 就是所求共轭直径的长度（因为 $\gseg{\Sigma\Upsilon}:\gseg{\Sigma\Phi}=\gseg{\Sigma T}:\gseg{\Sigma X}=\gseg{\Sigma T}:\gseg{\Sigma P}$，且 $\gsq{\Sigma\Phi}-\gsq{\Sigma\Upsilon}=\gsq{\Phi\Upsilon}=\gsq{T\Psi}=|d^2-c^2|$，根据卷 VII 命题 13 与命题 29\apollref{VII.13}\apollref{VII.29}）。
+
+\textbf{其余情形与限定条件}：如果 $d<p$，分析与综合完全相同，而根据卷 VII 命题 22\apollref{VII.22}，给定比值必须大于两主轴之比且小于等比 $1:1$；如果 $d=p$（等轴双曲线），根据卷 VII 命题 23\apollref{VII.23}，所有共轭直径都彼此相等，因此只允许比值等于 $1:1$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.8
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.8}{作图题：已知椭圆主轴与直边，求作具有给定比值的一对共轭直径}{Halley 1710, pp.\,142--143}
+\halleypage{142--143}%
+
+\begin{protasis}
+同理，已知椭圆的主轴及其直边，求作彼此具有给定比值的一对共轭直径的长度与位置。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆同源线端点 $\mathrm{N},\Xi$；给定比值线段 $\gseg{P\Sigma}:\gseg{\Sigma T}$，第三比例项 $\gseg{\Sigma\Upsilon}$；垂足 $\mathrm{M}$、纵坐标线 $\gseg{M\Lambda}$ 与平行共轭直径 $\gseg{BK},\gseg{ZH}$。图（b）为仅求长度的半圆捷法构图 $\mathrm{P\Sigma T\Phi X\Psi}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropEight
+  \caption{卷 VIII 命题 8：椭圆由给定共轭直径比 $\gseg{P\Sigma}:\gseg{\Sigma T}$ 求作共轭直径（a）及半圆求长捷法（b）（Halley p.\,143 点标）}
+  \label{fig:VIII.8}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析与综合}：沿用命题 6 的椭圆设定（长轴 $d$、短轴 $c$、长轴直边 $p$），设给定比值为 $\gseg{P\Sigma}:\gseg{\Sigma T}$，作第三比例项 $\gseg{\Sigma\Upsilon}$ 满足 $\gseg{P\Sigma}:\gseg{\Sigma T}=\gseg{\Sigma T}:\gseg{\Sigma\Upsilon}$，那么由卷 VII 命题 7\apollref{VII.7} 得到 $\gseg{M\Xi}:\gseg{MN}=\gsq{BK}:\gsq{ZH}=\gseg{P\Sigma}:\gseg{\Sigma\Upsilon}$。由合比定理，
+\[
+\gseg{N\Xi} : \gseg{\Xi M} = \gseg{P\Upsilon} : \gseg{P\Sigma}.
+\]
+由此第四比例项唯一确定 $\gseg{\Xi M}$ 及点 $\mathrm{M}$；在 $\mathrm{M}$ 处作垂线 $\gseg{M\Lambda}$ 使 $\gsq{M\Lambda}:\grect{AM}{M\Gamma}=p:d$，连接 $\gseg{\Lambda\Gamma},\gseg{\Lambda A}$ 并过中心 $\Theta$ 作平行直径 $\gseg{BK},\gseg{ZH}$ 就得到它们的位置；再根据命题 6 取 $\gseg{BK}$ 为 $\gseg{\Gamma\delta}=d-p$ 与 $\gseg{\Xi M}$ 的比例中项，并按 $\gseg{ZH}:\gseg{BK}=\gseg{\Sigma T}:\gseg{P\Sigma}$ 定出 $\gseg{ZH}$ 的长度（且直边 $p'$ 满足 $\gseg{BK}:p'=\gseg{P\Sigma}:\gseg{\Sigma\Upsilon}=\gseg{M\Xi}:\gseg{MN}$）。
+
+\textbf{限定条件}：根据卷 VII 命题 24\apollref{VII.24}，给定比值不得大于长轴与短轴之比，也不得小于短轴与长轴之比。
+
+\textbf{仅求长度的半圆捷法（图（b））}：将给定比值的两项 $\gseg{P\Sigma},\gseg{\Sigma T}$ 作垂直放置，连接斜边 $\gseg{PT}$；在 $\gseg{PT}$ 上截取 $\gseg{P\Phi}=\tfrac{1}{2}\sqrt{d^2+c^2}$（等于半长轴与半短轴端点连线的长度），以 $\Phi$ 为圆心、$\gseg{\Phi P}$ 为半径作半圆，交射线 $\gseg{P\Sigma}$ 于 $\mathrm{X}$、交直径 $\gseg{P\Phi}$ 延长线于 $\Psi$，连接 $\gseg{X\Psi}$。那么直角边 $\gseg{PX},\gseg{X\Psi}$ 就等于所求一对共轭直径（因为 $\angle\mathrm{PX\Psi}=90^\circ$，所以 $\gsq{PX}+\gsq{X\Psi}=\gsq{P\Psi}=d^2+c^2$，且 $\gseg{PX}:\gseg{X\Psi}=\gseg{P\Sigma}:\gseg{\Sigma T}$）。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.9
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.9}{作图题：已知双曲线横轴与直边，求作和等于给定线段的一对共轭直径}{Halley 1710, pp.\,143--144}
+\halleypage{143--144}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作一对共轭直径的位置与长度，使其长度之和等于给定的线段。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线横轴 $\gseg{A\Gamma}$、中心 $\Theta$、同源线端点 $\mathrm{N},\Xi$、延长段 $\gseg{A\Delta}=p$；辅助轴点 $\mathrm{O}$（满足 $\tfrac{1}{2}\gseg{\Gamma\Delta}:\tfrac{1}{2}\gseg{\Pi P}=\tfrac{1}{2}\gseg{\Pi P}:\gseg{\Theta O}$）与垂足 $\mathrm{M}$（满足 $2\gseg{\Theta O}:\gseg{O\Xi}=\gseg{O\Xi}:\gseg{\Xi M}$）；给定和线段 $\gseg{\Pi P}$（另法中 $\gseg{PT}$ 为直径差，$\Sigma$ 为 $\gseg{\Pi T}$ 中点）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropNine
+  \caption{卷 VIII 命题 9：双曲线由给定共轭直径之和 $\gseg{\Pi P}$ 经点 $\mathrm{O}$ 定位点 $\mathrm{M}$ 的尺规作图（Halley pp.\,143--144 点标）}
+  \label{fig:VIII.9}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析}：沿用命题 5 的双曲线构图，设 $\mathrm{N},\Xi$ 为同源线端点，给定共轭直径之和为 $\gseg{\Pi P}$。因为 $\gseg{NA}:\gseg{\Gamma N}=p:d$，由合比定理得 $\gseg{A\Gamma}:\gseg{\Gamma N}=(d+p):d=\gseg{\Gamma\Delta}:\gseg{A\Gamma}$，所以 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\Delta}$。代入卷 VII 命题 8\apollref{VII.8} 并消去公因子 $\gseg{N\Gamma}$，得到
+\[
+\gseg{\Gamma\Delta} : \gseg{M\Xi} = \gsq{\Pi P} : \bigl(\gseg{M\Xi} + \sqrt{\grect{NM}{M\Xi}}\bigr)^2.
+\]
+展开右端后项（《几何原本》卷 II 命题 4\euclidref{II.4}）并提取公因子 $\gseg{M\Xi}$：
+\[
+\bigl(\gseg{M\Xi} + \sqrt{\grect{NM}{M\Xi}}\bigr)^2 = \gseg{M\Xi}\cdot\bigl(\gseg{M\Xi} + \gseg{MN} + 2\sqrt{\grect{NM}{M\Xi}}\bigr) = 2\gseg{M\Xi}\cdot\bigl(\gseg{\Theta M} + \sqrt{\grect{NM}{M\Xi}}\bigr).
+\]
+消去两侧的 $\gseg{M\Xi}$ 并取半，就得到
+\[
+\tfrac{1}{2}\gseg{\Gamma\Delta} : \tfrac{1}{2}\gseg{\Pi P} = \tfrac{1}{2}\gseg{\Pi P} : \bigl(\gseg{\Theta M} + \sqrt{\grect{NM}{M\Xi}}\bigr).
+\]
+记此第四比例项为 $\gseg{\Theta O}$（点 $\mathrm{O}$ 落在横轴延长线上 $\mathrm{M}$ 的外侧），那么 $\gseg{\Theta O}$ 与点 $\mathrm{O}$ 都唯一已知。两边减去 $\gseg{\Theta M}$ 得到 $\gseg{OM}=\sqrt{\grect{NM}{M\Xi}}$，也就是 $\gseg{MN}:\gseg{OM}=\gseg{OM}:\gseg{M\Xi}$。由合比得 $\gseg{NO}:\gseg{OM}=\gseg{O\Xi}:\gseg{\Xi M}$，更比得 $\gseg{NO}:\gseg{O\Xi}=\gseg{OM}:\gseg{M\Xi}$，再合比（注意到 $\gseg{NO}+\gseg{O\Xi}=2\gseg{\Theta O}$）就得到
+\[
+2\gseg{\Theta O} : \gseg{O\Xi} = \gseg{O\Xi} : \gseg{\Xi M}.
+\]
+因为 $\Theta,\mathrm{O},\Xi$ 都已知，所以 $\gseg{\Xi M}$ 与点 $\mathrm{M}$ 唯一确定。
+
+\textbf{综合（作图）}：作 $\gseg{\Theta O}$ 为 $\tfrac{1}{2}(d+p)$ 与 $\tfrac{1}{2}\gseg{\Pi P}$ 的第三比例项，从中心 $\Theta$ 截取在横轴延长线上；再作 $\gseg{\Xi M}$ 为 $2\gseg{\Theta O}$ 与 $\gseg{O\Xi}$ 的第三比例项以定出垂足 $\mathrm{M}$；在 $\mathrm{M}$ 处作垂线 $\gseg{M\Lambda}$，并依照命题 5 与命题 7 完成其余作图，就得到所求共轭直径的位置与长度。
+
+\textbf{等轴双曲线特例}：当 $\Theta,\mathrm{N},\Xi$ 重合时，$\gseg{\Theta O}=\gseg{\Xi O}$，只需作 $\gseg{\Theta O}$ 为横轴与半和的第三比例项，并取中点 $\gseg{\Theta M}=\tfrac{1}{2}\gseg{\Theta O}$ 即可。
+
+\textbf{另法（由和先求差）}：根据卷 VII 命题 13 与命题 29\apollref{VII.13}\apollref{VII.29} 以及《几何原本》卷 II 命题 5\euclidref{II.5}，共轭直径之和与差所围成的矩形等于 $\grect{A\Gamma}{\Gamma\delta}$；因此可作第四比例项 $\gseg{PT}$ 满足 $\gseg{\Pi P}:\gseg{A\Gamma}=\gseg{\Gamma\delta}:\gseg{PT}$，平分 $\gseg{\Pi T}$ 于 $\Sigma$，那么 $\gseg{P\Sigma}$ 与 $\gseg{\Pi\Sigma}$ 就是两共轭直径的长度，再由命题 5 求其位置。不过，这种做法属于某种“逆向综合”，恐怕并非阿波罗尼奥斯的本意——阿波罗尼奥斯在这些作图题中，大抵总是先直接求出点 $\mathrm{M}$，再由它推得其余各量。
+
+\textbf{限定条件}：根据卷 VII 命题 25\apollref{VII.25}，给定的和线段不得小于该双曲线两主轴之和。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.10
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.10}{作图题：已知椭圆主轴与直边，求作和等于给定线段的一对共轭直径}{Halley 1710, pp.\,144--145}
+\halleypage{144--145}%
+
+\begin{protasis}
+已知椭圆的主轴及其直边，求作一对共轭直径的位置与长度，使其长度之和等于给定的线段。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆长轴 $\gseg{A\Gamma}$、中心 $\Theta$、同源线端点 $\mathrm{N},\Xi$；延长长轴至 $\mathrm{K}$ 使 $\tfrac{1}{2}(d-p):\tfrac{1}{2}\gseg{\Pi P}=\tfrac{1}{2}\gseg{\Pi P}:\gseg{\Theta K}$；在短轴延长线上截取 $\gseg{\Theta X}=\gseg{K\Xi}$，以 $\mathrm{X}$ 为圆心、$\gseg{\Xi\Theta}$ 为半径作圆弧交长轴于 $\mathrm{M}$；纵坐标线 $\gseg{M\Lambda}$ 及所求平行共轭直径 $\gseg{BK'},\gseg{ZH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTen
+  \caption{卷 VIII 命题 10：椭圆由给定共轭直径之和经点 $\mathrm{K},\mathrm{X}$ 及圆弧定出垂足 $\mathrm{M}$（Halley p.\,145 点标；为与轴点 $\mathrm{K}$ 区分，图中斜直径端点记作 $\mathrm{K}'$）}
+  \label{fig:VIII.10}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析}：作出同源线端点 $\mathrm{N},\Xi$。因为 $\gseg{AN}:\gseg{N\Gamma}=p:d$，分比得到 $\gseg{A\Gamma}:\gseg{\Gamma N}=(d-p):d=\gseg{\Gamma\delta}:\gseg{A\Gamma}$，所以 $\gsq{A\Gamma}=\grect{\Gamma N}{\Gamma\delta}$。代入卷 VII 命题 8\apollref{VII.8} 并消去 $\gseg{\Gamma N}$，再由《几何原本》卷 II 命题 4\euclidref{II.4} 展开并提取公因子 $\gseg{M\Xi}$（注意到在椭圆中 $\gseg{M\Xi}+\gseg{MN}=\gseg{N\Xi}=2\gseg{\Theta\Xi}$ 始终为定长），就得到
+\[
+\tfrac{1}{2}\gseg{\Gamma\delta} : \tfrac{1}{2}\gseg{\Pi P} = \tfrac{1}{2}\gseg{\Pi P} : \bigl(\gseg{\Theta\Xi} + \sqrt{\grect{NM}{M\Xi}}\bigr).
+\]
+记此第三比例项为 $\gseg{\Theta K}$（点 $\mathrm{K}$ 落在 $\Xi$ 外侧），那么 $\gseg{\Theta K}$ 与残段 $\gseg{\Xi K}=\gseg{\Theta K}-\gseg{\Theta\Xi}=\sqrt{\grect{NM}{M\Xi}}$ 都唯一已知。然而按《几何原本》卷 II 命题 5\euclidref{II.5}，$\grect{NM}{M\Xi} = \gsq{\Xi\Theta} - \gsq{\Theta M}$，因此
+\[
+\gsq{\Theta M} = \gsq{\Xi\Theta} - \gsq{\Xi K},
+\]
+从而 $\gseg{\Theta M}$ 与垂足 $\mathrm{M}$ 唯一确定。
+
+\textbf{综合（作图）}：作 $\gseg{\Theta K}$ 为半差 $\tfrac{1}{2}(d-p)$ 与共轭直径半和 $\tfrac{1}{2}\gseg{\Pi P}$ 的第三比例项，从中心 $\Theta$ 截取在主轴延长线上 $\Xi$ 的外侧；在另一主轴（短轴）延长线上截取 $\gseg{\Theta X}=\gseg{K\Xi}$，以 $\mathrm{X}$ 为圆心、$\gseg{\Xi\Theta}$ 为半径作圆弧，当问题可解时必交长轴于点 $\mathrm{M}$（因为 $\gsq{\Theta M}=\gsq{XM}-\gsq{\Theta X}=\gsq{\Xi\Theta}-\gsq{K\Xi}$）。再在 $\mathrm{M}$ 处作纵坐标垂线 $\gseg{M\Lambda}$，连接 $\gseg{\Gamma\Lambda},\gseg{A\Lambda}$ 并过中心作平行共轭直径即可完成作图。
+
+\textbf{另法（由和先求差）}：根据卷 VII 命题 12\apollref{VII.12}，两共轭直径的平方和始终等于已知的 $d^2+c^2$；从已知的 $(\text{和})^2$ 中减去 $d^2+c^2$ 得到两倍乘积 $2d'c'$，再从 $d^2+c^2$ 中减去 $2d'c'$ 得到 $(\text{差})^2$（《几何原本》卷 II 命题 4 与命题 7\euclidref{II.4}\euclidref{II.7}），开方求得差后即可由和差求出两共轭直径的长度。
+
+\textbf{限定条件}：根据卷 VII 命题 26\apollref{VII.26}，给定的和线段不得小于椭圆两主轴之和，也不得大于等共轭直径之和（即两主轴平方和的两倍的平方根 $\sqrt{2(d^2+c^2)}$）。
+\end{apollproof}
+\end{apollprop}

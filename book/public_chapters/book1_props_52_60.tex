@@ -1,0 +1,592 @@
+% =============================================================================
+% book/public_chapters/book1_props_52_60.tex
+% 第一卷：命题 52--60（圆锥截线、对置截线与共轭截线的综合几何作图问题）
+%         暨欧托基奥斯卷 I 古注与全卷结构总述
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 158--191 & 1893 Vol. 2 pp. 274--289）
+% 现代学术书面汉语风格，遵循 grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{圆锥截线与共轭对置截线的综合几何作图（命题 52--60）}
+
+% =============================================================================
+% 命题 I.52
+% =============================================================================
+\begin{apollprop}{I.52}{作图题：给定轴与直边在平面内作抛物线（直角情形）}{Heiberg I, 158--163}
+\heibergpage{I, 158--163}%
+
+\begin{protasis}
+给定平面内一条在一端终止的射线，在平面内求作一条称为抛物线的圆锥截线，使给定射线成为它的直径，射线的端点成为它的顶点，并且从截线上任一点以给定角引向该直径的任意线段，其平方都等于由它至顶点所截线段与另一条给定线段围成的矩形。
+\end{protasis}
+
+\begin{diorismos}
+先处理给定纵坐标角为\textbf{直角}的情形（即给定射线 $\gseg{AB}$ 为抛物线的\textbf{轴}）；给定角为非直角的情形见下一命题 I.53。射线 $\gseg{AB}$ 位置给定且终止于 $\mathrm{A}$，直边 $\gseg{\Gamma\Delta}$ 大小给定。
+\end{diorismos}
+
+\begin{geomobjects}
+位置给定的射线 $\gseg{AB}$（端点 $\mathrm{A}$）；大小给定的直边 $\gseg{\Gamma\Delta}$（及其四分之一 $\gseg{\Gamma H}$）；反向延长段 $\gseg{EA} > \gseg{\Gamma H}$；比例中项 $\Theta$；竖直平面内的等腰三角形 $\gtri{EAZ}$（$\gseg{EA}=\gseg{AZ}$，$\gseg{ZE}=\Theta$）；平行四边形 $\mathrm{EAZK}$；以 $\mathrm{Z}$ 为顶点、以 $\gseg{KA}$ 为直径垂直于平面 $\mathrm{AZK}$ 的圆为底面的直圆锥；平行圆截面 $\mathrm{MN}\Xi$（直径 $\gseg{MN}$）；底平面与圆 $\mathrm{MN}\Xi$ 的交线 $\gseg{\Xi\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFiftyTwo
+  \caption{卷 I 命题 52：给定轴 $\gseg{AB}$ 与直边 $\gseg{\Gamma\Delta}$，构造空间直圆锥并在给定平面内截出所求抛物线（Heiberg I, p.\,161 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设位置给定的射线 $\gseg{AB}$ 终止于点 $\mathrm{A}$，大小给定的另一线段为 $\gseg{\Gamma\Delta}$，且给定角先为直角。要求在所在底平面内求作一条抛物线，使其直径为 $\gseg{AB}$、顶点为 $\mathrm{A}$、直边为 $\gseg{\Gamma\Delta}$，且从截线引向 $\gseg{AB}$ 的纵坐标线都成直角——即 $\gseg{AB}$ 是它的轴。
+
+将 $\gseg{BA}$ 反向延长至 $\mathrm{E}$；取 $\gseg{\Gamma H} = \tfrac{1}{4}\gseg{\Gamma\Delta}$，并取 $\gseg{EA} > \gseg{\Gamma H}$；作 $\gseg{\Gamma\Delta}$ 与 $\gseg{EA}$ 的比例中项 $\Theta$。于是有 $\gseg{\Gamma\Delta} : \gseg{EA} = \gsq{\Theta} : \gsq{EA}$\euclidref{V.Def9}。因为 $\gseg{\Gamma\Delta} < 4\gseg{EA}$，所以 $\gsq{\Theta} < 4\gsq{EA}$，从而 $\Theta < 2\gseg{EA}$，即 $\gseg{EA} + \gseg{EA} > \Theta$。因此，可以用一条 $\Theta$ 与两条 $\gseg{EA}$ 构成三角形\euclidref{I.22}。
+
+在 $\gseg{EA}$ 上作垂直于所在底平面的等腰三角形 $\gtri{EAZ}$，使 $\gseg{EA} = \gseg{AZ}$ 且 $\gseg{ZE} = \Theta$；作 $\gseg{AK} \parallel \gseg{ZE}$、$\gseg{ZK} \parallel \gseg{EA}$。设想一个圆锥，其顶点为点 $\mathrm{Z}$，底面是以 $\gseg{KA}$ 为直径且垂直于平面 $\mathrm{AZK}$ 的圆。因为 $\gseg{AZ} = \gseg{ZK}$，这个圆锥必为直圆锥\apollref{第一组定义 3}。
+
+用一个平行于圆 $\mathrm{KA}$ 的平面截此圆锥，所得截面为圆 $\mathrm{MN}\Xi$\apollref{I.4}，显然该圆垂直于平面 $\mathrm{MZN}$；设圆 $\mathrm{MN}\Xi$ 与 $\gtri{MZN}$ 的交线为 $\gseg{MN}$（因此 $\gseg{MN}$ 是圆 $\mathrm{MN}\Xi$ 的直径），并设所在底平面与圆 $\mathrm{MN}\Xi$ 的交线为 $\gseg{\Xi\Lambda}$。既然圆 $\mathrm{MN}\Xi$ 垂直于 $\gtri{MZN}$ 所在平面，而所在底平面同样垂直于 $\gtri{MZN}$ 所在平面\heibnote{Heiberg I, p.\,161 脚注 1：主手稿 V 原文误作“既然圆 $\mathrm{MN}\Xi$ 垂直于底平面，又垂直于 $\gtri{MZN}$”。Heiberg 指出圆 $\mathrm{MN}\Xi$ 绝不可能垂直于底平面，Memus 与 Halley 均将其校订为“圆 $\mathrm{MN}\Xi$ 垂直于 $\gtri{MZN}$，且底平面也垂直于 $\gtri{MZN}$”，从而由《几何原本》XI.19 得交线 $\gseg{\Xi\Lambda} \perp \gtri{MZN}$。}\erratanote{主手稿 V 此处平面垂直对象笔误（将“底平面 $\perp \gtri{MZN}$”误抄为“圆 $\mathrm{MN}\Xi \perp$ 底平面”），第三阶段 Lean 4 形式化按 Halley 校订的严密立体几何路径（圆面 $\perp \gtri{MZN}$ 且底平面 $\perp \gtri{MZN} \Rightarrow \gseg{\Xi\Lambda} \perp \gtri{MZN}$）验证。}，所以它们的公共交线 $\gseg{\Xi\Lambda}$ 垂直于 $\gtri{MZN}$ 所在平面\euclidref{XI.19}，从而垂直于平面 $\mathrm{MZN}$ 内所有与它相交的直线\euclidref{XI.Def3}，即 $\gseg{\Xi\Lambda}$ 同时垂直于 $\gseg{MN}$ 与 $\gseg{AB}$。
+
+于是，以圆 $\mathrm{MN}\Xi$ 为底面、$\mathrm{Z}$ 为顶点的圆锥，被过轴平面截得轴三角形 $\gtri{MZN}$，又被底平面沿垂直于 $\gseg{MN}$ 的直线 $\gseg{\Xi\Lambda}$ 所截，且底平面与 $\gtri{MZN}$ 的交线 $\gseg{AB}$ 平行于圆锥母线 $\gseg{ZKM}$；根据命题 11\apollref{I.11}，在底平面内形成的圆锥截线正是抛物线，其直径为 $\gseg{AB}$，顶点为 $\mathrm{A}$，且各纵坐标线都平行于 $\gseg{\Xi\Lambda}$ 因而垂直于 $\gseg{AB}$。
+
+最后核验直边长度：因为 $\gseg{\Gamma\Delta},\Theta,\gseg{EA}$ 成连比例，且 $\gseg{EA} = \gseg{AZ} = \gseg{ZK}$、$\Theta = \gseg{EZ} = \gseg{AK}$，所以 $\gseg{\Gamma\Delta} : \gseg{AK} = \gseg{AK} : \gseg{AZ}$，从而
+\begin{equation*}
+  \gseg{\Gamma\Delta} : \gseg{AZ} = \gsq{AK} : \gsq{AZ} = \gsq{AK} : \grect{AZ}{ZK}.
+\end{equation*}
+由命题 11\apollref{I.11}可知，所作抛物线的直边正是给定线段 $\gseg{\Gamma\Delta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop52}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 存在性定理与直圆锥反演构型]
+从命题 I.52 到 I.60，阿波罗尼奥斯完成了整个第一卷的完整收束——\textbf{存在性构造定理（\greek{πρόβλημα}）}：此前命题 I.11--14 证明了“用平面截圆锥必得满足特征关系的曲线”，而现在 I.52--60 证明了其逆问题——“给定平面内任意合法的直径、顶点、直边与纵坐标角，总能在三维空间中构造出一个\textbf{直圆锥}（甚至不必动用斜圆锥！），使给定平面恰好截出具有指定参数的圆锥曲线”。在 I.52 中，由于直圆锥顶点角满足 $2\sin\frac{\alpha}{2} = \frac{\Theta}{\gseg{EA}} = \sqrt{\frac{p}{\gseg{EA}}}$，只要任选 $\gseg{EA} > \frac{p}{4}$ 就有 $0 < \sin\frac{\alpha}{2} < 1$，从而总有无穷多个不同顶角的直圆锥能截出同一条抛物线！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.53
+% =============================================================================
+\begin{apollprop}{I.53}{作图题：给定斜直径、直边与纵坐标角作抛物线（非直角情形）}{Heiberg I, 162--165}
+\heibergpage{I, 162--165}%
+
+\begin{protasis}
+在与前题相同的条件下，当给定的纵坐标角不是直角时，求作满足条件的抛物线。
+\end{protasis}
+
+\begin{diorismos}
+射线 $\gseg{AB}$ 位置给定（端点 $\mathrm{A}$），直边 $\gseg{\Gamma\Delta}$ 大小给定，给定非直角 $\gang{\Theta AE}$（$\mathrm{A}\Theta$ 位于 $\gseg{BA}$ 反向延长线上；如给定角为钝角，可取其补角使 $\gang{\Theta AE}$ 为锐角\erratanote{原文径作 $\gseg{\Theta E} \perp \gseg{AE}$ 而令 $\mathrm{E}$ 落在射线 $\gseg{AE}$ 上，隐含假定 $\gang{\Theta AE}$ 为锐角（如果给定角为钝角，取射线反向即可得到其锐补角）。第三阶段 Lean 4 形式化须显式规范锐角取法。}）。
+\end{diorismos}
+
+\begin{geomobjects}
+给定射线 $\gseg{AB}$ 与直边 $\gseg{\Gamma\Delta}$；反向延长段 $\gseg{A\Theta} = \tfrac{1}{2}\gseg{\Gamma\Delta}$；锐角 $\gang{\Theta AE}$；垂线 $\gseg{\Theta E} \perp \gseg{AE}$；平行线 $\gseg{E\Lambda} \parallel \gseg{B\Theta}$；垂线 $\gseg{A\Lambda} \perp \gseg{E\Lambda}$；$\gseg{E\Lambda}$ 的中点 $\mathrm{K}$；垂线 $\gseg{KM} \perp \gseg{E\Lambda}$（上延交 $\gseg{AE}$ 于 $\mathrm{Z}$、交 $\gseg{\Theta A}$ 于 $\mathrm{H}$，下取 $\grect{\Lambda K}{KM} = \gsq{A\Lambda}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFiftyThree
+  \caption{卷 I 命题 53：先以 $\gseg{K\Lambda}$ 为轴、$\gseg{KM}$ 为直边作直角抛物线（I.52），再由直径变换（I.49）验证 $\gseg{AB}$ 与 $\gseg{\Gamma\Delta}$ 合乎所求（Heiberg I, p.\,165 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+在相同假设下，设给定角不是直角。在 $\gseg{BA}$ 的反向延长线上取 $\gseg{A\Theta} = \tfrac{1}{2}\gseg{\Gamma\Delta}$，作 $\gang{\Theta AE}$ 等于给定角（取其锐角一侧）。从 $\Theta$ 向 $\gseg{AE}$ 作垂线 $\gseg{\Theta E}$；过 $\mathrm{E}$ 作 $\gseg{E\Lambda} \parallel \gseg{B\Theta}$；从 $\mathrm{A}$ 向 $\gseg{E\Lambda}$ 作垂线 $\gseg{A\Lambda}$；平分 $\gseg{E\Lambda}$ 于 $\mathrm{K}$；过 $\mathrm{K}$ 作 $\gseg{KM} \perp \gseg{E\Lambda}$，向上延长依次交 $\gseg{AE}$ 于 $\mathrm{Z}$、交 $\gseg{\Theta A}$ 于 $\mathrm{H}$，并向下取长度 $\gseg{KM}$ 满足
+\begin{equation*}
+  \grect{\Lambda K}{KM} = \gsq{A\Lambda}.
+\end{equation*}
+
+现在，给定位置已知（终止于 $\mathrm{K}$）的射线 $\gseg{K\Lambda}$、大小已知的线段 $\gseg{KM}$ 以及直角，按前文命题 52\apollref{I.52}作出以 $\gseg{K\Lambda}$ 为直径（轴）、$\mathrm{K}$ 为顶点、$\gseg{KM}$ 为直边的抛物线。
+
+验证如下：因为 $\grect{\Lambda K}{KM} = \gsq{A\Lambda}$ 且 $\gseg{A\Lambda} \perp \gseg{K\Lambda}$，这条抛物线必经过点 $\mathrm{A}$\apollref{I.11}；又因为 $\gseg{EK} = \gseg{K\Lambda}$，直线 $\gseg{EA}$ 必与该抛物线相切于 $\mathrm{A}$\apollref{I.33}。既然 $\gseg{\Theta A} \parallel \gseg{EK\Lambda}$，那么 $\gseg{\Theta AB}$ 必是抛物线的一条新直径，且从曲线引向 $\gseg{AB}$ 平行于 $\gseg{AE}$ 的所有弦都被 $\gseg{AB}$ 平分\apollref{I.46}，并以角 $\gang{\Theta AE}$ 引向直径\euclidref{I.29}。
+
+最后，在 $\gtri{A\Theta E}$ 与 $\gtri{AHZ}$ 中，$\gang{AE\Theta} = \gang{AHZ}$（都是直角）且 $\gang{A}$ 公共，所以两三角形相似\euclidref{VI.4}，从而 $\gseg{\Theta A} : \gseg{EA} = \gseg{ZA} : \gseg{AH}$。将左端前后项同乘以二\euclidref{V.15}，得 $2\gseg{A\Theta} : 2\gseg{AE} = \gseg{ZA} : \gseg{AH}$。但按作图已有 $\gseg{\Gamma\Delta} = 2\gseg{\Theta A}$，因此
+\begin{equation*}
+  \gseg{ZA} : \gseg{AH} = \gseg{\Gamma\Delta} : 2\gseg{AE}.
+\end{equation*}
+由第 49 题所证定理\apollref{I.49}，以 $\gseg{AB}$ 为新直径时的直边恰好就是 $\gseg{\Gamma\Delta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop53}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 由新直边公式逆推主轴与顶点]
+命题 I.53 展示了命题 I.49 的强大威力：要作给定斜直径与倾角 $\alpha = \gang{\Theta AE}$、斜通径 $p' = \gseg{\Gamma\Delta}$ 的抛物线，无需再做三维圆锥截面，只需在平面内反解出主轴通径 $p = p' \sin^2\alpha$ 以及顶点 $\mathrm{K}$ 相对 $\mathrm{A}$ 的坐标位移：
+\begin{equation*}
+  \gseg{A\Theta} = \frac{p'}{2}, \quad \gseg{A\Lambda} = \frac{p'}{2}\sin\alpha\cos\alpha, \quad \gseg{K\Lambda} = \frac{p'}{4}\cos^2\alpha \implies \gseg{KM} = \frac{\gsq{A\Lambda}}{\gseg{K\Lambda}} = p'\sin^2\alpha!
+\end{equation*}
+接着直接调用命题 I.52 画出主轴抛物线即可，思路之精练令人拍案叫绝！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.54
+% =============================================================================
+\begin{apollprop}{I.54}{作图题：给定横边与直边在平面内作双曲线（直角情形）}{Heiberg I, 166--171}
+\heibergpage{I, 166--171}%
+
+\begin{protasis}
+给定两条互相垂直的有限直线段，将其中一条向直角一侧延长，要求在两线段所在平面内、沿延长射线方向求作一条称为双曲线的圆锥截线，使延长后的直线成为它的直径，直角顶点成为它的顶点，并且从截线上任一点以给定角引向直径的任意线段，其平方都等于贴合在另一条给定线段上、宽为该纵坐标线至顶点所截线段的矩形，且超出一个与原两给定线段所围矩形相似并相似放置的图形。
+\end{protasis}
+
+\begin{diorismos}
+先处理给定纵坐标角为\textbf{直角}的情形（非直角情形见下题 I.55）。给定互相垂直的有限线段 $\gseg{AB}$（横边）与 $\gseg{B\Gamma}$（直边），将 $\gseg{AB}$ 沿 $\mathrm{B}$ 端延长至 $\Delta$。
+\end{diorismos}
+
+\begin{geomobjects}
+互相垂直的横边 $\gseg{AB}$ 与直边 $\gseg{B\Gamma}$；延长射线 $\gseg{B\Delta}$；竖直平面内过 $\gseg{AB}$ 的圆 $\mathrm{AEBZ}$（垂直于 $\gseg{AB}$ 的直径 $\gseg{EK\Lambda}$ 满足 $\gseg{EK}:\gseg{K\Lambda} \le \gseg{AB}:\gseg{B\Gamma}$）；$\gseg{K\Lambda}$ 上的点 $\mathrm{M}$（使 $\gseg{AB}:\gseg{B\Gamma} = \gseg{EK}:\gseg{KM}$）；$\gseg{MZ} \parallel \gseg{AB}$ 交圆于 $\mathrm{Z}$；弦 $\gseg{EZ}$ 交 $\gseg{AB}$ 于 $\mathrm{N}$；$\gseg{B\Xi} \parallel \gseg{ZE}$ 交 $\gseg{AZ}$ 延长线于 $\Xi$；顶点为 $\mathrm{Z}$、底圆直径为 $\gseg{B\Xi}$ 的直圆锥；平行圆截面 $\mathrm{H\Pi P}$（直径 $\gseg{H\Theta}$，交 $\gseg{MZ}$ 延长线于 $\mathrm{O}$）；底平面与圆 $\mathrm{H\Pi P}$ 的交线 $\gseg{\Pi\Delta P}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFiftyFour
+  \caption{卷 I 命题 54：由竖直圆 $\mathrm{AEBZ}$ 构造顶点在 $\mathrm{Z}$ 的直圆锥，截出以 $\gseg{AB}$ 为横边、$\gseg{B\Gamma}$ 为直边的直角双曲线（Heiberg I, p.\,169 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设两条互相垂直的有限给定线段为 $\gseg{AB},\gseg{B\Gamma}$，延长 $\gseg{AB}$ 至 $\Delta$；且先设给定纵坐标角为直角。要求在 $\gseg{AB},\gseg{B\Gamma}$ 所在底平面内求作双曲线，使其横边为 $\gseg{AB}$、顶点为 $\mathrm{B}$、直边为 $\gseg{B\Gamma}$，且纵坐标线都成直角。
+
+过 $\gseg{AB}$ 作一个垂直于底平面的平面；在此竖直平面内过 $\mathrm{A},\mathrm{B}$ 作圆 $\mathrm{AEBZ}$，使其垂直于 $\gseg{AB}$ 的直径在弓形 $\mathrm{AEB}$ 内的线段与在弓形 $\mathrm{AZB}$ 内的线段之比不大于 $\gseg{AB} : \gseg{B\Gamma}$（具体尺规作法见下方欧托基奥斯古注）。平分弧 $\mathrm{AEB}$ 于 $\mathrm{E}$，从 $\mathrm{E}$ 作 $\gseg{EK} \perp \gseg{AB}$ 并延长交圆周于 $\Lambda$；于是 $\gseg{E\Lambda}$ 必是该圆的直径\euclidref{III.1}。
+
+如果恰有 $\gseg{AB} : \gseg{B\Gamma} = \gseg{EK} : \gseg{K\Lambda}$，就直接取点 $\Lambda$ 作为下文的顶点 $\mathrm{Z}$；否则，在 $\gseg{K\Lambda}$ 上取点 $\mathrm{M}$（$\gseg{KM} < \gseg{K\Lambda}$），使
+\begin{equation*}
+  \gseg{AB} : \gseg{B\Gamma} = \gseg{EK} : \gseg{KM},
+\end{equation*}
+过 $\mathrm{M}$ 作 $\gseg{MZ} \parallel \gseg{AB}$ 交圆周于 $\mathrm{Z}$。连接 $\gseg{AZ},\gseg{EZ},\gseg{ZB}$（记 $\gseg{EZ}$ 与 $\gseg{AB}$ 交于 $\mathrm{N}$），并过 $\mathrm{B}$ 作 $\gseg{B\Xi} \parallel \gseg{ZE}$ 交 $\gseg{AZ}$ 延长线于 $\Xi$。
+
+因为弧 $\mathrm{AE}$ 等于弧 $\mathrm{EB}$，所以圆周角 $\gang{AZE} = \gang{EZB}$\euclidref{III.27}；又由平行线性质\euclidref{I.29}有 $\gang{AZE} = \gang{A\Xi B}$ 且 $\gang{EZB} = \gang{\Xi BZ}$，因此 $\gang{\Xi BZ} = \gang{Z\Xi B}$，从而 $\gseg{ZB} = \gseg{Z\Xi}$\euclidref{I.6}。
+
+设想一个圆锥，其顶点为点 $\mathrm{Z}$，底面是以 $\gseg{B\Xi}$ 为直径且垂直于 $\gtri{BZ\Xi}$ 的圆；因为 $\gseg{ZB} = \gseg{Z\Xi}$，该圆锥必是直圆锥\apollref{第一组定义 3}。延长 $\gseg{BZ},\gseg{Z\Xi},\gseg{MZ}$，用平行于圆 $\mathrm{B\Xi}$ 的平面截此圆锥，得圆截面 $\mathrm{H\Pi P}$\apollref{I.4}，其直径为 $\gseg{H\Theta}$\apollref{I.4 推论}（$\gseg{MZ}$ 延长线交 $\gseg{H\Theta}$ 于 $\mathrm{O}$）。设圆 $\mathrm{H\Theta}$ 与底平面的公共交线为 $\gseg{\Pi\Delta P}$。既然圆 $\mathrm{H\Theta}$ 与底平面都垂直于平面 $\mathrm{ZH\Theta}$\heibnote{Heiberg I, p.\,168--169 校勘注：第 24--29 行阐释圆面与底平面垂直于 $\gtri{ZH\Theta}$ 的几句，Heiberg 认为可能出自后人增补；紧接着 p.\,170 第 2--3 行手稿 V 脱漏“\greek{ἐπιπέδῳ — τέτμηται}”，Memus 与 Halley 据前题体例校补。}，其交线 $\gseg{\Pi\Delta P}$ 必垂直于平面 $\mathrm{ZH\Theta}$\euclidref{XI.19}，因而同时垂直于 $\gseg{H\Theta}$ 与 $\gseg{\Delta B}$\euclidref{XI.Def3}。
+
+于是，以圆 $\mathrm{H\Theta}$ 为底面、$\mathrm{Z}$ 为顶点的圆锥，被过轴平面截得 $\gtri{ZH\Theta}$，又被底平面沿垂直于 $\gseg{H\Theta}$ 的直线 $\gseg{\Pi\Delta P}$ 所截，且底平面与 $\gtri{HZ\Theta}$ 的交线 $\gseg{\Delta B}$ 反向延长后交母线 $\gseg{HZ}$ 延长线于 $\mathrm{A}$；根据命题 12\apollref{I.12}，截面 $\Pi\mathrm{BP}$ 是一条双曲线，其顶点为 $\mathrm{B}$，各纵坐标线都平行于 $\gseg{\Pi\Delta P}$ 因而垂直于 $\gseg{B\Delta}$。
+
+最后核验直边：因为 $\gseg{AB} : \gseg{B\Gamma} = \gseg{EK} : \gseg{KM}$，而由平行线与圆相交弦定理\euclidref{VI.2, III.35}有
+\begin{equation*}
+  \gseg{EK} : \gseg{KM} = \gseg{EN} : \gseg{NZ} = \grect{EN}{NZ} : \gsq{NZ} = \grect{AN}{NB} : \gsq{NZ}.
+\end{equation*}
+进一步分解为复合比，并利用相似三角形\euclidref{VI.4}得 $\gseg{AN}:\gseg{NZ} = \gseg{A\Delta}:\gseg{\Delta H} = \gseg{ZO}:\gseg{OH}$ 与 $\gseg{BN}:\gseg{NZ} = \gseg{ZO}:\gseg{O\Theta}$，因此
+\begin{equation*}
+  \gseg{AB} : \gseg{B\Gamma} = (\gseg{AN}:\gseg{NZ}) \gcomp (\gseg{BN}:\gseg{NZ}) = (\gseg{ZO}:\gseg{OH}) \gcomp (\gseg{ZO}:\gseg{O\Theta}) = \gsq{ZO} : \grect{HO}{O\Theta}.
+\end{equation*}
+因为 $\gseg{ZO} \parallel \gseg{A\Delta}$，由命题 12\apollref{I.12}可知，$\gseg{AB}$ 正是横边，而 $\gseg{B\Gamma}$ 正是所求双曲线的直边。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop54}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 54 辅助圆的尺规作法（{\sffamily Heib.\,II,\,274--279}）\boxid{Eut.I.54}]
+\heibtag{II, 274--279}\textbf{对“在竖直平面内过 $\gseg{AB}$ 作圆 $\mathrm{AEBZ}$，使其直径被 $\gseg{AB}$ 分割的两段之比不大于 $\gseg{AB}:\gseg{B\Gamma}$”（Heib.\,I,\,166, 24--168, 2）的补作}：
+
+\begin{center}
+  \figEutociusPropFiftyFour
+\end{center}
+
+先按\textbf{相等}之比作圆：平分 $\gseg{AB}$ 于 $\Delta$，过 $\Delta$ 作 $\gseg{E\Delta Z} \perp \gseg{AB}$，并使 $\gseg{E\Delta} : \gseg{\Delta Z} = \gseg{AB} : \gseg{B\Gamma}$。平分 $\gseg{EZ}$ 于 $\mathrm{H}$（显然，如果 $\gseg{AB}=\gseg{B\Gamma}$，那么 $\mathrm{H}$ 与 $\Delta$ 重合；如果 $\gseg{AB}>\gseg{B\Gamma}$，那么 $\mathrm{H}$ 在 $\Delta$ 下方；如果 $\gseg{AB}<\gseg{B\Gamma}$，那么 $\mathrm{H}$ 在 $\Delta$ 上方）。
+
+以 $\mathrm{H}$ 为圆心、$\gseg{HZ}$ 为半径作圆：如果恰过 $\mathrm{A},\mathrm{B}$，就已作毕；否则设圆落在 $\mathrm{A},\mathrm{B}$ 外部，延长 $\gseg{AB}$ 两端交圆周于 $\Theta,\mathrm{K}$。连接 $\gseg{Z\Theta},\gseg{\Theta E},\gseg{EK},\gseg{KZ}$，过 $\mathrm{B}$ 作 $\gseg{MB} \parallel \gseg{ZK}$、$\gseg{B\Lambda} \parallel \gseg{KE}$（交 $\gseg{EZ}$ 于 $\mathrm{M},\Lambda$），连接 $\gseg{MA},\gseg{\Lambda A}$。由对称性知 $\gseg{MA}\parallel\gseg{Z\Theta}$、$\gseg{\Lambda A}\parallel\gseg{\Theta E}$，且因为直径所对角 $\gang{ZKE}$ 为直角，所以 $\gang{MB\Lambda}$ 与 $\gang{MA\Lambda}$ 都是直角；因此以 $\gseg{M\Lambda}$ 为直径的圆 $\mathrm{M}\Lambda\mathrm{AB}$ 必经过 $\mathrm{A},\mathrm{B}$\euclidref{III.31}。又由平行线相似比\euclidref{VI.4}得
+\begin{equation*}
+  \gseg{Z\Delta} : \gseg{\Delta M} = \gseg{K\Delta} : \gseg{\Delta B} = \gseg{E\Delta} : \gseg{\Delta\Lambda},
+\end{equation*}
+更比就得到 $\gseg{\Lambda\Delta} : \gseg{\Delta M} = \gseg{E\Delta} : \gseg{\Delta Z} = \gseg{AB} : \gseg{B\Gamma}$！如果最初所作圆落在 $\mathrm{A},\mathrm{B}$ 内部，同理缩放也可证得。如果要使比值小于 $\gseg{AB}:\gseg{B\Gamma}$，只需在起步时任取比值小于 $\gseg{AB}:\gseg{B\Gamma}$ 的两段 $\gseg{E\Delta},\gseg{\Delta Z}$ 重复上述作法即可。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 直圆锥顶角限制条件]
+命题 I.54 的核心几何巧妙在于：圆周角定理保证了弧 $\mathrm{AE}=\mathrm{EB}$ 时 $\gseg{ZB}=\gseg{Z\Xi}$，所以无论 $\mathrm{Z}$ 沿圆弧移到何处，以 $\mathrm{Z}$ 为顶点构成的都是\textbf{直圆锥}！而条件 $\gseg{EK}:\gseg{K\Lambda} \le \gseg{AB}:\gseg{B\Gamma} = d:p = a^2:b^2$ 实际上保证了圆的半径足够适配，使得在竖直平面上存在实交点 $\mathrm{Z}$（对应解析几何中“直圆锥半顶角 $\theta$ 满足 $\cot^2\theta \le \frac{a^2}{b^2}$，即圆锥张角不得大于双曲线两渐近线夹角”的充要几何条件！）。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.55
+% =============================================================================
+\begin{apollprop}{I.55}{作图题：给定斜直径、直边与纵坐标角作双曲线（非直角情形）}{Heiberg I, 172--175}
+\heibergpage{I, 172--175}%
+
+\begin{protasis}
+在与前题相同的条件下，当给定的纵坐标角不是直角时，求作以 $\gseg{AB}$ 为直径、$\gseg{A\Gamma}$ 为直边、纵坐标线成给定角 $\gang{\Theta AB}$ 的双曲线。
+\end{protasis}
+
+\begin{diorismos}
+给定横边 $\gseg{AB}$、直边 $\gseg{A\Gamma}$ 与非直角 $\gang{BA\Theta}$。
+\end{diorismos}
+
+\begin{geomobjects}
+给定横边 $\gseg{AB}$（中点 $\Delta$）与直边 $\gseg{A\Gamma}$；给定角 $\gang{BA\Theta}$；以 $\gseg{A\Delta}$ 为直径的半圆 $\mathrm{AZ}\Delta$；平行于 $\gseg{A\Theta}$ 的线段 $\gseg{ZH}$（$\mathrm{Z}$ 在半圆上、$\mathrm{H}$ 在 $\gseg{BA}$ 延长线上，使 $\gsq{ZH}:\grect{\Delta H}{HA} = \gseg{A\Gamma}:\gseg{AB}$）；直线 $\gseg{Z\Theta\Delta}$ 延长线；比例中项 $\gseg{\Delta\Lambda}$ 与对称段 $\gseg{\Delta K} = \gseg{\Lambda\Delta}$；$\gseg{AZ}$ 延长线上的点 $\mathrm{M}$（使 $\grect{\Lambda Z}{ZM} = \gsq{AZ}$）；垂直于 $\gseg{KZ}$ 的线段 $\gseg{\Lambda N}$（交 $\gseg{KM}$ 于 $\mathrm{N}$，上延交 $\gseg{A\Theta}$ 于 $\mathrm{O}$、交 $\gseg{AB}$ 于 $\Xi$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFiftyFive
+  \caption{卷 I 命题 55：先求出主轴 $\gseg{K\Lambda}$ 与主直边 $\gseg{\Lambda N}$ 作直角双曲线（I.54），再由直径变换（I.50）得所求斜直径双曲线（Heiberg I, p.\,173 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定角不是直角；给定线段为 $\gseg{AB},\gseg{A\Gamma}$，给定角等于 $\gang{BA\Theta}$。要求作双曲线，使其横边为 $\gseg{AB}$、直边为 $\gseg{A\Gamma}$，且纵坐标线以角 $\gang{\Theta AB}$ 引向直径。
+
+平分 $\gseg{AB}$ 于 $\Delta$，以 $\gseg{A\Delta}$ 为直径作半圆 $\mathrm{AZ}\Delta$；作平行于 $\gseg{A\Theta}$ 且端点 $\mathrm{Z}$ 在半圆周上、端点 $\mathrm{H}$ 在 $\gseg{BA}$ 延长线上的直线 $\gseg{ZH}$，满足
+\begin{equation*}
+  \gsq{ZH} : \grect{\Delta H}{HA} = \gseg{A\Gamma} : \gseg{AB}
+\end{equation*}
+（具体尺规作法见下方欧托基奥斯古注）。连接 $\gseg{Z\Theta\Delta}$（与 $\gseg{A\Theta}$ 交于 $\Theta$）并向 $\Delta$ 之外延长；取 $\gseg{Z\Delta}$ 与 $\gseg{\Delta\Theta}$ 的比例中项 $\gseg{\Delta\Lambda}$，在延长线上截取 $\gseg{\Delta K} = \gseg{\Lambda\Delta}$；延长 $\gseg{AZ}$ 至 $\mathrm{M}$，使 $\grect{\Lambda Z}{ZM} = \gsq{AZ}$；连接 $\gseg{KM}$，过 $\Lambda$ 作 $\gseg{\Lambda N} \perp \gseg{KZ}$（交 $\gseg{KM}$ 于 $\mathrm{N}$），并向上延长依次交 $\gseg{A\Theta}$ 于 $\mathrm{O}$、交 $\gseg{AB}$ 于 $\Xi$\heibnote{Heiberg I, p.\,172--173 校勘注：第 12 行古希腊文作“\greek{πρὸς ΑΒ}”，Commandino 与欧托基奥斯写作等价的“\greek{πρὸς τὴν διπλασίαν τῆς ΑΔ}”；第 17 行 Halley 在“\greek{ἐπὶ τὸ Ξ}”前加“$\mathrm{O}$，”以显式交代点 $\mathrm{O}$；第 22 行手稿 V 略去“\greek{καὶ δυνήσονται τὰ παρὰ τὴν ΛΝ παρακείμενα ὀρθογώνια}”，Commandino 与 Halley 据文意校补。}。
+
+现在，以互相垂直的有限线段 $\gseg{K\Lambda}$（横边）与 $\gseg{\Lambda N}$（直边）按命题 54\apollref{I.54}作出直角双曲线。因为 $\gang{AZ\Delta}$ 为半圆所对直角\euclidref{III.31}且 $\gsq{AZ} = \grect{\Lambda Z}{ZM}$，由特征关系\apollref{I.12}可知该双曲线必经过点 $\mathrm{A}$；又因为 $\grect{Z\Delta}{\Delta\Theta} = \gsq{\Delta\Lambda}$，由命题 37 的逆定理\apollref{I.37}\transnote{注意此处由 $\grect{Z\Delta}{\Delta\Theta} = \gsq{\Delta\Lambda}$ 且 $\Theta$ 落在中心 $\Delta$ 与顶点 $\Lambda$ 之间，唯一确定 $\gseg{A\Theta}$ 为切线。}可知 $\gseg{A\Theta}$ 必在 $\mathrm{A}$ 处与双曲线相切。于是，过中心 $\Delta$ 与切点 $\mathrm{A}$ 的直线 $\gseg{AB}$ 必是双曲线的直径\apollref{I.51 后记}，且纵坐标线平行于 $\gseg{A\Theta}$ 因而以角 $\gang{\Theta AB}$ 引向直径。
+
+\heibergpage{I, 174--175}%
+最后核验直边为 $\gseg{A\Gamma}$：按作图已有
+\begin{equation*}
+  \gseg{\Gamma A} : 2\gseg{A\Delta} = \gseg{\Gamma A} : \gseg{AB} = \gsq{ZH} : \grect{\Delta H}{HA}.
+\end{equation*}
+然而，将左端与右端均分解为复合比，并利用相似三角形 $\gtri{ZH\Delta} \sim \gtri{A\Theta\Delta}$ 所得的 $2\gseg{A\Theta} : 2\gseg{A\Delta} = \gseg{\Theta A} : \gseg{A\Delta} = \gseg{ZH} : \gseg{H\Delta}$\euclidref{VI.4}，有
+\begin{align*}
+  \gseg{\Gamma A} : \gseg{AB} &= (\gseg{\Gamma A} : 2\gseg{A\Theta}) \gcomp (2\gseg{A\Theta} : 2\gseg{A\Delta}) = (\gseg{\Gamma A} : 2\gseg{A\Theta}) \gcomp (\gseg{ZH} : \gseg{H\Delta}), \\
+  \gsq{ZH} : \grect{\Delta H}{HA} &= (\gseg{ZH} : \gseg{H\Delta}) \gcomp (\gseg{ZH} : \gseg{HA}).
+\end{align*}
+消去公共比 $\gseg{ZH} : \gseg{H\Delta}$，得 $\gseg{\Gamma A} : 2\gseg{A\Theta} = \gseg{ZH} : \gseg{HA}$。又因 $\gseg{AZ} \parallel \gseg{\Lambda\Xi}$ 且 $\gseg{ZH} \parallel \gseg{A\Theta}$，由相似三角形\euclidref{VI.4}有 $\gseg{ZH} : \gseg{HA} = \gseg{OA} : \gseg{A\Xi}$，因此
+\begin{equation*}
+  \gseg{\Gamma A} : 2\gseg{A\Theta} = \gseg{OA} : \gseg{A\Xi}.
+\end{equation*}
+根据第 50 题所证定理\apollref{I.50}，以 $\gseg{AB}$ 为新直径时的直边正是 $\gseg{A\Gamma}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop55}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 55 半圆斜截引理的尺规作法（{\sffamily Heib.\,II,\,278--281}）\boxid{Eut.I.55}]
+\heibtag{II, 278--281}\textbf{对“在以 $\gseg{A\Delta}$ 为直径的半圆 $\mathrm{AZ}\Delta$ 中作 $\gseg{ZH} \parallel \gseg{A\Theta}$，使 $\gsq{ZH} : \grect{\Delta H}{HA} = \gseg{\Gamma A} : 2\gseg{A\Delta}$”（Heib.\,I,\,172, 8--12）的补作}：
+
+\begin{center}
+  \figEutociusPropFiftyFive
+\end{center}
+
+设半圆 $\mathrm{AB}\Gamma$ 建在直径 $\gseg{A\Gamma}$（圆心 $\Lambda$）上，给定比为 $\gseg{EZ} : \gseg{ZH}$。在 $\gseg{ZH}$ 上截取 $\gseg{Z\Theta} = \gseg{EZ}$，平分 $\gseg{\Theta H}$ 于 $\mathrm{K}$；在半圆内按给定角 $\gang{A\Gamma B}$ 作弦 $\gseg{\Gamma B}$，从圆心 $\Lambda$ 向 $\gseg{\Gamma B}$ 作垂线 $\gseg{\Lambda\Sigma}$ 延长交圆弧于 $\mathrm{N}$，过 $\mathrm{N}$ 作 $\gseg{NM} \parallel \gseg{\Gamma B}$ 交 $\gseg{A\Gamma}$ 延长线于 $\mathrm{M}$（于是 $\gseg{NM}$ 切圆于 $\mathrm{N}$\euclidref{III.16 推论}）。
+
+在线段 $\gseg{MN}$ 上取点 $\Xi$ 使 $\gseg{M\Xi} : \gseg{\Xi N} = \gseg{Z\Theta} : \gseg{\Theta K}$，再在 $\gseg{MN}$ 延长线上截取 $\gseg{NO} = \gseg{\Xi N}$；连接 $\gseg{\Lambda\Xi},\gseg{\Lambda O}$ 分别交半圆于 $\mathrm{P},\Pi$，连接 $\gseg{\Pi P}$ 延长交 $\gseg{A\Gamma}$ 延长线于 $\Delta$。
+
+证明如下：因为 $\gseg{\Xi N} = \gseg{NO}$ 且 $\gseg{N\Lambda} \perp \gseg{MO}$，所以 $\gseg{\Lambda O} = \gseg{\Lambda\Xi}$\euclidref{I.4}；减去等半径 $\gseg{\Lambda\Pi} = \gseg{\Lambda P}$ 得 $\gseg{\Pi O} = \gseg{P\Xi}$，从而 $\gseg{\Pi P\Delta} \parallel \gseg{MO} \parallel \gseg{\Gamma B}$\euclidref{VI.2}。又因为 $\gseg{Z\Theta} : \gseg{\Theta K} = \gseg{M\Xi} : \gseg{N\Xi}$ 且 $\gseg{\Theta K} : \gseg{\Theta H} = \gseg{N\Xi} : \gseg{\Xi O}$（都是 $1:2$），取首末比得 $\gseg{\Theta Z} : \gseg{\Theta H} = \gseg{M\Xi} : \gseg{\Xi O}$，取反比后施以合比得
+\begin{equation*}
+  \gseg{HZ} : \gseg{ZE} = \gseg{HZ} : \gseg{Z\Theta} = \gseg{OM} : \gseg{M\Xi} = \gseg{\Pi\Delta} : \gseg{\Delta P}.
+\end{equation*}
+但 $\gseg{\Pi\Delta} : \gseg{\Delta P} = \grect{\Pi\Delta}{\Delta P} : \gsq{\Delta P}$，而由圆切割线定理\euclidref{III.36}有 $\grect{\Pi\Delta}{\Delta P} = \grect{A\Delta}{\Delta\Gamma}$；因此取反比立即得到 $\gseg{EZ} : \gseg{ZH} = \gsq{\Delta P} : \grect{A\Delta}{\Delta\Gamma}$，点 $\mathrm{P},\Delta$ 即为所求！
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 由共轭直径反解有心双曲线的主轴方位]
+在解析几何中，已知双曲线一对斜共轭半直径 $a', b'$ 及夹角 $\omega$ 时，求主轴相对横径的旋转角 $\varphi$ 需要求解特征角公式 $\tan 2\varphi = \frac{-b'^2\sin 2\omega}{a'^2 - b'^2\cos 2\omega}$。阿波罗尼奥斯与欧托基奥斯在命题 I.55 中，利用半圆 $\mathrm{AZ}\Delta$ 上的直角 $\gang{AZ\Delta} = 90^\circ$ 与切线比例分割，纯粹依靠圆规和直尺就精确反解出了双曲线的\textbf{主轴方位 $\gseg{K\Lambda}$、主半轴长 $\gseg{\Delta\Lambda}$ 与主通径 $\gseg{\Lambda N}$}，堪称古典综合几何求解特征值/主轴对角化问题的神来之笔！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.56
+% =============================================================================
+\begin{apollprop}{I.56}{作图题：给定横边大于直边在平面内作椭圆（直角情形）}{Heiberg I, 174--181}
+\heibergpage{I, 174--181}%
+
+\begin{protasis}
+给定两条互相垂直的有限直线段，要求在两线段所在平面内、以其中一条为直径求作一条称为椭圆的圆锥截线，使直角顶点成为它的顶点，并且从截线上任一点以给定角引向该直径的任意线段，其平方都等于贴合在另一条给定线段上、宽为该纵坐标线至顶点所截线段的矩形，且亏缺一个与两给定线段所围矩形相似并相似放置的图形。
+\end{protasis}
+
+\begin{diorismos}
+先处理给定纵坐标角为\textbf{直角}且\textbf{横边大于直边}（$\gseg{AB} > \gseg{A\Gamma}$）的情形；横边小于直边的情形见下题 I.57（相等时即以 $\gseg{AB}$ 为直径的圆），非直角情形见命题 I.58。
+\end{diorismos}
+
+\begin{geomobjects}
+互相垂直的给定横边 $\gseg{AB}$ 与直边 $\gseg{A\Gamma}$（$\gseg{AB} > \gseg{A\Gamma}$）；竖直平面内建在 $\gseg{AB}$ 上的圆弧弓形 $\mathrm{A}\Delta\mathrm{B}$（弧中点 $\Delta$）；$\gseg{A\Xi} = \gseg{A\Gamma}$；$\gseg{\Xi O} \parallel \gseg{\Delta B}$ 交 $\gseg{\Delta A}$ 于 $\mathrm{O}$；$\gseg{OZ} \parallel \gseg{AB}$ 交圆弧于 $\mathrm{Z}$；弦 $\gseg{\Delta Z}$ 延长交 $\gseg{BA}$ 延长线于 $\mathrm{E}$；$\gseg{ZA}$ 延长线上任一点 $\mathrm{H}$；$\gseg{H\Lambda} \parallel \gseg{\Delta E}$（交 $\gseg{AB}$ 延长线于 $\mathrm{K}$、交 $\gseg{ZB}$ 延长线于 $\Theta$、交 $\gseg{ZO}$ 延长线于 $\Lambda$）；顶点为 $\mathrm{Z}$、底圆 $\mathrm{H\Theta N}$ 垂直于 $\gtri{\Theta HZ}$ 的直圆锥；底圆与底平面交线 $\gseg{KM}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFiftySix
+  \caption{卷 I 命题 56：当 $\gseg{AB} > \gseg{A\Gamma}$ 时，经竖直圆弓形 $\mathrm{A}\Delta\mathrm{B}$ 构造顶点在 $\mathrm{Z}$ 的直圆锥截出所求椭圆（Heiberg I, p.\,177 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设两条互相垂直的给定线段为 $\gseg{AB},\gseg{A\Gamma}$，且 $\gseg{AB} > \gseg{A\Gamma}$；先设给定纵坐标角为直角。要求在所在底平面内作椭圆，使其直径为 $\gseg{AB}$、顶点为 $\mathrm{A}$、直边为 $\gseg{A\Gamma}$，且纵坐标线都垂直于 $\gseg{AB}$。
+
+过 $\gseg{AB}$ 作一个垂直于底平面的平面；在此竖直平面内以 $\gseg{AB}$ 为弦作一圆弧弓形 $\mathrm{A}\Delta\mathrm{B}$（\greek{τμῆμα κύκλου}），设弧 $\mathrm{A}\Delta\mathrm{B}$ 的中点为 $\Delta$，连接 $\gseg{\Delta A},\gseg{\Delta B}$。在 $\gseg{AB}$ 上截取 $\gseg{A\Xi} = \gseg{A\Gamma}$；过 $\Xi$ 作 $\gseg{\Xi O} \parallel \gseg{\Delta B}$ 交 $\gseg{\Delta A}$ 于 $\mathrm{O}$；过 $\mathrm{O}$ 作 $\gseg{OZ} \parallel \gseg{AB}$ 交弧 $\mathrm{A}\Delta$ 于 $\mathrm{Z}$；连接 $\gseg{\Delta Z}$ 并延长交 $\gseg{BA}$ 延长线于 $\mathrm{E}$。由此有\euclidref{V.7, VI.4, VI.2}
+\begin{equation*}
+  \gseg{AB} : \gseg{A\Gamma} = \gseg{BA} : \gseg{A\Xi} = \gseg{\Delta A} : \gseg{AO} = \gseg{\Delta E} : \gseg{EZ}.
+\end{equation*}
+
+连接 $\gseg{AZ},\gseg{ZB}$ 并分别向下延长；在 $\gseg{ZA}$ 延长线上任取一点 $\mathrm{H}$，过 $\mathrm{H}$ 作 $\gseg{H\Lambda} \parallel \gseg{\Delta E}$，交 $\gseg{AB}$ 延长线于 $\mathrm{K}$、交 $\gseg{ZB}$ 延长线于 $\Theta$、交 $\gseg{ZO}$ 延长线于 $\Lambda$。
+
+\heibergpage{I, 178--179}%
+因为弧 $\mathrm{A}\Delta$ 等于弧 $\Delta\mathrm{B}$，所以圆周角 $\gang{AB\Delta} = \gang{AZB}$\euclidref{III.27}。又在 $\gtri{Z\Delta A}$ 中外角 $\gang{EZA} = \gang{Z\Delta A} + \gang{ZA\Delta}$\euclidref{I.32}，而圆周角 $\gang{Z\Delta A} = \gang{ZBA}$、$\gang{ZA\Delta} = \gang{ZB\Delta}$\euclidref{III.21}，因此
+\begin{equation*}
+  \gang{EZA} = \gang{AB\Delta} = \gang{BZA}\text{（即}\,\gang{AZB}\text{）}.
+\end{equation*}
+再因为 $\gseg{\Delta E} \parallel \gseg{\Lambda H}$，由平行线性质\euclidref{I.29}有 $\gang{EZA} = \gang{ZH\Theta}$ 且 $\gang{AZB} = \gang{Z\Theta H}$，因此 $\gang{ZH\Theta} = \gang{Z\Theta H}$，从而 $\gseg{ZH} = \gseg{Z\Theta}$\euclidref{I.6}。
+
+以 $\gseg{\Theta H}$ 为直径作垂直于 $\gtri{\Theta HZ}$ 的圆 $\mathrm{H\Theta N}$，并设想以圆 $\mathrm{H\Theta N}$ 为底面、点 $\mathrm{Z}$ 为顶点的圆锥；因为 $\gseg{HZ} = \gseg{Z\Theta}$，它必是一个直圆锥\apollref{第一组定义 3}。由于圆 $\mathrm{H\Theta N}$ 与底平面都垂直于平面 $\mathrm{H\Theta Z}$，它们的公共交线 $\gseg{KM}$ 必垂直于平面 $\mathrm{H\Theta Z}$\euclidref{XI.19}，因而同时垂直于 $\gseg{AK}$ 与 $\gseg{KH}$\euclidref{XI.Def3}。
+
+现在，这个以圆 $\mathrm{H\Theta N}$ 为底面、$\mathrm{Z}$ 为顶点的圆锥，被过轴平面截得 $\gtri{H\Theta Z}$，又被底平面沿垂直于 $\gseg{HK}$ 的直线 $\gseg{KM}$ 所截，并且底平面与圆锥两母线 $\gseg{ZH},\gseg{Z\Theta}$ 相交于 $\mathrm{A},\mathrm{B}$；根据命题 13\apollref{I.13}，所得截面必是一条以 $\gseg{AB}$ 为直径的椭圆，且所有纵坐标线平行于 $\gseg{KM}$ 因而垂直于 $\gseg{AB}$。
+
+\heibergpage{I, 180--181}%
+最后核验直边：由已证比例及圆切割线定理\euclidref{III.36}，有
+\begin{equation*}
+  \gseg{BA} : \gseg{A\Gamma} = \gseg{\Delta E} : \gseg{EZ} = \grect{\Delta E}{EZ} : \gsq{EZ} = \grect{BE}{EA} : \gsq{EZ} = (\gseg{BE}:\gseg{EZ}) \gcomp (\gseg{AE}:\gseg{EZ}).
+\end{equation*}
+而由平行线与相似三角形\euclidref{VI.4}有 $\gseg{BE}:\gseg{EZ} = \gseg{BK}:\gseg{K\Theta} = \gseg{Z\Lambda}:\gseg{\Lambda\Theta}$\heibnote{Heiberg I, p.\,180 校勘注：第 7 行手稿在 $\mathrm{K}\Theta$ 之后略去了中间过渡“\greek{τουτέστιν ἡ ΖΛ πρὸς ΛΘ}”，Memus 与 Halley 据上下文校补。} 且 $\gseg{AE}:\gseg{EZ} = \gseg{AK}:\gseg{KH} = \gseg{Z\Lambda}:\gseg{\Lambda H}$。因此
+\begin{equation*}
+  \gseg{BA} : \gseg{A\Gamma} = (\gseg{Z\Lambda}:\gseg{\Lambda H}) \gcomp (\gseg{Z\Lambda}:\gseg{\Lambda\Theta}) = \gsq{Z\Lambda} : \grect{H\Lambda}{\Lambda\Theta}.
+\end{equation*}
+由命题 13\apollref{I.13}可知，此椭圆的直边恰好就是给定线段 $\gseg{A\Gamma}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop56}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 任意弓形都可截出同一长轴椭圆]
+在命题 I.56 中，给定椭圆长轴 $2a = \gseg{AB}$ 与直边 $p = \gseg{A\Gamma} < 2a$，那么短轴 $2b = \sqrt{2ap} < 2a$。令人拍案的是，竖直平面内建在 $\gseg{AB}$ 上的圆弧弓形 $\mathrm{A}\Delta\mathrm{B}$ 的半径完全可以自由选取（只要足够容纳弦 $\gseg{AB}$ 即可），不同半径对应不同顶角的直圆锥，截出的却全都是同一个给定长短轴的椭圆！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.57
+% =============================================================================
+\begin{apollprop}{I.57}{作图题：给定横边小于直边在平面内作椭圆（短轴情形）}{Heiberg I, 180--183}
+\heibergpage{I, 180--183}%
+
+\begin{protasis}
+在与前题相同的条件下，当 $\gseg{AB} < \gseg{A\Gamma}$ 时，求作以 $\gseg{AB}$ 为直径、$\gseg{A\Gamma}$ 为直边的椭圆。
+\end{protasis}
+
+\begin{diorismos}
+给定互相垂直的有限线段 $\gseg{AB}$（此时为椭圆短轴）与 $\gseg{A\Gamma}$（直边），满足 $\gseg{AB} < \gseg{A\Gamma}$；纵坐标角为直角。
+\end{diorismos}
+
+\begin{geomobjects}
+给定短轴 $\gseg{AB}$（中点 $\Delta$）与直边 $\gseg{A\Gamma} > \gseg{AB}$；过中心 $\Delta$ 垂直于 $\gseg{AB}$ 的长轴 $\gseg{E\Delta Z}$（$\gseg{Z\Delta} = \gseg{\Delta E}$ 且 $\gsq{ZE} = \grect{BA}{A\Gamma}$）；过 $\mathrm{Z}$ 平行于 $\gseg{AB}$ 的新直边 $\gseg{ZH}$（满足 $\gseg{A\Gamma}:\gseg{AB} = \gseg{EZ}:\gseg{ZH}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFiftySeven
+  \caption{卷 I 命题 57：当 $\gseg{AB} < \gseg{A\Gamma}$ 时，先作出长轴 $\gseg{EZ} > \gseg{ZH}$，再直接调用命题 I.56 作椭圆（Heiberg I, p.\,181 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+在相同假设下，设 $\gseg{AB} < \gseg{A\Gamma}$，要求以 $\gseg{AB}$ 为直径、$\gseg{A\Gamma}$ 为直边作椭圆。
+
+平分 $\gseg{AB}$ 于 $\Delta$；过 $\Delta$ 作 $\gseg{E\Delta Z} \perp \gseg{AB}$，使 $\gseg{Z\Delta} = \gseg{\Delta E}$ 且 $\gsq{ZE} = \grect{BA}{A\Gamma}$；再过 $\mathrm{Z}$ 作 $\gseg{ZH} \parallel \gseg{AB}$，使其长度满足
+\begin{equation*}
+  \gseg{A\Gamma} : \gseg{AB} = \gseg{EZ} : \gseg{ZH}.
+\end{equation*}
+因为 $\gseg{A\Gamma} > \gseg{AB}$，所以 $\gseg{EZ} > \gseg{ZH}$\euclidref{V.14}。
+
+又因为 $\grect{\Gamma A}{AB} = \gsq{EZ}$，所以由二次比与取四分之一\euclidref{VI.17, V.Def9, V.15}有
+\begin{equation*}
+  \gseg{\Gamma A} : \gseg{AB} = \gsq{ZE} : \gsq{AB} = \gsq{\Delta Z} : \gsq{\Delta A}.
+\end{equation*}
+既已知 $\gseg{\Gamma A} : \gseg{AB} = \gseg{EZ} : \gseg{ZH}$，于是 $\gseg{EZ} : \gseg{ZH} = \gsq{Z\Delta} : \gsq{\Delta A}$。而因为 $\gseg{Z\Delta} = \gseg{\Delta E}$，有 $\gsq{Z\Delta} = \grect{Z\Delta}{\Delta E}$，因此
+\begin{equation*}
+  \gseg{EZ} : \gseg{ZH} = \grect{E\Delta}{\Delta Z} : \gsq{A\Delta}.
+\end{equation*}
+
+现在，对互相垂直且满足 $\gseg{EZ} > \gseg{ZH}$ 的两条有限线段 $\gseg{EZ},\gseg{ZH}$，据命题 56\apollref{I.56}作出以 $\gseg{EZ}$ 为直径、$\gseg{ZH}$ 为直边的直角椭圆。由比例 $\grect{Z\Delta}{\Delta E} : \gsq{\Delta A} = \gseg{EZ} : \gseg{ZH}$ 与命题 21\apollref{I.21}可知，该椭圆必经过点 $\mathrm{A}$；又因为 $\gseg{A\Delta} = \gseg{\Delta B}$，它也必经过点 $\mathrm{B}$。这样便以 $\gseg{AB}$ 为直径作出了椭圆。最后，因为 $\gseg{\Gamma A} : \gseg{AB} = \gsq{\Delta Z} : \gsq{\Delta A}$ 且 $\gsq{\Delta A} = \grect{A\Delta}{\Delta B}$，所以
+\begin{equation*}
+  \gseg{\Gamma A} : \gseg{AB} = \gsq{\Delta Z} : \grect{A\Delta}{\Delta B},
+\end{equation*}
+从而由命题 21\apollref{I.21}立即得到 $\gseg{A\Gamma}$ 正是相对于直径 $\gseg{AB}$ 的直边。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop57}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 椭圆两主轴的互易对称]
+如果给定短轴 $2b = \gseg{AB}$ 与其对应通径 $p_b = \frac{2a^2}{b} = \gseg{A\Gamma} > 2b$，那么长轴长度即为 $\gseg{EZ} = \sqrt{2b \cdot p_b} = 2a$，长轴对应的新通径为 $\gseg{ZH} = 2a \cdot \frac{2b}{p_b} = \frac{2b^2}{a} = p_a < 2a$。命题 I.57 优雅地把短轴情形直接规约为长轴情形（I.56）；而当 $\gseg{AB} = \gseg{A\Gamma}$ 时，曲线显然就是以 $\gseg{AB}$ 为直径的圆。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.58
+% =============================================================================
+\begin{apollprop}{I.58}{作图题：给定斜直径、直边与纵坐标角作椭圆（非直角情形）}{Heiberg I, 182--185}
+\heibergpage{I, 182--185}%
+
+\begin{protasis}
+在与前两题相同的条件下，当给定的纵坐标角不是直角时，求作以 $\gseg{AB}$ 为直径、$\gseg{A\Gamma}$ 为直边、纵坐标线成给定角 $\gang{BA\Delta}$ 的椭圆。
+\end{protasis}
+
+\begin{diorismos}
+给定直径 $\gseg{AB}$、直边 $\gseg{A\Gamma}$ 与非直角 $\gang{BA\Delta}$。
+\end{diorismos}
+
+\begin{geomobjects}
+给定横边 $\gseg{AB}$（中点 $\mathrm{E}$）与直边 $\gseg{A\Gamma}$；给定角 $\gang{BA\Delta}$；建在 $\gseg{AE}$ 上的半圆 $\mathrm{AZE}$；半圆内平行于 $\gseg{A\Delta}$ 的线段 $\gseg{ZH}$（$\mathrm{Z}$ 在半圆上、$\mathrm{H}$ 在 $\gseg{AE}$ 上，使 $\gsq{ZH}:\grect{AH}{HE} = \gseg{\Gamma A}:\gseg{AB}$）；直线 $\gseg{EZ}$ 延长交 $\gseg{A\Delta}$ 于 $\Delta$；比例中项 $\gseg{E\Theta}$ 与对称段 $\gseg{EK} = \gseg{E\Theta}$；$\gseg{AZ}$ 延长线上的点 $\Lambda$（使 $\grect{\Theta Z}{Z\Lambda} = \gsq{AZ}$）；垂直于 $\gseg{\Theta Z}$ 的直线 $\gseg{\Theta M\Xi N}$（交 $\gseg{K\Lambda}$ 延长线于 $\mathrm{M}$、交 $\gseg{A\Delta}$ 于 $\Xi$、交 $\gseg{BA}$ 延长线于 $\mathrm{N}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFiftyEight
+  \caption{卷 I 命题 58：反解出主轴 $\gseg{K\Theta}$ 与主直边 $\gseg{\Theta M}$ 作直角椭圆（I.56--57），再由直径变换（I.50）得所求斜直径椭圆（Heiberg I, p.\,183 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+现在设给定角不是直角，并令 $\gang{BA\Delta}$ 等于给定角。平分 $\gseg{AB}$ 于 $\mathrm{E}$，以 $\gseg{AE}$ 为直径作半圆 $\mathrm{AZE}$；在半圆内作 $\gseg{ZH} \parallel \gseg{A\Delta}$（$\mathrm{Z}$ 在弧上、$\mathrm{H}$ 在 $\gseg{AE}$ 上），使
+\begin{equation*}
+  \gsq{ZH} : \grect{AH}{HE} = \gseg{\Gamma A} : \gseg{AB}
+\end{equation*}
+（具体尺规作法见下方欧托基奥斯古注）。连接 $\gseg{AZ},\gseg{EZ}$ 并延长（$\gseg{EZ}$ 延长交 $\gseg{A\Delta}$ 于 $\Delta$）；取 $\gseg{\Delta E}$ 与 $\gseg{EZ}$ 的比例中项 $\gseg{E\Theta}$，在 $\gseg{ZE}$ 延长线上截取 $\gseg{EK} = \gseg{E\Theta}$；延长 $\gseg{AZ}$ 至 $\Lambda$，使 $\grect{\Theta Z}{Z\Lambda} = \gsq{AZ}$；连接 $\gseg{K\Lambda}$，过 $\Theta$ 作 $\gseg{\Theta M\Xi} \perp \gseg{\Theta Z}$（交 $\gseg{K\Lambda}$ 延长线于 $\mathrm{M}$、交 $\gseg{A\Delta}$ 于 $\Xi$、交 $\gseg{BA}$ 延长线于 $\mathrm{N}$）——因为半圆所对角 $\gang{AZE}$ 为直角\euclidref{III.31}，所以 $\gseg{\Theta M\Xi} \parallel \gseg{AZ\Lambda}$\euclidref{I.28}。
+
+现在，以互相垂直的有限线段 $\gseg{K\Theta}$（横边）与 $\gseg{\Theta M}$（直边），按前两题命题 56--57\apollref{I.56, I.57}作出直角椭圆（当 $\gseg{K\Theta} = \gseg{\Theta M}$ 时即以 $\gseg{K\Theta}$ 为直径的圆）。
+
+\heibergpage{I, 184--185}%
+验证如下：因为 $\gsq{ZA} = \grect{\Theta Z}{Z\Lambda}$，由椭圆特征关系\apollref{I.13}可知该椭圆必经过点 $\mathrm{A}$；又因 $\gseg{\Theta E} = \gseg{EK}$ 且 $\gseg{AE} = \gseg{EB}$，所以椭圆必以 $\mathrm{E}$ 为中心、同样经过点 $\mathrm{B}$，从而 $\gseg{AEB}$ 是椭圆的一条直径\apollref{I.51 后记}；此外，由于 $\grect{\Delta E}{EZ} = \gsq{E\Theta}$，直线 $\gseg{\Delta A}$ 必与椭圆相切于 $\mathrm{A}$\apollref{I.37, I.38}。
+
+最后核验直边：按作图有 $\gseg{\Gamma A} : \gseg{AB} = \gsq{ZH} : \grect{AH}{HE}$。将两端各拆成复合比：
+\begin{align*}
+  \gseg{\Gamma A} : \gseg{AB} &= (\gseg{\Gamma A} : 2\gseg{A\Delta}) \gcomp (2\gseg{A\Delta} : \gseg{AB}) = (\gseg{\Gamma A} : 2\gseg{A\Delta}) \gcomp (\gseg{A\Delta} : \gseg{AE}), \\
+  \gsq{ZH} : \grect{AH}{HE} &= (\gseg{ZH} : \gseg{HE}) \gcomp (\gseg{ZH} : \gseg{HA}).
+\end{align*}
+由相似三角形 $\gtri{A\Delta E} \sim \gtri{HZE}$\euclidref{VI.4}有 $\gseg{A\Delta} : \gseg{AE} = \gseg{ZH} : \gseg{HE}$；消去这一公共比，就得到
+\begin{equation*}
+  \gseg{\Gamma A} : 2\gseg{A\Delta} = \gseg{ZH} : \gseg{HA}.
+\end{equation*}
+再由 $\gseg{\Theta\Xi N} \parallel \gseg{AZ}$ 及 $\gseg{ZH} \parallel \gseg{A\Delta}$，由相似三角形\euclidref{VI.4}得 $\gseg{ZH} : \gseg{HA} = \gseg{\Xi A} : \gseg{AN}$，于是 $\gseg{\Gamma A} : 2\gseg{A\Delta} = \gseg{\Xi A} : \gseg{AN}$。根据第 50 题所证定理\apollref{I.50}，给定线段 $\gseg{A\Gamma}$ 正是以 $\gseg{AB}$ 为直径时的直边。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop58}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 58 半圆内弦引理的尺规作法（{\sffamily Heib.\,II,\,280--283}）\boxid{Eut.I.58}]
+\heibtag{II, 280--283}\textbf{对“在以 $\gseg{AE}$ 为直径的半圆 $\mathrm{AEZ}$ 中作 $\gseg{ZH} \parallel \gseg{A\Delta}$，使 $\gsq{ZH} : \grect{AH}{HE} = \gseg{\Gamma A} : 2\gseg{AE}$”（Heib.\,I,\,182, 19--22）的补作}：
+
+\begin{center}
+  \figEutociusPropFiftyEight
+\end{center}
+
+设半圆 $\mathrm{AB}\Gamma$ 建在直径 $\gseg{A\Gamma}$（圆心 $\mathrm{K}$）上，弦 $\gseg{AB}$ 按给定斜角引出；另设两不等线段 $\gseg{\Delta E},\gseg{EZ}$ 给出目标比 $\gseg{\Delta E} : \gseg{EZ}$。延长 $\gseg{EZ}$ 至 $\mathrm{H}$ 使 $\gseg{ZH} = \gseg{\Delta E}$，平分 $\gseg{EH}$ 于 $\Theta$。从圆心 $\mathrm{K}$ 作 $\gseg{AB}$ 的垂线交圆周于 $\Lambda$，过 $\Lambda$ 作切线 $\gseg{\Lambda M} \parallel \gseg{AB}$ 交 $\gseg{\Gamma A}$ 延长线于 $\mathrm{M}$。
+
+在切线延长线上取点 $\mathrm{N}$，使 $\gseg{\Theta Z} : \gseg{ZH} = \gseg{\Lambda M} : \gseg{MN}$，并在切线另一侧截取 $\gseg{\Lambda\Xi} = \gseg{\Lambda N}$；连接 $\gseg{NK},\gseg{K\Xi}$ 并延长，将半圆补成整圆交两延长线于 $\mathrm{O},\Pi$；连接弦 $\gseg{OP\Pi}$（交直径 $\gseg{A\Gamma}$ 于 $\mathrm{P}$）。
+
+证明如下：由 $\gseg{Z\Theta} : \gseg{ZH} = \gseg{\Lambda M} : \gseg{MN}$ 施以合比得 $\gseg{\Theta H} : \gseg{HZ} = \gseg{\Lambda N} : \gseg{NM}$；取反比并加倍后项（因 $2\gseg{H\Theta} = \gseg{HE}$ 且 $2\gseg{N\Lambda} = \gseg{N\Xi}$）得 $\gseg{ZH} : \gseg{HE} = \gseg{MN} : \gseg{N\Xi}$，再施以分比得
+\begin{equation*}
+  \gseg{ZH} : \gseg{ZE} = \gseg{NM} : \gseg{M\Xi}.
+\end{equation*}
+又因 $\gseg{N\Lambda} = \gseg{\Lambda\Xi}$ 且 $\gseg{\Lambda K} \perp \gseg{N\Xi}$，所以 $\gseg{KN} = \gseg{K\Xi}$\euclidref{I.4}；而半径 $\gseg{KO} = \gseg{K\Pi}$，于是 $\gseg{N\Xi} \parallel \gseg{O\Pi}$（从而 $\gseg{OP\Pi} \parallel \gseg{AB}$）。由相似三角形 $\gtri{KMN} \sim \gtri{OKP}$ 与 $\gtri{KM\Xi} \sim \gtri{\Pi PK}$\euclidref{VI.4}，有 $\gseg{MN} : \gseg{PO} = \gseg{KM} : \gseg{KP} = \gseg{M\Xi} : \gseg{\Pi P}$，更比得 $\gseg{NM} : \gseg{M\Xi} = \gseg{OP} : \gseg{P\Pi}$。因此
+\begin{equation*}
+  \gseg{\Delta E} : \gseg{EZ} = \gseg{HZ} : \gseg{ZE} = \gseg{OP} : \gseg{P\Pi} = \gsq{OP} : \grect{OP}{P\Pi}.
+\end{equation*}
+最后由圆内相交弦定理\euclidref{III.35}有 $\grect{OP}{P\Pi} = \grect{AP}{P\Gamma}$，所以 $\gseg{\Delta E} : \gseg{EZ} = \gsq{OP} : \grect{AP}{P\Gamma}$，弦段 $\gseg{OP}$ 即为所求！
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 命题 I.55 与 I.58 的双璧结构]
+对比命题 I.55（斜双曲线）与命题 I.58（斜椭圆）：两者的作图逻辑完全对偶！在双曲线中，$\mathrm{H}$ 落在直径 $\gseg{A\Delta}$ 的延长线外侧，因此用圆的\textbf{切割线定理}（Eucl.\,III.36）；在椭圆中，$\mathrm{H}$ 落在直径 $\gseg{AE}$ 的内部，因此用圆的\textbf{相交弦定理}（Eucl.\,III.35）。至此，一切抛物线、双曲线、椭圆（无论主轴还是任意斜直径）的平面存在性与尺规—圆锥可构造性均已彻底解决！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.59
+% =============================================================================
+\begin{apollprop}{I.59}{作图题：给定横边、直边与纵坐标角作对置截线}{Heiberg I, 184--187}
+\heibergpage{I, 184--187}%
+
+\begin{protasis}
+给定两条互相垂直的有限直线段，求作一对对置截线，使其中一条给定线段成为它们的直径、其两端点成为两支截线的顶点，并且从任一支截线以给定角引向直径的任意线段，其平方都等于贴合在另一条给定线段上的矩形，且超出一个与原两给定线段所围矩形相似的图形。
+\end{protasis}
+
+\begin{diorismos}
+给定互相垂直的有限线段 $\gseg{BE}$（横边）与 $\gseg{B\Theta}$（直边），以及给定角 $\mathrm{H}$（可为直角或非直角）。
+\end{diorismos}
+
+\begin{geomobjects}
+互相垂直的横边 $\gseg{BE}$ 与直边 $\gseg{B\Theta}$；给定角 $\mathrm{H}$；左支双曲线 $\mathrm{AB}\Gamma$；等长直边 $\gseg{EK} \perp \gseg{BE}$（$\gseg{EK} = \gseg{B\Theta}$）；右支双曲线 $\Delta\mathrm{EZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFiftyNine
+  \caption{卷 I 命题 59：沿同一横边 $\gseg{BE}$ 两端以等长直边 $\gseg{B\Theta}=\gseg{EK}$ 与互补纵坐标角作出对置截线两支（Heiberg I, p.\,187 点标）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设两条互相垂直的有限给定线段为 $\gseg{BE},\gseg{B\Theta}$，给定角为 $\mathrm{H}$。要求以 $\gseg{BE}$ 为横边、$\gseg{B\Theta}$ 为直边作对置截线，使纵坐标线按角 $\mathrm{H}$ 引向直径。
+
+首先，以给定线段 $\gseg{BE},\gseg{B\Theta}$，按前文命题 54--55\apollref{I.54, I.55}作出双曲线 $\mathrm{AB}\Gamma$，使其横直径为 $\gseg{BE}$、特征图形直边为 $\gseg{\Theta B}$，且纵坐标线按角 $\mathrm{H}$ 引向 $\gseg{EB}$ 的延长线。
+
+其次，过另一端点 $\mathrm{E}$ 作 $\gseg{EK} \perp \gseg{BE}$，取 $\gseg{EK} = \gseg{B\Theta}$，并完全同理按命题 54--55\apollref{I.54, I.55}作出另一条双曲线 $\Delta\mathrm{EZ}$，使其横直径为 $\gseg{BE}$、特征图形直边为 $\gseg{EK}$，且纵坐标线按与角 $\mathrm{H}$ 相邻互补的角（\greek{ἐν τῇ ἐφεξῆς γωνίᾳ τῇ Η}）\heibnote{Heiberg I, p.\,186 校勘注：第 18 行“\greek{ἐφεξῆς}”（邻补角）被 Halley 误删；Heiberg 保留手稿原文——因为两支双曲线背向延伸，如果要在同一直线上保持两支的纵坐标线彼此平行，右支纵坐标线与射线 $\gseg{BE}$ 延长线所成角恰与左支纵坐标线与 $\gseg{EB}$ 延长线所成角互为邻补角！}引向 $\gseg{BE}$ 的延长线。
+
+由此显然可见：两支截线 $\mathrm{B},\mathrm{E}$ 正是共享同一横直径 $\gseg{BE}$、且两直边相等的对置截线\erratanote{按第一卷定义，对置截线本应是“同一个平面同时截同一对顶双圆锥面”所得的两支；此处命题 I.59 直接分别构造两支共享横边与直边的平面双曲线，并未重新验证它们可由同一三维双圆锥一刀截出（不过由命题 I.14 与命题 I.54--55 的解析唯一性可知，二者必然重合于同一双圆锥截面）。第三阶段 Lean 4 形式化时宜显式补全“同参数对置截线可由同一双圆锥面截出”的桥接引理。}。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop59}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 邻补角与两支纵坐标平行性]
+Heiberg 保留“邻补角（\greek{ἐφεξῆς}）”一词的精微之处在于：如果左支的纵坐标方向与向左射线 $\gseg{EB}$ 成锐角 $\mathrm{H}$，那么同一组平行线与向右射线 $\gseg{BE}$ 所成的角恰好是 $180^\circ - \mathrm{H}$（邻补角）。这样两支的纵坐标线才共享同一斜率方向，从而构成真正中心对称的对置截线。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.60
+% =============================================================================
+\begin{apollprop}{I.60}{作图题：给定两互相平分的线段作共轭对置截线}{Heiberg I, 186--191}
+\heibergpage{I, 186--191}%
+
+\begin{protasis}
+给定两条互相平分的直线段，要求分别以它们为直径各作一对对置截线，使这两条给定线段成为它们的共轭直径，并且其中一对对置截线的直径的平方等于另一对对置截线的特征图形，反之另一对对置截线的直径的平方也等于前一对对置截线的特征图形。
+\end{protasis}
+
+\begin{diorismos}
+给定两条互相平分于中心 $\mathrm{B}$ 的直线段 $\gseg{A\Gamma}$ 与 $\gseg{\Delta E}$（两线段夹角可为直角或任意斜角）。
+\end{diorismos}
+
+\begin{geomobjects}
+互相平分于 $\mathrm{B}$ 的两条给定线段 $\gseg{A\Gamma},\gseg{\Delta E}$；垂直于 $\gseg{\Gamma A}$ 的直边 $\gseg{\Gamma\Lambda}$（满足 $\grect{A\Gamma}{\Gamma\Lambda} = \gsq{\Delta E}$）；围绕 $\gseg{\Gamma A}$ 的对置截线 $\mathrm{ZAH},\Theta\Gamma\mathrm{K}$；垂直于 $\gseg{\Delta E}$ 的直边 $\gseg{\Delta P}$（手稿重作 $\gseg{\Delta Z}$，满足 $\grect{\Delta E}{\Delta P} = \gsq{A\Gamma}$）；围绕 $\gseg{\Delta E}$ 的对置截线 $\mathrm{M}\Delta\mathrm{N},\mathrm{OE}\Xi$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropSixty
+  \caption{卷 I 命题 60：由互相平分于 $\mathrm{B}$ 的两线段 $\gseg{A\Gamma},\gseg{\Delta E}$ 作出四支共轭对置截线（Heiberg I, p.\,189 点标，括号内注原抄本重复字母 $\mathrm{Z}$）}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设两条互相平分的给定直线段为 $\gseg{A\Gamma},\gseg{\Delta E}$（交于各自中点 $\mathrm{B}$）。要求分别以它们为直径各作一对对置截线，使 $\gseg{A\Gamma}$ 与 $\gseg{\Delta E}$ 互为共轭直径，且 $\gsq{\Delta E}$ 等于围绕 $\gseg{A\Gamma}$ 所作对置截线的特征图形，$\gsq{A\Gamma}$ 等于围绕 $\gseg{\Delta E}$ 所作对置截线的特征图形。
+
+首先，过 $\Gamma$ 作 $\gseg{\Gamma\Lambda} \perp \gseg{\Gamma A}$，取其长度满足 $\grect{A\Gamma}{\Gamma\Lambda} = \gsq{\Delta E}$。以互相垂直的线段 $\gseg{A\Gamma},\gseg{\Gamma\Lambda}$ 按前题命题 59\apollref{I.59}作出对置截线 $\mathrm{ZAH},\Theta\Gamma\mathrm{K}$，使其横直径为 $\gseg{\Gamma A}$、直边为 $\gseg{\Gamma\Lambda}$，且纵坐标线按两给定线段所夹的角（即平行于 $\gseg{\Delta E}$）引向 $\gseg{\Gamma A}$。于是 $\gseg{\Delta E}$ 必是这对对置截线的\textbf{第二直径}\apollref{第二组定义 3}：因为它既是特征图形两边 $\gseg{A\Gamma},\gseg{\Gamma\Lambda}$ 的比例中项\euclidref{VI.17}，又平行于纵坐标线且在中心 $\mathrm{B}$ 处被平分。
+
+其次，再过 $\Delta$ 作 $\gseg{\Delta Z} \perp \gseg{\Delta E}$\heibnote{Heiberg I, p.\,188 校勘注：主手稿 V 与图版中将字母 $\mathrm{Z}$ 重复用于 $\mathrm{ZAH}$ 支的弧端与直边 $\Delta\mathrm{Z}$ 的端点；Commandino 与 Halley 将直边端点改标为 $\mathrm{P}$（即 $\Delta\mathrm{P}$）以避重名。本译文正文依 Heiberg 保留原文，插图同时标注 $\mathrm{P}(\mathrm{Z})$。}，取其长度满足 $\grect{\Delta E}{\Delta Z} = \gsq{A\Gamma}$。以互相垂直的线段 $\gseg{E\Delta},\gseg{\Delta Z}$ 同样按命题 59\apollref{I.59}作出另一对对置截线 $\mathrm{M}\Delta\mathrm{N},\mathrm{OE}\Xi$，使其横直径为 $\gseg{\Delta E}$、直边为 $\gseg{\Delta Z}$，且纵坐标线按两给定线段所夹的角（即平行于 $\gseg{A\Gamma}$）引向 $\gseg{\Delta E}$。于是 $\gseg{A\Gamma}$ 同样是这对对置截线 $\mathrm{M}\Delta\mathrm{N},\mathrm{OE}\Xi$ 的\textbf{第二直径}\apollref{第二组定义 3}。
+
+因此，$\gseg{A\Gamma}$ 平分截线 $\mathrm{ZAH},\Theta\Gamma\mathrm{K}$ 之间所有平行于 $\gseg{\Delta E}$ 的直线段，而 $\gseg{\Delta E}$ 平分截线 $\mathrm{M}\Delta\mathrm{N},\mathrm{OE}\Xi$ 之间所有平行于 $\gseg{A\Gamma}$ 的直线段\apollref{I.16}——这正是所要求作的\apollref{第一组定义 6}。
+
+\heibergpage{I, 190--191}%
+\textbf{【终结命名】} 这样的四支截线称为\textbf{共轭截线}（\greek{συζυγεῖς}）\heibnote{Heiberg I, p.\,190 校勘注：主手稿 V 末尾题记作“\greek{Ἀπολλωνίου κωνικῶν αʹ}”（阿波罗尼奥斯《圆锥曲线论》第一卷终）。}。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop60}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 共轭双曲线对偶家族]
+在斜坐标系（以互相平分的 $\gseg{A\Gamma}=2a$ 与 $\gseg{\Delta E}=2b$ 为坐标轴，中心在 $\mathrm{B}$）下，命题 I.60 构造的四支共轭截线正是满足同一双渐近线框架的两对共轭双曲线：
+\begin{equation*}
+  \frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \qquad\text{与}\qquad \frac{y^2}{b^2} - \frac{x^2}{a^2} = 1.
+\end{equation*}
+两者共享同一中心 $\mathrm{B}$、互为对方的第二直径，并将在第二卷（渐近线理论）与第三卷（面积与切线不变量）中扮演核心主角。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 欧托基奥斯古注 · 第一卷全卷逻辑架构总述（Heiberg II, 284--289）
+% =============================================================================
+\begin{eutociuscomment}[欧托基奥斯古注 · 第一卷全卷内容总览与结语（{\sffamily Heib.\,II,\,284--289}）\boxid{Eut.I.Summary}]
+\heibtag{II, 284--289}我们在命题 10 之后的古注（Heib.\,II,\,214）中已经说明了前 13 道定理的宗旨，并在命题 16 的古注（Heib.\,II,\,222--224）中说明了随后三道定理的宗旨。其余各题的逻辑脉络总括如下：
+\begin{itemize}
+  \item \textbf{直线与截线相交、纵坐标平方比及中心对称（命题 17--31）}：命题 17 指出过顶点平行于纵坐标线的直线落在外部；命题 18 指出在截线内部平行于任意切线所引的直线必割截线；命题 19 指出从直径上一点平行于纵坐标线所引的直线必交截线；命题 20--21 探究纵坐标线彼此之间及其与直径截段的关系；命题 22--23 论与截线交于两点的直线；命题 24--25 论与截线仅交于一点（即相切）的直线；命题 26 论平行于抛物线与双曲线直径的直线；命题 27 论割抛物线直径的直线必在两端交截线；命题 28 论平行于对置截线一支切线的直线；命题 29 论过对置截线中心的直线延长必交另一支；命题 30 指出过椭圆与对置截线中心的弦被中心平分；命题 31 指出双曲线切线必在顶点与中心之间截直径。
+  \item \textbf{切线理论与切线恒等式（命题 32--41）}：命题 32--36 系统论述切线的充要条件与唯一性；命题 37 论椭圆与双曲线切线及切点纵坐标线的截距关系；命题 38 论双曲线与椭圆切线对第二直径的关系；命题 39--40 继续研究上述线段构成的复合比；命题 41 论双曲线与椭圆纵坐标线及半直径上所作等角平行四边形的面积关系。
+  \item \textbf{面积等价与直径变换理论（命题 42--51 暨后记）}：命题 42 证明抛物线切线与纵坐标线围成的三角形等于等高半底的平行四边形；命题 43 探究双曲线与椭圆中切线与纵坐标线所截三角形的面积关系；命题 44 将此推广至对置截线；命题 45 推广至第二直径；命题 46--48 分别证明抛物线、双曲线与椭圆、对置截线的其他新直径；命题 49--51 分别确定这些新直径对应的直边与特征关系，并随后附以总后记（Heib.\,I,\,158）。
+  \item \textbf{圆锥截线作图问题（命题 52--60）}：命题 52--53 证明在平面内作抛物线的作图题；命题 54--55 说明如何作双曲线；命题 56--58 说明如何作椭圆；命题 59 说明如何作对置截线；命题 60 论共轭对置截线的作法。
+\end{itemize}
+
+\begin{flushright}
+{\kaishu 蒙神佑护，《圆锥曲线论》第一卷注疏毕。\heibnote{Heiberg II, p.\,288 校勘注：手稿 W 与 p 卷末题记原文为“\greek{πεπλήρωται σὺν θεῷ τὸ ὑπόμνημα τοῦ αʹ βιβλίου τῶν κωνικῶν}”。}}
+\end{flushright}
+\end{eutociuscomment}

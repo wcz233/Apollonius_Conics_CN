@@ -1,0 +1,351 @@
+% =============================================================================
+% book/public_chapters/book1_props_11_14.tex
+% 第一卷：命题 11（抛物线）、12（双曲线）、13（椭圆）、14（对置截线）
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 36-59 & 1893 Vol. 2 pp. 216-223）
+% 现代学术书面汉语风格，遵循 grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{三大圆锥截线与对置截线的特征关系（命题 11--14）}
+
+% =============================================================================
+% 命题 I.11 —— 抛物线
+% =============================================================================
+\begin{apollprop}{I.11}{抛物线的生成与特征关系}{Heath Prop.\,1 $\cdot$ Heiberg I, 36--43}
+\heibergpage{I, 36--39}%
+
+\begin{protasis}
+如果一个圆锥被过轴的平面所截，又被另一个平面所截，且这第二个平面沿一条垂直于轴三角形底边的直线截圆锥底面，同时截线的直径平行于轴三角形的一条腰；那么，从圆锥截线上任一点平行于截平面与圆锥底面的交线、引向截线直径的任意线段，以它为边的正方形，等于这样一个矩形：它由截线直径上从截线顶点起被该线段截下的那一段，与另一条线段围成；而这另一条线段与圆锥顶点和截线顶点之间线段之比，等于以轴三角形底边为边的正方形与轴三角形另外两腰所围矩形之比。这样的截线称为\textbf{抛物线}（\greek{παραβολή}）。
+\end{protasis}
+
+\begin{diorismos}
+截平面与圆锥底面的交线 $\gseg{\Delta E} \perp \gseg{B\Gamma}$；截线直径 $\gseg{ZH} \parallel \gseg{A\Gamma}$（轴三角形的一条腰），截线顶点 $\mathrm{Z}$ 位于另一条腰 $\gseg{AB}$ 上且异于圆锥顶点 $\mathrm{A}$。
+\end{diorismos}
+
+\begin{geomobjects}
+圆锥顶点 $\mathrm{A}$；底圆 $\mathrm{B}\Gamma$；轴三角形 $\gtri{AB\Gamma}$；底面交线 $\gseg{\Delta E} \perp \gseg{B\Gamma}$；截线 $\Delta\mathrm{ZE}$；直径 $\gseg{ZH} \parallel \gseg{A\Gamma}$；直边 $\gseg{Z\Theta} \perp \gseg{ZH}$；曲线上任一点 $\mathrm{K}$；纵坐标线 $\gseg{K\Lambda} \parallel \gseg{\Delta E}$；过 $\Lambda$ 平行于 $\gseg{B\Gamma}$ 的圆截面直径 $\gseg{MN}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropEleven
+  \caption{卷 I 命题 11：斜圆锥截出抛物线及其特征关系（Heiberg 点标）}
+\end{figure}
+
+\begin{apollproof}
+设圆锥的顶点为 $\mathrm{A}$，底面为圆 $\mathrm{B}\Gamma$。用过轴的平面截此圆锥，得到截面三角形 $\gtri{AB\Gamma}$；再用另一个平面截圆锥，使其沿垂直于 $\gseg{B\Gamma}$ 的直线 $\gseg{\Delta E}$ 截圆锥底面，并在圆锥面上形成截线 $\Delta\mathrm{ZE}$，令截线的直径 $\gseg{ZH}$ 平行于轴三角形的腰 $\gseg{A\Gamma}$\apollref{I.7}。从点 $\mathrm{Z}$ 作 $\gseg{Z\Theta} \perp \gseg{ZH}$，并取其长度满足比例
+\begin{equation*}
+  \gsq{B\Gamma} : \grect{BA}{A\Gamma} = \gseg{Z\Theta} : \gseg{ZA}.
+\end{equation*}
+在截线上任取一点 $\mathrm{K}$，过 $\mathrm{K}$ 作 $\gseg{K\Lambda} \parallel \gseg{\Delta E}$ 交直径 $\gseg{ZH}$ 于 $\Lambda$。我要证明：以 $\gseg{K\Lambda}$ 为边的正方形等于由 $\gseg{\Theta Z}$ 与 $\gseg{Z\Lambda}$ 围成的矩形，即
+\begin{equation*}
+  \gsq{K\Lambda} = \grect{\Theta Z}{Z\Lambda}.
+\end{equation*}
+
+\heibergpage{I, 40--41}%
+过 $\Lambda$ 作 $\gseg{MN} \parallel \gseg{B\Gamma}$。由于 $\gseg{K\Lambda} \parallel \gseg{\Delta E}$，由 $\gseg{K\Lambda},\gseg{MN}$ 确定的平面平行于由 $\gseg{B\Gamma},\gseg{\Delta E}$ 确定的平面\euclidref{XI.15}，也就是平行于圆锥的底面。因此，过 $\gseg{K\Lambda},\gseg{MN}$ 的截面是一个圆，且以 $\gseg{MN}$ 为直径\apollref{I.4}。又因为 $\gseg{\Delta E} \perp \gseg{B\Gamma}$，所以 $\gseg{K\Lambda} \perp \gseg{MN}$\euclidref{XI.10}；由圆中垂直于直径的弦的性质\euclidref{III.31, VI.8 推论}，可得
+\begin{equation*}
+  \grect{M\Lambda}{\Lambda N} = \gsq{K\Lambda}.
+\end{equation*}
+
+又因为 $\gsq{B\Gamma} : \grect{BA}{A\Gamma} = \gseg{\Theta Z} : \gseg{ZA}$，而等角平行四边形的面积之比等于对应边的复合比\euclidref{VI.23}，有
+\begin{equation*}
+  \gsq{B\Gamma} : \grect{BA}{A\Gamma} = (\gseg{B\Gamma} : \gseg{\Gamma A}) \gcomp (\gseg{B\Gamma} : \gseg{BA}),
+\end{equation*}
+所以 $\gseg{\Theta Z} : \gseg{ZA}$ 也由 $\gseg{B\Gamma}:\gseg{\Gamma A}$ 与 $\gseg{\Gamma B}:\gseg{BA}$ 复合而成：
+\begin{equation*}
+  \gseg{\Theta Z} : \gseg{ZA} = (\gseg{B\Gamma} : \gseg{\Gamma A}) \gcomp (\gseg{\Gamma B} : \gseg{BA}).
+\end{equation*}
+然而，由平行线截出的相似三角形\euclidref{VI.4}以及比例的分比性质\euclidref{VI.2, V.19}，有
+\begin{align*}
+  \gseg{B\Gamma} : \gseg{\Gamma A} &= \gseg{MN} : \gseg{NA} = \gseg{M\Lambda} : \gseg{\Lambda Z}, \\
+  \gseg{B\Gamma} : \gseg{BA} &= \gseg{MN} : \gseg{MA} = \gseg{\Lambda M} : \gseg{MZ} = \gseg{N\Lambda} : \gseg{ZA}.
+\end{align*}
+因此，$\gseg{\Theta Z} : \gseg{ZA}$ 也由 $\gseg{M\Lambda} : \gseg{\Lambda Z}$ 与 $\gseg{N\Lambda} : \gseg{ZA}$ 复合而成；而这一复合比正好等于矩形 $\grect{M\Lambda}{\Lambda N}$ 与矩形 $\grect{\Lambda Z}{ZA}$ 之比\euclidref{VI.23}，于是
+\begin{equation*}
+  \gseg{\Theta Z} : \gseg{ZA} = \grect{M\Lambda}{\Lambda N} : \grect{\Lambda Z}{ZA}.
+\end{equation*}
+另一方面，以 $\gseg{Z\Lambda}$ 为公共的高\euclidref{VI.1}，有
+\begin{equation*}
+  \gseg{\Theta Z} : \gseg{ZA} = \grect{\Theta Z}{Z\Lambda} : \grect{\Lambda Z}{ZA}.
+\end{equation*}
+由此可得
+\begin{equation*}
+  \grect{M\Lambda}{\Lambda N} : \grect{\Lambda Z}{ZA} = \grect{\Theta Z}{Z\Lambda} : \grect{\Lambda Z}{ZA}.
+\end{equation*}
+因此 $\grect{M\Lambda}{\Lambda N} = \grect{\Theta Z}{Z\Lambda}$\euclidref{V.9}。再结合前文已证的 $\grect{M\Lambda}{\Lambda N} = \gsq{K\Lambda}$，就得到
+\begin{equation*}
+  \gsq{K\Lambda} = \grect{\Theta Z}{Z\Lambda}.
+\end{equation*}
+
+\heibergpage{I, 42--43}%
+这样的截线称为\textbf{抛物线}（\greek{παραβολή}），线段 $\gseg{\Theta Z}$ 称为\textbf{按序引至直径 $\gseg{ZH}$ 的各纵坐标线平方所贴合的边}（\greek{παρ’ ἣν δύνανται αἱ καταγόμεναι τεταγμένως ἐπὶ τὴν ΖΗ διάμετρον}，拉丁文称参线 \textit{parametrus}），也称为\textbf{直边}（\greek{ὀρθία}，拉丁文称 \textit{latus rectum}）。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop11}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 抛物线方程与“贴合”的本义]
+以截线顶点 $\mathrm{Z}$ 为原点，沿直径 $\gseg{ZH}$ 方向取横坐标 $x = \gseg{Z\Lambda}$，沿纵坐标线 $\gseg{K\Lambda}$ 方向取纵坐标 $y = \gseg{K\Lambda}$，并记定长直边（现代解析几何常称通径，主轴情形也称正焦弦）$p = \gseg{Z\Theta} = \gseg{ZA}\cdot \dfrac{\gseg{B\Gamma}^2}{\gseg{BA}\cdot \gseg{A\Gamma}}$，那么命题 I.11 给出的正是抛物线的斜坐标方程：
+\[
+  y^2 = p x.
+\]
+古希腊词 \greek{παραβολή} 原是欧几里得《几何原本》\euclidref{I.44, VI.28--29}“面积贴合术”中的术语，意为“\textbf{恰好贴合}”：以纵坐标 $y$ 为边的正方形，\textbf{无盈无亏}地贴合在定长线段 $p$ 上，宽度恰好等于横坐标 $x$。注意在一般斜圆锥中，$\gseg{K\Lambda}$ 未必垂直于 $\gseg{ZH}$（当且仅当轴三角形 $\gtri{AB\Gamma}$ 垂直于底圆时，$\gseg{\Delta E}$ 垂直于轴平面，从而 $\gseg{K\Lambda}\perp\gseg{ZH}$），因此阿波罗尼奥斯的推导天然适用于一般斜坐标系。\erratanote{本证隐含点 $\Lambda$ 落在线段 $\gseg{MN}$ 内部（即 $\gseg{MN} - \gseg{\Lambda M} = \gseg{N\Lambda}$ 且 $\gseg{MA} - \gseg{MZ} = \gseg{ZA}$），也隐含过 $\mathrm{K}$ 引纵坐标线必与 $\gseg{ZH}$ 相交，第三阶段须用空间顺序公理显式补证。}
+\end{modernnote}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 11（{\sffamily Heib.\,II,\,216--221}）\boxid{Eut.I.11}]
+\heibtag{II, 216--217}\textbf{一、直边 $\gseg{\Theta Z}$ 的尺规作图}\quad 原文说“取比例使得 $\gsq{B\Gamma} : \grect{BA}{A\Gamma} = \gseg{\Theta Z} : \gseg{ZA}$”，其含义本已清楚，但为了便于读者具体作图，这里给出作法：先作矩形 $\grect{O\Pi}{\Pi P} = \grect{BA}{A\Gamma}$，再将等于 $\gsq{B\Gamma}$ 的面积贴合在线段 $\gseg{\Pi P}$ 上\euclidref{I.44}，得到宽度 $\gseg{\Pi\Sigma}$；然后作第四比例项\euclidref{VI.12}使 $\gseg{O\Pi} : \gseg{\Pi\Sigma} = \gseg{AZ} : \gseg{Z\Theta}$，就得到所求线段。因为由反比\euclidref{V.7 推论}有 $\gseg{\Sigma\Pi} : \gseg{\Pi O} = \gseg{\Theta Z} : \gseg{ZA}$，而等高矩形面积之比等于底边之比\euclidref{VI.1}，所以 $\gseg{\Sigma\Pi} : \gseg{\Pi O} = \grect{\Sigma\Pi}{\Pi P} : \grect{O\Pi}{\Pi P} = \gsq{B\Gamma} : \grect{BA}{A\Gamma}$。同样的作法也适用于接下来的两道命题（I.12 与 I.13）。
+
+\begin{center}
+  \figEutociusPropEleven
+\end{center}
+
+\heibtag{II, 218--221}\textbf{二、关于“复合比”的算术说明}\quad 欧几里得《几何原本》\euclidref{VI.23} 已经证明“等角平行四边形之比等于对应边的复合比”，但历代注家多用例子归纳，而少给出明确证明。我过去在注释阿基米德《论球与圆柱》第二卷命题 4 以及疏解托勒密《大综合论》第一卷时，曾详细讨论过这一问题；考虑到阅读《圆锥曲线论》的读者未必手头备有那两部著作，而全书几乎处处都要用到复合比，这里再完整重述一遍：所谓“一个比由若干比复合而成”，是指这些比的“比值量”（\greek{πηλικότης}，即命名该比的数）相乘后得到一个新的比值量。设在比 $\mathrm{A}:\mathrm{B}$ 中间插入任意中项 $\Gamma$，记 $\mathrm{A}:\Gamma$ 的比值量为 $\Delta$，$\Gamma:\mathrm{B}$ 的比值量为 $\mathrm{E}$，令 $\Delta \cdot \mathrm{E} = \mathrm{Z}$，则必有 $\mathrm{Z}\cdot \mathrm{B} = \mathrm{A}$。（证明如下：设 $\mathrm{Z}\cdot\mathrm{B}=\mathrm{H}$，由 $\Delta\cdot\mathrm{E}=\mathrm{Z}$ 与 $\Delta\cdot\Gamma=\mathrm{A}$ 得 $\mathrm{E}:\Gamma=\mathrm{Z}:\mathrm{A}$\euclidref{VII.17}；又由 $\mathrm{B}\cdot\mathrm{E}=\Gamma$ 与 $\mathrm{B}\cdot\mathrm{Z}=\mathrm{H}$ 得 $\mathrm{E}:\mathrm{Z}=\Gamma:\mathrm{H}$，更比就得到 $\mathrm{E}:\Gamma=\mathrm{Z}:\mathrm{H}$，从而 $\mathrm{H}=\mathrm{A}$。）例如取 $\mathrm{A}=4,\ \Gamma=6,\ \mathrm{B}=3$，则 $\Delta=\tfrac{2}{3},\ \mathrm{E}=2,\ \mathrm{Z}=1\tfrac{1}{3},\ \mathrm{H}=4$。请读者不要责怪这里借助了算术证明，因为古人也常这样做，正如那位先贤（塔伦图姆的阿基塔斯）所说：“各门数学原本就如同姊妹一般相亲。”
+\end{eutociuscomment}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.12 —— 双曲线
+% =============================================================================
+\begin{apollprop}{I.12}{双曲线的生成与特征关系}{Heath Prop.\,2 $\cdot$ Heiberg I, 42--47}
+\heibergpage{I, 42--43}%
+
+\begin{protasis}
+如果一个圆锥被过轴的平面所截，又被另一个平面所截，且这第二个平面沿一条垂直于轴三角形底边的直线截圆锥底面，同时截线的直径延长后与轴三角形的一条腰相交于圆锥顶点之外；那么，从截线上任一点平行于截平面与圆锥底面的交线、引向截线直径的任意线段，以它为边的正方形，等于贴合在某条线段上的一个面积——（而延长后的截线直径上张于轴三角形外角的那一段，与这条基准线段之比，等于以从圆锥顶点平行于截线直径引至三角形底边的线段为边的正方形，与该线段在底边上截出的两段所围矩形之比）——这个面积以截线直径上从截线顶点起被该纵坐标线截下的线段为宽，并且\textbf{超出}一个图形，该超出图形与“由张于三角形外角的线段与纵坐标线平方所贴合的边围成的矩形”相似且相似放置。这样的截线称为\textbf{双曲线}（\greek{ὑπερβολή}）。
+\end{protasis}
+
+\begin{diorismos}
+底面交线 $\gseg{\Delta E} \perp \gseg{B\Gamma}$；直径 $\gseg{ZH}$ 向上延长交腰 $\gseg{A\Gamma}$ 的延长线于圆锥顶点 $\mathrm{A}$ 之外的点 $\Theta$；过 $\mathrm{A}$ 平行于 $\gseg{ZH}$ 的直线 $\gseg{AK}$ 落在底边线段 $\gseg{B\Gamma}$ 内部。
+\end{diorismos}
+
+\begin{geomobjects}
+圆锥顶点 $\mathrm{A}$；底圆 $\mathrm{B}\Gamma$；轴三角形 $\gtri{AB\Gamma}$；底面交线 $\gseg{\Delta E} \perp \gseg{B\Gamma}$；截线 $\Delta\mathrm{ZE}$；直径 $\gseg{ZH}$ 及其延长线与 $\gseg{\Gamma A}$ 延长线的交点 $\Theta$（横边 $\gseg{Z\Theta}$）；$\gseg{AK} \parallel \gseg{ZH}$ 交 $\gseg{B\Gamma}$ 于 $\mathrm{K}$；直边 $\gseg{Z\Lambda} \perp \gseg{ZH}$；曲线上任一点 $\mathrm{M}$；纵坐标线 $\gseg{MN} \parallel \gseg{\Delta E}$；辅助面积贴合点 $\mathrm{O},\Xi,\Pi$；过 $\mathrm{N}$ 平行于 $\gseg{B\Gamma}$ 的圆截面直径 $\gseg{PN\Sigma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropTwelve
+  \caption{卷 I 命题 12：斜圆锥截出双曲线及面积贴合“超出”构造（Heiberg 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 44--45}%
+设圆锥的顶点为 $\mathrm{A}$，底面为圆 $\mathrm{B}\Gamma$。用过轴的平面截此圆锥，得到截面三角形 $\gtri{AB\Gamma}$；再用另一个平面截圆锥，使其沿垂直于 $\gtri{AB\Gamma}$ 底边 $\gseg{B\Gamma}$ 的直线 $\gseg{\Delta E}$ 截圆锥底面，并在圆锥面上形成截线 $\Delta\mathrm{ZE}$；令截线的直径 $\gseg{ZH}$ 延长后与 $\gtri{AB\Gamma}$ 的腰 $\gseg{A\Gamma}$ 交于圆锥顶点之外的点 $\Theta$。过 $\mathrm{A}$ 作 $\gseg{AK} \parallel \gseg{ZH}$，交 $\gseg{B\Gamma}$ 于 $\mathrm{K}$；从 $\mathrm{Z}$ 作 $\gseg{Z\Lambda} \perp \gseg{ZH}$，并取其长度满足比例
+\begin{equation*}
+  \gsq{KA} : \grect{BK}{K\Gamma} = \gseg{Z\Theta} : \gseg{Z\Lambda}.
+\end{equation*}
+在截线上任取一点 $\mathrm{M}$，过 $\mathrm{M}$ 作 $\gseg{MN} \parallel \gseg{\Delta E}$；过 $\mathrm{N}$ 作 $\gseg{NO\Xi} \parallel \gseg{Z\Lambda}$；连接 $\gseg{\Theta\Lambda}$ 并延长，与 $\gseg{NO\Xi}$ 相交于 $\Xi$；过 $\Lambda,\Xi$ 分别作 $\gseg{\Lambda O}, \gseg{\Xi\Pi} \parallel \gseg{ZN}$。我要证明：以 $\gseg{MN}$ 为边的正方形等于矩形 $\mathrm{Z}\Xi$，这个矩形贴合在线段 $\gseg{Z\Lambda}$ 上，以 $\gseg{ZN}$ 为宽，且超出一个图形 $\Lambda\Xi$，而 $\Lambda\Xi$ 与矩形 $\grect{\Theta Z}{Z\Lambda}$ 相似\euclidref{VI.24, VI.26}。
+
+过 $\mathrm{N}$ 作 $\gseg{PN\Sigma} \parallel \gseg{B\Gamma}$。由于 $\gseg{NM} \parallel \gseg{\Delta E}$，由 $\gseg{MN},\gseg{P\Sigma}$ 确定的平面平行于由 $\gseg{B\Gamma},\gseg{\Delta E}$ 确定的平面\euclidref{XI.15}，也就是平行于圆锥底面。沿此平面截圆锥，截面就是一个圆，以 $\gseg{PN\Sigma}$ 为直径\apollref{I.4}；而且 $\gseg{MN} \perp \gseg{PN\Sigma}$\euclidref{XI.10}，所以
+\begin{equation*}
+  \grect{PN}{N\Sigma} = \gsq{MN}.
+\end{equation*}
+
+\heibergpage{I, 46--47}%
+又因为 $\gsq{AK} : \grect{BK}{K\Gamma} = \gseg{Z\Theta} : \gseg{Z\Lambda}$，且 $\gsq{AK} : \grect{BK}{K\Gamma}$ 由 $\gseg{AK}:\gseg{K\Gamma}$ 与 $\gseg{AK}:\gseg{KB}$ 复合而成\euclidref{VI.23}，所以
+\begin{equation*}
+  \gseg{Z\Theta} : \gseg{Z\Lambda} = (\gseg{AK} : \gseg{K\Gamma}) \gcomp (\gseg{AK} : \gseg{KB}).
+\end{equation*}
+然而，由平行线截出的相似三角形\euclidref{VI.4}，有
+\begin{align*}
+  \gseg{AK} : \gseg{K\Gamma} &= \gseg{\Theta H} : \gseg{H\Gamma} = \gseg{\Theta N} : \gseg{N\Sigma}, \\
+  \gseg{AK} : \gseg{KB} &= \gseg{ZH} : \gseg{HB} = \gseg{ZN} : \gseg{NP}.
+\end{align*}
+因此，$\gseg{\Theta Z} : \gseg{Z\Lambda}$ 由 $\gseg{\Theta N} : \gseg{N\Sigma}$ 与 $\gseg{ZN} : \gseg{NP}$ 复合而成；而这一复合比等于矩形 $\grect{\Theta N}{NZ}$ 与矩形 $\grect{\Sigma N}{NP}$ 之比\euclidref{VI.23}。又因为 $\gtri{\Theta Z\Lambda} \sim \gtri{\Theta N\Xi}$\euclidref{VI.4}，有 $\gseg{\Theta Z} : \gseg{Z\Lambda} = \gseg{\Theta N} : \gseg{N\Xi}$，因此
+\begin{equation*}
+  \grect{\Theta N}{NZ} : \grect{\Sigma N}{NP} = \gseg{\Theta Z} : \gseg{Z\Lambda} = \gseg{\Theta N} : \gseg{N\Xi}.
+\end{equation*}
+再以 $\gseg{ZN}$ 为公共的高\euclidref{VI.1}，有 $\gseg{\Theta N} : \gseg{N\Xi} = \grect{\Theta N}{NZ} : \grect{ZN}{N\Xi}$，从而\heibnote{Heiberg I, p.\,46 校勘注：手稿 V 第 17--18 行因目跳脱漏“$\grect{\Sigma N}{NP}$ 至第二个 \greek{τῶν}”一段，Heiberg 参照 Commandino 1566 补全。}
+\begin{equation*}
+  \grect{\Theta N}{NZ} : \grect{\Sigma N}{NP} = \grect{\Theta N}{NZ} : \grect{\Xi N}{NZ}.
+\end{equation*}
+由于同一量与两个量之比相等时，这两个量必相等\euclidref{V.9}，所以 $\grect{\Sigma N}{NP} = \grect{\Xi N}{NZ}$。再结合前文已证的 $\gsq{MN} = \grect{\Sigma N}{NP}$，可得
+\begin{equation*}
+  \gsq{MN} = \grect{\Xi N}{NZ}.
+\end{equation*}
+而 $\grect{\Xi N}{NZ}$ 正是平行四边形（矩形）$\mathrm{Z}\Xi$；因此，以 $\gseg{MN}$ 为边的正方形等于矩形 $\mathrm{Z}\Xi$，它贴合在线段 $\gseg{Z\Lambda}$ 上，宽为 $\gseg{ZN}$，并超出图形 $\Lambda\Xi$（且 $\Lambda\Xi$ 相似于矩形 $\grect{\Theta Z}{Z\Lambda}$）。
+
+这样的截线称为\textbf{双曲线}（\greek{ὑπερβολή}）；线段 $\gseg{\Lambda Z}$ 称为按序引至直径 $\gseg{ZH}$ 的各纵坐标线平方所贴合的边，也称为\textbf{直边}（\greek{ὀρθία}）；线段 $\gseg{Z\Theta}$ 称为\textbf{横边}（\greek{πλαγία}）。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop12}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 双曲线斜坐标方程与“超出”的本义]
+取顶点 $\mathrm{Z}$ 为原点，横坐标 $x = \gseg{ZN}$，纵坐标 $y = \gseg{MN}$，横边（实径）$d = \gseg{Z\Theta}$，直边（通径）$p = \gseg{Z\Lambda}$。由相似三角形 $\gtri{\Theta Z\Lambda} \sim \gtri{\Theta N\Xi}$ 可得
+\[
+  \frac{\gseg{N\Xi}}{\gseg{Z\Lambda}} = \frac{\gseg{\Theta N}}{\gseg{\Theta Z}} = \frac{d + x}{d}
+  \implies \gseg{O\Xi} = \gseg{N\Xi} - \gseg{Z\Lambda} = \frac{p}{d} x.
+\]
+因此矩形 $\mathrm{Z}\Xi$ 由主贴合矩形 $\mathrm{Z}\Lambda\mathrm{ON}$（面积 $px$）与\textbf{超出矩形} $\Lambda\Pi\Xi\mathrm{O}$（面积 $\frac{p}{d}x^2$，宽长比为 $\frac{p}{d} = \frac{\gseg{Z\Lambda}}{\gseg{Z\Theta}}$，与特征图形 $\grect{\Theta Z}{Z\Lambda}$ 相似）相加而成，即
+\[
+  y^2 = px + \frac{p}{d}x^2.
+\]
+古希腊词 \greek{ὑπερβολή} 本义正是“\textbf{超出}”，直接来源于这个面积贴合图中的超出矩形 $\Lambda\Xi$。如果把原点移至横边中点（中心），并令 $d = 2a,\ p = 2b^2/a,\ X = x + a$，就化为熟悉的双曲线中心方程 $\dfrac{X^2}{a^2} - \dfrac{y^2}{b^2} = 1$。\erratanote{注意：在命题 12 的附图中，直边 $\gseg{Z\Lambda}$ 与横边 $\gseg{Z\Theta}$ 在图面上画成互相垂直（处于辅助面积平面内），但纵坐标 $\gseg{MN}$ 在三维空间中实际垂直于轴平面内的 $\gseg{PN\Sigma}$ 并位于截平面内。Heiberg 本附图将三维斜圆锥与二维贴合矩形折叠绘于同一平面，第三阶段 Lean 建模须严格区分三维空间平面与二维面积度量。}
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.13 —— 椭圆
+% =============================================================================
+\begin{apollprop}{I.13}{椭圆的生成与特征关系}{Heath Prop.\,3 $\cdot$ Heiberg I, 48--53}
+\heibergpage{I, 48--49}%
+
+\begin{protasis}
+如果一个圆锥被过轴的平面所截，又被另一个平面所截，这第二个平面与轴三角形的两条腰都相交，但既不平行于圆锥底面，也不是反平行（次对）相截，同时圆锥底面所在平面与截平面相交于一条直线，该直线垂直于轴三角形的底边或其延长线；那么，从圆锥截线上任一点平行于两平面交线、引向截线直径的任意线段，以它为边的正方形，等于贴合在某条线段上的一个面积——（而截线直径与这条基准线段之比，等于以从圆锥顶点平行于截线直径引至三角形底边延长线的线段为边的正方形，与该所引线段至三角形两腰底端所截两段围成的矩形之比）——这个面积以截线直径上从截线顶点起被该纵坐标线截下的线段为宽，并且\textbf{亏缺}一个图形，该亏缺图形与“由直径与纵坐标线平方所贴合的边围成的矩形”相似且相似放置。这样的截线称为\textbf{椭圆}（\greek{ἔλλειψις}）。
+\end{protasis}
+
+\begin{diorismos}
+截平面交轴三角形两腰 $\gseg{AB},\gseg{A\Gamma}$ 于 $\mathrm{E},\Delta$，既不平行于底圆\apollref{I.4}，也不是反平行截圆\apollref{I.5}；底面交线 $\gseg{ZH} \perp \gseg{B\Gamma}$ 或其延长线（因此点 $\mathrm{H}$ 与 $\mathrm{K}$ 落在线段 $\gseg{B\Gamma}$ 之外）。
+\end{diorismos}
+
+\begin{geomobjects}
+圆锥顶点 $\mathrm{A}$；底圆 $\mathrm{B}\Gamma$；轴三角形 $\gtri{AB\Gamma}$；截线 $\Delta\mathrm{E}$ 及其直径 $\gseg{E\Delta}$；底面交线 $\gseg{ZH} \perp \gseg{B\Gamma}$（延长线交于 $\mathrm{H}$）；$\gseg{AK} \parallel \gseg{E\Delta}$ 交 $\gseg{B\Gamma}$ 延长线于 $\mathrm{K}$；直边 $\gseg{E\Theta} \perp \gseg{E\Delta}$；曲线上任一点 $\Lambda$；纵坐标线 $\gseg{\Lambda M} \parallel \gseg{ZH}$；辅助面积贴合点 $\Xi,\mathrm{N},\mathrm{O}$；过 $\mathrm{M}$ 平行于 $\gseg{B\Gamma}$ 的圆截面直径 $\gseg{\Pi MP}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropThirteen
+  \caption{卷 I 命题 13：斜圆锥截出椭圆及面积贴合“亏缺”构造（Heiberg 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 50--51}%
+设圆锥的顶点为 $\mathrm{A}$，底面为圆 $\mathrm{B}\Gamma$。用过轴的平面截此圆锥，得到截面三角形 $\gtri{AB\Gamma}$；再用另一个平面截圆锥，使其与轴三角形的两条腰都相交，但既不平行于圆锥底面，也不是反平行相截，并在圆锥面上形成截线 $\Delta\mathrm{E}$。设截平面与圆锥底面所在平面的交线为 $\gseg{ZH}$，它垂直于 $\gseg{B\Gamma}$（或其延长线）；设截线的直径为 $\gseg{E\Delta}$。从 $\mathrm{E}$ 作 $\gseg{E\Theta} \perp \gseg{E\Delta}$，过 $\mathrm{A}$ 作 $\gseg{AK} \parallel \gseg{E\Delta}$（交 $\gseg{B\Gamma}$ 的延长线于 $\mathrm{K}$），并取 $\gseg{E\Theta}$ 满足比例
+\begin{equation*}
+  \gsq{AK} : \grect{BK}{K\Gamma} = \gseg{\Delta E} : \gseg{E\Theta}.
+\end{equation*}
+在截线上任取一点 $\Lambda$，过 $\Lambda$ 作 $\gseg{\Lambda M} \parallel \gseg{ZH}$ 交直径 $\gseg{E\Delta}$ 于 $\mathrm{M}$。我要证明：以 $\gseg{\Lambda M}$ 为边的正方形等于贴合在线段 $\gseg{E\Theta}$ 上的一个面积，该面积宽为 $\gseg{EM}$，且亏缺一个与矩形 $\grect{\Delta E}{E\Theta}$ 相似的图形。
+
+连接 $\gseg{\Delta\Theta}$；过 $\mathrm{M}$ 作 $\gseg{M\Xi N} \parallel \gseg{\Theta E}$（交 $\gseg{\Delta\Theta}$ 于 $\Xi$）\heibnote{Heiberg I, p.\,50 校勘注：手稿 V 第 13 行误作 $\mathrm{MN\Xi}$，Commandino 按几何顺序校改为 $\mathrm{M\Xi N}$。}；过 $\Theta,\Xi$ 分别作 $\gseg{\Theta N}, \gseg{\Xi O} \parallel \gseg{EM}$；又过 $\mathrm{M}$ 作 $\gseg{\Pi MP} \parallel \gseg{B\Gamma}$。因为 $\gseg{\Pi P} \parallel \gseg{B\Gamma}$ 且 $\gseg{\Lambda M} \parallel \gseg{ZH}$，所以由 $\gseg{\Lambda M},\gseg{\Pi P}$ 确定的平面平行于由 $\gseg{ZH},\gseg{B\Gamma}$ 确定的平面\euclidref{XI.15}，即平行于圆锥底面。沿此平面截圆锥，截面就是一个圆，以 $\gseg{\Pi P}$ 为直径\apollref{I.4}；而且 $\gseg{\Lambda M} \perp \gseg{\Pi P}$\euclidref{XI.10}，所以
+\begin{equation*}
+  \grect{\Pi M}{MP} = \gsq{\Lambda M}.
+\end{equation*}
+
+又因为 $\gsq{AK} : \grect{BK}{K\Gamma} = \gseg{E\Delta} : \gseg{E\Theta}$，而 $\gsq{AK} : \grect{BK}{K\Gamma}$ 由 $\gseg{AK}:\gseg{KB}$ 与 $\gseg{AK}:\gseg{K\Gamma}$ 复合而成\euclidref{VI.23}；同时由相似三角形\euclidref{VI.4}可得
+\begin{align*}
+  \gseg{AK} : \gseg{KB} &= \gseg{EH} : \gseg{HB} = \gseg{EM} : \gseg{M\Pi}, \\
+  \gseg{AK} : \gseg{K\Gamma} &= \gseg{\Delta H} : \gseg{H\Gamma} = \gseg{\Delta M} : \gseg{MP}.
+\end{align*}
+\heibergpage{I, 52--53}%
+因此，$\gseg{\Delta E} : \gseg{E\Theta}$ 由 $\gseg{EM} : \gseg{M\Pi}$ 与 $\gseg{\Delta M} : \gseg{MP}$ 复合而成；而这一复合比等于矩形 $\grect{EM}{M\Delta}$ 与矩形 $\grect{\Pi M}{MP}$ 之比\euclidref{VI.23}。又由 $\gtri{\Delta E\Theta} \sim \gtri{\Delta M\Xi}$\euclidref{VI.4}，有 $\gseg{\Delta E} : \gseg{E\Theta} = \gseg{\Delta M} : \gseg{M\Xi}$，因此
+\begin{equation*}
+  \grect{EM}{M\Delta} : \grect{\Pi M}{MP} = \gseg{\Delta E} : \gseg{E\Theta} = \gseg{\Delta M} : \gseg{M\Xi}.
+\end{equation*}
+再以 $\gseg{ME}$ 为公共的高\euclidref{VI.1}，有 $\gseg{\Delta M} : \gseg{M\Xi} = \grect{\Delta M}{ME} : \grect{\Xi M}{ME}$，从而
+\begin{equation*}
+  \grect{\Delta M}{ME} : \grect{\Pi M}{MP} = \grect{\Delta M}{ME} : \grect{\Xi M}{ME}.
+\end{equation*}
+由此得 $\grect{\Pi M}{MP} = \grect{\Xi M}{ME}$\euclidref{V.9}。结合前文已证的 $\grect{\Pi M}{MP} = \gsq{\Lambda M}$，就有
+\begin{equation*}
+  \gsq{\Lambda M} = \grect{\Xi M}{ME}.
+\end{equation*}
+因此，以 $\gseg{\Lambda M}$ 为边的正方形等于矩形 $\mathrm{MO}$，这个矩形贴合在线段 $\gseg{\Theta E}$ 上，宽为 $\gseg{EM}$，且亏缺图形 $\mathrm{ON}$，而 $\mathrm{ON}$ 相似于矩形 $\grect{\Delta E}{E\Theta}$\euclidref{VI.24, VI.26}。
+
+这样的截线称为\textbf{椭圆}（\greek{ἔλλειψις}）；线段 $\gseg{E\Theta}$ 称为按序引至直径 $\gseg{\Delta E}$ 的各纵坐标线平方所贴合的边，也称为\textbf{直边}（\greek{ὀρθία}）；线段 $\gseg{E\Delta}$ 称为\textbf{横边}（\greek{πλαγία}）。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop13}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 13 的三图分类（{\sffamily Heib.\,II,\,222--223}）\boxid{Eut.I.13}]
+\heibtag{II, 222--223}应当注意：本定理（正如关于椭圆反复指出的那样）共有\textbf{三种图形情形}（\greek{τρεῖς καταγραφάς}）：直径 $\gseg{\Delta E}$ 要么在点 $\Gamma$ 的上方与腰 $\gseg{A\Gamma}$ 相交（如图中所示），要么恰好在点 $\Gamma$ 处与之相交，要么越出圆锥底面而在下方与 $\gseg{A\Gamma}$ 的延长线相交。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 椭圆方程与欧托基奥斯三情形]
+取顶点 $\mathrm{E}$ 为原点，横坐标 $x = \gseg{EM}\ (0 \le x \le d)$，纵坐标 $y = \gseg{\Lambda M}$，横边 $d = \gseg{E\Delta}$，直边 $p = \gseg{E\Theta}$。由相似三角形 $\gtri{\Delta E\Theta} \sim \gtri{\Delta M\Xi}$ 可得
+\[
+  \frac{\gseg{M\Xi}}{p} = \frac{d - x}{d} \implies \gseg{\Xi N} = p - \gseg{M\Xi} = \frac{p}{d}x.
+\]
+于是矩形 $\mathrm{MO}$ 等于整个矩形 $\mathrm{E}\Theta\mathrm{NM}$（面积 $px$）减去\textbf{亏缺矩形} $\mathrm{ON}$（面积 $\frac{p}{d}x^2$，相似于特征图形 $\grect{\Delta E}{E\Theta}$），这就得出椭圆的斜坐标方程：
+\[
+  y^2 = px - \frac{p}{d}x^2.
+\]
+古希腊词 \greek{ἔλλειψις} 本义正是“\textbf{亏缺}”。在欧托基奥斯提示的三种情形中，如果 $\Delta$ 落在 $\gseg{A\Gamma}$ 延长线下方（超出底圆），只需将圆锥母线向下延展至新的平行底面即可归约到本证，这一点在第三阶段 Lean 4 形式化中尤为关键。\erratanote{本证默认 $\gseg{E\Delta}$ 不平行于 $\gseg{B\Gamma}$，因而交点 $\mathrm{H},\mathrm{K}$ 存在；当截平面平行于底面或成反平行截圆时，对应 \apollref{I.4} 与 \apollref{I.5}，此时 $p=d$，椭圆退化为圆。}
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.14 —— 对置截线（双支双曲线）
+% =============================================================================
+\begin{apollprop}{I.14}{对置截线的生成与两支直边相等}{Heath Prop.\,2 附 $\cdot$ Heiberg I, 52--59}
+\heibergpage{I, 52--53}%
+
+\begin{protasis}
+如果对顶的两个圆锥面被一个不经过顶点的平面所截，那么在两片曲面上各自截出所谓\textbf{双曲线}的截线，而且两条截线的直径位于同一直线上，按序引至该直径、并平行于圆锥底面中某直线的纵坐标线平方所贴合的两条直边彼此相等，同时特征图形的横边也是公共的，即介于两条截线顶点之间的线段。这样的两条截线称为\textbf{对置截线}（\greek{ἀντικείμεναι}）。
+\end{protasis}
+
+\begin{diorismos}
+截平面不过公共顶点 $\mathrm{A}$，且同时截对顶的上下两叶圆锥面（等价于过 $\mathrm{A}$ 平行于截平面的平面也截圆锥面于两条相交母线，或直径在两叶中各有交点）。
+\end{diorismos}
+
+\begin{geomobjects}
+对顶圆锥面公共顶点 $\mathrm{A}$；下圆锥底圆 $\mathrm{B}\Delta\Gamma\mathrm{Z}$（圆心 $\Lambda$）与上叶平行截圆 $\Xi\mathrm{HOK}$（圆心 $\Upsilon$）；公共轴 $\gseg{\Lambda A\Upsilon}$；截平面截出两支截线 $\Delta\mathrm{EZ},\ \mathrm{H}\Theta\mathrm{K}$；两平行弦 $\gseg{Z\Delta} \parallel \gseg{HK}$；过轴且垂直于 $\gseg{Z\Delta}$ 的轴平面（交两圆于平行直径 $\gseg{B\Gamma} \parallel \gseg{\Xi O}$，交锥面于母线 $\gseg{BAO},\ \gseg{\Gamma A\Xi}$）；公共直径 $\gseg{ME\Theta N}$；公共横边 $\gseg{\Theta E}$；$\gseg{\Sigma AT} \parallel \gseg{ME\Theta N}$；两支直边 $\gseg{E\Pi}, \gseg{\Theta P} \perp \gseg{\Theta E}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFourteen
+  \caption{卷 I 命题 14：双叶对顶圆锥截出对置截线并证两支直边相等 $\gseg{E\Pi}=\gseg{\Theta P}$（Heiberg 点标）}
+\end{figure}
+
+\begin{apollproof}
+\heibergpage{I, 54--55}%
+设对顶的两个圆锥面以 $\mathrm{A}$ 为公共顶点，被一个不过顶点的平面所截，在两片曲面上分别截出截线 $\Delta\mathrm{EZ}$ 与 $\mathrm{H}\Theta\mathrm{K}$。我要证明：$\Delta\mathrm{EZ}$ 与 $\mathrm{H}\Theta\mathrm{K}$ 各自都是双曲线，它们的直径相同、横边公共，且直边相等。
+
+设生成圆锥面的直线沿之运动的底圆为 $\mathrm{B}\Delta\Gamma\mathrm{Z}$，在对顶的另一片曲面上作平行于此底圆的平面，截得圆 $\Xi\mathrm{HOK}$\apollref{I.4}；设截线 $\mathrm{H}\Theta\mathrm{K}, \mathrm{ZE}\Delta$ 分别与两圆相交于 $\gseg{HK}, \gseg{Z\Delta}$，因为两圆所在平面平行，所以 $\gseg{Z\Delta} \parallel \gseg{HK}$\euclidref{XI.16}。设圆锥面的轴为直线 $\gseg{\Lambda A\Upsilon}$，两圆心分别为 $\Lambda,\Upsilon$；从 $\Lambda$ 作 $\gseg{Z\Delta}$ 的垂线并向两端延长，交圆周于 $\mathrm{B},\Gamma$；过 $\gseg{B\Gamma}$ 与轴 $\gseg{\Lambda A\Upsilon}$ 作平面。这个轴平面截两平行圆于平行直径 $\gseg{\Xi O}, \gseg{B\Gamma}$\euclidref{XI.16}，截圆锥面于直线 $\gseg{BAO}$ 与 $\gseg{\Gamma A\Xi}$。由于 $\gseg{B\Gamma} \perp \gseg{Z\Delta}$ 且 $\gseg{\Xi O} \parallel \gseg{B\Gamma},\ \gseg{HK} \parallel \gseg{Z\Delta}$，因此也有 $\gseg{\Xi O} \perp \gseg{HK}$\euclidref{XI.10}。
+
+又因为过轴平面与两平行弦交于曲线内部的点 $\mathrm{M},\mathrm{N}$，显然这个轴平面必与两条曲线相交；设交点为 $\Theta,\mathrm{E}$。于是四点 $\mathrm{M},\mathrm{E},\Theta,\mathrm{N}$ 既在过轴平面内，又在两曲线所在的截平面内，所以 $\gseg{ME\Theta N}$ 是一条直线\euclidref{XI.3}。同样显然，四点 $\Xi,\Theta,\mathrm{A},\Gamma$ 共线，四点 $\mathrm{B},\mathrm{E},\mathrm{A},\mathrm{O}$ 也共线，因为它们既在圆锥面上又在过轴平面内\apollref{I.3}。
+
+\heibergpage{I, 56--57}%
+分别从 $\Theta,\mathrm{E}$ 作 $\gseg{\Theta P}, \gseg{E\Pi} \perp \gseg{\Theta E}$；过 $\mathrm{A}$ 作 $\gseg{\Sigma AT} \parallel \gseg{ME\Theta N}$（分别交 $\gseg{B\Gamma},\gseg{\Xi O}$ 于 $\Sigma,\mathrm{T}$），并取 $\gseg{E\Pi},\gseg{\Theta P}$ 满足比例
+\begin{equation*}
+  \gsq{A\Sigma} : \grect{B\Sigma}{\Sigma\Gamma} = \gseg{\Theta E} : \gseg{E\Pi}, \qquad
+  \gsq{AT} : \grect{OT}{T\Xi} = \gseg{E\Theta} : \gseg{\Theta P}.
+\end{equation*}
+现在来看下圆锥（顶点为 $\mathrm{A}$，底面为圆 $\mathrm{B}\Gamma$）：它被过轴平面截得轴三角形 $\gtri{AB\Gamma}$，又被另一平面沿垂直于 $\gseg{B\Gamma}$ 的弦 $\gseg{\Delta MZ}$ 截其底面，在锥面上形成截线 $\Delta\mathrm{EZ}$；其直径 $\gseg{ME}$ 延长后与轴三角形的腰 $\gseg{A\Gamma}$ 交于锥顶之外的点 $\Theta$；过 $\mathrm{A}$ 平行于 $\gseg{EM}$ 作了 $\gseg{A\Sigma}$，从 $\mathrm{E}$ 作了 $\gseg{E\Pi} \perp \gseg{EM}$，且满足 $\gsq{A\Sigma} : \grect{B\Sigma}{\Sigma\Gamma} = \gseg{E\Theta} : \gseg{E\Pi}$。因此，由前一道命题\apollref{I.12}可知，截线 $\Delta\mathrm{EZ}$ 是双曲线，以 $\gseg{E\Pi}$ 为按序引至直径 $\gseg{EM}$ 的纵坐标线平方所贴合的直边，而以 $\gseg{\Theta E}$ 为特征图形的横边。同理可证，上支 $\mathrm{H}\Theta\mathrm{K}$ 也是双曲线，直径为 $\gseg{\Theta N}$，直边为 $\gseg{\Theta P}$，特征图形的横边仍是 $\gseg{\Theta E}$。
+
+我还要证明：$\gseg{\Theta P} = \gseg{E\Pi}$。因为 $\gseg{B\Gamma} \parallel \gseg{\Xi O}$，由相似三角形\euclidref{VI.4}有
+\begin{equation*}
+  \gseg{A\Sigma} : \gseg{\Sigma\Gamma} = \gseg{AT} : \gseg{T\Xi}, \qquad
+  \gseg{A\Sigma} : \gseg{\Sigma B} = \gseg{AT} : \gseg{TO}.
+\end{equation*}
+然而，$\gseg{A\Sigma}:\gseg{\Sigma\Gamma}$ 与 $\gseg{A\Sigma}:\gseg{\Sigma B}$ 的复合比等于 $\gsq{A\Sigma} : \grect{B\Sigma}{\Sigma\Gamma}$；而 $\gseg{AT}:\gseg{T\Xi}$ 与 $\gseg{AT}:\gseg{TO}$ 的复合比等于 $\gsq{AT} : \grect{\Xi T}{TO}$\euclidref{VI.23}。
+\heibergpage{I, 58--59}%
+因此
+\begin{equation*}
+  \gsq{A\Sigma} : \grect{B\Sigma}{\Sigma\Gamma} = \gsq{AT} : \grect{\Xi T}{TO}.
+\end{equation*}
+又已知 $\gsq{A\Sigma} : \grect{B\Sigma}{\Sigma\Gamma} = \gseg{\Theta E} : \gseg{E\Pi}$，且 $\gsq{AT} : \grect{\Xi T}{TO} = \gseg{\Theta E} : \gseg{\Theta P}$，于是
+\begin{equation*}
+  \gseg{\Theta E} : \gseg{E\Pi} = \gseg{E\Theta} : \gseg{\Theta P}.
+\end{equation*}
+因此 $\gseg{E\Pi} = \gseg{\Theta P}$\euclidref{V.9}。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop14}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 14 的另证（{\sffamily Heib.\,II,\,222--223}）\boxid{Eut.I.14}]
+\heibtag{II, 222--223}不用复合比，也可以这样证明 $\gsq{A\Sigma} : \grect{B\Sigma}{\Sigma\Gamma} = \gsq{AT} : \grect{\Xi T}{TO}$：因为 $\gseg{B\Gamma} \parallel \gseg{\Xi O}$，有 $\gseg{\Gamma\Sigma} : \gseg{\Sigma A} = \gseg{\Xi T} : \gseg{TA}$，同理 $\gseg{A\Sigma} : \gseg{\Sigma B} = \gseg{AT} : \gseg{TO}$；由首末比（\greek{δι’ ἴσου}，\euclidref{V.22}）得 $\gseg{\Gamma\Sigma} : \gseg{\Sigma B} = \gseg{\Xi T} : \gseg{TO}$，从而（两边分别同乘以 $\gseg{\Gamma\Sigma}$ 与 $\gseg{\Xi T}$，\euclidref{VI.1}）
+\[
+  \gsq{\Gamma\Sigma} : \grect{\Gamma\Sigma}{\Sigma B} = \gsq{\Xi T} : \grect{\Xi T}{TO}.
+\]
+又由三角形相似\euclidref{VI.4, VI.22}，有 $\gsq{A\Sigma} : \gsq{\Sigma\Gamma} = \gsq{AT} : \gsq{\Xi T}$；再次使用首末比\euclidref{V.22}，立即得到
+\[
+  \gsq{A\Sigma} : \grect{B\Sigma}{\Sigma\Gamma} = \gsq{AT} : \grect{\Xi T}{TO},
+\]
+由此同样推出 $\gseg{E\Pi} = \gseg{\Theta P}$。本命题无需分情形讨论（\greek{πτῶσιν οὐκ ἔχει}），其宗旨显然与前三道命题一脉相承：都在确定截线的原始直径与直边。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 双曲线两支的统一]
+在阿波罗尼奥斯之前的古希腊几何中，双曲线通常只被视为单支曲线（由钝角单圆锥截出）。阿波罗尼奥斯借助定义 I.1 引入双叶对顶圆锥面，并在命题 I.14 中证明：同一截平面同时截两叶所得的两支曲线，不仅共享同一主径 $\gseg{ME\Theta N}$ 与同一横边 $\gseg{\Theta E} = d$，而且具有\textbf{完全相等的直边} $p = \gseg{E\Pi} = \gseg{\Theta P}$，从而作为一个整体构成现代意义下的一条完整双曲线（中心对称的两支）。值得注意的是，在后文各卷中，阿波罗尼奥斯仍严格区分单支的“双曲线”（\greek{ὑπερβολή}）与双支的“对置截线”（\greek{ἀντικείμεναι}）。
+\end{modernnote}
+\end{apollprop}

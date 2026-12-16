@@ -1,0 +1,913 @@
+% =============================================================================
+% book/figures/book1_figs_52_60.tex
+% 第一卷 命题 52--60 及欧托基奥斯古注 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 161--189 与 (1893) Vol. 2 pp. 275--281
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 1.52：卷 I 命题 52 —— 给定轴与直边在空间直圆锥中作抛物线（Heiberg I, p. 161）
+% 点标：AB(给定轴), ΓΔ(给定直边, ΓH = 1/4 ΓΔ), Θ(比例中项), EAZ(垂直等腰三角形, EA=AZ, ZE=Θ),
+%       AK∥ZE, ZK∥EA, 圆锥顶点Z, 底圆KA与平行圆MNΞ, 底面交线ΞΛ⊥MN与AB
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFiftyTwo}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 3D 透视坐标：水平轴 AB 向右，纵深轴略向左上/右下展开
+  \coordinate (E) at (-2.15, 0);
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (2.15, 0);
+  % 等腰三角形 EAZ (EA = AZ = 2.15, 向上竖立在垂直于底面的平面内)
+  \coordinate (Z) at (-1.05, 1.90);
+  % 平行四边形 EAZK：AK ∥ ZE, ZK ∥ EA => K = Z + (A - E) = (1.10, 1.90)
+  \coordinate (K) at (1.10, 1.90);
+  % 圆锥母线 ZM（沿 ZK 延长）与 ZN（沿 ZA 延长）
+  \coordinate (M) at (3.25, 1.90);
+  \coordinate (N) at (1.05, -1.90);
+
+  % 交点 B 在底面与直径 MN 上（验证：从 Z(-1.05,1.90) 过 A(0,0) 到 N(1.05,-1.90)，MN 中点恰在 y=0 处 x=2.15=B!）
+  % 底面交线 ΞΛ 过 B，沿透视纵深方向 (-0.32, 0.50) 与 (0.32, -0.50)
+  \coordinate (Xi) at (1.72, 0.56);
+  \coordinate (Lam) at (2.58, -0.56);
+
+  % 小圆 KA（以 KA 为直径的透视椭圆，中心 (0.55, 0.95)）
+  \draw[thinaux] (K) to[out=-145, in=75] (A);
+  \draw[coneback] (K) to[out=-95, in=25] (A);
+
+  % 大圆 MNΞ（以 MN 为直径，经 M, Ξ, N, Λ 的透视椭圆）
+  \draw[conebase] (M) to[out=-145, in=55] (Xi) to[out=-125, in=78] (N);
+  \draw[conebase] (M) to[out=-92, in=62] (Lam) to[out=-118, in=28] (N);
+
+  % 抛物线在底平面内：顶点 A，开口向右经 Ξ 与 Λ
+  \draw[conic] (Xi) to[out=-165, in=65] (A) to[out=-55, in=175] (Lam);
+
+  % 主要骨架线段
+  \draw[mainline] (E) -- (B);
+  \draw[mainline] (E) -- (Z) -- (M);
+  \draw[mainline] (Z) -- (N);
+  \draw[mainline] (A) -- (K);
+  \draw[mainline] (M) -- (N);
+  \draw[mainline] (Xi) -- (Lam);
+
+  % 右侧给定线段 ΓΔ (ΓH = 1/4 ΓΔ) 与比例中项 Θ
+  \draw[mainline] (4.25, 1.90) -- (4.25, -0.10);
+  \draw[mainline] (4.17, 1.90) -- (4.33, 1.90);
+  \draw[mainline] (4.17, 1.40) -- (4.33, 1.40);
+  \draw[mainline] (4.17, -0.10) -- (4.33, -0.10);
+  \node[lbl, right] at (4.30, 1.90) {$\Gamma$};
+  \node[lbl, right] at (4.30, 1.40) {$\mathrm{H}$};
+  \node[lbl, right] at (4.30, -0.10) {$\Delta$};
+
+  \draw[mainline] (4.95, 1.90) -- (4.95, -0.28);
+  \draw[mainline] (4.87, 1.90) -- (5.03, 1.90);
+  \draw[mainline] (4.87, -0.28) -- (5.03, -0.28);
+  \node[lbl, right] at (5.00, 0.80) {$\Theta$};
+
+  \foreach \p/\pos/\lab in {
+    E/left/{$\mathrm{E}$},
+    A/below left/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$},
+    Z/above left/{$\mathrm{Z}$},
+    K/above/{$\mathrm{K}$},
+    M/above right/{$\mathrm{M}$},
+    N/below/{$\mathrm{N}$},
+    Xi/above left/{$\Xi$},
+    Lam/below right/{$\Lambda$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.53：卷 I 命题 53 —— 给定斜纵坐标角作抛物线（归约到 I.52 与 I.49，Heiberg I, p. 165）
+% 精确构造：设 ∠ΘAE = 35° (弧度), A=(0,0), B=(2.2,0), Θ=(-2.4,0), ΓΔ=2*AΘ=4.8
+% E 在 AE 上满足 ΘE ⊥ AE => E = (-2.4*cos^2(35°), -2.4*sin(35°)*cos(35°)) = (-1.610, -1.128)
+% Λ=(0, -1.128), K=(-0.805, -1.128), 新抛物线顶点 K，轴沿 KΛ (向右)，过 A(0,0)：
+% p_new = KM = AΛ^2 / KΛ = 1.128^2 / 0.805 = 1.580!
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFiftyThree}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  \def\aTh{2.40}
+  \def\ang{35}
+  \pgfmathsetmacro{\xE}{-\aTh*cos(\ang)*cos(\ang)}
+  \pgfmathsetmacro{\yE}{-\aTh*sin(\ang)*cos(\ang)}
+  \pgfmathsetmacro{\xK}{0.5*\xE}
+  \pgfmathsetmacro{\pKM}{(\yE*\yE)/(-\xK)}
+
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (1.85, 0);
+  \coordinate (Theta) at (-\aTh, 0);
+  \coordinate (E) at (\xE, \yE);
+  \coordinate (Lam) at (0, \yE);
+  \coordinate (K) at (\xK, \yE);
+  \coordinate (H) at (\xK, 0);
+  \coordinate (Z) at (\xK, {0.5*\yE});
+  \coordinate (M) at (\xK, {\yE - \pKM});
+
+  % 精确抛物线：顶点 K(xK, yE)，向右开口，(y - yE)^2 = pKM * (x - xK)
+  \draw[conic, domain=-1.28:1.58, samples=80, smooth, variable=\t]
+    plot ({\xK + \t*\t/\pKM}, {\yE + \t});
+
+  \draw[mainline] (Theta) -- (B);
+  \draw[mainline] (Theta) -- (E);
+  \draw[mainline] (E) -- ($(E)!1.32!(A)$);
+  \draw[mainline] (E) -- ($(Lam)+(1.10,0)$);
+  \draw[mainline] (H) -- (M);
+  \draw[thinaux] (A) -- (Lam);
+
+  % 左侧给定直边 ΓΔ (示意长度 2*AΘ 缩小比例标示，免占满整页，实为 2*AΘ)
+  \draw[mainline] (-3.55, 0.25) -- (-3.55, -2.55);
+  \draw[mainline] (-3.63, 0.25) -- (-3.47, 0.25);
+  \draw[mainline] (-3.63, -2.55) -- (-3.47, -2.55);
+  \node[lbl, right] at (-3.50, 0.25) {$\Gamma$};
+  \node[lbl, right] at (-3.50, -2.55) {$\Delta$};
+
+  \foreach \p/\pos/\lab in {
+    Theta/above left/{$\Theta$},
+    H/above/{$\mathrm{H}$},
+    A/above left/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$},
+    Z/above left/{$\mathrm{Z}$},
+    E/below left/{$\mathrm{E}$},
+    K/below left/{$\mathrm{K}$},
+    Lam/below/{$\Lambda$},
+    M/right/{$\mathrm{M}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.54：卷 I 命题 54 —— 给定横边 AB 与直边 BΓ 在空间直圆锥中作双曲线（Heiberg I, p. 169）
+% 精确平面几何圆 + 空间圆锥截线立体投影
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFiftyFour}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  % 圆心 C=(0, 0.35), 半径 R=1.45；弦 AB 水平在 y=0 处 => xA = -sqrt(R^2-0.35^2) = -1.407, xB = +1.407
+  \def\rC{1.45}
+  \def\yC{0.35}
+  \pgfmathsetmacro{\xB}{sqrt(\rC*\rC - \yC*\yC)}
+  \coordinate (K) at (0, 0);
+  \coordinate (A) at (-\xB, 0);
+  \coordinate (B) at (\xB, 0);
+  \coordinate (E) at (0, {\yC - \rC});       % (0, -1.10)
+  \coordinate (Lam) at (0, {\yC + \rC});     % (0, 1.80)
+
+  % 取 M 在 KΛ 上 yM = 0.85 => Z 在圆右半上 xZ = sqrt(R^2 - (0.85-0.35)^2) = 1.361
+  \def\yM{0.85}
+  \pgfmathsetmacro{\xZ}{sqrt(\rC*\rC - (\yM-\yC)*(\yM-\yC))}
+  \coordinate (M) at (0, \yM);
+  \coordinate (Z) at (\xZ, \yM);
+
+  % EZ 交 AB 于 N；过 B 作 BΞ ∥ ZE 交 AZ 延长线于 Ξ
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lEZ] (E) -- (Z);
+    \path[name path=lAB] (A) -- (4.2, 0);
+    \path[name path=lAZ] (A) -- ($(A)!2.2!(Z)$);
+    \path[name path=lBXi] (B) -- ($(B) + 2.2*(Z) - 2.2*(E)$);
+    \path[name intersections={of=lEZ and lAB, by=N}];
+    \path[name intersections={of=lAZ and lBXi, by=Xi}];
+  \end{pgfinterruptboundingbox}
+
+  % 延长 ZΞ 至 H (t=2.4), 延长 ZB 至 Θ (t=2.4), 延长 MZ 交 HΘ 于 O, AB 延长交 HΘ 于 Δ
+  \coordinate (H) at ($(Z)!2.45!(Xi)$);
+  \coordinate (Theta) at ($(Z)!2.45!(B)$);
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lHTh] (H) -- (Theta);
+    \path[name path=lMZ] (M) -- ($(M)!3.5!(Z)$);
+    \path[name intersections={of=lHTh and lMZ, by=O}];
+    \path[name intersections={of=lHTh and lAB, by=Delta}];
+  \end{pgfinterruptboundingbox}
+
+  % 垂直向下示意直边 BΓ（在底平面内用透视稍向右前绘出，或按 Heiberg 图垂直向下）
+  \coordinate (G) at (\xB, -2.05);
+
+  % 透视纵深点 Π, P（在底圆 HΘ 与底面交线 ΠΔP 上）
+  \coordinate (Pi) at ($(Delta) + (0.28, 0.72)$);
+  \coordinate (P) at ($(Delta) + (-0.28, -0.72)$);
+
+  % 竖直平面内圆 AEBZ
+  \draw[mainline] (0, \yC) circle (\rC);
+
+  % 立体透视圆 BΞ 与圆 HΠP
+  \draw[thinaux] (Xi) to[out=-155, in=72] (B);
+  \draw[coneback] (Xi) to[out=-85, in=25] (B);
+  \draw[conebase] (H) to[out=-140, in=62] (Pi) to[out=-118, in=70] (Theta);
+  \draw[conebase] (H) to[out=-98, in=60] (P) to[out=-120, in=22] (Theta);
+
+  % 双曲线 ΠBP（顶点 B，开口向右经 Π 与 P）
+  \draw[conic] (Pi) to[out=-158, in=72] (B) to[out=-72, in=155] (P);
+
+  % 主线与辅助线
+  \draw[mainline] (A) -- ($(Delta)+(0.35,0)$);
+  \draw[mainline] (E) -- (Lam);
+  \draw[mainline] (M) -- (O);
+  \draw[mainline] (A) -- (H);
+  \draw[mainline] (E) -- (Z);
+  \draw[mainline] (Z) -- (Theta);
+  \draw[mainline] (B) -- (Xi);
+  \draw[mainline] (H) -- (Theta);
+  \draw[mainline] (B) -- (G);
+  \draw[mainline] (Pi) -- (P);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    K/below left/{$\mathrm{K}$},
+    N/below/{$\mathrm{N}$},
+    B/below left/{$\mathrm{B}$},
+    Delta/right/{$\Delta$},
+    E/below/{$\mathrm{E}$},
+    Lam/above/{$\Lambda$},
+    M/left/{$\mathrm{M}$},
+    Z/above left/{$\mathrm{Z}$},
+    Xi/above/{$\Xi$},
+    H/above right/{$\mathrm{H}$},
+    O/below right/{$\mathrm{O}$},
+    Theta/below left/{$\Theta$},
+    G/right/{$\Gamma$},
+    Pi/left/{$\Pi$},
+    P/below right/{$\mathrm{P}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=0.9pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.55：卷 I 命题 55 —— 给定斜纵坐标角作双曲线（归约到 I.54 与 I.50，Heiberg I, p. 173）
+% 精确平面几何构造：A=(0,0), Δ=(2.0,0), B=(4.0,0); 半圆 AZΔ 在下方，圆心(1,0), 半径1
+% 取 Z 在半圆上 θ=-118° => Z=(1+cos(-118°), sin(-118°)) = (0.5305, -0.8829)
+% 令给定斜角方向（如斜率 m=-0.62）过 Z 交 BA 延线于 H；过 A 平行于 ZH 交 ZΔ 于 Θ
+% 精确算出 ΔΛ = sqrt(ΔZ * ΔΘ), K 关于 Δ 对称于 Λ, M 在 AZ 延线上满足 ΛZ*ZM = AZ^2
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFiftyFive}{%
+\begin{tikzpicture}[geom, scale=1.05]
+  \coordinate (A) at (0, 0);
+  \coordinate (Delta) at (2.20, 0);
+  \coordinate (B) at (4.40, 0);
+
+  % 半圆 AZΔ（在下方：圆心 (1.10, 0), 半径 1.10）
+  \draw[thinaux] (0, 0) arc[start angle=180, end angle=360, radius=1.10];
+
+  % 取 Z 在半圆下方 (-132°): 既紧凑又保证 Θ, Λ, M, N 充分分离
+  \pgfmathsetmacro{\xZ}{1.10 + 1.10*cos(-132)}
+  \pgfmathsetmacro{\yZ}{1.10*sin(-132)}
+  \coordinate (Z) at (\xZ, \yZ);
+
+  % 给定角度方向：设 H = (-1.50, 0) 在 A 左侧，于是 ZH 方向向量为 Z - H
+  \coordinate (H) at (-1.50, 0);
+
+  % 求 ZΔ 与过 A 平行于 ZH 的直线的交点 Θ
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lZD] (Z) -- (Delta);
+    \path[name path=lATh] (A) -- ($(A) + 1.5*(Z) - 1.5*(H)$);
+    \path[name intersections={of=lZD and lATh, by=Theta}];
+  \end{pgfinterruptboundingbox}
+
+  % 精确计算 ΔZ, ΔΘ, 比例中项 ΔΛ = sqrt(ΔZ * ΔΘ), 并定位 Λ, K, M, N, O, Ξ
+  \pgfmathsetmacro{\dZD}{veclen(\xZ - 2.20, \yZ)}
+  % 用 TikZ calc/let 提取 Θ 坐标并算 exact ΔΛ
+  \path let \p1=(Theta), \p2=(Delta), \p3=(Z), \p4=(A) in
+    \pgfextra{
+      \pgfmathsetmacro{\dThD}{veclen(\x1-\x2, \y1-\y2)}
+      \pgfmathsetmacro{\dZDx}{veclen(\x3-\x2, \y3-\y2)}
+      \pgfmathsetmacro{\dLam}{sqrt(\dZDx * \dThD)}
+      \pgfmathsetmacro{\tLam}{\dLam / \dZDx}
+      \pgfmathsetmacro{\dAZ}{veclen(\x4-\x3, \y4-\y3)}
+      \pgfmathsetmacro{\dLZ}{\dZDx - \dLam}
+      \pgfmathsetmacro{\dZM}{\dAZ * \dAZ / \dLZ}
+      \pgfmathsetmacro{\tM}{1 + \dZM / \dAZ}
+    }
+    coordinate (Lam) at ($(Delta)!\tLam!(Z)$)
+    coordinate (K) at ($(Delta)!-\tLam!(Z)$)
+    coordinate (M) at ($(A)!\tM!(Z)$);
+
+  % 过 Λ 作 ΛN ⊥ KZ（即 ∥ AZ）交 KM 于 N，向上延交 AΘ 于 O、交 AB 于 Ξ
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lKM] (K) -- (M);
+    \path[name path=lLN] ($(Lam) - 2.5*(Z) + 2.5*(A)$) -- ($(Lam) + 3.8*(Z) - 3.8*(A)$);
+    \path[name path=lAxis] (-1.8, 0) -- (4.6, 0);
+    \path[name intersections={of=lKM and lLN, by=N}];
+    \path[name intersections={of=lATh and lLN, by=O}];
+    \path[name intersections={of=lAxis and lLN, by=Xi}];
+  \end{pgfinterruptboundingbox}
+
+  % 绘制以 KΛ 为实轴、Δ 为中心、经过 A 且在 A 处严格切于 AΘ 的精确双曲线 (b^2 = a*p/2)
+  \path let \p1=(Z), \p2=(Delta), \p3=(Lam), \p4=(N) in
+    \pgfextra{
+      \pgfmathsetmacro{\tmpAng}{atan2(\y1-\y2, \x1-\x2)}
+      \pgfmathsetmacro{\tmpA}{veclen(\x3-\x2, \y3-\y2)/28.45274}
+      \pgfmathsetmacro{\tmpP}{veclen(\x4-\x3, \y4-\y3)/28.45274}
+      \pgfmathsetmacro{\tmpB}{sqrt(\tmpA * \tmpP / 2)}
+      \xdef\angAxis{\tmpAng}
+      \xdef\aHyp{\tmpA}
+      \xdef\bHyp{\tmpB}
+    };
+  \begin{scope}[shift={(Delta)}, rotate={\angAxis}]
+    \draw[conic, domain=-1.10:1.25, samples=80, smooth, variable=\t]
+      plot ({\aHyp*cosh(\t)}, {\bHyp*sinh(\t)});
+  \end{scope}
+
+  % 竖直向下示意给定直边 AΓ
+  \coordinate (G) at (0, -2.25);
+
+  \draw[mainline] (H) -- (B);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (H) -- (Z);
+  \draw[mainline] (A) -- (Theta);
+  \draw[mainline] (K) -- (Z);
+  \draw[mainline] (A) -- (M);
+  \draw[mainline] (K) -- (M);
+  \draw[mainline] (Xi) -- (N);
+
+  \foreach \p/\pos/\lab in {
+    H/left/{$\mathrm{H}$},
+    A/above left/{$\mathrm{A}$},
+    Xi/above right/{$\Xi$},
+    Delta/above/{$\Delta$},
+    B/right/{$\mathrm{B}$},
+    O/above right/{$\mathrm{O}$},
+    Theta/below right/{$\Theta$},
+    Lam/below right/{$\Lambda$},
+    Z/left/{$\mathrm{Z}$},
+    K/above right/{$\mathrm{K}$},
+    N/below right/{$\mathrm{N}$},
+    M/below/{$\mathrm{M}$},
+    G/right/{$\Gamma$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=0.9pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.56：卷 I 命题 56 —— 给定 AB > AΓ 在空间直圆锥中作椭圆（Heiberg I, p. 177）
+% 精确竖直平面弓形 AΔB + 空间斜截直圆锥 HΘN
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFiftySix}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 竖直圆：圆心 (0, 0.45), 半径 R=1.65; 弦 AB 在 y=0 => xA = -sqrt(R^2-0.45^2) = -1.587, xB = +1.587
+  \def\rC{1.65}
+  \def\yC{0.45}
+  \pgfmathsetmacro{\xB}{sqrt(\rC*\rC - \yC*\yC)}
+  \coordinate (A) at (-\xB, 0);
+  \coordinate (B) at (\xB, 0);
+  \coordinate (Delta) at (0, {\yC + \rC}); % (0, 2.10)
+
+  % 取 AΞ = AΓ < AB：取 Ξ 在 AB 上，距 A 为 1.35 => xXi = -xB + 1.35
+  \pgfmathsetmacro{\xXi}{-\xB + 1.35}
+  \coordinate (Xi) at (\xXi, 0);
+
+  % 过 Ξ 作 ΞO ∥ ΔB 交 ΔA 于 O；过 O 作 OZ ∥ AB 交左弧 AΔ 于 Z；ΔZ 交 BA 延线于 E
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lDA] (Delta) -- (A);
+    \path[name path=lXiO] (Xi) -- ($(Xi) + 1.5*(Delta) - 1.5*(B)$);
+    \path[name intersections={of=lDA and lXiO, by=O}];
+  \end{pgfinterruptboundingbox}
+  % 由 O 的 y 坐标求左弧上精确点 Z
+  \path let \p1=(O) in
+    \pgfextra{
+      \pgfmathsetmacro{\yO}{\y1/28.45274}
+      \pgfmathsetmacro{\xZ}{-sqrt(\rC*\rC - (\yO - \yC)*(\yO - \yC))}
+    }
+    coordinate (Z) at (\xZ, \yO);
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lDZ] (Delta) -- ($(Delta)!2.6!(Z)$);
+    \path[name path=lAB] (-3.2, 0) -- (3.8, 0);
+    \path[name intersections={of=lDZ and lAB, by=E}];
+  \end{pgfinterruptboundingbox}
+
+  % 延长 ZA 至 H（在下方，取 t=2.75）
+  \coordinate (H) at ($(Z)!2.75!(A)$);
+  % 过 H 作 HΛ ∥ ΔE 交 AB 延线于 K、交 OZ 延线于 Λ、交 ZB 延线于 Θ
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lHL] (H) -- ($(H) + 3.2*(Delta) - 3.2*(E)$);
+    \path[name path=lOZ] (Z) -- ($(Z) + (5.2, 0)$);
+    \path[name path=lZB] (Z) -- ($(Z)!1.6!(B)$);
+    \path[name intersections={of=lHL and lAB, by=K}];
+    \path[name intersections={of=lHL and lOZ, by=Lam}];
+    \path[name intersections={of=lHL and lZB, by=Theta}];
+  \end{pgfinterruptboundingbox}
+
+  % 给定直边 AΓ（在底平面内用透视向右下绘出）与底圆底面交线 KM
+  \coordinate (G) at ($(A) + (0.95, -0.95)$);
+  \coordinate (M) at ($(K) + (0, -1.65)$);
+
+  % 竖直圆 AΔB
+  \draw[mainline] (0, \yC) circle (\rC);
+
+  % 立体透视圆锥底圆 HΘN（以 HΘ 为直径）
+  \coordinate (N) at ($0.5*(H) + 0.5*(Theta) + (0.38, -0.32)$);
+  \draw[conebase] (H) to[out=22, in=-148] (Theta);
+  \draw[conebase] (H) to[out=62, in=-118] (Theta);
+
+  % 水平底平面内的截线椭圆（长轴 AB）
+  \draw[conic] (0, 0) ellipse ({\xB} and {0.26});
+
+  % 主要骨架线
+  \draw[mainline] (E) -- (K);
+  \draw[mainline] (Delta) -- (E);
+  \draw[mainline] (Delta) -- (A);
+  \draw[mainline] (Delta) -- (B);
+  \draw[mainline] (Z) -- (Lam);
+  \draw[mainline] (Z) -- (H);
+  \draw[mainline] (Z) -- (Theta);
+  \draw[mainline] (H) -- (Lam);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (K) -- (M);
+  \draw[thinaux] (Xi) -- (O);
+
+  \foreach \p/\pos/\lab in {
+    E/left/{$\mathrm{E}$},
+    A/below left/{$\mathrm{A}$},
+    Xi/below right/{$\Xi$},
+    B/above right/{$\mathrm{B}$},
+    K/above left/{$\mathrm{K}$},
+    Delta/above/{$\Delta$},
+    O/above right/{$\mathrm{O}$},
+    Z/left/{$\mathrm{Z}$},
+    Lam/right/{$\Lambda$},
+    H/left/{$\mathrm{H}$},
+    Theta/below right/{$\Theta$},
+    N/below/{$\mathrm{N}$},
+    G/below right/{$\Gamma$},
+    M/right/{$\mathrm{M}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=0.9pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.57：卷 I 命题 57 —— 给定 AB < AΓ 作椭圆（转以长轴 EZ 归约到 I.56，Heiberg I, p. 181）
+% 点标：AB(短轴,中点Δ), AΓ(给定直边>AB), EΔZ(长轴, ZE^2=BA·AΓ), ZH(∥AB, AΓ:AB=EZ:ZH)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFiftySeven}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  % 取 AB = 2.0 (a=1.0), AΓ = 3.2 => ZE = sqrt(2.0*3.2) = 2.530 (半轴 1.265)
+  % ZH = EZ * AB / AΓ = 2.530 * 2.0 / 3.2 = 1.581 < EZ!
+  \def\aS{1.05}
+  \def\pG{2.85}
+  \pgfmathsetmacro{\bL}{sqrt(\aS*\pG)} % 半长轴 ΔZ = sqrt(a * p/2) ? 注意 ZE^2 = 2a * p => (2*bL)^2 = 2a * p => bL = sqrt(a*p/2)
+  \pgfmathsetmacro{\bHalf}{sqrt(\aS*\pG/2)}
+  \pgfmathsetmacro{\wZH}{2*\bHalf*(2*\aS)/\pG}
+
+  \coordinate (Delta) at (0, 0);
+  \coordinate (A) at (-\aS, 0);
+  \coordinate (B) at (\aS, 0);
+  \coordinate (Z) at (0, \bHalf);
+  \coordinate (E) at (0, -\bHalf);
+  \coordinate (G) at (-\aS, -\pG);
+  \coordinate (H) at (\wZH, \bHalf);
+
+  \draw[conic] (0, 0) ellipse ({\aS} and {\bHalf});
+
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (E) -- (Z);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (Z) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    Delta/above right/{$\Delta$},
+    B/right/{$\mathrm{B}$},
+    Z/above/{$\mathrm{Z}$},
+    E/below/{$\mathrm{E}$},
+    G/right/{$\Gamma$},
+    H/right/{$\mathrm{H}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.58：卷 I 命题 58 —— 给定斜纵坐标角作椭圆（归约到 I.56--57 与 I.50，Heiberg I, p. 183）
+% 精确构造：A=(0,0), E=(1.8,0), B=(3.6,0); 下方半圆 AZE（直径 AE, 圆心 (0.9,0), 半径 0.9）
+% 取 Z 在半圆上，过 Z 作斜弦 ZH 交 AE 于 H，过 A 作 AΔ ∥ ZH 交 EZ 延线于 Δ，
+% 算精确比例中项 EΘ = sqrt(ΔE * EZ)，K 对称于 Θ，Λ 在 AZ 延线上使 ΘZ*ZΛ = AZ^2，
+% ΘMΞ ⊥ ΘZ（∥ AZΛ）交 KΛ 延线于 M、交 AΔ 于 Ξ、交 BA 延线于 N！
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFiftyEight}{%
+\begin{tikzpicture}[geom, scale=1.04]
+  \coordinate (A) at (0, 0);
+  \coordinate (E) at (1.90, 0);
+  \coordinate (B) at (3.80, 0);
+
+  % 下方半圆 AZE (圆心 (0.95, 0), 半径 0.95)
+  \draw[thinaux] (0, 0) arc[start angle=180, end angle=360, radius=0.95];
+
+  % 取 Z 在半圆上 -52° => Z = (0.95 + 0.95*cos(-52°), 0.95*sin(-52°)) = (1.535, -0.749)
+  \pgfmathsetmacro{\xZ}{0.95 + 0.95*cos(-52)}
+  \pgfmathsetmacro{\yZ}{0.95*sin(-52)}
+  \coordinate (Z) at (\xZ, \yZ);
+
+  % 取 H = (1.05, 0) 在 A, E 之间 => 给定斜角方向为 ZH
+  \coordinate (H) at (1.05, 0);
+
+  % 交点 Δ = EZ 延线 ∩ (过 A ∥ ZH)
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lEZ] (E) -- ($(E)!3.2!(Z)$);
+    \path[name path=lAD] (A) -- ($(A) + 3.2*(Z) - 3.2*(H)$);
+    \path[name intersections={of=lEZ and lAD, by=Delta}];
+  \end{pgfinterruptboundingbox}
+
+  % 精确计算 EΘ = sqrt(ΔE * EZ), EK = EΘ, ΘZ * ZΛ = AZ^2
+  \path let \p1=(Delta), \p2=(E), \p3=(Z), \p4=(A) in
+    \pgfextra{
+      \pgfmathsetmacro{\dDE}{veclen(\x1-\x2, \y1-\y2)}
+      \pgfmathsetmacro{\dZE}{veclen(\x3-\x2, \y3-\y2)}
+      \pgfmathsetmacro{\dThE}{sqrt(\dDE * \dZE)}
+      \pgfmathsetmacro{\tTh}{\dThE / \dZE}
+      \pgfmathsetmacro{\dAZ}{veclen(\x4-\x3, \y4-\y3)}
+      \pgfmathsetmacro{\dThZ}{\dThE - \dZE}
+      \pgfmathsetmacro{\dZLam}{\dAZ * \dAZ / \dThZ}
+      \pgfmathsetmacro{\tLam}{1 + \dZLam / \dAZ}
+      \pgfmathsetmacro{\tmpAngE}{atan2(\y3-\y2, \x3-\x2)}
+      \pgfmathsetmacro{\tmpAE}{\dThE / 28.45274}
+      \xdef\angEll{\tmpAngE}
+      \xdef\aEll{\tmpAE}
+    }
+    coordinate (Theta) at ($(E)!\tTh!(Z)$)
+    coordinate (K) at ($(E)!-\tTh!(Z)$)
+    coordinate (Lam) at ($(A)!\tLam!(Z)$);
+
+  % 过 Θ 作 ΘMΞN ⊥ ΘZ（即 ∥ AZΛ）交 KΛ 延线于 M，交 AΔ 于 Ξ，交 BA 延线于 N
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lKL] (K) -- ($(K)!2.2!(Lam)$);
+    \path[name path=lThM] ($(Theta) - 2.6*(Lam) + 2.6*(A)$) -- ($(Theta) + 2.6*(Lam) - 2.6*(A)$);
+    \path[name path=lAxis] (-2.6, 0) -- (4.2, 0);
+    \path[name intersections={of=lKL and lThM, by=M}];
+    \path[name intersections={of=lAD and lThM, by=Xi}];
+    \path[name intersections={of=lAxis and lThM, by=N}];
+  \end{pgfinterruptboundingbox}
+
+  % 精确椭圆半轴 bEll = sqrt(aEll * (ΘM/2))
+  \path let \p1=(Theta), \p2=(M) in
+    \pgfextra{
+      \pgfmathsetmacro{\tmpL}{veclen(\x2-\x1, \y2-\y1)/28.45274}
+      \pgfmathsetmacro{\tmpBE}{sqrt(\aEll * \tmpL / 2)}
+      \xdef\bEll{\tmpBE}
+    };
+  \begin{scope}[shift={(E)}, rotate={\angEll}]
+    \draw[conic] (0, 0) ellipse ({\aEll} and {\bEll});
+  \end{scope}
+
+  % 向上绘制给定直边 AΓ
+  \coordinate (G) at (0, 1.95);
+
+  \draw[mainline] (N) -- (B);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (H) -- (Z);
+  \draw[mainline] (A) -- (Delta);
+  \draw[mainline] (K) -- (Delta);
+  \draw[mainline] (A) -- (Lam);
+  \draw[mainline] (K) -- (M);
+  \draw[mainline] (N) -- (M);
+
+  \foreach \p/\pos/\lab in {
+    N/above left/{$\mathrm{N}$},
+    A/above right/{$\mathrm{A}$},
+    H/above/{$\mathrm{H}$},
+    E/above right/{$\mathrm{E}$},
+    B/right/{$\mathrm{B}$},
+    G/right/{$\Gamma$},
+    K/above/{$\mathrm{K}$},
+    Z/right/{$\mathrm{Z}$},
+    Theta/below right/{$\Theta$},
+    Delta/below/{$\Delta$},
+    Xi/below left/{$\Xi$},
+    Lam/above right/{$\Lambda$},
+    M/below right/{$\mathrm{M}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=0.9pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.59：卷 I 命题 59 —— 给定横边 BE、直边 BΘ 与斜角 H 作对置截线（Heiberg I, p. 187）
+% 点标：BE(横边), BΘ=EK(等长直边), H(给定斜角), ABΓ 与 ΔEZ(对置两支)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFiftyNine}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\aH{1.30}
+  \def\bH{1.05}
+  \coordinate (B) at (-\aH, 0);
+  \coordinate (E) at (\aH, 0);
+  \coordinate (Theta) at (-\aH, -1.65);
+  \coordinate (K) at (\aH, -1.65);
+
+  \draw[conic, domain=-1.05:1.05, samples=80, smooth, variable=\t]
+    plot ({-\aH*cosh(\t)}, {\bH*sinh(\t)});
+  \draw[conic, domain=-1.05:1.05, samples=80, smooth, variable=\t]
+    plot ({\aH*cosh(\t)}, {\bH*sinh(\t)});
+
+  \coordinate (A) at ({-\aH*cosh(1.05)}, {\bH*sinh(1.05)});
+  \coordinate (G) at ({-\aH*cosh(1.05)}, {-\bH*sinh(1.05)});
+  \coordinate (Delta) at ({\aH*cosh(1.05)}, {\bH*sinh(1.05)});
+  \coordinate (Z) at ({\aH*cosh(1.05)}, {-\bH*sinh(1.05)});
+
+  \draw[mainline] (B) -- (E);
+  \draw[mainline] (B) -- (Theta);
+  \draw[mainline] (E) -- (K);
+
+  % 中下方标出给定斜角 H
+  \draw[mainline] (-0.42, -1.15) -- (0.52, -1.15);
+  \draw[mainline] (-0.42, -1.15) -- (0.18, -0.58);
+  \node[lbl] at (0.05, -0.95) {$\mathrm{H}$};
+
+  \foreach \p/\pos/\lab in {
+    B/below left/{$\mathrm{B}$},
+    E/below right/{$\mathrm{E}$},
+    Theta/right/{$\Theta$},
+    K/right/{$\mathrm{K}$},
+    A/above left/{$\mathrm{A}$},
+    G/below left/{$\Gamma$},
+    Delta/above right/{$\Delta$},
+    Z/below right/{$\mathrm{Z}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.60：卷 I 命题 60 —— 给定两互相平分的线段 AΓ, ΔE 作共轭对置截线（Heiberg I, p. 189）
+% 点标：AΓ 与 ΔE(互平分于中心B), ΓΛ⊥AΓ(AΓ·ΓΛ=ΔE^2), ΔP⊥ΔE(ΔE·ΔP=AΓ^2, 抄本重作Z),
+%       左右支 ZAH, ΘΓK; 上下支 MΔN, OEΞ
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropSixty}{%
+\begin{tikzpicture}[geom, scale=0.96]
+  \def\aH{1.35}
+  \def\bH{1.05}
+  \coordinate (B) at (0, 0);
+  \coordinate (G) at (-\aH, 0);
+  \coordinate (A) at (\aH, 0);
+  \coordinate (Delta) at (0, \bH);
+  \coordinate (E) at (0, -\bH);
+  \coordinate (Lam) at (-\aH, -1.18);
+  \coordinate (P) at (1.15, \bH); % 原手稿也标 Z，Halley 改作 P，图中标 P(Z)（并在注中交代）
+
+  % 左右共轭双曲线 ZAH, ΘΓK
+  \draw[conic, domain=-0.92:0.92, samples=80, smooth, variable=\t]
+    plot ({-\aH*cosh(\t)}, {\bH*sinh(\t)});
+  \draw[conic, domain=-0.92:0.92, samples=80, smooth, variable=\t]
+    plot ({\aH*cosh(\t)}, {\bH*sinh(\t)});
+  % 上下共轭双曲线 MΔN, OEΞ
+  \draw[conic, domain=-0.88:0.88, samples=80, smooth, variable=\t]
+    plot ({\aH*sinh(\t)}, {\bH*cosh(\t)});
+  \draw[conic, domain=-0.88:0.88, samples=80, smooth, variable=\t]
+    plot ({\aH*sinh(\t)}, {-\bH*cosh(\t)});
+
+  \coordinate (Theta) at ({-\aH*cosh(0.92)}, {\bH*sinh(0.92)});
+  \coordinate (K) at ({-\aH*cosh(0.92)}, {-\bH*sinh(0.92)});
+  \coordinate (Z1) at ({\aH*cosh(0.92)}, {\bH*sinh(0.92)});
+  \coordinate (H) at ({\aH*cosh(0.92)}, {-\bH*sinh(0.92)});
+  \coordinate (M) at ({-\aH*sinh(0.88)}, {\bH*cosh(0.88)});
+  \coordinate (N) at ({\aH*sinh(0.88)}, {\bH*cosh(0.88)});
+  \coordinate (O) at ({-\aH*sinh(0.88)}, {-\bH*cosh(0.88)});
+  \coordinate (Xi) at ({\aH*sinh(0.88)}, {-\bH*cosh(0.88)});
+
+  \draw[mainline] (G) -- (A);
+  \draw[mainline] (E) -- (Delta);
+  \draw[mainline] (G) -- (Lam);
+  \draw[mainline] (Delta) -- (P);
+
+  \foreach \p/\pos/\lab in {
+    B/above right/{$\mathrm{B}$},
+    G/left/{$\Gamma$},
+    A/right/{$\mathrm{A}$},
+    Delta/above left/{$\Delta$},
+    E/below/{$\mathrm{E}$},
+    Lam/below right/{$\Lambda$},
+    P/below/{$\mathrm{P}(\mathrm{Z})$},
+    Theta/left/{$\Theta$},
+    K/left/{$\mathrm{K}$},
+    Z1/right/{$\mathrm{Z}$},
+    H/right/{$\mathrm{H}$},
+    M/above/{$\mathrm{M}$},
+    N/above/{$\mathrm{N}$},
+    O/below/{$\mathrm{O}$},
+    Xi/below/{$\Xi$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 欧托基奥斯古注三幅辅助作图引理图：E.1.54、E.1.55、E.1.58（Heiberg II, pp. 275, 279, 281）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusPropFiftyFour}{%
+\begin{tikzpicture}[geom, scale=0.82]
+  % 外圆（以 ZE 为直径，圆心 H=(0,-0.32), R=1.72）与内圆（以 MΛ 为直径，经 A, B）
+  \def\yH{-0.32}
+  \def\rOut{1.72}
+  \pgfmathsetmacro{\xK}{sqrt(\rOut*\rOut - \yH*\yH)}
+  \def\xB{1.15}
+  \pgfmathsetmacro{\sFac}{\xB / \xK}
+
+  \coordinate (Delta) at (0, 0);
+  \coordinate (H) at (0, \yH);
+  \coordinate (Z) at (0, {\yH + \rOut});
+  \coordinate (E) at (0, {\yH - \rOut});
+  \coordinate (Theta) at (-\xK, 0);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (A) at (-\xB, 0);
+  \coordinate (B) at (\xB, 0);
+  \coordinate (M) at (0, {\sFac*(\yH + \rOut)});
+  \coordinate (Lam) at (0, {\sFac*(\yH - \rOut)});
+  \coordinate (G) at (\xB, -1.25);
+
+  \draw[mainline] (0, \yH) circle (\rOut);
+  \draw[conic] (0, {\sFac*\yH}) circle ({\sFac*\rOut});
+
+  \draw[mainline] (Theta) -- (K);
+  \draw[mainline] (E) -- (Z);
+  \draw[thinaux] (Z) -- (Theta) -- (E) -- (K) -- cycle;
+  \draw[mainline] (M) -- (A) -- (Lam) -- (B) -- cycle;
+  \draw[mainline] (B) -- (G);
+
+  \foreach \p/\pos/\lab in {
+    Z/above/{$\mathrm{Z}$},
+    M/below right/{$\mathrm{M}$},
+    Delta/above right/{$\Delta$},
+    H/right/{$\mathrm{H}$},
+    Lam/above left/{$\Lambda$},
+    E/below/{$\mathrm{E}$},
+    Theta/left/{$\Theta$},
+    A/below left/{$\mathrm{A}$},
+    B/above right/{$\mathrm{B}$},
+    K/right/{$\mathrm{K}$},
+    G/below right/{$\Gamma$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=0.9pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+\newcommand{\figEutociusPropFiftyFive}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  % 半圆 ABΓ（直径 AΓ, 圆心 Λ=(0,0), 半径 R=1.65）在下方
+  \def\rS{1.65}
+  \coordinate (A) at (-\rS, 0);
+  \coordinate (Lam) at (0, 0);
+  \coordinate (G) at (\rS, 0);
+
+  \draw[mainline] (A) arc[start angle=180, end angle=360, radius=\rS];
+
+  % 取弦 ΓB 斜倾角 36°（过 Γ 向左下），从圆心 Λ 作垂线 ΛΣN 交弧于 N (-54°)
+  \pgfmathsetmacro{\angN}{-54}
+  \coordinate (N) at ({\rS*cos(\angN)}, {\rS*sin(\angN)});
+  % B 在半圆上，使 N 为弧 ΓB 中点 => B 角度 = 2*angN = -108°
+  \coordinate (B) at ({\rS*cos(2*\angN)}, {\rS*sin(2*\angN)});
+
+  % 切线 NM 平行于 ΓB，交 AΓ 延线于 M (xM = R / cos(-54°) = 2.807)
+  \pgfmathsetmacro{\xM}{\rS / cos(\angN)}
+  \coordinate (M) at (\xM, 0);
+
+  % 沿切线 NM 取 Ξ 在 N, M 之间（如 0.45 处），对称取 O 在 N 另一侧使 NO = ΞN
+  \coordinate (Xi) at ($(N)!0.42!(M)$);
+  \coordinate (O) at ($(N)!-0.42!(M)$);
+
+  % ΛΞ, ΛO 交半圆于 P, Π
+  \path let \p1=(Xi), \p2=(O) in
+    \pgfextra{
+      \pgfmathsetmacro{\aP}{atan2(\y1, \x1)}
+      \pgfmathsetmacro{\aPi}{atan2(\y2, \x2)}
+    }
+    coordinate (P) at ({\rS*cos(\aP)}, {\rS*sin(\aP)})
+    coordinate (Pi) at ({\rS*cos(\aPi)}, {\rS*sin(\aPi)});
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lAxis] (-\rS, 0) -- (3.2, 0);
+    \path[name path=lPiP] (Pi) -- ($(Pi)!2.4!(P)$);
+    \path[name path=lGB] (G) -- (B);
+    \path[name path=lLN] (Lam) -- (N);
+    \path[name intersections={of=lAxis and lPiP, by=Delta}];
+    \path[name intersections={of=lGB and lLN, by=Sigma}];
+  \end{pgfinterruptboundingbox}
+
+  \draw[mainline] (A) -- (M);
+  \draw[mainline] (O) -- (M);
+  \draw[mainline] (G) -- (B);
+  \draw[mainline] (Pi) -- (Delta);
+  \draw[thinaux] (Lam) -- (N);
+  \draw[thinaux] (Lam) -- (Xi);
+  \draw[thinaux] (Lam) -- (O);
+
+  % 右侧比例线段 EZ, ZH (ZΘ=EZ, K 为 ΘH 中点)
+  \draw[mainline] (3.45, -1.10) -- (5.55, -1.10);
+  \draw[mainline] (5.55, -1.10) -- (5.55, -0.15);
+  \foreach \x/\lab in {3.45/$\mathrm{H}$, 4.08/$\mathrm{K}$, 4.72/$\Theta$, 5.55/$\mathrm{Z}$} {
+    \draw[mainline] (\x, -1.17) -- (\x, -1.03);
+    \node[lbl, below] at (\x, -1.15) {\lab};
+  }
+  \node[lbl, right] at (5.55, -0.15) {$\mathrm{E}$};
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$},
+    Lam/above/{$\Lambda$},
+    G/above/{$\Gamma$},
+    Delta/above/{$\Delta$},
+    M/right/{$\mathrm{M}$},
+    B/below left/{$\mathrm{B}$},
+    Sigma/right/{$\Sigma$},
+    N/below right/{$\mathrm{N}$},
+    Xi/below right/{$\Xi$},
+    O/below/{$\mathrm{O}$},
+    Pi/below left/{$\Pi$},
+    P/above/{$\mathrm{P}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=0.9pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+\newcommand{\figEutociusPropFiftyEight}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 完整圆（圆心 K=(0,0), 直径 AΓ, R=1.45）
+  \def\rS{1.45}
+  \coordinate (K) at (0, 0);
+  \coordinate (A) at (-\rS, 0);
+  \coordinate (G) at (\rS, 0);
+  \draw[mainline] (0, 0) circle (\rS);
+
+  % 弦 AB 在左下方，KΛ ⊥ AB 交圆于 Λ (-145°), B 在 -110°? 让 Λ 为弧 AB 中点：A=180°, Λ=-145° => B=-110°!
+  \pgfmathsetmacro{\angL}{-145}
+  \coordinate (Lam) at ({\rS*cos(\angL)}, {\rS*sin(\angL)});
+  \coordinate (B) at ({\rS*cos(-110)}, {\rS*sin(-110)});
+
+  % 过 Λ 作切线 ΛM（∥ AB）交 ΓA 延线于 M (xM = R/cos(-145°) = -1.770)
+  \pgfmathsetmacro{\xM}{\rS / cos(\angL)}
+  \coordinate (M) at (\xM, 0);
+
+  % 切线方向 (沿 Λ->M 向上左取 N，向下右取 Ξ 使 ΛΞ = ΛN)
+  \coordinate (N) at ($(Lam)!1.85!(M)$);
+  \coordinate (Xi) at ($(Lam)!-1.85!(M)$);
+
+  % NK 与 ΞK 延长分别交圆于 O 与 Π
+  \path let \p1=(N), \p2=(Xi) in
+    \pgfextra{
+      \pgfmathsetmacro{\aO}{atan2(-\y1, -\x1)}
+      \pgfmathsetmacro{\aPi}{atan2(-\y2, -\x2)}
+    }
+    coordinate (O) at ({\rS*cos(\aO)}, {\rS*sin(\aO)})
+    coordinate (Pi) at ({\rS*cos(\aPi)}, {\rS*sin(\aPi)});
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lAxis] (-2.2, 0) -- (1.8, 0);
+    \path[name path=lOPi] (O) -- (Pi);
+    \path[name intersections={of=lAxis and lOPi, by=P}];
+  \end{pgfinterruptboundingbox}
+
+  \draw[mainline] (M) -- (G);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (N) -- (Xi);
+  \draw[mainline] (N) -- (O);
+  \draw[mainline] (Xi) -- (Pi);
+  \draw[mainline] (O) -- (Pi);
+  \draw[thinaux] (K) -- (Lam);
+
+  % 右下方辅助比例线段 ΔE, EZ, ZH (Θ 为 EH 中点)
+  \draw[mainline] (2.15, -1.35) -- (4.55, -1.35);
+  \draw[mainline] (4.55, -1.35) -- (4.55, -2.15);
+  \foreach \x/\lab in {2.15/$\mathrm{H}$, 2.95/$\mathrm{Z}$, 3.35/$\Theta$} {
+    \draw[mainline] (\x, -1.42) -- (\x, -1.28);
+    \node[lbl, below] at (\x, -1.40) {\lab};
+  }
+  \draw[mainline] (4.55, -1.42) -- (4.55, -1.28);
+  \node[lbl, above] at (4.55, -1.26) {$\mathrm{E}$};
+  \node[lbl, left] at (4.55, -2.15) {$\Delta$};
+
+  \foreach \p/\pos/\lab in {
+    M/left/{$\mathrm{M}$},
+    A/above left/{$\mathrm{A}$},
+    K/below left/{$\mathrm{K}$},
+    P/below left/{$\mathrm{P}$},
+    G/right/{$\Gamma$},
+    Lam/left/{$\Lambda$},
+    B/below right/{$\mathrm{B}$},
+    N/above left/{$\mathrm{N}$},
+    Xi/below right/{$\Xi$},
+    Pi/above/{$\Pi$},
+    O/right/{$\mathrm{O}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=0.9pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}

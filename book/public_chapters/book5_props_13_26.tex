@@ -1,0 +1,618 @@
+% =============================================================================
+% book/public_chapters/book5_props_13_26.tex
+% 第五卷 命题 13--26（轴上极小线段逆定理、椭圆短轴极大极小线段与唯一性）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book V, pp. 12--21）
+% 现代学术书面汉语风格，遵循 la-to-zh / grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+% =============================================================================
+\section{轴上极小线段逆定理（命题 13--15）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 V.13
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.13}{抛物线轴上极小线段的逆定理}{Halley 1710, p.\,12}
+\halleypage{12}%
+
+\begin{protasis}
+如果从抛物线轴上任一点向截线引一条与轴成角的极小线段，那么它与轴（朝向顶点方向）所夹的角必为锐角；且从该极小线段端点向轴所作的垂线必从轴上截出等于直边一半的一段。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB}$，主轴 $\gseg{B\Gamma}$（顶点 $\mathrm{B}$）；从轴上点 $\Gamma$ 所引极小线段 $\gseg{A\Gamma}$；点 $\Delta$ 在 $\gseg{B\Gamma}$ 上且 $\gseg{\Gamma\Delta}=\frac{1}{2}p$；反证垂线 $\gseg{\Delta E}$（交曲线于 $\mathrm{E}$）及连线 $\gseg{\Gamma E}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThirteen
+  \caption{卷 V 命题 13：抛物线轴上极小线段 $\gseg{A\Gamma}$ 必满足次法距 $\gseg{\Delta\Gamma}=p/2$ 且 $\gang{A\Gamma B}$ 为锐角（Halley p.\,12 点标）}
+  \label{fig:V.13}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为抛物线，其轴为 $\gseg{B\Gamma}$，$\gseg{A\Gamma}$ 为从轴上点 $\Gamma$ 引向抛物线的极小线段。我断言：$\gang{A\Gamma B}$ 为锐角，且从点 $\mathrm{A}$ 向轴 $\gseg{B\Gamma}$ 所作垂线从轴上截出等于直边一半的线段。
+
+因为 $\gseg{A\Gamma}$ 是极小线段，所以 $\gseg{B\Gamma}$ 必大于直边的一半。否则，$\gseg{B\Gamma}$ 要么等于直边的一半，要么小于直边的一半：如果等于直边的一半，那么由本卷命题 4\apollref{V.4} 可知 $\gseg{B\Gamma}$ 本身就是极小线段；如果小于直边的一半，那么由本卷命题 7\apollref{V.7} 可知 $\gseg{B\Gamma}$ 也是极小线段——在两种情形下都有 $\gseg{B\Gamma}<\gseg{\Gamma A}$，这与 $\gseg{A\Gamma}$ 为极小线段的假设相矛盾。因此 $\gseg{B\Gamma}$ 必大于直边的一半。
+
+于是可在 $\gseg{B\Gamma}$ 内部截取 $\gseg{\Gamma\Delta}$ 等于直边的一半。我断言：在点 $\Delta$ 处向轴所作垂线必经过点 $\mathrm{A}$。否则，设该垂线交曲线于另一点 $\mathrm{E}$，连接 $\gseg{\Gamma E}$；那么根据本卷命题 8\apollref{V.8}，$\gseg{\Gamma E}$ 是从点 $\Gamma$ 引向截线的极小线段，这与 $\gseg{A\Gamma}$ 为极小线段（从而 $\gseg{A\Gamma}<\gseg{\Gamma E}$）相矛盾。因此，在点 $\Delta$ 处所作垂线必经过点 $\mathrm{A}$，从而 $\gseg{\Delta\Gamma}$ 等于直边的一半；又因为 $\gang{B\Delta A}$ 为直角，所以 $\gang{A\Gamma B}$ 必为锐角。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop13}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.14
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.14}{双曲线轴上极小线段的逆定理}{Halley 1710, pp.\,12--13}
+\halleypage{12--13}%
+
+\begin{protasis}
+如果从双曲线轴上一点向截线引一条与轴成邻补角的极小线段，那么它朝向截线顶点的一角必为锐角；且如果从该极小线段端点向轴作垂线，那么垂足必将截线中心与该极小线段起点之间的轴段按横直径对直边之比分割，其中靠近中心的一段对应于横直径。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB}$，主轴 $\gseg{B\Gamma}$（顶点 $\mathrm{B}$、中心 $\Delta$）；从轴上点 $\Gamma$ 所引极小线段 $\gseg{A\Gamma}$；分点 $\mathrm{E}$ 在 $\gseg{B\Gamma}$ 上且 $\gseg{\Delta E}:\gseg{E\Gamma}=d:p$；反证垂线 $\gseg{EZ}$ 及连线 $\gseg{\Gamma Z}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFourteen
+  \caption{卷 V 命题 14：双曲线轴上极小线段 $\gseg{A\Gamma}$ 的纵坐标垂足 $\mathrm{E}$ 必满足 $\gseg{\Delta E}:\gseg{E\Gamma}=d:p$（Halley p.\,13 点标）}
+  \label{fig:V.14}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为双曲线，主轴为 $\gseg{B\Gamma}$，中心为 $\Delta$，$\gseg{A\Gamma}$ 为从点 $\Gamma$ 引出的极小线段。我断言：$\gang{A\Gamma B}$ 为锐角，且从点 $\mathrm{A}$ 向轴 $\gseg{B\Gamma}$ 所作垂线按横轴对直边之比分割 $\gseg{\Gamma\Delta}$。
+
+由本卷命题 5 与命题 7\apollref{V.5, V.7} 可知，线段 $\gseg{B\Gamma}$ 必大于直边的一半（否则 $\gseg{B\Gamma}$ 本身就是极小线段，矛盾）；而 $\gseg{B\Delta}$ 等于半横轴，因此比 $\gseg{\Delta B}:\gseg{B\Gamma}$ 小于横轴对直边之比。所以可在 $\gseg{B\Gamma}$ 之间取分点 $\mathrm{E}$ 分割 $\gseg{\Delta\Gamma}$，使 $\gseg{\Delta E}:\gseg{E\Gamma}$ 等于横轴与直边之比。
+
+我断言：在点 $\mathrm{E}$ 处向 $\gseg{\Delta\Gamma}$ 所作垂线必经过点 $\mathrm{A}$。否则，设该垂线为 $\gseg{EZ}$（交曲线于 $\mathrm{Z}$），连接 $\gseg{\Gamma Z}$；那么由本卷命题 9\apollref{V.9}，$\gseg{\Gamma Z}$ 为从点 $\Gamma$ 引向截线的极小线段，这与 $\gseg{A\Gamma}$ 为极小线段的假设相矛盾。因此，在点 $\mathrm{E}$ 处所作垂线必经过点 $\mathrm{A}$，所以 $\gang{A\Gamma B}$ 为锐角，且从 $\mathrm{A}$ 所作垂线按 $\gseg{\Delta E}:\gseg{E\Gamma}=\text{横轴}:\text{直边}$ 分割 $\gseg{\Gamma\Delta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop14}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.15
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.15}{椭圆长轴上极小线段的逆定理}{Halley 1710, p.\,13}
+\halleypage{13}%
+
+\begin{protasis}
+从椭圆长轴上给定一点向截线引一条极小线段：如果该极小线段经过截线中心，那么它必垂直于长轴；如果它经过长轴上另一点，那么它与长轴朝向中心一侧所夹的角必为钝角，且从该极小线段端点向长轴所作垂线的垂足必落在起点与截线顶点之间，使垂足与中心之间的截段对垂足与该起点之间的截段之比，等于横直径与直边之比。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$（顶点 $\Gamma,\mathrm{A}$）、中心 $\mathrm{I}$；过中心 $\mathrm{I}$ 的极小线段 $\gseg{IB}$（反证垂线 $\gseg{I\Delta}$）；轴上另一点 $\mathrm{H}$（在 $\Gamma,\mathrm{I}$ 之间）及其极小线段 $\gseg{HZ}$；分点 $\mathrm{K}$ 在 $\gseg{\Gamma H}$ 之间且 $\gseg{IK}:\gseg{KH}=d:p$；反证垂线 $\gseg{K\Lambda}$ 及连线 $\gseg{H\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFifteen
+  \caption{卷 V 命题 15：椭圆长轴中心处的极小线段垂直于长轴，一般点 $\mathrm{H}$ 处的极小线段 $\gseg{HZ}$ 满足 $\gang{ZHI}$ 为钝角且 $\gseg{IK}:\gseg{KH}=d:p$（Halley p.\,13 点标）}
+  \label{fig:V.15}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其长轴为 $\gseg{A\Gamma}$，中心为 $\mathrm{I}$。首先设从中心 $\mathrm{I}$ 向截线引出极小线段 $\gseg{IB}$。我断言：$\gseg{IB}$ 垂直于 $\gseg{A\Gamma}$。否则，设 $\gseg{I\Delta}$ 垂直于 $\gseg{A\Gamma}$，那么由本卷命题 11\apollref{V.11} 可知 $\gseg{I\Delta}$ 是从点 $\mathrm{I}$ 可引的极小线段，这与 $\gseg{IB}$ 为极小线段的假设相矛盾。因此 $\gseg{IB}\perp\gseg{A\Gamma}$。
+
+其次，在长轴上另取一点 $\mathrm{H}$，设 $\gseg{HZ}$ 为从点 $\mathrm{H}$ 引出的极小线段。我断言：$\gang{ZHI}$ 为钝角，且从 $\mathrm{Z}$ 向 $\gseg{A\Gamma}$ 所作垂线的垂足与中心 $\mathrm{I}$ 之间的截段，对该垂足与点 $\mathrm{H}$ 之间的截段之比，等于横轴与直边之比。
+
+因为 $\gseg{ZH}$ 是从 $\mathrm{H}$ 引出的极小线段，由本卷命题 6 与命题 7\apollref{V.6, V.7} 可知 $\gseg{H\Gamma}$ 必大于直边的一半；又 $\gseg{I\Gamma}$ 为半横轴，所以比 $\gseg{I\Gamma}:\gseg{H\Gamma}$ 小于横轴对直边之比。于是必可在 $\gseg{H\Gamma}$ 内部取分点 $\mathrm{K}$，使 $\gseg{IK}:\gseg{KH}$ 等于横轴与直边之比。
+
+我断言：在点 $\mathrm{K}$ 处向长轴所作垂线交截线于点 $\mathrm{Z}$。否则，设它交截线于另一点 $\Lambda$，连接 $\gseg{H\Lambda}$；那么根据本卷命题 10\apollref{V.10}，$\gseg{H\Lambda}$ 为从点 $\mathrm{H}$ 引向截线的极小线段，与 $\gseg{HZ}$ 为极小线段相矛盾。因此在 $\mathrm{K}$ 处所作垂线必交截线于 $\mathrm{Z}$，于是因为 $\gang{ZKH}$ 为直角且 $\mathrm{K}$ 位于 $\Gamma,\mathrm{H}$ 之间，$\gang{IHZ}$ 必为钝角，且从 $\mathrm{Z}$ 所作垂线 $\gseg{ZK}$ 满足 $\gseg{IK}:\gseg{KH}=\text{横轴}:\text{直边}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop15}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+\section{椭圆短轴上的极大线段及其平方差公式（命题 16--22）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 V.16
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.16}{椭圆短轴上距顶点半直边处（落在椭圆内）的极大线段与平方差公式}{Halley 1710, pp.\,14--15}
+\halleypage{14--15}%
+
+\begin{protasis}
+如果在椭圆的短轴上取一点，使其到该轴顶点的距离等于短轴对应的直边的一半（设此点仍落在椭圆内部）；那么从该点向截线所引一切直线中，最长的是等于直边一半的短轴截段，最短的是短轴的其余部分；其余各线段中，越靠近极大线段的越长，越远离它的越短；并且极大线段的平方超出所引任意其他线段平方的差，等于以纵坐标线与短轴顶点之间截段为边所作的矩形，该矩形相似于以短轴及“短轴直边超出短轴之差”所围成的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，短轴 $\gseg{A\Gamma}$（顶点 $\Gamma$、对顶点 $\mathrm{A}$、中心 $\Pi$）；点 $\Delta$ 在 $\Pi,\mathrm{A}$ 之间且 $\gseg{\Gamma\Delta}=\frac{1}{2}p'$（$p'$ 为短轴对应的直边）；直边的一半 $\gseg{\Gamma\Xi}=\gseg{\Gamma\Delta}$；直线 $\gseg{\Xi\Pi}$ 延长交底线 $\gseg{AX}$ 于 $\mathrm{X}$，直线 $\gseg{\Xi\Delta}$ 延长交 $\gseg{AX}$ 于 $\mathrm{P}$；曲线上点 $\mathrm{Z},\mathrm{E},\mathrm{B},\mathrm{H}$ 及其水平纵坐标线 $\gseg{Z\Theta TM},\gseg{EK},\gseg{B\Sigma\Delta},\gseg{\Upsilon\gamma H\Lambda}$（其中 $\Theta,\mathrm{K},\Delta,\Lambda$ 在短轴上，$\mathrm{T},\Sigma,\Upsilon$ 在 $\gseg{\Xi X}$ 上，$\mathrm{M},\gamma$ 在 $\gseg{\Xi P}$ 上）；平行于短轴 $\gseg{A\Gamma}$ 的垂线 $\gseg{T\tau},\gseg{M\xi}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSixteen
+  \caption{卷 V 命题 16：椭圆短轴上 $\gseg{\Gamma\Delta}=p'/2<2b$（落在椭圆内）处的极大线段 $\gseg{\Gamma\Delta}$、极小线段 $\gseg{\Delta A}$ 与平方差矩形 $\gseg{TM\tau\xi}$（Halley p.\,14 点标）}
+  \label{fig:V.16}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其短轴为 $\gseg{A\Gamma}$，中心为 $\Pi$；在短轴上取点 $\Delta$，使 $\gseg{\Gamma\Delta}$ 等于短轴对应的直边的一半（因为直边大于短轴，所以 $\Delta$ 越过中心 $\Pi$ 落在 $\Pi,\mathrm{A}$ 之间）。我断言：$\gseg{\Delta\Gamma}$ 长于从点 $\Delta$ 引向截线的任何其他直线，$\gseg{\Delta A}$ 是其中最短的一条；越靠近 $\gseg{\Delta\Gamma}$ 的长于越远离它的；并且 $\gsq{\Gamma\Delta}$ 超出任意其他线段平方的差，等于以该线段纵坐标垂足与顶点 $\Gamma$ 之间截段为边、且相似于以短轴及“短轴直边超出短轴之差”所围矩形的矩形。
+
+从 $\Delta$ 引线段 $\gseg{\Delta Z},\gseg{\Delta E},\gseg{\Delta B},\gseg{\Delta H}$，其中 $\gseg{\Delta B}\perp\gseg{A\Gamma}$；作直边的一半 $\gseg{\Gamma\Xi}$，连接并延长 $\gseg{\Xi\Pi}$ 与 $\gseg{\Xi\Delta}$；再作纵坐标线 $\gseg{Z\Theta},\gseg{EK},\gseg{H\Lambda}$，并过点 $\mathrm{A}$ 作与它们平行的直线 $\gseg{AX}$。设 $\gseg{Z\Theta}$ 延长后分别交 $\gseg{\Xi\Pi},\gseg{\Xi\Delta}$ 于点 $\mathrm{T},\mathrm{M}$，并作平行于短轴 $\gseg{A\Gamma}$ 的两条垂线 $\gseg{M\xi},\gseg{T\tau}$。
+
+首先考察 $\gseg{\Delta Z}$。因为 $\gseg{\Gamma\Delta}=\gseg{\Gamma\Xi}$，所以 $\gsq{\Gamma\Delta}=2\,\gtri{\Gamma\Delta\Xi}$ 且 $\gsq{\Theta\Delta}=2\,\gtri{\Theta\Delta M}$；又由本卷命题 1\apollref{V.1} 可知 $\gsq{\Theta Z}=2\cdot\text{梯形 }\gseg{\Gamma\Xi\Theta T}$。两项相加后从 $\gsq{\Gamma\Delta}$ 中减去，得
+\[
+\gsq{\Gamma\Delta}-\gsq{\Delta Z}=2\,\gtri{TM\Xi}=\text{矩形 }\gseg{TM\tau\xi}.
+\]
+又因为短轴的一半对直边的一半之比等于短轴对直边之比，所以 $\gseg{\Gamma\Pi}:\gseg{\Pi\Delta}=\text{短轴}:(\text{直边}-\text{短轴})$。由相似三角形，该比又等于 $\gseg{T\tau}:\gseg{\tau\xi}$，也就是 $\gseg{\tau T}:\gseg{TM}$。因为 $\gseg{T\tau}=\gseg{\Gamma\Theta}$，所以矩形 $\gseg{TM\tau\xi}$ 正是建在 $\gseg{\Gamma\Theta}$ 上且相似于上述指定矩形的矩形。完全同理可证，$\gsq{\Gamma\Delta}-\gsq{\Delta E}$ 等于建在 $\gseg{\Gamma K}$ 上的同类相似矩形。
+
+其次考察垂直于轴的 $\gseg{B\Delta}$。由本卷命题 3\apollref{V.3} 可知 $\gsq{B\Delta}=2\cdot\text{四边形 }\gseg{A\Delta\Sigma X}$，而 $\gsq{\Delta\Gamma}=2\,\gtri{\Delta\Gamma\Xi}$；又 $\gtri{A\Pi X}=\gtri{\Gamma\Pi\Xi}$，所以
+\[
+\gsq{\Gamma\Delta}-\gsq{B\Delta}=2\,\gtri{\Delta\Sigma\Xi},
+\]
+它恰好等于建在 $\gseg{\Gamma\Delta}$ 上的同类相似矩形。由此可见 $\gseg{\Gamma\Delta}>\gseg{\Delta Z}>\gseg{\Delta E}>\gseg{\Delta B}$。
+
+再次考察 $\gseg{\Delta H}$（垂足 $\Lambda$ 在 $\Delta,\mathrm{A}$ 之间）。由命题 3\apollref{V.3} 可知 $\gsq{\Lambda H}=2\cdot\text{四边形 }\gseg{A\Lambda\Upsilon X}$，又 $\gsq{\Delta\Lambda}=2\,\gtri{\Delta\gamma\Lambda}$；由 $\gtri{\Gamma\Xi\Pi}=\gtri{A X\Pi}$，得
+\[
+\gsq{\Gamma\Delta}-\gsq{\Delta H}=2\,\gtri{\Xi\Upsilon\gamma},
+\]
+它等于建在 $\gseg{\Gamma\Lambda}$ 上的同类相似矩形。
+
+最后考察剩余轴段 $\gseg{\Delta A}$。$\gsq{\Delta A}=2\,\gtri{\Delta AP}$，且 $\gtri{\Gamma\Pi\Xi}=\gtri{\Pi XA}$，所以
+\[
+\gsq{\Gamma\Delta}-\gsq{\Delta A}=2\,\gtri{\Xi XP},
+\]
+这就是建在全短轴 $\gseg{A\Gamma}$ 上的同类相似矩形。
+
+综上所述，建在各截段 $\gseg{\Gamma\Theta}<\gseg{\Gamma K}<\gseg{\Gamma\Delta}<\gseg{\Gamma\Lambda}<\gseg{\Gamma A}$ 上的相似矩形严格递增，因此 $\gseg{\Delta\Gamma}$ 是从点 $\Delta$ 引向截线一切直线中最长的一条，$\gseg{\Delta A}$ 是其中最短的一条；其余各线段中越靠近 $\gseg{\Gamma\Delta}$ 的长于越远离它的；并且 $\gsq{\Gamma\Delta}$ 超出任意其他线段平方的差等于建在对应截段上的上述相似矩形。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop16}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.17
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.17}{椭圆短轴恰等于其半直边时从对顶点所引极大线段及平方差公式}{Halley 1710, p.\,15}
+\halleypage{15}%
+
+\begin{protasis}
+如果椭圆短轴 $\gseg{A\Gamma}$ 恰好等于其对应的直边的一半，中心为 $\mathrm{O}$，那么从对顶点 $\mathrm{A}$ 向截线所引一切直线中，$\gseg{A\Gamma}$ 是最长的一条，越靠近它的长于越远离它的；并且 $\gsq{A\Gamma}$ 超出任意其他线段平方的差，等于以纵坐标线与顶点 $\Gamma$ 之间截段为边、且相似于上一命题所述矩形的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆（短轴 $\gseg{A\Gamma}$，中心 $\mathrm{O}$，满足 $\gseg{A\Gamma}=\frac{1}{2}p'$）；直边的一半 $\gseg{\Gamma\Delta}=\gseg{A\Gamma}$；直线 $\gseg{\Delta O}$ 延长交底线 $\gseg{AK}$ 于 $\mathrm{K}$，连线 $\gseg{\Delta A}$；曲线上点 $\mathrm{E},\Lambda,\mathrm{B}$ 及其纵坐标线 $\gseg{E\Theta},\gseg{\Lambda H},\gseg{BXZ\Xi}$（其中 $\Theta,\mathrm{H},\mathrm{Z}$ 在短轴上，$\mathrm{X}$ 在 $\gseg{\Delta K}$ 上，$\Xi$ 在 $\gseg{\Delta A}$ 上）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeventeen
+  \caption{卷 V 命题 17：椭圆短轴恰等于 $p'/2$（即 $a=\sqrt{2}\,b$）时从对顶点 $\mathrm{A}$ 所引的极大线段 $\gseg{A\Gamma}$（Halley p.\,15 点标）}
+  \label{fig:V.17}
+\end{figure}
+
+\begin{apollproof}
+按上一命题的方法布置全图，以完全相同的方式可证：$\gsq{A\Gamma}$ 超出 $\gsq{AE}$ 的差等于建在 $\gseg{\Gamma\Theta}$ 上的上述相似矩形，$\gsq{A\Gamma}$ 超出 $\gsq{A\Lambda}$ 的差等于建在 $\gseg{\Gamma H}$ 上的上述相似矩形。
+
+至于垂足 $\mathrm{Z}$ 落在中心 $\mathrm{O}$ 下方的点 $\mathrm{B}$：由本卷命题 3\apollref{V.3} 可知 $\gsq{BZ}=2\cdot\text{四边形 }\gseg{AZXK}$，又 $\gsq{ZA}=2\,\gtri{AZ\Xi}$，而因为 $\gseg{A\Gamma}=\gseg{\Gamma\Delta}$ 有 $\gsq{A\Gamma}=2\,\gtri{A\Gamma\Delta}$。鉴于 $\gtri{\Gamma O\Delta}=\gtri{KOA}$，两平方之差满足
+\[
+\gsq{A\Gamma}-\gsq{AB}=2\,\gtri{\Delta X\Xi},
+\]
+与前法完全相同可证，$2\,\gtri{\Delta X\Xi}$ 等于建在 $\gseg{\Gamma Z}$ 上且相似于以短轴及“短轴直边超出短轴之差”所围矩形的矩形。
+
+由此得 $\gseg{A\Gamma}>\gseg{AE}>\gseg{A\Lambda}>\gseg{AB}$。因此，$\gseg{A\Gamma}$ 是从点 $\mathrm{A}$ 引向截线各直线中最长的一条，越靠近它的长于越远离它的，且 $\gsq{A\Gamma}$ 超出任意其他线段平方的差都等于建在对应截段上的上述相似矩形。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop17}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.18
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.18}{椭圆短轴小于其半直边时轴延长线上点的极大、极小线段与平方差公式}{Halley 1710, pp.\,15--16}
+\halleypage{15--16}%
+
+\begin{protasis}
+如果椭圆短轴 $\gseg{A\Gamma}$ 小于其对应的直边的一半（中心为 $\mathrm{N}$），而在短轴延长线上越过 $\mathrm{A}$ 取点 $\Delta$ 使 $\gseg{\Gamma\Delta}$ 等于直边的一半；那么从点 $\Delta$ 向截线所引一切直线中，$\gseg{\Gamma\Delta}$ 是最长的一条，$\gseg{\Delta A}$ 是最短的一条；在穿过截线的各线段中，越靠近 $\gseg{\Gamma\Delta}$ 的长于越远离它的；在从外部与截线相遇的各线段中，越靠近 $\gseg{\Delta A}$ 的短于越远离它的；并且 $\gsq{\Gamma\Delta}$ 超出任意其他线段平方的差，等于以顶点 $\Gamma$ 与其纵坐标垂足之间截段为边、相似于以短轴及“短轴直边超出短轴之差”所围矩形的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆（短轴 $\gseg{A\Gamma}$，中心 $\mathrm{N}$）；轴外点 $\Delta$ 在 $\gseg{\Gamma A}$ 延长线上且 $\gseg{\Gamma\Delta}=\frac{1}{2}p'>\gseg{A\Gamma}$；直边的一半 $\gseg{\Gamma M}=\gseg{\Gamma\Delta}$；直线 $\gseg{MN}$ 延长交底线于 $\Xi$，直线 $\gseg{M\Delta}$ 交底线于 $\mathrm{P}$；右半椭圆上由上至下各点 $\mathrm{Z},\mathrm{E},\mathrm{B}$（穿过截线的上弧点）与 $\Sigma,\gamma,\xi$（外部相遇的下弧点），其短轴垂足分别为 $\Lambda,\Theta,\mathrm{X},\Upsilon,\mathrm{T},\Pi$；水平线 $\gseg{\Pi\xi}$ 向两侧延长交 $\gseg{M\Delta}$ 于 $\mathrm{K}$、交 $\gseg{M\Xi}$ 于 $\mathrm{O}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropEighteen
+  \caption{卷 V 命题 18：椭圆短轴小于 $p'/2$（即 $a>\sqrt{2}\,b$）时轴外点 $\Delta$ 处的极大线段 $\gseg{\Gamma\Delta}$ 与极小线段 $\gseg{\Delta A}$（Halley pp.\,15--16 点标）}
+  \label{fig:V.18}
+\end{figure}
+
+\begin{apollproof}
+按前两题的方法引直线 $\gseg{\Delta Z},\gseg{\Delta E},\gseg{\Delta B}$ 及各纵坐标线，以完全相同的论证立即得知：$\gsq{\Gamma\Delta}$ 超出 $\gsq{Z\Delta},\gsq{E\Delta},\gsq{B\Delta}$ 的差，分别等于建在截段 $\gseg{\Gamma\Lambda},\gseg{\Gamma\Theta},\gseg{\Gamma X}$ 上的上述同类相似矩形。
+
+至于对顶点 $\mathrm{A}$：因为 $\gseg{\Gamma M}=\gseg{\Gamma\Delta}$，有 $\gsq{\Delta A}=2\,\gtri{\Delta AP}$ 且 $\gsq{\Gamma\Delta}=2\,\gtri{\Delta\Gamma M}$；又 $\gtri{M\Gamma N}=\gtri{AN\Xi}$，所以
+\[
+\gsq{\Gamma\Delta}-\gsq{\Delta A}=2\,\gtri{\Xi MP},
+\]
+它等于建在全短轴 $\gseg{A\Gamma}$ 上的同类相似矩形。由此先得 $\gseg{\Delta\Gamma}>\gseg{\Delta Z}>\gseg{\Delta E}>\gseg{\Delta B}>\gseg{\Delta A}$。
+
+接着考察从外部遇截线的点 $\xi,\gamma,\Sigma$。对点 $\xi$：由本卷命题 3\apollref{V.3} 可知 $\gsq{\Pi\xi}=2\cdot\text{四边形 }\gseg{\Xi O\Pi A}$，又 $\gsq{\Delta\Pi}=2\,\gtri{\Delta\Pi K}$；因此 $\gsq{\xi\Delta}$ 等于梯形 $\gseg{\Xi O\Pi A}$ 与三角形 $\gtri{\Pi\Delta K}$ 之和的两倍。另一方面，$\gsq{\Gamma\Delta}=2\,\gtri{\Gamma M\Delta}$，且 $\gtri{\Gamma MN}=\gtri{AN\Xi}$；因此 $\gsq{\Gamma\Delta}$ 超出 $\gsq{\xi\Delta}$ 的差等于三角形 $\gtri{OMK}$ 面积的两倍\halleynote{Halley 1710（p.\,16）在此句印刷脱漏“\emph{excessus quadrati ex $\Gamma\Delta$ supra}”数词，误作 \emph{quadratum igitur ex $\xi\Delta$ æquale est duplo triangulo $OMK$}；据上下文几何拼割（$\gtri{\Gamma M\Delta}-\text{梯形 }\gseg{\Xi O\Pi A}-\gtri{\Pi\Delta K}=\gtri{OMK}$，其底 $\gseg{KO}$ 与高 $\gseg{\Gamma\Pi}$ 之积恰等于 $\frac{p'-d'}{d'}\gsq{\Gamma\Pi}=\gsq{\Gamma\Delta}-\gsq{\xi\Delta}$）以及本句紧随其后对 $\Delta\gamma,\Delta\Sigma$ 的“\emph{excedere}”表述，此处显然指平方差 $\gsq{\Gamma\Delta}-\gsq{\xi\Delta}$，此处予以校补。}，即建在 $\gseg{\Gamma\Pi}$ 上的同类相似矩形。同理可证，$\gsq{\Gamma\Delta}-\gsq{\Delta\gamma}$ 等于建在 $\gseg{\Gamma T}$ 上的同类相似矩形，$\gsq{\Gamma\Delta}-\gsq{\Delta\Sigma}$ 等于建在 $\gseg{\Gamma\Upsilon}$ 上的同类相似矩形。
+
+因为 $\gsq{\Delta\Gamma}-\gsq{\Delta A}$ 对应于最大截段 $\gseg{\Gamma A}$，而 $\gseg{\Gamma A}>\gseg{\Gamma\Pi}>\gseg{\Gamma T}>\gseg{\Gamma\Upsilon}$，所以 $\gseg{\Delta A}<\gseg{\Delta\xi}<\gseg{\Delta\gamma}<\gseg{\Delta\Sigma}$。综上，$\gseg{\Delta\Gamma}$ 是从点 $\Delta$ 引向截线一切直线中最长的一条，$\gseg{\Delta A}$ 是其中最短的一条；在穿过截线的各线段中越靠近 $\gseg{\Delta\Gamma}$ 的越长，在外部遇截线的各线段中越靠近 $\gseg{\Delta A}$ 的越短；并且 $\gsq{\Gamma\Delta}$ 超出任意其他线段平方的差都等于建在对应截段上的上述相似矩形。
+\end{apollproof}
+
+\begin{modernnote}[现代解析解读 · 椭圆短轴端点曲率中心的“三态分岔”]
+命题 16, 17, 18 的三案分类揭示了一个极具洞察力的微分几何事实：椭圆短轴顶点的曲率半径为 $R_{b}=a^{2}/b=p'/2$。将它与短轴全长 $2b$ 比较，即等价于比较偏心率 $e$ 与 $\frac{\sqrt{2}}{2}$：
+\begin{itemize}
+  \item 如果 $a<\sqrt{2}\,b$（$e<\frac{\sqrt{2}}{2}$，命题 16）：短轴顶点曲率中心 $\Delta$ 仍位于\textbf{椭圆内部}（渐屈线完全包在椭圆内）；
+  \item 如果 $a=\sqrt{2}\,b$（$e=\frac{\sqrt{2}}{2}$，命题 17）：曲率中心 $\Delta$ 恰好落在\textbf{对侧短轴顶点 $\mathrm{A}$}（渐屈线的上下两尖点刚好顶在椭圆上）；
+  \item 如果 $a>\sqrt{2}\,b$（$e>\frac{\sqrt{2}}{2}$，命题 18）：曲率中心 $\Delta$ \textbf{穿出椭圆外部}（渐屈线的上下两尖点刺出椭圆之外）！
+\end{itemize}
+在这三种情形中，曲线上任一点 $(x,y)$（以短轴顶点 $\Gamma$ 为原点、短轴为 $x$ 轴）到 $\Delta=(p'/2,\,0)$ 的距离平方均满足统一恒等式：
+\[
+\left(\frac{p'}{2}\right)^{2}-\left[\left(x-\frac{p'}{2}\right)^{2}+y^{2}\right]
+=\frac{p'-d'}{d'}\,x^{2}=\frac{a^{2}-b^{2}}{b^{2}}\,x^{2}>0.
+\]
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop18}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.19
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.19}{椭圆短轴上距顶点大于半直边处的极大线段与单调性}{Halley 1710, p.\,16}
+\halleypage{16}%
+
+\begin{protasis}
+如果在椭圆的短轴（或其延长线）上取一点，使其到截线顶点的距离大于短轴对应的直边的一半；那么从该点向截线所引一切直线中，最长的一条必是连向该顶点的那一条；其余各线段中，越靠近它的长于越远离它的。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，短轴 $\gseg{A\Gamma}$；点 $\Delta$ 在短轴（或其延长线）上且 $\gseg{\Gamma\Delta}>\frac{1}{2}p'$；点 $\mathrm{H}$ 满足 $\gseg{\Gamma H}=\frac{1}{2}p'$；曲线上点 $\mathrm{Z},\mathrm{E},\mathrm{B}$ 及连线 $\gseg{\Delta Z},\gseg{\Delta E},\gseg{\Delta B}$、$\gseg{HZ},\gseg{HE},\gseg{HB}$ 与弦 $\gseg{\Gamma Z},\gseg{ZE},\gseg{EB}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropNineteen
+  \caption{卷 V 命题 19：椭圆短轴上距顶点大于 $p'/2$ 处的极大线段仍为 $\gseg{\Gamma\Delta}$（Halley p.\,16 点标）}
+  \label{fig:V.19}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其短轴为 $\gseg{A\Gamma}$；在轴上取点 $\Delta$ 使 $\gseg{\Gamma\Delta}$ 大于直边的一半。我断言：$\gseg{\Gamma\Delta}$ 是从点 $\Delta$ 引向截线各直线中最长的一条，且越靠近它的长于越远离它的。
+
+截取 $\gseg{\Gamma H}$ 等于直边的一半；从点 $\Delta$ 引直线 $\gseg{\Delta Z},\gseg{\Delta E},\gseg{\Delta B}$，并连接 $\gseg{HZ},\gseg{HE},\gseg{HB}$ 及弦 $\gseg{\Gamma Z},\gseg{ZE},\gseg{EB}$。根据前三题\apollref{V.16, V.17, V.18}，有 $\gseg{\Gamma H}>\gseg{ZH}$，因此在三角形 $\gtri{\Gamma ZH}$ 中\euclidref{I.18}得 $\gang{\Gamma ZH}>\gang{Z\Gamma H}$；进而更有 $\gang{\Gamma Z\Delta}>\gang{Z\Gamma\Delta}$，从而由大角对大边\euclidref{I.19}得 $\gseg{\Gamma\Delta}>\gseg{Z\Delta}$。
+
+同理，由 $\gseg{HZ}>\gseg{HE}$ 得 $\gang{ZEH}>\gang{EZH}$，进而更有 $\gang{ZE\Delta}>\gang{EZ\Delta}$，从而 $\gseg{\Delta Z}>\gseg{\Delta E}$。同理可证 $\gseg{\Delta E}>\gseg{\Delta B}$。因此，$\gseg{\Delta\Gamma}$ 是从点 $\Delta$ 引向截线各直线中最长的一条，且越靠近它的长于越远离它的。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop19}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.20
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.20}{椭圆短轴上介于半短轴与半直边之间的极大线段（法线）及平方差公式}{Halley 1710, pp.\,17--18}
+\halleypage{17--18}%
+
+\begin{protasis}
+如果在椭圆的短轴（或其延长线）上取一点，使其到截线顶点的距离小于直边的一半而大于半短轴，并将顶点与截线中心之间的半短轴加以分割，使分点与中心间的线段对分点与最初所取点间的距离之比，等于横直径（短轴）与其直边之比；再在该分点处向轴作垂线交截线于一点，并连接此交点与最初所取的点；那么这条连线是从该点向截线所引一切直线中最长的一条；其余各线段中，在它两侧越靠近它的长于越远离它的；并且该极大线段的平方超出所引任意其他线段平方的差，等于以该分点与所引线段纵坐标垂足间截段为边、相似于以横直径（短轴）及“短轴直边与短轴之差”所围矩形的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，短轴 $\gseg{A\Gamma}$（中心 $\mathrm{E}$）；点 $\Delta$ 满足 $\gseg{E\Gamma}<\gseg{\Gamma\Delta}<\frac{1}{2}p'$（按 $\Delta$ 位于椭圆内、与对顶点 $\mathrm{A}$ 重合、位于椭圆外分三图）；分点 $\mathrm{M}$ 在 $\gseg{E\Gamma}$ 内且 $\gseg{EM}:\gseg{M\Delta}=d':p'$；纵坐标线 $\gseg{ZM}$ 及极大线段 $\gseg{Z\Delta}$；直边的一半 $\gseg{\Gamma T}=\frac{1}{2}p'$；直线 $\gseg{ET}$ 向两方延长（上交过 $\mathrm{A}$ 垂线于 $\Pi$，下交各纵坐标线于 $\mathrm{P},\gamma,\mathrm{X},\mathrm{T}$）；直线 $\gseg{\Delta\gamma}$ 延长交 $\gseg{HK}$ 延长线于 $\mathrm{I}$、交 $\gseg{\Gamma T}$ 于 $\xi$；曲线上其他点 $\Theta,\mathrm{H},\mathrm{B},\Lambda$ 及轴上垂足 $\mathrm{N},\mathrm{K},\Delta,\Sigma$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.32\linewidth}
+    \centering
+    \figBookFivePropTwentyA
+    \par\smallskip{\small （a）$\Delta$ 在椭圆内}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.32\linewidth}
+    \centering
+    \figBookFivePropTwentyB
+    \par\smallskip{\small （b）$\Delta$ 与对顶点 $\mathrm{A}$ 重合}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.32\linewidth}
+    \centering
+    \figBookFivePropTwentyC
+    \par\smallskip{\small （c）$\Delta$ 在椭圆外}
+  \end{minipage}
+  \caption{卷 V 命题 20：椭圆短轴上介于半短轴与 $p'/2$ 之间的点 $\Delta$ 处的极大线段（法线）$\gseg{Z\Delta}$ 的三种位置情形（Halley pp.\,17--18 点标）}
+  \label{fig:V.20}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其短轴为 $\gseg{A\Gamma}$，中心为 $\mathrm{E}$；在轴上取点 $\Delta$，使 $\gseg{\Gamma\Delta}$ 大于半短轴 $\gseg{E\Gamma}$ 而小于直边的一半；将 $\gseg{E\Gamma}$ 分割于点 $\mathrm{M}$，使 $\gseg{EM}:\gseg{M\Delta}$ 等于横直径（短轴）$\gseg{A\Gamma}$ 与其直边之比（此分割必可行，因为直边的一半大于 $\gseg{\Delta\Gamma}$）。在点 $\mathrm{M}$ 处作垂线 $\gseg{ZM}\perp\gseg{A\Gamma}$ 交截线于 $\mathrm{Z}$，连接 $\gseg{Z\Delta}$。我断言：$\gseg{Z\Delta}$ 是从点 $\Delta$ 引向截线各直线中最长的一条；两侧越靠近它的长于越远离它的；并且 $\gsq{Z\Delta}$ 超出任意其他线段平方的差等于建在点 $\mathrm{M}$ 与其纵坐标垂足之间截段上、相似于前面几题所述矩形的矩形。
+
+从 $\Delta$ 引其他任意线段 $\gseg{\Delta\Theta},\gseg{\Delta H},\gseg{\Delta B},\gseg{\Delta\Lambda}$（其中 $\gseg{\Delta B}\perp\gseg{A\Gamma}$），作直边的一半 $\gseg{\Gamma T}$，并作纵坐标线 $\gseg{\Theta N},\gseg{HK},\gseg{\Lambda\Sigma}$；连接并延长 $\gseg{ET}$，再按前面几题的方法作 $\gseg{A\Gamma}$ 的平行辅助线。因为
+\[
+\gseg{ME}:\gseg{\Delta M}=\text{短轴}:\text{直边}=\gseg{E\Gamma}:\gseg{\Gamma T}=\gseg{ME}:\gseg{M\gamma},
+\]
+所以 $\gseg{M\Delta}=\gseg{M\gamma}$，从而 $\gsq{M\Delta}=2\,\gtri{M\Delta\gamma}$。又由本卷命题 1\apollref{V.1} 可知 $\gsq{MZ}=2\cdot\text{梯形 }\gseg{\Gamma T\gamma M}$，两式相加得
+\[
+\gsq{\Delta Z}=2\bigl(\gtri{M\Delta\gamma}+\text{梯形 }\gseg{\Gamma T\gamma M}\bigr).
+\]
+
+首先考察位于 $\mathrm{Z}$ 与顶点 $\Gamma$ 之间的点 $\mathrm{H}$。由命题 1\apollref{V.1} 可知 $\gsq{HK}=2\cdot\text{四边形 }\gseg{K\Gamma TX}$，又因为 $\gseg{M\Delta}=\gseg{M\gamma}$，得 $\gseg{\Delta K}=\gseg{KI}$，所以 $\gsq{\Delta K}=2\,\gtri{K\Delta I}$。两项相加后从 $\gsq{\Delta Z}$ 中减去，得
+\[
+\gsq{\Delta Z}-\gsq{\Delta H}=2\,\gtri{XI\gamma}.
+\]
+以与命题 16\apollref{V.16} 完全相同的方法可证，$2\,\gtri{XI\gamma}$ 等于建在 $\gseg{KM}$ 上且相似于指定矩形的矩形。同理可证，$\gsq{Z\Delta}-\gsq{\Delta\Theta}$ 等于建在 $\gseg{MN}$ 上的同类相似矩形。至于顶点 $\Gamma$，$\gsq{\Gamma\Delta}=2\,\gtri{\Delta\Gamma\xi}$，所以 $\gsq{\Delta Z}-\gsq{\Delta\Gamma}=2\,\gtri{\xi T\gamma}$，这就是建在 $\gseg{\Gamma M}$ 上的同类相似矩形。因为 $\gseg{KM}<\gseg{MN}<\gseg{\Gamma M}$，所以 $\gseg{\Delta Z}>\gseg{\Delta H}>\gseg{\Delta\Theta}>\gseg{\Delta\Gamma}$。
+
+其次考察位于 $\mathrm{Z}$ 另一侧的点 $\mathrm{B}$ 与 $\Lambda$。由本卷命题 3\apollref{V.3} 可知 $\gsq{\Delta B}=2\cdot\text{四边形 }\gseg{\Pi A\Delta P}$；而 $\gsq{Z\Delta}=2\bigl(\gtri{E\Gamma T}+\gtri{\Delta E\gamma}\bigr)$，且 $\gtri{E\Gamma T}=\gtri{\Pi EA}$，因此
+\[
+\gsq{\Delta Z}-\gsq{\Delta B}=2\,\gtri{P\Delta\gamma},
+\]
+与命题 16\apollref{V.16} 同理，这恰好等于建在 $\gseg{\Delta M}$ 上的同类相似矩形。同理可证，$\gsq{\Delta Z}-\gsq{\Delta\Lambda}$ 等于建在 $\gseg{M\Sigma}$ 上的同类相似矩形。
+
+综上所述，$\gseg{\Delta Z}$ 是从点 $\Delta$ 引向截线各直线中最长的一条，两侧越靠近它的长于越远离它的，且 $\gsq{\Delta Z}$ 超出任意其他线段平方的差等于建在点 $\mathrm{M}$ 与其纵坐标垂足之间截段上的上述相似矩形。无论椭圆短轴大于、等于还是小于其直边的一半——即无论点 $\Delta$ 落在椭圆内部（图（a））、恰好与对顶点 $\mathrm{A}$ 重合（图（b）），还是落在椭圆外部（图（c））——上述结论都成立，后两图的证明方法与第一图完全一致。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop20}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.21
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.21}{椭圆短轴极大线段延长越过短轴后仍保持极大性与单调性}{Halley 1710, pp.\,18--19}
+\halleypage{18--19}%
+
+\begin{protasis}
+如果将按上一命题在椭圆中作出的某条极大线段越过短轴加以延长，并在延长线上任取一点；那么从该点向截线同一侧所引一切直线中，仍以包含原极大线段的那一条为最长；而且在它两侧，越靠近它的长于越远离它的。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，短轴 $\gseg{A\Gamma}$；从短轴上点 $\Delta$ 所引极大线段 $\gseg{B\Delta}$；点 $\mathrm{E}$ 位于 $\gseg{B\Delta}$ 越过 $\Delta$ 的延长线上（从而 $\gseg{EB}>\gseg{B\Delta}$）；曲线同侧各点 $\mathrm{Z},\mathrm{H},\Gamma$ 及连线 $\gseg{EZ},\gseg{EH},\gseg{E\Gamma}$、$\gseg{\Delta Z},\gseg{\Delta H},\gseg{\Delta\Gamma}$ 与弦 $\gseg{BZ},\gseg{ZH},\gseg{H\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTwentyOne
+  \caption{卷 V 命题 21：短轴极大线段 $\gseg{B\Delta}$ 越过短轴延长至 $\mathrm{E}$ 后，从 $\mathrm{E}$ 到同侧仍以 $\gseg{EB}$ 为极大（Halley p.\,19 点标）}
+  \label{fig:V.21}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其短轴为 $\gseg{A\Gamma}$，$\gseg{B\Delta}$ 为按上一命题方式从点 $\Delta$ 引向截线的极大线段；在 $\gseg{B\Delta}$ 的延长线上取点 $\mathrm{E}$，使 $\gseg{EB}>\gseg{B\Delta}$。我断言：$\gseg{EB}$ 是从点 $\mathrm{E}$ 引向截线各直线中最长的一条，且在它两侧越靠近它的长于越远离它的。
+
+引直线 $\gseg{EZ},\gseg{EH},\gseg{E\Gamma}$，并连接 $\gseg{\Delta Z},\gseg{\Delta H},\gseg{\Delta\Gamma}$ 及弦 $\gseg{\Gamma H},\gseg{HZ},\gseg{ZB}$。因为 $\gseg{\Delta B}>\gseg{\Delta Z}$，在三角形 $\gtri{BZ\Delta}$ 中\euclidref{I.18}有 $\gang{BZ\Delta}>\gang{ZB\Delta}$；而 $\gang{BZE}>\gang{BZ\Delta}$ 且 $\gang{ZB\Delta}>\gang{ZBE}$，所以更有 $\gang{BZE}>\gang{ZBE}$，从而\euclidref{I.19}得 $\gseg{BE}>\gseg{EZ}$。
+
+同理，由 $\gseg{\Delta Z}>\gseg{\Delta H}$ 得 $\gang{\Delta HZ}>\gang{\Delta ZH}$，进而更有 $\gang{ZHE}>\gang{EZH}$，从而 $\gseg{ZE}>\gseg{EH}$。同理可证 $\gseg{EH}>\gseg{E\Gamma}$。因此，$\gseg{EB}$ 是从点 $\mathrm{E}$ 引向截线同一侧各直线中最长的一条，且越靠近 $\gseg{EB}$ 的长于越远离它的。如果原极大线段经过顶点 $\mathrm{A}$ 或短轴 $\gseg{A\Gamma}$ 延长线上的任意一点，证明完全相同。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop21}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.22
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.22}{椭圆短轴上极大线段的逆定理}{Halley 1710, p.\,19}
+\halleypage{19}%
+
+\begin{protasis}
+如果从椭圆短轴上所取一点向截线引一条与短轴成角的极大线段：如果该起点是截线中心，那么该极大线段必垂直于短轴；如果该起点不是中心，那么它与短轴朝向中心一侧所夹的角必为锐角，且从其端点向短轴所作垂线的垂足与中心间的截段，对该垂足与起点间的截段之比，等于横直径（短轴）与直边之比。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，短轴 $\gseg{A\Gamma}$、中心 $\Delta$；过中心的极大线段 $\gseg{B\Delta}$（反证垂线 $\gseg{\Delta E}$）；短轴上另一点 $\mathrm{Z}$ 及其极大线段 $\gseg{ZH}$；垂足 $\mathrm{K}$ 在 $\gseg{\Gamma\Delta}$ 上且 $\gseg{\Delta K}:\gseg{KZ}=d':p'$；反证垂线 $\gseg{K\Theta}$ 及连线 $\gseg{Z\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTwentyTwo
+  \caption{卷 V 命题 22：椭圆短轴中心处极大线段垂直于短轴，一般点 $\mathrm{Z}$ 处极大线段 $\gseg{ZH}$ 满足 $\gang{\Gamma ZH}$ 为锐角且 $\gseg{\Delta K}:\gseg{KZ}=d':p'$（Halley p.\,19 点标）}
+  \label{fig:V.22}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其短轴为 $\gseg{A\Gamma}$，中心为 $\Delta$。首先设极大线段 $\gseg{B\Delta}$ 经过中心 $\Delta$。我断言：$\gseg{B\Delta}\perp\gseg{A\Gamma}$。否则，设 $\gseg{\Delta E}\perp\gseg{A\Gamma}$，那么由本卷命题 11\apollref{V.11} 可知 $\gseg{\Delta E}$ 是从点 $\Delta$ 所引的极大线段，与 $\gseg{\Delta B}$ 为极大线段的假设相矛盾。因此 $\gseg{\Delta B}\perp\gseg{A\Gamma}$。
+
+其次，设从短轴上另一点 $\mathrm{Z}$ 引出极大线段 $\gseg{ZH}$。我断言：$\gang{\Gamma ZH}$ 为锐角，且从点 $\mathrm{H}$ 向短轴 $\gseg{A\Gamma}$ 所作垂线的垂足与中心 $\Delta$ 间的截段，对该垂足与点 $\mathrm{Z}$ 间的截段之比，等于短轴与直边之比。
+
+线段 $\gseg{Z\Gamma}$ 必大于、等于或小于直边的一半。它不可能等于直边的一半，否则由本卷命题 16, 17, 18\apollref{V.16, V.17, V.18} 可知 $\gseg{Z\Gamma}$ 本身就是极大线段；它也不可能大于直边的一半，否则由本卷命题 19\apollref{V.19} 可知 $\gseg{Z\Gamma}$ 也是极大线段。因此 $\gseg{Z\Gamma}$ 必小于直边的一半。
+
+由此可知，$\gseg{\Delta Z}$ 小于“直边的一半超出半短轴之差”，于是 $\gseg{\Delta Z}:\gseg{\Gamma\Delta}$ 小于 $(\text{直边}-\text{短轴}):\text{短轴}$；因此必存在比 $\gseg{\Gamma\Delta}$ 短的线段 $\gseg{\Delta K}$（点 $\mathrm{K}$ 落在 $\Gamma,\Delta$ 之间），使 $\gseg{K\Delta}:\gseg{ZK}$ 等于横直径（短轴）与直边之比。
+
+我断言：在点 $\mathrm{K}$ 处向短轴 $\gseg{A\Gamma}$ 所作垂线必经过点 $\mathrm{H}$。否则，设该垂线交曲线于另一点 $\Theta$，连接 $\gseg{\Theta Z}$；那么由本卷命题 20\apollref{V.20} 可知 $\gseg{\Theta Z}$ 为极大线段，与 $\gseg{ZH}$ 为极大线段的假设相矛盾。因此从 $\mathrm{H}$ 所作垂线必经过点 $\mathrm{K}$，满足 $\gseg{\Delta K}:\gseg{KZ}=\text{短轴}:\text{直边}$；又因为 $\gang{ZKH}$ 为直角，显然 $\gang{\Gamma ZH}$ 必为锐角。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop22}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+\section{长短轴极值对偶与法线唯一性（命题 23--26）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 V.23
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.23}{椭圆短轴极大线段截长轴所得线段即长轴极小线段}{Halley 1710, p.\,20}
+\halleypage{20}%
+
+\begin{protasis}
+如果从椭圆短轴上任一点向截线引一条极大线段，那么它夹在截线与长轴之间的那一段，必是从它与长轴的交点向截线所能引出的一切直线中的极小线段。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma\Delta}$，长轴 $\gseg{A\Gamma}$、短轴 $\gseg{B\Delta}$、中心 $\Lambda$；从短轴上点 $\mathrm{K}$ 引出的极大线段 $\gseg{KE}$，交长轴 $\gseg{A\Gamma}$ 于点 $\mathrm{Z}$；点 $\mathrm{E}$ 向两轴所作垂线 $\gseg{EH}\perp\gseg{\Delta B}$ 与 $\gseg{E\Theta}\perp\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTwentyThree
+  \caption{卷 V 命题 23：椭圆同一条法线 $\gseg{KZE}$ 对短轴交点 $\mathrm{K}$ 为极大线段 $\gseg{KE}$，对长轴交点 $\mathrm{Z}$ 为极小线段 $\gseg{ZE}$（Halley p.\,20 点标）}
+  \label{fig:V.23}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma\Delta}$ 为椭圆，其长轴为 $\gseg{A\Gamma}$，短轴为 $\gseg{B\Delta}$，中心为 $\Lambda$；设 $\gseg{KE}$ 为从点 $\mathrm{K}$ 引出的极大线段，交长轴于点 $\mathrm{Z}$。我断言：$\gseg{ZE}$ 是从点 $\mathrm{Z}$ 引向截线各直线中的极小线段。
+
+过点 $\mathrm{E}$ 作 $\gseg{EH}$ 垂直于 $\gseg{\Delta B}$，作 $\gseg{E\Theta}$ 垂直于 $\gseg{A\Gamma}$。根据卷 I 命题 15\apollref{I.15}（共轭直径直边互反关系），短轴 $\gseg{\Delta B}$ 对其直边之比等于长轴 $\gseg{A\Gamma}$ 的直边对长轴 $\gseg{A\Gamma}$ 之比；又根据本卷命题 22\apollref{V.22}，因为 $\gseg{KE}$ 为短轴上的极大线段，短轴 $\gseg{B\Delta}$ 对其直边之比等于 $\gseg{\Lambda H}:\gseg{HK}$。于是
+\[
+\text{长轴 }\gseg{A\Gamma}\text{ 的直边}:\gseg{A\Gamma}=\gseg{\Lambda H}:\gseg{HK}.
+\]
+另一方面，因为 $\gseg{E\Theta}\parallel\gseg{HK}$ 且 $\gseg{E\Theta}=\gseg{\Lambda H}$、$\gseg{\Theta\Lambda}=\gseg{EH}$，由相似三角形 $\gtri{EZ\Theta}\sim\gtri{EKH}$ 得 $\gseg{E\Theta}:\gseg{HK}=\gseg{\Theta Z}:\gseg{EH}$，即
+\[
+\gseg{\Lambda H}:\gseg{HK}=\gseg{\Theta Z}:\gseg{\Theta\Lambda}.
+\]
+取反比即得
+\[
+\gseg{\Theta\Lambda}:\gseg{\Theta Z}=\gseg{A\Gamma}:\text{长轴 }\gseg{A\Gamma}\text{ 的直边},
+\]
+且 $\gseg{\Theta E}$ 垂直于长轴 $\gseg{A\Gamma}$。因此根据本卷命题 10\apollref{V.10}，连线 $\gseg{EZ}$ 必是从点 $\mathrm{Z}$ 引向截线的极小线段。\halleynote{Halley 1710（p.\,20）在此处引用“\emph{per 15\textsuperscript{am} hujus}”（命题 15），实为阿拉伯抄本引标笔误：由纵坐标垂足比例反推该线段为极小线段所依据的直接充分定理应是本卷命题 10（命题 15 为其逆定理），此处按逻辑订正为命题 10。}
+\end{apollproof}
+
+\begin{modernnote}[现代几何解读 · 椭圆法线的双极值对偶]
+命题 23 以仅仅五行极其精妙的比例论证，打通了椭圆长轴（命题 10）与短轴（命题 20）两套极值理论的桥梁：椭圆上任意非顶点处的一条法线，同时在长轴上截得\textbf{极小线段}的起点 $\mathrm{Z}$、在短轴上截得\textbf{极大线段}的起点 $\mathrm{K}$！在微分几何中，这对应于圆锥曲线的曲率中心（位于渐屈线上）恰好夹在长轴交点 $\mathrm{Z}$ 与短轴交点 $\mathrm{K}$ 之间：以 $\mathrm{Z}$ 为圆心的内切圆曲率大于椭圆（因此 $\gseg{ZE}$ 为全局极小），而以 $\mathrm{K}$ 为圆心的外包圆曲率小于椭圆（因此 $\gseg{KE}$ 为全局极大）！
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop23}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.24
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.24}{抛物线轴向曲线同一点至多可引一条极小线段}{Halley 1710, p.\,20}
+\halleypage{20}%
+
+\begin{protasis}
+在任意圆锥截线中，从轴向截线上的同一点至多只能引出一条极小线段。（本命题先证抛物线情形。）
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB}$，主轴 $\gseg{B\Gamma}$；曲线上一点 $\mathrm{A}$ 及其纵坐标线 $\gseg{AE}\perp\gseg{B\Gamma}$；反证假设的两条极小线段 $\gseg{A\Gamma}$ 与 $\gseg{A\Delta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTwentyFour
+  \caption{卷 V 命题 24：抛物线轴向曲线上同一点 $\mathrm{A}$ 至多只能引一条极小线段（Halley p.\,20 点标）}
+  \label{fig:V.24}
+\end{figure}
+
+\begin{apollproof}
+先设 $\gseg{AB}$ 为抛物线，其轴为 $\gseg{B\Gamma}$，在截线上任取一点 $\mathrm{A}$。我断言：从轴向点 $\mathrm{A}$ 至多只能引出一条极小线段。
+
+否则，设能引出两条不同的极小线段 $\gseg{A\Gamma}$ 与 $\gseg{A\Delta}$，并从点 $\mathrm{A}$ 向轴 $\gseg{B\Gamma}$ 作垂线 $\gseg{AE}$。那么根据本卷命题 13\apollref{V.13}，$\gseg{E\Delta}$ 等于直边的一半，同时 $\gseg{E\Gamma}$ 也等于同一条直边的一半——于是 $\gseg{E\Delta}=\gseg{E\Gamma}$，荒谬。因此，从轴向点 $\mathrm{A}$ 不可能引出多于一条极小线段。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop24}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.25
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.25}{双曲线与椭圆轴向曲线同一点至多可引一条极小线段}{Halley 1710, p.\,20}
+\halleypage{20}%
+
+\begin{protasis}
+如果截线 $\gseg{AB}$ 为双曲线或椭圆（主轴 $\gseg{\Gamma B}$、中心 $\mathrm{H}$），且在其上任取一点 $\mathrm{A}$，那么从轴向点 $\mathrm{A}$ 至多只能引出一条极小线段。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线或椭圆 $\gseg{AB}$，主轴 $\gseg{\Gamma B}$、中心 $\mathrm{H}$；曲线上一点 $\mathrm{A}$ 及其纵坐标线 $\gseg{AZ}\perp\gseg{B\Gamma}$；反证假设的两条极小线段 $\gseg{AE}$ 与 $\gseg{A\Delta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropTwentyFiveHyp
+    \par\smallskip{\small （a）双曲线情形}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropTwentyFiveEll
+    \par\smallskip{\small （b）椭圆情形}
+  \end{minipage}
+  \caption{卷 V 命题 25：双曲线与椭圆轴向曲线上同一点 $\mathrm{A}$ 至多只能引一条极小线段（Halley p.\,20 点标）}
+  \label{fig:V.25}
+\end{figure}
+
+\begin{apollproof}
+否则，设从轴向点 $\mathrm{A}$ 能引出多于一条极小线段，记为 $\gseg{AE}$ 与 $\gseg{A\Delta}$；从点 $\mathrm{A}$ 向轴 $\gseg{B\Gamma}$ 作垂线 $\gseg{AZ}$。根据本卷命题 14 与命题 15\apollref{V.14, V.15}，必有
+\[
+\gseg{ZH}:\gseg{ZE}=\text{横轴}:\text{直边},
+\]
+同时也必有
+\[
+\gseg{HZ}:\gseg{Z\Delta}=\text{横轴}:\text{直边}.
+\]
+由此推得 $\gseg{ZE}=\gseg{Z\Delta}$，这是不可能的。因此，从轴向同一点 $\mathrm{A}$ 不能引出两条极小线段。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop25}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.26
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.26}{椭圆短轴向曲线同一点至多可引一条极大线段}{Halley 1710, p.\,21}
+\halleypage{21}%
+
+\begin{protasis}
+如果在椭圆上任取一个不是短轴顶点的点，那么从该点向短轴至多只能引出一条极大线段。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，短轴 $\gseg{A\Gamma}$、中心 $\mathrm{H}$；曲线上一点 $\mathrm{B}$ 及其向短轴所作垂线 $\gseg{BZ}$；反证假设的两条极大线段 $\gseg{B\Delta}$ 与 $\gseg{BE}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTwentySix
+  \caption{卷 V 命题 26：椭圆短轴向曲线上同一点 $\mathrm{B}$ 至多只能引一条极大线段（Halley p.\,21 点标）}
+  \label{fig:V.26}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其短轴为 $\gseg{A\Gamma}$，中心为 $\mathrm{H}$，在截线上任取非短轴顶点的一点 $\mathrm{B}$。我断言：从点 $\mathrm{B}$ 向短轴 $\gseg{A\Gamma}$ 至多只能引出一条极大线段。
+
+否则，设能引出两条极大线段 $\gseg{B\Delta}$ 与 $\gseg{BE}$，并从点 $\mathrm{B}$ 向短轴作垂线 $\gseg{BZ}$。根据本卷命题 22\apollref{V.22}，因为 $\gseg{BE}$ 为向短轴所引的极大线段，有 $\gseg{ZH}:\gseg{ZE}=\text{短轴}:\text{直边}$；同时因为 $\gseg{B\Delta}$ 也是极大线段，也必有 $\gseg{ZH}:\gseg{Z\Delta}=\text{短轴}:\text{直边}$——由此推得 $\gseg{ZE}=\gseg{Z\Delta}$，荒谬。\halleynote{Halley 1710（p.\,21）此处印作“\emph{per 21\textsuperscript{am} hujus}”（命题 21），这也是阿拉伯抄本引标差一号的笔误；短轴极大线段逆定理实为命题 22，此处予以订正。}因此，从点 $\mathrm{B}$ 向短轴不可能引出多于一条极大线段。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop26}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

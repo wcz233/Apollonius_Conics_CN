@@ -1,0 +1,76 @@
+% =============================================================================
+% book/public_chapters/frontmatter_conventions.tex
+% 译注凡例、原典底本说明、现代文风与审校规范、点标与核心术语对照表（100% 公有领域源文）
+% =============================================================================
+
+\chapter*{译注凡例与术语总表}
+\addcontentsline{toc}{chapter}{译注凡例与术语总表}
+\markboth{译注凡例与术语总表}{译注凡例与术语总表}
+
+\section*{一、底本依据、文风原则与审校标准}
+\begin{enumerate}
+  \item \textbf{纯公有原典直译原则}：本译本卷 I--IV 与欧托基奥斯（Eutocius）古注直接译自约翰·路德维希·海贝格（J.\,L.\,Heiberg）校勘的 Teubner 标准希拉对页本（\textit{Apollonii Pergaei quae Graece exstant cum commentariis antiquis}, Vols.\,I--II, 1891--1893）；卷 V--VII（古希腊原本已佚、凭萨比特·伊本·库拉 9 世纪阿拉伯文译本存世）与卷 VIII（古希腊与阿拉伯原典均已佚失，据埃德蒙·哈雷 1710 年《已佚第八卷重构本》直译）主据哈雷（Edmond Halley）1710 年牛津拉丁全本，并参核牛津博德利图书馆 MS.\,Marsh\,667 阿拉伯文抄本、路德维希·尼克斯（L.\,M.\,L.\,Nix, 1889）卷 V 阿拉伯文校本及博雷利（Borelli, 1661）、科曼迪诺（Commandino, 1566）、巴尔萨姆（Balsam, 1861）、希思（Heath, 1896）和措伊滕（Zeuthen, 1886）等公有领域经典文献。页边灰色方括号（如 \texttt{[Heib.\,I,\,38]}、\texttt{[Hall.\,1]}）标示对应原典页码，便于逐句核对。
+  \item \textbf{现代学术书面汉语与审校规范}：译文统一采用明晰、严谨、自然的\textbf{现代学术书面汉语}，不仿作半文言或“假古董”腔调，也不使用当代网络热词或职场黑话。全书严格执行古希腊语与拉丁语译中审校规程，并遵循 GB/T 15834-2011《标点符号用法》与 GB/T 15835-2011《出版物上数字用法》：准确处理古希腊语中间态与被动语态、介词格位换义、非直陈体貌与多重否定，以及拉丁语异态动词、独立夺格与间接陈述结构；完整保留莱顿/Teubner 精校本校勘符号（方括号 \texttt{[...]} 表示拟补或括删存疑，尖括号 $\langle\dots\rangle$ 表示编者校补原抄本脱文，剑号 \texttt{†...†} 表示原文讹损存疑）；定理证明结语统一标为“证毕”（\greek{ὅπερ ἔδει δεῖξαι} / \textit{Q.E.D.}），作图题结语统一标为“作毕”（\greek{ὅπερ ἔδει ποιῆσαι} / \textit{Q.E.F.}）；译者脚注统一标明“——译者注”，与欧托基奥斯古注及 Heiberg、Halley 校勘注严格区分。
+  \item \textbf{双层阅读架构}：每道命题均划分为\textbf{原著忠实直译层}（题述、限定条件、几何对象清单与古典综合几何论证）和\textbf{现代几何与解析旁注层}（独立浅蓝框体，给出斜坐标系方程与现代几何阐释）。这样既不以现代代数掩盖阿波罗尼奥斯的无坐标几何思维，又便于现代读者迅速把握全局。
+  \item \textbf{随文附载欧托基奥斯古注}：6 世纪亚历山大里亚学者欧托基奥斯为卷 I--IV 撰写的古注保存了大量古代数学史料（如格弥诺斯对早期圆锥曲线史的记述）、关键构造引理、另证及图形分类讨论。本译本将其置于独立淡棕框体中随文呈现。
+  \item \textbf{跨书逻辑锚点与后置 Lean 4 验证接口}：证明中以 \euclidref{VI.4}、\apollref{I.4} 显式标注所依赖的欧几里得《几何原本》与本书前文命题；疑似古本抄误或隐含的顺序、凸凹前提则用待复核脚注标出，留待第三阶段 Lean 4 形式化统一作机器验证。
+\end{enumerate}
+
+\section*{二、古典点标与无代数几何记号约定}
+卷 I--VIII 完整保留 Heiberg 与 Halley 校勘本中的古希腊大写字母点标（与拉丁对译及全部古籍插图一一对应），从而与现代旁注中的小写坐标变量（$x,y,p,d$）自然区隔。常用古希腊大写点标读音与拉丁对应如下：
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{cccccccccc}
+\toprule
+$\mathrm{A}$ & $\mathrm{B}$ & $\Gamma$ & $\Delta$ & $\mathrm{E}$ & $\mathrm{Z}$ & $\mathrm{H}$ & $\Theta$ & $\mathrm{K}$ & $\Lambda$ \\
+Alpha & Beta & Gamma & Delta & Epsilon & Zeta & Eta & Theta & Kappa & Lambda \\
+($A$) & ($B$) & ($C$) & ($D$) & ($E$) & ($F$) & ($G$) & ($H$) & ($K$) & ($L$) \\
+\midrule
+$\mathrm{M}$ & $\mathrm{N}$ & $\Xi$ & $\mathrm{O}$ & $\Pi$ & $\mathrm{P}$ & $\Sigma$ & $\mathrm{T}$ & $\Upsilon$ & $\Phi$ \\
+Mu & Nu & Xi & Omicron & Pi & Rho & Sigma & Tau & Upsilon & Phi \\
+($M$) & ($N$) & ($X$) & ($O$) & ($P$) & ($R$) & ($S$) & ($T$) & ($Y$) & ($Ph$) \\
+\bottomrule
+\end{tabular}
+\caption{卷 I--VIII 古希腊大写点标与常见拉丁点标对照简表}
+\end{table}
+
+在独立居中的比例推导链中，为忠实反映古希腊“几何量与面积”本体而非现代实数乘法，统一采用以下语义记号：
+\begin{itemize}
+  \item $\gseg{AB}$：端点为 $\mathrm{A},\mathrm{B}$ 的直线段；
+  \item $\gsq{K\Lambda}$：以线段 $\gseg{K\Lambda}$ 为边的正方形面积（古希腊文 \greek{τὸ ἀπὸ τῆς ΚΛ}）；
+  \item $\grect{M\Lambda}{\Lambda N}$：以线段 $\gseg{M\Lambda}$ 与 $\gseg{\Lambda N}$ 为邻边围成的矩形面积（古希腊文 \greek{τὸ ὑπὸ τῶν ΜΛΝ}）；
+  \item $(\gseg{B\Gamma}:\gseg{\Gamma A})\gcomp(\gseg{B\Gamma}:\gseg{BA})$：两个比的\textbf{复合比}（古希腊文 \greek{λόγος συγκείμενος ἐκ...}，拉丁文 \textit{ratio composita}）；
+  \item $p_{\gseg{KB}}$：卷 VII--VIII 涉及多条斜直径直边的长不等式链时，为书写清晰简记直径 $\gseg{KB}$ 所对应的直边（\textit{latus rectum}）。
+\end{itemize}
+
+\section*{三、核心古典几何术语对照表}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{>{\bfseries\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.0cm}}
+\toprule
+中文定译 & 古希腊原文（Heiberg） & 拉丁译名（Heiberg / Halley） & 几何含义与现代对应 \\
+\midrule
+圆锥面 & \greek{κωνικὴ ἐπιφάνεια} & \textit{superficies conica} & 生成直线绕定点沿底圆周扫出的\textbf{双叶对顶曲面} \\
+斜圆锥 / 直圆锥 & \greek{σκαληνὸς / ὀρθὸς κῶνος} & \textit{conus obliquus / rectus} & 轴不垂直于底圆的为斜圆锥，垂直的为直圆锥 \\
+直径 & \greek{διάμετρος} & \textit{diametrus} & 平分曲线内部一组平行弦的直线（未必垂直于弦） \\
+纵坐标线 & \greek{τεταγμένως κατηγμένη} & \textit{ordinate ducta} & 按给定方向平行引向直径并被直径平分的线段（半弦） \\
+特征关系 & \greek{σύμπτωμα} & \textit{symptoma / proprietas} & 决定圆锥截线本性的几何面积恒等式 \\
+直边 & \greek{ὀρθία} / \greek{παρ’ ἣν δύνανται} & \textit{latus rectum / parametrus} & 纵坐标线平方所贴合的基准线段（阿拉伯文 \textit{al-\d{d}il‘ al-q\={a}’im}）；全八卷原著直译层统一作“直边”，现代解析几何称通径 $p$（主轴情形也称正焦弦） \\
+横边（横直径 / 横轴） & \greek{πλαγία} & \textit{latus transversum} & 双曲线或椭圆两顶点间的直径线段（特征图形的一边称横边，一般直径称横直径，主轴称横轴），现代称实径/长径 $d=2a$ \\
+特征图形 & \greek{εἶδος} & \textit{figura} & 由横边与直边围成的矩形（决定超出或亏缺的相似形） \\
+抛物线（贴合） & \greek{παραβολή} & \textit{parabola} & 纵坐标正方形\textbf{恰好贴合}在直边上（$y^2=px$） \\
+双曲线（超出） & \greek{ὑπερβολή} & \textit{hyperbola} & 贴合矩形\textbf{超出}一个相似于特征图形的矩形（$y^2=px+\frac{p}{d}x^2$） \\
+椭圆（亏缺） & \greek{ἔλλειψις} & \textit{ellipsis} & 贴合矩形\textbf{亏缺}一个相似于特征图形的矩形（$y^2=px-\frac{p}{d}x^2$） \\
+对置截线 & \greek{ἀντικείμεναι} & \textit{sectiones oppositae} & 平面同时截对顶双圆锥面所得的双曲线两支 \\
+第二直径 & \greek{δευτέρα διάμετρος} & \textit{diametrus altera} & 过中心平行于纵坐标线、长度等于横直两边比例中项的共轭直径 \\
+限定条件 & \greek{διορισμός} & \textit{determinatio} & 几何作图或命题成立的充要边界条件 \\
+极小线段 / 极大线段 & （古希腊原本已佚） & \textit{recta minima / maxima} & 从主轴上一点到曲线动点的极短/极长线段（现代法线段） \\
+同源线 & （古希腊原本已佚） & \textit{recta homologa} & 卷 VII 在主轴上按 $d:p$ 截出（或延长出）的基准线段 $h=\frac{dp}{d\pm p}$，用于将共轭直径关系一维线性化 \\
+\bottomrule
+\end{tabular}
+\caption{《圆锥曲线论》核心古希腊综合几何术语定译表}
+\end{table}

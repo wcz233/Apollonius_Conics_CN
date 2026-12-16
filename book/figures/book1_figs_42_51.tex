@@ -1,0 +1,1094 @@
+% =============================================================================
+% book/figures/book1_figs_42_51.tex
+% 第一卷 命题 42--51 及欧托基奥斯古注 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 129--157 与 (1893) Vol. 2 pp. 253--273
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 1.42：卷 I 命题 42 —— 抛物线切线平行三角形等于平行四边形 HZ（Heiberg I, p. 129）
+% 点标：AB(直径,顶点B), AΓ(切线), ΓΘ(纵坐标), Δ(曲线上点), ΔZ(纵坐标), ΔE(∥AΓ), ΓH(∥BZ), BH(∥ΘΓ)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFortyTwo}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  \def\pP{1.40}
+  \def\sl{-0.22}
+  \def\xTh{1.65}
+  \pgfmathsetmacro{\yG}{sqrt(\pP*\xTh)}
+  \def\xZ{0.62}
+  \pgfmathsetmacro{\yD}{sqrt(\pP*\xZ)}
+
+  \coordinate (B) at (0, 0);
+  \coordinate (A) at (-\xTh, 0);
+  \coordinate (Theta) at (\xTh, 0);
+  \coordinate (G) at ({\xTh + \sl*\yG}, {\yG});
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (Delta) at ({\xZ + \sl*\yD}, {\yD});
+  \coordinate (H) at ({\sl*\yG}, {\yG});
+  \coordinate (HtopZ) at ({\xZ + \sl*\yG}, {\yG});
+
+  % ΔE 平行于 AΓ 交直径于 E
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lAxis] (-2.2, 0) -- (2.4, 0);
+    \path[name path=lDE] (Delta) -- ($(Delta) + (A) - (G)$);
+    \path[name intersections={of=lAxis and lDE, by=E}];
+  \end{pgfinterruptboundingbox}
+
+  % 浅色填充两个等面积图形：△ΔEZ 与 平行四边形 HZ
+  \fill[rectfill] (B) -- (Z) -- (HtopZ) -- (H) -- cycle;
+  \fill[excessfill] (Delta) -- (E) -- (Z) -- cycle;
+
+  \draw[conic, domain=-1.20:1.85, samples=80, smooth, variable=\t]
+    plot ({\t*\t/\pP + \sl*\t}, {\t});
+
+  \draw[mainline] (A) -- (2.10, 0);
+  \draw[mainline] (A) -- ($(A)!1.12!(G)$);
+  \draw[mainline] (H) -- (G);
+  \draw[mainline] (B) -- (H);
+  \draw[mainline] (Theta) -- (G);
+  \draw[mainline] (Delta) -- (E);
+  \draw[thinaux] (Z) -- (HtopZ);
+
+  \foreach \p/\pos/\lab in {
+    A/below left/{$\mathrm{A}$},
+    E/below/{$\mathrm{E}$},
+    B/below left/{$\mathrm{B}$},
+    Z/below/{$\mathrm{Z}$},
+    Theta/below/{$\Theta$},
+    H/above left/{$\mathrm{H}$},
+    G/above left/{$\Gamma$},
+    Delta/right/{$\Delta$}
+  } {
+    \fill[pt] (\p) circle (1.0pt);
+    \node[\pos=1.1pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.43：卷 I 命题 43 —— 有心圆锥截线切线平行三角形与中心三角形的面积差/和（Heiberg I, p. 133 双图）
+% 点标：AB(直径), Γ(中心), ΔE(切线), ΓE(过中心), EZ(纵坐标), H(曲线上点), HΘ(∥ΔE), HK(纵坐标,交ΓE于M), BΛ(过顶点纵坐标,交ΓE于Λ)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFortyThree}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % ---- （甲）双曲线 ----
+  \begin{scope}[xshift=0cm]
+    \def\aH{1.25}
+    \def\bH{1.10}
+    \def\sl{-0.22}
+    \coordinate (A) at (-\aH, 0);
+    \coordinate (G) at (0, 0);
+    \coordinate (B) at (\aH, 0);
+
+    \draw[conic, domain=-0.95:1.38, samples=80, smooth, variable=\t]
+      plot ({\aH*cosh(\t) + \sl*\bH*sinh(\t)}, {\bH*sinh(\t)});
+
+    \pgfmathsetmacro{\xZ}{\aH*cosh(1.24)}
+    \pgfmathsetmacro{\yE}{\bH*sinh(1.24)}
+    \pgfmathsetmacro{\xD}{\aH*\aH/\xZ}
+    \pgfmathsetmacro{\xK}{\aH*cosh(0.78)}
+    \pgfmathsetmacro{\yH}{\bH*sinh(0.78)}
+
+    \coordinate (Z) at (\xZ, 0);
+    \coordinate (E) at ({\xZ + \sl*\yE}, {\yE});
+    \coordinate (Delta) at (\xD, 0);
+    \coordinate (K) at (\xK, 0);
+    \coordinate (H) at ({\xK + \sl*\yH}, {\yH});
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lGE] (G) -- ($(G)!1.15!(E)$);
+      \path[name path=lBL] (B) -- ($(B) + (\sl*2.5, 2.5)$);
+      \path[name path=lKM] (K) -- ($(K) + (\sl*2.5, 2.5)$);
+      \path[name path=lAxis] (-1.5, 0) -- (2.8, 0);
+      \path[name path=lHTh] (H) -- ($(H) + (Delta) - (E)$);
+      \path[name intersections={of=lGE and lBL, by=Lam}];
+      \path[name intersections={of=lGE and lKM, by=M}];
+      \path[name intersections={of=lAxis and lHTh, by=Theta}];
+    \end{pgfinterruptboundingbox}
+
+    \fill[rectfill] (G) -- (B) -- (Lam) -- cycle;
+    \fill[excessfill] (H) -- (Theta) -- (K) -- cycle;
+
+    \draw[mainline] (-1.45, 0) -- (2.65, 0);
+    \draw[mainline] (Delta) -- ($(Delta)!1.12!(E)$);
+    \draw[mainline] (G) -- (E);
+    \draw[thinaux] (Z) -- (E);
+    \draw[thinaux] (B) -- (Lam);
+    \draw[thinaux] (K) -- (M);
+    \draw[mainline] (H) -- (Theta);
+
+    \foreach \p/\pos/\lab in {
+      A/below/{$\mathrm{A}$},
+      G/below/{$\Gamma$},
+      Delta/below left/{$\Delta$},
+      Theta/above left/{$\Theta$},
+      B/below left/{$\mathrm{B}$},
+      K/below right/{$\mathrm{K}$},
+      Z/below/{$\mathrm{Z}$},
+      Lam/above left/{$\Lambda$},
+      M/above/{$\mathrm{M}$},
+      H/right/{$\mathrm{H}$},
+      E/above/{$\mathrm{E}$}
+    } {
+      \fill[pt] (\p) circle (0.95pt);
+      \node[\pos=1.0pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below, align=center] at (0.55, -1.62) {（甲）双曲线\\[-2pt]（$\gtri{HK\Theta} = \gtri{\Gamma KM} - \gtri{B\Gamma\Lambda}$）};
+  \end{scope}
+
+  % ---- （乙）椭圆 ----
+  \begin{scope}[xshift=8.5cm]
+    \def\aE{1.55}
+    \def\bE{1.00}
+    \coordinate (B) at (-\aE, 0);
+    \coordinate (G) at (0, 0);
+    \coordinate (A) at (\aE, 0);
+
+    \draw[conic] (0, 0) ellipse ({\aE} and {\bE});
+
+    \pgfmathsetmacro{\xZ}{\aE*cos(114)}
+    \pgfmathsetmacro{\yE}{\bE*sin(114)}
+    \pgfmathsetmacro{\xD}{\aE*\aE/\xZ}
+    \pgfmathsetmacro{\xK}{\aE*cos(148)}
+    \pgfmathsetmacro{\yH}{\bE*sin(148)}
+
+    \coordinate (Z) at (\xZ, 0);
+    \coordinate (E) at (\xZ, \yE);
+    \coordinate (Delta) at (\xD, 0);
+    \coordinate (K) at (\xK, 0);
+    \coordinate (H) at (\xK, \yH);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lGEe] (G) -- ($(G)!2.8!(E)$);
+      \path[name path=lBLe] (B) -- ($(B) + (0, 3.0)$);
+      \path[name path=lKMe] (K) -- ($(K) + (0, 3.0)$);
+      \path[name path=lAxise] (-3.5, 0) -- (1.8, 0);
+      \path[name path=lHThe] (H) -- ($(H) + (Delta) - (E)$);
+      \path[name intersections={of=lGEe and lBLe, by=Lam}];
+      \path[name intersections={of=lGEe and lKMe, by=M}];
+      \path[name intersections={of=lAxise and lHThe, by=Theta}];
+    \end{pgfinterruptboundingbox}
+
+    \fill[rectfill] (G) -- (K) -- (M) -- cycle;
+    \fill[excessfill] (H) -- (Theta) -- (K) -- cycle;
+
+    \draw[mainline] (Delta) -- (A);
+    \draw[mainline] (Delta) -- (E);
+    \draw[mainline] (G) -- (Lam);
+    \draw[thinaux] (Z) -- (E);
+    \draw[thinaux] (B) -- (Lam);
+    \draw[thinaux] (K) -- (M);
+    \draw[mainline] (H) -- (Theta);
+
+    \foreach \p/\pos/\lab in {
+      Delta/below/{$\Delta$},
+      Theta/below/{$\Theta$},
+      B/below left/{$\mathrm{B}$},
+      K/below right/{$\mathrm{K}$},
+      Z/below/{$\mathrm{Z}$},
+      G/below right/{$\Gamma$},
+      A/right/{$\mathrm{A}$},
+      Lam/above/{$\Lambda$},
+      M/above right/{$\mathrm{M}$},
+      E/above right/{$\mathrm{E}$},
+      H/below right/{$\mathrm{H}$}
+    } {
+      \fill[pt] (\p) circle (0.95pt);
+      \node[\pos=1.0pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below, align=center] at (-0.85, -1.62) {（乙）椭圆\\[-2pt]（$\gtri{HK\Theta} + \gtri{\Gamma KM} = \gtri{B\Gamma\Lambda}$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.44：卷 I 命题 44 —— 对置截线一支切线在另一支上的面积差定理（Heiberg I, p. 135）
+% 点标：AB(直径), Γ(中心), AZ(左支), BE(右支), ZH(左支切线), ZO(左支纵坐标), ZΓE(中心线),
+%       BΛ(过B纵坐标), N(右支点), NΘ(纵坐标交ΓE于M), NK(∥ZH), EΔ(右支切线), EΞ(右支纵坐标)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFortyFour}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\aH{1.15}
+  \def\bH{1.02}
+  \def\sl{0.20}
+  \coordinate (A) at (-\aH, 0);
+  \coordinate (G) at (0, 0);
+  \coordinate (B) at (\aH, 0);
+
+  \draw[conic, domain=-1.20:1.25, samples=80, smooth, variable=\t]
+    plot ({-\aH*cosh(\t) + \sl*\bH*sinh(\t)}, {\bH*sinh(\t)});
+  \draw[conic, domain=-1.25:1.20, samples=80, smooth, variable=\t]
+    plot ({\aH*cosh(\t) + \sl*\bH*sinh(\t)}, {\bH*sinh(\t)});
+
+  % 左支点 Z (t=1.18) 与对称右支点 E (t=-1.18), 右支动点 N (t=-0.74)
+  \pgfmathsetmacro{\xO}{-\aH*cosh(1.18)}
+  \pgfmathsetmacro{\yZ}{\bH*sinh(1.18)}
+  \pgfmathsetmacro{\xHval}{\aH*\aH/\xO}
+  \pgfmathsetmacro{\xTh}{\aH*cosh(0.74)}
+  \pgfmathsetmacro{\yN}{-\bH*sinh(0.74)}
+
+  \coordinate (O) at (\xO, 0);
+  \coordinate (Z) at ({\xO + \sl*\yZ}, {\yZ});
+  \coordinate (H) at (\xHval, 0);
+  \coordinate (Xi) at ({-\xO}, 0);
+  \coordinate (E) at ({-\xO - \sl*\yZ}, {-\yZ});
+  \coordinate (Delta) at ({-\xHval}, 0);
+  \coordinate (Theta) at (\xTh, 0);
+  \coordinate (N) at ({\xTh + \sl*\yN}, {\yN});
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lGE] (Z) -- (E);
+    \path[name path=lBL] (B) -- ($(B) + ({-2.4*\sl}, -2.4)$);
+    \path[name path=lThM] (Theta) -- ($(Theta) + ({-2.4*\sl}, -2.4)$);
+    \path[name path=lAxis] (-2.8, 0) -- (2.8, 0);
+    \path[name path=lNK] (N) -- ($(N) + (Delta) - (E)$);
+    \path[name intersections={of=lGE and lBL, by=Lam}];
+    \path[name intersections={of=lGE and lThM, by=M}];
+    \path[name intersections={of=lAxis and lNK, by=K}];
+  \end{pgfinterruptboundingbox}
+
+  \fill[rectfill] (G) -- (B) -- (Lam) -- cycle;
+  \fill[excessfill] (N) -- (Theta) -- (K) -- cycle;
+
+  \draw[mainline] (-2.55, 0) -- (2.55, 0);
+  \draw[mainline] (Z) -- (H);
+  \draw[mainline] (E) -- (Delta);
+  \draw[mainline] (Z) -- (E);
+  \draw[mainline] (N) -- (K);
+  \draw[thinaux] (O) -- (Z);
+  \draw[thinaux] (B) -- (Lam);
+  \draw[thinaux] (Theta) -- (M);
+  \draw[thinaux] (Xi) -- (E);
+
+  \foreach \p/\pos/\lab in {
+    O/below/{$\mathrm{O}$},
+    A/above left/{$\mathrm{A}$},
+    H/below/{$\mathrm{H}$},
+    G/above right/{$\Gamma$},
+    Delta/above/{$\Delta$},
+    K/below left/{$\mathrm{K}$},
+    B/above left/{$\mathrm{B}$},
+    Theta/above right/{$\Theta$},
+    Xi/above/{$\Xi$},
+    Z/above/{$\mathrm{Z}$},
+    Lam/left/{$\Lambda$},
+    M/below left/{$\mathrm{M}$},
+    N/right/{$\mathrm{N}$},
+    E/below/{$\mathrm{E}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.45：卷 I 命题 45 —— 关于第二直径的三角形面积恒等式（Heiberg I, pp. 138--139 双图）
+% 点标：AΘ(第一直径,中心Θ), ΘΔ(第二直径), ΓMΛ(切线,交AΘ于M,交ΘΔ于Λ), ΓΔ(∥AΘ),
+%       B(曲线上点), BE(∥ΛΓ), BZ(∥ΓΔ,交ΘΓ于H), ΓK, BN(纵坐标∥ΔΘ)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFortyFive}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  % ---- （甲）双曲线（Heiberg I, p. 139 右上，精确解析求交） ----
+  \begin{scope}[xshift=0cm]
+    \def\aH{1.20}
+    \def\bH{1.15}
+    \coordinate (Theta) at (0, 0);
+    \coordinate (A) at (\aH, 0);
+
+    \draw[conic, domain=-0.88:1.22, samples=80, smooth, variable=\t]
+      plot ({\aH*cosh(\t)}, {\bH*sinh(\t)});
+
+    % Γ at t=1.08, B at t=0.62 => H 严格落在 Z, B 之间，E 严格落在 Θ, Λ 之间！
+    \pgfmathsetmacro{\xK}{\aH*cosh(1.08)}
+    \pgfmathsetmacro{\yG}{\bH*sinh(1.08)}
+    \pgfmathsetmacro{\xM}{\aH*\aH/\xK}
+    \pgfmathsetmacro{\yLam}{-\bH*\bH/\yG}
+    \pgfmathsetmacro{\xN}{\aH*cosh(0.62)}
+    \pgfmathsetmacro{\yB}{\bH*sinh(0.62)}
+    \pgfmathsetmacro{\xH}{\xK * \yB / \yG}
+    \pgfmathsetmacro{\yE}{\yB - \xN * (\yG - \yLam) / \xK}
+
+    \coordinate (K) at (\xK, 0);
+    \coordinate (G) at (\xK, \yG);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (Lam) at (0, \yLam);
+    \coordinate (Delta) at (0, \yG);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (B) at (\xN, \yB);
+    \coordinate (Z) at (0, \yB);
+    \coordinate (H) at (\xH, \yB);
+    \coordinate (E) at (0, \yE);
+
+    \fill[rectfill] (G) -- (Lam) -- (Theta) -- cycle;
+    \fill[excessfill] (Theta) -- (H) -- (Z) -- cycle;
+
+    \draw[mainline] (-0.30, 0) -- (2.55, 0);
+    \draw[mainline] (0, \yG) -- (Lam);
+    \draw[mainline] (Lam) -- (G);
+    \draw[mainline] (Theta) -- (G);
+    \draw[mainline] (B) -- (E);
+    \draw[mainline] (Z) -- (B);
+    \draw[thinaux] (Delta) -- (G);
+    \draw[thinaux] (K) -- (G);
+    \draw[thinaux] (N) -- (B);
+
+    \foreach \p/\pos/\lab in {
+      Theta/left/{$\Theta$},
+      M/below/{$\mathrm{M}$},
+      A/above left/{$\mathrm{A}$},
+      N/below/{$\mathrm{N}$},
+      K/below/{$\mathrm{K}$},
+      Delta/left/{$\Delta$},
+      Z/left/{$\mathrm{Z}$},
+      E/right/{$\mathrm{E}$},
+      Lam/left/{$\Lambda$},
+      G/above/{$\Gamma$},
+      B/right/{$\mathrm{B}$},
+      H/above left/{$\mathrm{H}$}
+    } {
+      \fill[pt] (\p) circle (0.95pt);
+      \node[\pos=1.0pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below, align=center] at (1.05, -1.65) {（甲）双曲线\\[-2pt]（$\gtri{BEZ} = \gtri{H\Theta Z} + \gtri{\Lambda\Gamma\Theta}$）};
+  \end{scope}
+
+  % ---- （乙）椭圆 / 圆（Heiberg I, p. 138 左） ----
+  \begin{scope}[xshift=8.2cm]
+    \def\aE{1.45}
+    \def\bE{1.35}
+    \coordinate (Theta) at (0, 0);
+    \coordinate (A) at (-\aE, 0);
+
+    \draw[conic] (0, 0) ellipse ({\aE} and {\bE});
+
+    \pgfmathsetmacro{\xK}{\aE*cos(132)}
+    \pgfmathsetmacro{\yG}{\bE*sin(132)}
+    \pgfmathsetmacro{\xM}{\aE*\aE/\xK}
+    \pgfmathsetmacro{\yLam}{\bE*\bE/\yG}
+    \pgfmathsetmacro{\xN}{\aE*cos(152)}
+    \pgfmathsetmacro{\yB}{\bE*sin(152)}
+
+    \coordinate (K) at (\xK, 0);
+    \coordinate (G) at (\xK, \yG);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (Lam) at (0, \yLam);
+    \coordinate (Delta) at (0, \yG);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (B) at (\xN, \yB);
+    \coordinate (Z) at (0, \yB);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lTGe] (Theta) -- (G);
+      \path[name path=lBZe] (B) -- (Z);
+      \path[name path=lD2e] (0, -1.6) -- (0, 2.3);
+      \path[name path=lBEe] (B) -- ($(B) + 2.0*(Lam) - 2.0*(G)$);
+      \path[name intersections={of=lTGe and lBZe, by=H}];
+      \path[name intersections={of=lD2e and lBEe, by=E}];
+    \end{pgfinterruptboundingbox}
+
+    \fill[rectfill] (G) -- (Lam) -- (Theta) -- cycle;
+    \fill[excessfill] (B) -- (E) -- (Z) -- cycle;
+
+    \draw[mainline] (M) -- (\aE, 0);
+    \draw[mainline] (0, -\bE) -- (Lam);
+    \draw[mainline] (M) -- (Lam);
+    \draw[mainline] (Theta) -- (G);
+    \draw[mainline] (B) -- (E);
+    \draw[thinaux] (Delta) -- (G);
+    \draw[thinaux] (Z) -- (B);
+    \draw[thinaux] (K) -- (G);
+    \draw[thinaux] (N) -- (B);
+
+    \foreach \p/\pos/\lab in {
+      M/below/{$\mathrm{M}$},
+      A/below left/{$\mathrm{A}$},
+      N/below/{$\mathrm{N}$},
+      K/below right/{$\mathrm{K}$},
+      Theta/below right/{$\Theta$},
+      Z/right/{$\mathrm{Z}$},
+      Delta/right/{$\Delta$},
+      E/right/{$\mathrm{E}$},
+      Lam/above/{$\Lambda$},
+      G/above left/{$\Gamma$},
+      B/left/{$\mathrm{B}$},
+      H/above right/{$\mathrm{H}$}
+    } {
+      \fill[pt] (\p) circle (0.95pt);
+      \node[\pos=1.0pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below, align=center] at (-0.45, -1.65) {（乙）椭圆与圆\\[-2pt]（$\gtri{BEZ} + \gtri{ZH\Theta} = \gtri{\Gamma\Lambda\Theta}$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.46：卷 I 命题 46 —— 抛物线中平行于直径的直线平分平行于切线的弦（Heiberg I, p. 140）
+% 点标：ABΔ(直径,顶点B), AΓ(切线), ΘΓM(∥AΔ), Λ(曲线点), ΛNZE(∥AΓ,交ΘΓM于N,曲线于Z,轴于E),
+%       BΘ, KZH, ΛMΔ(三条纵坐标线)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFortySix}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  \def\pP{1.40}
+  \def\sl{-0.22}
+  % 切点 Γ (t=1.20 => x=1.029, y=1.20)
+  % 弦平行于切线：设弦端 Λ (t=1.68) 与 Z (t=0.72)，中点 N 恰好满足 yN = (1.68+0.72)/2 = 1.20 = yΓ!
+  \def\yG{1.30}
+  \pgfmathsetmacro{\xG}{\yG*\yG/\pP}
+  \def\yL{1.68}
+  \pgfmathsetmacro{\xL}{\yL*\yL/\pP}
+  \def\yZ{0.92}
+  \pgfmathsetmacro{\xZ}{\yZ*\yZ/\pP}
+
+  \coordinate (B) at (0, 0);
+  \coordinate (A) at (-\xG, 0);
+  \coordinate (G) at ({\xG + \sl*\yG}, {\yG});
+  \coordinate (Lam) at ({\xL + \sl*\yL}, {\yL});
+  \coordinate (Z) at ({\xZ + \sl*\yZ}, {\yZ});
+  \coordinate (Delta) at (\xL, 0);
+  \coordinate (H) at (\xZ, 0);
+  \coordinate (Theta) at ({\sl*\yG}, {\yG});
+  \coordinate (K) at ({\xZ + \sl*\yG}, {\yG});
+  \coordinate (M) at ({\xL + \sl*\yG}, {\yG});
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lAxis] (-1.5, 0) -- (2.6, 0);
+    \path[name path=lChord] (Lam) -- ($(Lam)!2.8!(Z)$);
+    \path[name path=lNewD] (Theta) -- ($(M)+(0.4,0)$);
+    \path[name intersections={of=lAxis and lChord, by=E}];
+    \path[name intersections={of=lNewD and lChord, by=N}];
+  \end{pgfinterruptboundingbox}
+
+  \fill[rectfill] (K) -- (Z) -- (N) -- cycle;
+  \fill[excessfill] (Lam) -- (M) -- (N) -- cycle;
+
+  \draw[conic, domain=-1.15:1.88, samples=80, smooth, variable=\t]
+    plot ({\t*\t/\pP + \sl*\t}, {\t});
+
+  \draw[mainline] (A) -- (2.35, 0);
+  \draw[mainline] (A) -- ($(A)!1.25!(G)$);
+  \draw[mainline] (Theta) -- ($(M)+(0.35,0)$);
+  \draw[mainline] (E) -- (Lam);
+  \draw[thinaux] (B) -- (Theta);
+  \draw[thinaux] (H) -- (K);
+  \draw[thinaux] (Delta) -- (Lam);
+
+  \foreach \p/\pos/\lab in {
+    A/below left/{$\mathrm{A}$},
+    E/below/{$\mathrm{E}$},
+    B/below left/{$\mathrm{B}$},
+    H/below/{$\mathrm{H}$},
+    Delta/below/{$\Delta$},
+    Theta/above left/{$\Theta$},
+    K/above/{$\mathrm{K}$},
+    G/above/{$\Gamma$},
+    N/below right/{$\mathrm{N}$},
+    M/above right/{$\mathrm{M}$},
+    Z/below right/{$\mathrm{Z}$},
+    Lam/above/{$\Lambda$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.47：卷 I 命题 47 —— 过中心直线平分平行于切线的弦（Heiberg I, p. 143 双图：双曲线与椭圆）
+% 点标：AB(直径), Γ(中心), ΔE(切线), ΓE(过中心新直径), ΘNOH(∥ΔE,交曲线于N,H,交ΓE于O),
+%       ΞNZ, BΛ, HMK(纵坐标线交ΓE于Ξ,Λ,M)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFortySeven}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % ---- （甲）双曲线 ----
+  \begin{scope}[xshift=0cm]
+    \def\aH{1.20}
+    \def\bH{1.05}
+    \coordinate (A) at (-\aH, 0);
+    \coordinate (G) at (0, 0);
+    \coordinate (B) at (\aH, 0);
+
+    \draw[conic, domain=-0.88:1.35, samples=80, smooth, variable=\t]
+      plot ({\aH*cosh(\t)}, {\bH*sinh(\t)});
+
+    % 切点 E (t0 = 0.85), 弦端 N (0.45) 与 H (1.25)，间距宽裕清晰
+    \pgfmathsetmacro{\xE}{\aH*cosh(0.85)}
+    \pgfmathsetmacro{\yE}{\bH*sinh(0.85)}
+    \pgfmathsetmacro{\xD}{\aH*\aH/\xE}
+    \pgfmathsetmacro{\xN}{\aH*cosh(0.45)}
+    \pgfmathsetmacro{\yN}{\bH*sinh(0.45)}
+    \pgfmathsetmacro{\xH}{\aH*cosh(1.25)}
+    \pgfmathsetmacro{\yH}{\bH*sinh(1.25)}
+
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (Delta) at (\xD, 0);
+    \coordinate (N) at (\xN, \yN);
+    \coordinate (Z) at (\xN, 0);
+    \coordinate (H) at (\xH, \yH);
+    \coordinate (K) at (\xH, 0);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lGE] (G) -- ($(G)!1.65!(E)$);
+      \path[name path=lBL] (B) -- ($(B)+(0,2.5)$);
+      \path[name path=lZN] (Z) -- ($(Z)+(0,2.5)$);
+      \path[name path=lKH] (K) -- ($(K)+(0,2.5)$);
+      \path[name path=lNH] (H) -- ($(H)!2.6!(N)$);
+      \path[name path=lAxis] (-1.3, 0) -- (2.5, 0);
+      \path[name intersections={of=lGE and lBL, by=Lam}];
+      \path[name intersections={of=lGE and lZN, by=Xi}];
+      \path[name intersections={of=lGE and lKH, by=M}];
+      \path[name intersections={of=lGE and lNH, by=O}];
+      \path[name intersections={of=lAxis and lNH, by=Theta}];
+    \end{pgfinterruptboundingbox}
+
+    \fill[rectfill] (O) -- (N) -- (Xi) -- cycle;
+    \fill[excessfill] (O) -- (M) -- (H) -- cycle;
+
+    \draw[mainline] (-1.30, 0) -- (2.35, 0);
+    \draw[mainline] (Delta) -- ($(Delta)!1.25!(E)$);
+    \draw[mainline] (G) -- ($(G)!1.45!(E)$);
+    \draw[mainline] (Theta) -- (H);
+    \draw[thinaux] (B) -- (Lam);
+    \draw[thinaux] (Z) -- (Xi);
+    \draw[thinaux] (K) -- (H);
+
+    \foreach \p/\pos/\lab in {
+      A/below/{$\mathrm{A}$},
+      G/below/{$\Gamma$},
+      Delta/below left/{$\Delta$},
+      Theta/above left/{$\Theta$},
+      B/below left/{$\mathrm{B}$},
+      Z/below right/{$\mathrm{Z}$},
+      K/below/{$\mathrm{K}$},
+      Lam/above left/{$\Lambda$},
+      Xi/below right/{$\Xi$},
+      E/above left/{$\mathrm{E}$},
+      O/below right/{$\mathrm{O}$},
+      M/right/{$\mathrm{M}$},
+      N/right/{$\mathrm{N}$},
+      H/above/{$\mathrm{H}$}
+    } {
+      \fill[pt] (\p) circle (0.95pt);
+      \node[\pos=1.0pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.55, -1.62) {（甲）双曲线};
+  \end{scope}
+
+  % ---- （乙）椭圆（Heiberg I, p. 143 右） ----
+  \begin{scope}[xshift=8.2cm]
+    \def\aE{1.55}
+    \def\bE{1.05}
+    \coordinate (B) at (-\aE, 0);
+    \coordinate (G) at (0, 0);
+    \coordinate (A) at (\aE, 0);
+
+    \draw[conic] (0, 0) ellipse ({\aE} and {\bE});
+
+    % 切点 E (110°), 弦端 N (146°) 与 H (74°) => K 落在 Γ 右侧，与 Γ 完全分离
+    \pgfmathsetmacro{\xE}{\aE*cos(110)}
+    \pgfmathsetmacro{\yE}{\bE*sin(110)}
+    \pgfmathsetmacro{\xD}{\aE*\aE/\xE}
+    \pgfmathsetmacro{\xN}{\aE*cos(146)}
+    \pgfmathsetmacro{\yN}{\bE*sin(146)}
+    \pgfmathsetmacro{\xH}{\aE*cos(74)}
+    \pgfmathsetmacro{\yH}{\bE*sin(74)}
+
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (Delta) at (\xD, 0);
+    \coordinate (N) at (\xN, \yN);
+    \coordinate (Z) at (\xN, 0);
+    \coordinate (H) at (\xH, \yH);
+    \coordinate (K) at (\xH, 0);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lGEe] (G) -- ($(G)!2.8!(E)$);
+      \path[name path=lBLe] (B) -- ($(B)+(0,3.2)$);
+      \path[name path=lZNe] (Z) -- ($(Z)+(0,3.2)$);
+      \path[name path=lKHe] (K) -- ($(K)+(0,3.2)$);
+      \path[name path=lNHe] (H) -- ($(H)!3.2!(N)$);
+      \path[name path=lAxise] (-4.0, 0) -- (1.8, 0);
+      \path[name intersections={of=lGEe and lBLe, by=Lam}];
+      \path[name intersections={of=lGEe and lZNe, by=Xi}];
+      \path[name intersections={of=lGEe and lKHe, by=M}];
+      \path[name intersections={of=lGEe and lNHe, by=O}];
+      \path[name intersections={of=lAxise and lNHe, by=Theta}];
+    \end{pgfinterruptboundingbox}
+
+    \fill[rectfill] (O) -- (N) -- (Xi) -- cycle;
+    \fill[excessfill] (O) -- (M) -- (H) -- cycle;
+
+    \draw[mainline] (Delta) -- (A);
+    \draw[mainline] (Delta) -- (E);
+    \draw[mainline] (G) -- (Lam);
+    \draw[mainline] (Theta) -- (H);
+    \draw[thinaux] (B) -- (Lam);
+    \draw[thinaux] (Z) -- (Xi);
+    \draw[thinaux] (K) -- (H);
+
+    \foreach \p/\pos/\lab in {
+      Delta/below/{$\Delta$},
+      Theta/below/{$\Theta$},
+      B/below left/{$\mathrm{B}$},
+      Z/below/{$\mathrm{Z}$},
+      K/below right/{$\mathrm{K}$},
+      G/below left/{$\Gamma$},
+      A/right/{$\mathrm{A}$},
+      Lam/above/{$\Lambda$},
+      Xi/above right/{$\Xi$},
+      E/above/{$\mathrm{E}$},
+      O/below left/{$\mathrm{O}$},
+      M/below right/{$\mathrm{M}$},
+      N/below right/{$\mathrm{N}$},
+      H/above right/{$\mathrm{H}$}
+    } {
+      \fill[pt] (\p) circle (0.95pt);
+      \node[\pos=1.0pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (-1.05, -1.62) {（乙）椭圆（$\gseg{NO} = \gseg{OH}$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.48：卷 I 命题 48 —— 过对置截线中心的直线同样平分另一支上的平行弦（Heiberg I, p. 145）
+% 点标：AB(直径), Γ(中心), Λ(左支切点), KΛ(左支切线), ΛΓE(中心线交右支于E), EΔ(右支切线), NH(右支弦∥KΛ,中点O)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFortyEight}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\aH{1.05}
+  \def\bH{1.05}
+  \coordinate (A) at (-\aH, 0);
+  \coordinate (G) at (0, 0);
+  \coordinate (B) at (\aH, 0);
+
+  \draw[conic, domain=-1.05:1.15, samples=80, smooth, variable=\t]
+    plot ({-\aH*cosh(\t)}, {\bH*sinh(\t)});
+  \draw[conic, domain=-1.18:1.05, samples=80, smooth, variable=\t]
+    plot ({\aH*cosh(\t)}, {\bH*sinh(\t)});
+
+  \pgfmathsetmacro{\xL}{-\aH*cosh(0.80)}
+  \pgfmathsetmacro{\yL}{\bH*sinh(0.80)}
+  \pgfmathsetmacro{\xK}{\aH*\aH/\xL}
+  % 右支弦 N (t=-0.35), H (t=-1.25)，其中心对称于 t=-0.80!
+  \pgfmathsetmacro{\xN}{\aH*cosh(0.35)}
+  \pgfmathsetmacro{\yN}{-\bH*sinh(0.35)}
+  \pgfmathsetmacro{\xH}{\aH*cosh(1.25)}
+  \pgfmathsetmacro{\yH}{-\bH*sinh(1.25)}
+
+  \coordinate (Lam) at (\xL, \yL);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (E) at ({-\xL}, {-\yL});
+  \coordinate (Delta) at ({-\xK}, 0);
+  \coordinate (N) at (\xN, \yN);
+  \coordinate (H) at (\xH, \yH);
+  \coordinate (O) at ($0.5*(N)+0.5*(H)$);
+
+  \draw[mainline] (-2.15, 0) -- (2.35, 0);
+  \draw[mainline] (K) -- (Lam);
+  \draw[mainline] (Delta) -- (E);
+  \draw[mainline] (Lam) -- ($(Lam)!1.38!(E)$);
+  \draw[mainline] (N) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    A/below left/{$\mathrm{A}$},
+    K/below/{$\mathrm{K}$},
+    G/below/{$\Gamma$},
+    Delta/above/{$\Delta$},
+    B/above right/{$\mathrm{B}$},
+    Lam/above/{$\Lambda$},
+    E/below left/{$\mathrm{E}$},
+    N/right/{$\mathrm{N}$},
+    O/above right/{$\mathrm{O}$},
+    H/below left/{$\mathrm{H}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.49：卷 I 命题 49 —— 抛物线更换新直径后的新直边与特征关系（Heiberg I, p. 147）
+% 点标：MBΓ(原直径,顶点B), ΓΔ(切线), ZΔN(新直径∥BΓ), ZB(过顶点纵坐标交ΓΔ于E),
+%       H(新直边), K(曲线点), KΛΠ(∥ΓΔ,交ZΔN于Λ,交ZB于O,交BΓ于Π), ΔΞ, KNM(原纵坐标)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFortyNine}{%
+\begin{tikzpicture}[geom, scale=1.00]
+  \def\pP{1.45}
+  \def\sl{-0.22}
+  \def\xXi{0.85}
+  \pgfmathsetmacro{\yD}{sqrt(\pP*\xXi)}
+  \def\xM{2.35}
+  \pgfmathsetmacro{\yK}{sqrt(\pP*\xM)}
+
+  \coordinate (B) at (0, 0);
+  \coordinate (G) at (-\xXi, 0);
+  \coordinate (Xi) at (\xXi, 0);
+  \coordinate (Delta) at ({\xXi + \sl*\yD}, {\yD});
+  \coordinate (M) at (\xM, 0);
+  \coordinate (K) at ({\xM + \sl*\yK}, {\yK});
+  \coordinate (Z) at ({\sl*\yD}, {\yD});
+  \coordinate (N) at ({\xM + \sl*\yD}, {\yD});
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lAxis] (-1.3, 0) -- (2.5, 0);
+    \path[name path=lZB] (B) -- (Z);
+    \path[name path=lGD] (G) -- (Delta);
+    \path[name path=lZN] (Z) -- (N);
+    \path[name path=lKLP] (K) -- ($(K) + 2.2*(G) - 2.2*(Delta)$);
+    \path[name intersections={of=lZB and lGD, by=E}];
+    \path[name intersections={of=lZN and lKLP, by=Lam}];
+    \path[name intersections={of=lZB and lKLP, by=O}];
+    \path[name intersections={of=lAxis and lKLP, by=Pi}];
+  \end{pgfinterruptboundingbox}
+
+  \fill[rectfill] (G) -- (Delta) -- (Lam) -- (Pi) -- cycle;
+  \fill[excessfill] (K) -- (Lam) -- (N) -- cycle;
+
+  \draw[conic, domain=-1.10:1.95, samples=80, smooth, variable=\t]
+    plot ({\t*\t/\pP + \sl*\t}, {\t});
+
+  \draw[mainline] (G) -- (M);
+  \draw[mainline] (G) -- (Delta);
+  \draw[mainline] (Z) -- (N);
+  \draw[mainline] (Pi) -- (K);
+  \draw[thinaux] (B) -- (Z);
+  \draw[thinaux] (Xi) -- (Delta);
+  \draw[thinaux] (M) -- (K);
+
+  % 左侧独立绘制新直边 H
+  \draw[mainline] (-2.10, -0.45) -- (-2.10, 1.85);
+  \draw[mainline] (-2.18, -0.45) -- (-2.02, -0.45);
+  \draw[mainline] (-2.18, 1.85) -- (-2.02, 1.85);
+  \node[lbl, right] at (-2.06, 0.70) {$\mathrm{H}$};
+
+  \foreach \p/\pos/\lab in {
+    G/below left/{$\Gamma$},
+    Pi/below left/{$\Pi$},
+    B/below right/{$\mathrm{B}$},
+    Xi/below/{$\Xi$},
+    M/below/{$\mathrm{M}$},
+    Z/above left/{$\mathrm{Z}$},
+    Delta/above left/{$\Delta$},
+    Lam/below right/{$\Lambda$},
+    N/right/{$\mathrm{N}$},
+    E/above left/{$\mathrm{E}$},
+    O/below left/{$\mathrm{O}$},
+    K/above/{$\mathrm{K}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.50：卷 I 命题 50 —— 双曲线与椭圆更换中心新直径后的新直边与特征关系（Heiberg I, pp. 150--151 双图）
+% 点标：AB(原直径), Γ(中心), ΔE(切线), KΓE(新直径,ΓK=EΓ), BZH(过B纵坐标交ΔE于Z,ΓE于H),
+%       EΘ(⊥EΓ,新直边), ΘK延线, Λ(曲线点), ΛMΞ(∥EΔ), ΛPN(∥BH), MΠ(∥EΘ), ΓΣO(∥KΠ)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFifty}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  % ---- （甲）双曲线（Heiberg I, p. 150） ----
+  \begin{scope}[xshift=0cm]
+    \def\aH{1.15}
+    \def\bH{1.05}
+    \coordinate (A) at (-\aH, 0);
+    \coordinate (G) at (0, 0);
+    \coordinate (B) at (\aH, 0);
+
+    \draw[conic, domain=-0.88:1.30, samples=80, smooth, variable=\t]
+      plot ({\aH*cosh(\t)}, {\bH*sinh(\t)});
+
+    % 切点 E (t=0.78), Λ (t=1.24)
+    \pgfmathsetmacro{\xE}{\aH*cosh(0.78)}
+    \pgfmathsetmacro{\yE}{\bH*sinh(0.78)}
+    \pgfmathsetmacro{\xD}{\aH*\aH/\xE}
+    \pgfmathsetmacro{\xL}{\aH*cosh(1.24)}
+    \pgfmathsetmacro{\yL}{\bH*sinh(1.24)}
+
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (Delta) at (\xD, 0);
+    \coordinate (K) at ({-\xE}, {-\yE});
+    \coordinate (Lam) at (\xL, \yL);
+    \coordinate (N) at (\xL, 0);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lGE] (K) -- ($(G)!1.85!(E)$);
+      \path[name path=lDE] (Delta) -- ($(Delta)!1.4!(E)$);
+      \path[name path=lB] (B) -- ($(B)+(0,2.5)$);
+      \path[name path=lN] (N) -- (Lam);
+      \path[name path=lLM] (Lam) -- ($(Lam) + 2.5*(Delta) - 2.5*(E)$);
+      \path[name path=lAxis] (-1.4, 0) -- (2.5, 0);
+      \path[name intersections={of=lB and lDE, by=Z}];
+      \path[name intersections={of=lB and lGE, by=H}];
+      \path[name intersections={of=lN and lGE, by=P}];
+      \path[name intersections={of=lGE and lLM, by=M}];
+      \path[name intersections={of=lAxis and lLM, by=Xi}];
+    \end{pgfinterruptboundingbox}
+
+    % EΘ 垂直于 EΓ 向下（长度由 ZE:EH = EΘ:2EΔ 决定，取适中视觉长度）
+    % 单位法向量 (yE, -xE)/sqrt(xE^2+yE^2)
+    \pgfmathsetmacro{\rE}{sqrt(\xE*\xE + \yE*\yE)}
+    \pgfmathsetmacro{\nx}{\yE/\rE}
+    \pgfmathsetmacro{\ny}{-\xE/\rE}
+    \def\lTh{2.15}
+    \coordinate (Theta) at ($(E) + (\lTh*\nx, \lTh*\ny)$);
+    \coordinate (Sigma) at ($0.5*(E) + 0.5*(Theta)$);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lKT] (K) -- ($(K)!2.2!(Theta)$);
+      \path[name path=lGS] (G) -- ($(G)!2.4!(Sigma)$);
+      \path[name path=lMP] (M) -- ($(M) + 3.2*(\nx, \ny)$);
+      \path[name intersections={of=lKT and lMP, by=Pi}];
+      \path[name intersections={of=lGS and lMP, by=O}];
+    \end{pgfinterruptboundingbox}
+
+    \coordinate (ThM) at ($(Theta) + (M) - (E)$);
+    \coordinate (PiE) at ($(E) + (Pi) - (M)$);
+    \fill[rectfill] (E) -- (M) -- (ThM) -- (Theta) -- cycle;
+    \fill[excessfill] (Theta) -- (ThM) -- (Pi) -- (PiE) -- cycle;
+
+    \draw[mainline] (-1.25, 0) -- (2.35, 0);
+    \draw[mainline] (K) -- ($(M)!-0.25!(K)$);
+    \draw[mainline] (Delta) -- (E);
+    \draw[mainline] (Xi) -- (Lam);
+    \draw[mainline] (E) -- (PiE);
+    \draw[mainline] (K) -- (Pi);
+    \draw[mainline] (G) -- (O);
+    \draw[mainline] (M) -- (Pi);
+    \draw[thinaux] (B) -- (H);
+    \draw[thinaux] (N) -- (Lam);
+    % 辅助底边标出贴合矩形与超出矩形
+    \draw[thinaux] (Theta) -- (ThM);
+    \draw[thinaux] (PiE) -- (Pi);
+
+    \foreach \p/\pos/\lab in {
+      A/above/{$\mathrm{A}$},
+      G/above left/{$\Gamma$},
+      Delta/below left/{$\Delta$},
+      B/below left/{$\mathrm{B}$},
+      Xi/below right/{$\Xi$},
+      N/below/{$\mathrm{N}$},
+      K/left/{$\mathrm{K}$},
+      Z/left/{$\mathrm{Z}$},
+      H/above left/{$\mathrm{H}$},
+      E/below right/{$\mathrm{E}$},
+      M/above left/{$\mathrm{M}$},
+      P/below right/{$\mathrm{P}$},
+      Lam/above/{$\Lambda$},
+      Sigma/below left/{$\Sigma$},
+      O/right/{$\mathrm{O}$},
+      Theta/left/{$\Theta$},
+      Pi/right/{$\Pi$}
+    } {
+      \fill[pt] (\p) circle (0.9pt);
+      \node[\pos=0.9pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.65, -2.55) {（甲）双曲线（$\gsq{\Lambda M} = \grect{EM}{M\Pi}$）};
+  \end{scope}
+
+  % ---- （乙）椭圆（Heiberg I, p. 151） ----
+  \begin{scope}[xshift=8.4cm]
+    \def\aE{1.45}
+    \def\bE{1.05}
+    \coordinate (B) at (-\aE, 0);
+    \coordinate (G) at (0, 0);
+    \coordinate (A) at (\aE, 0);
+
+    \draw[conic] (0, 0) ellipse ({\aE} and {\bE});
+
+    % 切点 E (126°), 对称点 K (-54°), Λ (68°，使 N 严格落在 Γ, K 之间，P 严格落在 GK 上！)
+    \pgfmathsetmacro{\xE}{\aE*cos(126)}
+    \pgfmathsetmacro{\yE}{\bE*sin(126)}
+    \pgfmathsetmacro{\xD}{\aE*\aE/\xE}
+    \pgfmathsetmacro{\xL}{\aE*cos(68)}
+    \pgfmathsetmacro{\yL}{\bE*sin(68)}
+
+    \coordinate (E) at (\xE, \yE);
+    \coordinate (K) at ({-\xE}, {-\yE});
+    \coordinate (Delta) at (\xD, 0);
+    \coordinate (Lam) at (\xL, \yL);
+    \coordinate (N) at (\xL, 0);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lGEe] (K) -- ($(G)!2.2!(E)$);
+      \path[name path=lDEe] (Delta) -- ($(Delta)!1.2!(E)$);
+      \path[name path=lBe] (B) -- ($(B)+(0,2.4)$);
+      \path[name path=lNe] (N) -- ($(N)+(0,-1.8)$);
+      \path[name path=lLMe] (Lam) -- ($(Lam) + 2.8*(Delta) - 2.8*(E)$);
+      \path[name path=lAxise] (-3.2, 0) -- (1.7, 0);
+      \path[name intersections={of=lBe and lDEe, by=Z}];
+      \path[name intersections={of=lBe and lGEe, by=H}];
+      \path[name intersections={of=lNe and lGEe, by=P}];
+      \path[name intersections={of=lGEe and lLMe, by=M}];
+      \path[name intersections={of=lAxise and lLMe, by=Xi}];
+    \end{pgfinterruptboundingbox}
+
+    % EΘ 垂直于 EΓ 向左下（由 E 向垂直方向引出）
+    \pgfmathsetmacro{\rEe}{sqrt(\xE*\xE + \yE*\yE)}
+    \pgfmathsetmacro{\nxe}{-\yE/\rEe}
+    \pgfmathsetmacro{\nye}{\xE/\rEe}
+    \def\lThe{2.05}
+    \coordinate (Theta) at ($(E) + (\lThe*\nxe, \lThe*\nye)$);
+    \coordinate (Sigma) at ($0.5*(E) + 0.5*(Theta)$);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lKTe] (K) -- (Theta);
+      \path[name path=lGSe] (G) -- (Sigma);
+      \path[name path=lMPe] (M) -- ($(M) + 2.5*(\nxe, \nye)$);
+      \path[name intersections={of=lKTe and lMPe, by=Pi}];
+      \path[name intersections={of=lGSe and lMPe, by=O}];
+    \end{pgfinterruptboundingbox}
+
+    \fill[rectfill] (E) -- (M) -- (Pi) -- ($(E)+(Pi)-(M)$) -- cycle;
+
+    \draw[mainline] (Delta) -- (A);
+    \draw[mainline] (K) -- (H);
+    \draw[mainline] (Delta) -- (E);
+    \draw[mainline] (Xi) -- (Lam);
+    \draw[mainline] (E) -- (Theta);
+    \draw[mainline] (K) -- (Theta);
+    \draw[mainline] (G) -- (Sigma);
+    \draw[mainline] (M) -- (Pi);
+    \draw[thinaux] (B) -- (H);
+    \draw[thinaux] (Lam) -- (P);
+    \draw[thinaux] (Theta) -- ($(Theta)+(M)-(E)$) -- (Pi);
+
+    \foreach \p/\pos/\lab in {
+      Delta/left/{$\Delta$},
+      B/below left/{$\mathrm{B}$},
+      Xi/above left/{$\Xi$},
+      G/above right/{$\Gamma$},
+      N/above right/{$\mathrm{N}$},
+      A/right/{$\mathrm{A}$},
+      H/above/{$\mathrm{H}$},
+      Z/above left/{$\mathrm{Z}$},
+      E/above right/{$\mathrm{E}$},
+      M/above right/{$\mathrm{M}$},
+      Lam/above right/{$\Lambda$},
+      P/above left/{$\mathrm{P}$},
+      K/below right/{$\mathrm{K}$},
+      Sigma/below left/{$\Sigma$},
+      O/below right/{$\mathrm{O}$},
+      Theta/left/{$\Theta$},
+      Pi/below/{$\Pi$}
+    } {
+      \fill[pt] (\p) circle (0.9pt);
+      \node[\pos=0.9pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (-0.65, -2.55) {（乙）椭圆（$\gsq{\Lambda M} = \grect{EM}{M\Pi}$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.51：卷 I 命题 51 —— 对置截线两支关于任意中心直径共享同一新直边 K（Heiberg I, p. 157）
+% 点标：AB(原直径), E(中心), ΓΔ(左支切线), MZ(右支切线), ΓEZ(新直径), BΛH(左顶点纵坐标), AΞN(右顶点纵坐标), K(新直边)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFiftyOne}{%
+\begin{tikzpicture}[geom, scale=0.96]
+  \def\aH{1.05}
+  \def\bH{1.05}
+  \coordinate (B) at (-\aH, 0);
+  \coordinate (E) at (0, 0);
+  \coordinate (A) at (\aH, 0);
+
+  \draw[conic, domain=-1.05:1.12, samples=80, smooth, variable=\t]
+    plot ({-\aH*cosh(\t)}, {\bH*sinh(\t)});
+  \draw[conic, domain=-1.12:1.05, samples=80, smooth, variable=\t]
+    plot ({\aH*cosh(\t)}, {\bH*sinh(\t)});
+
+  \pgfmathsetmacro{\xG}{-\aH*cosh(0.88)}
+  \pgfmathsetmacro{\yG}{\bH*sinh(0.88)}
+  \pgfmathsetmacro{\xD}{\aH*\aH/\xG}
+
+  \coordinate (G) at (\xG, \yG);
+  \coordinate (Delta) at (\xD, 0);
+  \coordinate (Z) at ({-\xG}, {-\yG});
+  \coordinate (M) at ({-\xD}, 0);
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lGE] (G) -- (Z);
+    \path[name path=lGD] (G) -- (Delta);
+    \path[name path=lMZ] (M) -- (Z);
+    \path[name path=lB] (B) -- ($(B)+(0,1.8)$);
+    \path[name path=lA] (A) -- ($(A)+(0,-1.8)$);
+    \path[name intersections={of=lB and lGD, by=Lam}];
+    \path[name intersections={of=lB and lGE, by=H}];
+    \path[name intersections={of=lA and lMZ, by=Xi}];
+    \path[name intersections={of=lA and lGE, by=N}];
+  \end{pgfinterruptboundingbox}
+
+  \draw[mainline] (-2.25, 0) -- (2.25, 0);
+  \draw[mainline] (G) -- (Z);
+  \draw[mainline] (G) -- (Delta);
+  \draw[mainline] (M) -- (Z);
+  \draw[thinaux] (B) -- (H);
+  \draw[thinaux] (A) -- (N);
+
+  % 上方新直边 K
+  \draw[mainline] (-0.35, 1.55) -- (1.85, 1.55);
+  \draw[mainline] (-0.35, 1.47) -- (-0.35, 1.63);
+  \draw[mainline] (1.85, 1.47) -- (1.85, 1.63);
+  \node[lbl, above] at (0.75, 1.58) {$\mathrm{K}$};
+
+  \foreach \p/\pos/\lab in {
+    B/below left/{$\mathrm{B}$},
+    Delta/below/{$\Delta$},
+    E/below/{$\mathrm{E}$},
+    M/above/{$\mathrm{M}$},
+    A/above right/{$\mathrm{A}$},
+    G/above/{$\Gamma$},
+    H/above right/{$\mathrm{H}$},
+    Lam/right/{$\Lambda$},
+    Xi/left/{$\Xi$},
+    N/below left/{$\mathrm{N}$},
+    Z/below/{$\mathrm{Z}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 欧托基奥斯古注图 E.1.49：命题 49 与 50 的三角形—平行四边形/梯形乘积引理（Heiberg II, p. 271）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusPropFortyNine}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  \coordinate (Lam) at (0, 0);
+  \coordinate (K) at (0.55, 1.65);
+  \coordinate (N) at (1.85, 0);
+  \coordinate (P) at (2.40, 1.65);
+  \coordinate (Delta) at (-1.55, 0);
+  \coordinate (Pi) at (-0.32, -0.95);
+  \coordinate (G) at (-1.87, -0.95);
+  \coordinate (T) at (-0.64, -1.90);
+  \coordinate (S) at (-2.19, -1.90);
+
+  \fill[excessfill] (Lam) -- (K) -- (N) -- cycle;
+  \fill[rectfill] (Delta) -- (Lam) -- (Pi) -- (G) -- cycle;
+
+  \draw[mainline] (Delta) -- (N);
+  \draw[mainline] (T) -- (K);
+  \draw[mainline] (K) -- (P) -- (N);
+  \draw[mainline] (Delta) -- (S) -- (T);
+  \draw[thinaux] (G) -- (Pi);
+  \draw[thinaux] (K) -- (N);
+
+  \foreach \p/\pos/\lab in {
+    Delta/above left/{$\Delta$},
+    Lam/above left/{$\Lambda$},
+    N/below right/{$\mathrm{N}$},
+    K/above/{$\mathrm{K}$},
+    P/above right/{$\mathrm{P}$},
+    G/left/{$\Gamma$},
+    Pi/right/{$\Pi$},
+    S/below left/{$\Sigma$},
+    T/below right/{$\mathrm{T}$}
+  } {
+    \fill[pt] (\p) circle (0.95pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}

@@ -1,0 +1,662 @@
+% =============================================================================
+% book/public_chapters/book1_props_42_51.tex
+% 第一卷：命题 42--51 及直径变换总后记（三角形与平行四边形面积等价、
+%         一般新直径的平分性质、新直径特征关系与新直边定理）
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 128--159 & 1893 Vol. 2 pp. 253--275）
+% 现代学术书面汉语风格，遵循 grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{面积等价定理与任意新直径变换理论（命题 42--51 暨后记）}
+
+% =============================================================================
+% 命题 I.42
+% =============================================================================
+\begin{apollprop}{I.42}{抛物线切线平行三角形与顶点平行四边形的面积等价定理}{Heiberg I, 128--131}
+\heibergpage{I, 128--131}%
+
+\begin{protasis}
+如果一条直线与抛物线相切并与直径相交，从切点向直径按序引一条纵坐标线，又在抛物线上任取一点向直径引两条直线，一条平行于切线，另一条平行于上述纵坐标线，那么这两条直线与直径围成的三角形，等于以切点纵坐标线和该平行线在直径上靠近顶点所截线段为邻边围成的平行四边形。
+\end{protasis}
+
+\begin{diorismos}
+抛物线顶点为 $\mathrm{B}$，切线 $\gseg{A\Gamma}$ 交直径于 $\mathrm{A}$，切点纵坐标线为 $\gseg{\Gamma\Theta}$；在抛物线上任取一点 $\Delta$，引纵坐标线 $\gseg{\Delta Z}$ 与平行于切线的 $\gseg{\Delta E}$。
+\end{diorismos}
+
+\begin{geomobjects}
+抛物线及其直径 $\gseg{AB}$（顶点为 $\mathrm{B}$）；切线 $\gseg{A\Gamma}$；切点纵坐标线 $\gseg{\Gamma\Theta}$；曲线上任一点 $\Delta$；纵坐标线 $\gseg{\Delta Z}$；$\gseg{\Delta E} \parallel \gseg{A\Gamma}$；$\gseg{\Gamma H} \parallel \gseg{BZ}$ 且 $\gseg{BH} \parallel \gseg{\Theta\Gamma}$（构成平行四边形 $\mathrm{H}\Theta$ 与 $\mathrm{HZ}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFortyTwo
+  \caption{卷 I 命题 42：抛物线中 $\gtri{\Delta EZ}$ 总等于平行四边形 $\mathrm{HZ}$（Heiberg I, p.\,129 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一抛物线，其直径为 $\gseg{AB}$（顶点为 $\mathrm{B}$）；作切线 $\gseg{A\Gamma}$，按序引纵坐标线 $\gseg{\Gamma\Theta}$；在抛物线上任取一点 $\Delta$，引纵坐标线 $\gseg{\Delta Z}$，过 $\Delta$ 作 $\gseg{\Delta E} \parallel \gseg{A\Gamma}$，过 $\Gamma$ 作 $\gseg{\Gamma H} \parallel \gseg{BZ}$，过 $\mathrm{B}$ 作 $\gseg{BH} \parallel \gseg{\Theta\Gamma}$。我要证明：$\gtri{\Delta EZ}$ 等于平行四边形 $\mathrm{HZ}$。
+
+因为 $\gseg{A\Gamma}$ 与抛物线相切，且 $\gseg{\Gamma\Theta}$ 为纵坐标线，由前文定理\apollref{I.35}有 $\gseg{AB} = \gseg{B\Theta}$，从而 $\gseg{A\Theta} = 2\gseg{\Theta B}$。因此，同底等高（或底倍高同）的 $\gtri{A\Theta\Gamma}$ 等于平行四边形 $\mathrm{B}\Gamma$（即平行四边形 $\mathrm{H}\Theta$）\euclidref{I.41}。
+
+又因为由抛物线的性质\apollref{I.20}有 $\gsq{\Gamma\Theta} : \gsq{\Delta Z} = \gseg{\Theta B} : \gseg{BZ}$，而由相似三角形面积比\euclidref{VI.19}有 $\gsq{\Gamma\Theta} : \gsq{\Delta Z} = \gtri{A\Gamma\Theta} : \gtri{E\Delta Z}$，由等高平行四边形面积比\euclidref{VI.1}有 $\gseg{\Theta B} : \gseg{BZ} = \text{平行四边形}\,\mathrm{H}\Theta : \text{平行四边形}\,\mathrm{HZ}$\heibnote{Heiberg I, p.\,130 校勘注：第 7 行手稿 V 脱漏“\greek{πρὸς τὸ ΗΖ παραλληλόγραμμον}”，第 12 行也脱漏“\greek{τὸ — παραλληλόγραμμον}”，均据 p 本校补。}，所以
+\begin{equation*}
+  \gtri{A\Gamma\Theta} : \gtri{E\Delta Z} = \text{平行四边形}\,\Theta\mathrm{H} : \text{平行四边形}\,\mathrm{ZH}.
+\end{equation*}
+更比\euclidref{V.16}可得
+\begin{equation*}
+  \gtri{A\Theta\Gamma} : \text{平行四边形}\,\mathrm{B}\Gamma = \gtri{E\Delta Z} : \text{平行四边形}\,\mathrm{HZ}.
+\end{equation*}
+因为已经证明 $\gtri{A\Gamma\Theta} = \text{平行四边形}\,\mathrm{H}\Theta$，所以必有 $\gtri{E\Delta Z} = \text{平行四边形}\,\mathrm{HZ}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop42}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 42 的十一种位置情形（{\sffamily Heib.\,II,\,253--255}）\boxid{Eut.I.42}]
+\heibtag{II, 253--255}本定理共有 11 种位置情形：
+\begin{enumerate}
+  \item 第一种情形是点 $\Delta$ 取在 $\Gamma$ 的内侧（即原著所示图式），此时显然两条平行线均落在 $\gseg{A\Gamma},\gseg{\Gamma\Theta}$ 内侧；
+  \item 另有 5 种情形是点 $\Delta$ 取在 $\Gamma$ 的外侧（同支上方）：此时平行线 $\gseg{\Delta Z}$ 显然落在 $\gseg{\Theta\Gamma}$ 外侧，而 $\gseg{\Delta E}$ 的交点 $\mathrm{E}$ 共有五种可能——落在 $\mathrm{A},\mathrm{B}$ 之间、恰在 $\mathrm{B}$ 上、落在 $\mathrm{B},\Theta$ 之间、恰在 $\Theta$ 上，或落在 $\Theta$ 外侧（$\mathrm{E}$ 不可能落在 $\mathrm{A}$ 的外侧，因为 $\Delta$ 在 $\Gamma$ 外侧且 $\gseg{\Delta E} \parallel \gseg{A\Gamma}$）；
+  \item 最后 5 种情形是点 $\Delta$ 取在抛物线的另一支（直径下方）：此时或者两条平行线的足都落在 $\Theta,\mathrm{B}$ 之间；或者 $\gseg{\Delta Z}$ 仍在 $\Theta$ 内侧而 $\mathrm{E}$ 恰在 $\Theta$ 上；或者 $\gseg{\Delta Z}$ 仍在 $\Theta$ 内侧而 $\mathrm{E}$ 落在 $\Theta$ 外侧；而在 $\mathrm{E}$ 落在 $\Theta$ 外侧时，点 $\mathrm{Z}$ 还可恰落在 $\Theta$ 上（使 $\Gamma\Theta\Delta$ 成一直线，尽管此时严格说已非“平行线”而是共线），或者落在 $\Theta$ 外侧。在证明后五种情形时，须将 $\gseg{\Delta Z}$ 向上延长直至与抛物线及平行线 $\gseg{H\Gamma}$ 相交，再按同样步骤完成论证。
+\end{enumerate}
+此外，还可由此设想另一种图式（即 $\Delta$ 恰与 $\Gamma$ 重合时的基础等式 $\gtri{A\Theta\Gamma} = \text{平行四边形}\,\mathrm{B}\Gamma$），但这更像是基础定理而非分情形。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 抛物线中动三角形面积与横坐标的线性守恒]
+在斜坐标系下，设抛物线为 $y^2 = px$，切点 $\Gamma(x_0, y_0)$ 处切线斜率为 $\frac{y_0}{2x_0}$。对曲线上任意点 $\Delta(x, y)$，过 $\Delta$ 平行于切线的直线截横轴的底边长为 $\gseg{EZ} = y \cdot \frac{2x_0}{y_0}$，于是三角形面积为
+\begin{equation*}
+  S(\gtri{\Delta EZ}) = \frac{1}{2}\,\gseg{EZ}\cdot y \sin\omega = \frac{x_0}{y_0}\,y^2 \sin\omega = \frac{x_0}{y_0}(px)\sin\omega = y_0 x \sin\omega = S(\text{平行四边形}\,\mathrm{HZ})!
+\end{equation*}
+这说明：随着 $\Delta$ 在抛物线上任意滑动，$\gtri{\Delta EZ}$ 的面积始终严格等于平行四边形 $\mathrm{HZ}$ 的面积。正是利用这条面积守恒律做“裁剪相减”，阿波罗尼奥斯在命题 I.46 和 I.49 中仅凭纯初等面积拼补，就一举证明了抛物线任意平行于原直径的直线都是新直径，并求出了新直边（现代称通径）！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.43
+% =============================================================================
+\begin{apollprop}{I.43}{有心圆锥截线切线平行三角形与中心截三角形的面积差/和定理}{Heiberg I, 130--133}
+\heibergpage{I, 130--133}%
+
+\begin{protasis}
+如果一条直线与双曲线、椭圆或圆周相切并与直径相交，从切点向直径按序引一条纵坐标线，过截线顶点作一条平行于该纵坐标线的直线并与过切点和中心的直线相交；又在截线上任取一点向直径引两条直线，一条平行于切线，另一条平行于切点纵坐标线；那么，这两条直线围成的三角形，在双曲线中比“由纵坐标线截过中心与切点直线所得的三角形”小出建在半直径上且与之相似的三角形；而在椭圆与圆周中，它与中心处被截出的三角形之和，等于建在半直径上且与之相似的三角形。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周的直径为 $\gseg{AB}$，中心为 $\Gamma$；切线 $\gseg{\Delta E}$ 交直径于 $\Delta$，切点纵坐标线为 $\gseg{EZ}$，过顶点 $\mathrm{B}$ 的纵坐标线 $\gseg{B\Lambda}$ 交 $\gseg{\Gamma E}$ 于 $\Lambda$；曲线上任取一点 $\mathrm{H}$，引 $\gseg{H\Theta} \parallel \gseg{\Delta E}$ 及纵坐标线 $\gseg{HK}$（交 $\gseg{\Gamma E}$ 于 $\mathrm{M}$）。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周及其直径 $\gseg{AB}$；中心 $\Gamma$；切线 $\gseg{\Delta E}$；中心射线 $\gseg{\Gamma E}$；纵坐标线 $\gseg{EZ}$；顶点纵坐标线 $\gseg{B\Lambda}$；曲线上任一点 $\mathrm{H}$；$\gseg{H\Theta} \parallel \gseg{\Delta E}$；纵坐标线 $\gseg{HK}$（或其延长线交 $\gseg{\Gamma E}$ 于 $\mathrm{M}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFortyThree
+  \caption{卷 I 命题 43：$\gtri{\Gamma KM}$ 与 $\gtri{B\Gamma\Lambda}$ 之差总等于 $\gtri{HK\Theta}$（Heiberg I, p.\,133 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AB}$，中心为 $\Gamma$；作切线 $\gseg{\Delta E}$，连接 $\gseg{\Gamma E}$，按序引纵坐标线 $\gseg{EZ}$；在截线上任取一点 $\mathrm{H}$，作 $\gseg{H\Theta} \parallel \gseg{\Delta E}$，按序引纵坐标线 $\gseg{HK}$（与 $\gseg{\Gamma E}$ 交于 $\mathrm{M}$）\heibnote{Heiberg I, p.\,132 校勘注：第 8 行手稿 V 作 $\mathrm{HKM}$，p 本作 $\mathrm{KHM}$，Heiberg 径作 $\mathrm{HK}$；实际图中 $\mathrm{M}$ 为 $\gseg{HK}$ 所在直线与 $\gseg{\Gamma E}$ 的交点。}，并过 $\mathrm{B}$ 按序引 $\gseg{B\Lambda}$ 交 $\gseg{\Gamma E}$ 于 $\Lambda$。我要证明：$\gtri{KM\Gamma}$ 与 $\gtri{\Gamma\Lambda B}$ 之差等于 $\gtri{HK\Theta}$（即在双曲线中 $\gtri{\Gamma KM} = \gtri{B\Gamma\Lambda} + \gtri{HK\Theta}$，在椭圆与圆周中 $\gtri{\Gamma KM} + \gtri{HK\Theta} = \gtri{B\Gamma\Lambda}$）。
+
+因为 $\gseg{E\Delta}$ 与截线相切，且 $\gseg{EZ}$ 为纵坐标线，由前文定理\apollref{I.39}可知
+\begin{equation*}
+  \gseg{EZ} : \gseg{Z\Delta} = (\gseg{\Gamma Z} : \gseg{ZE}) \gcomp (\text{直边} : \text{横边}).
+\end{equation*}
+然而，由相似三角形\euclidref{VI.4}，有 $\gseg{EZ} : \gseg{Z\Delta} = \gseg{HK} : \gseg{K\Theta}$，且 $\gseg{\Gamma Z} : \gseg{ZE} = \gseg{\Gamma B} : \gseg{B\Lambda}$。因此
+\begin{equation*}
+  \gseg{HK} : \gseg{K\Theta} = (\gseg{B\Gamma} : \gseg{B\Lambda}) \gcomp (\text{直边} : \text{横边}).
+\end{equation*}
+于是，根据第 41 题所证的定理\apollref{I.41}，对作为这些三角形两倍的等角平行四边形而言，建在 $\gseg{\Gamma K}$ 上相似于 $\gseg{B\Gamma}$ 上平行四边形的图形，与 $\gseg{B\Gamma}$ 上平行四边形之差恰等于 $\gseg{HK}$ 上的平行四边形；两边同取一半，就得到 $\gtri{\Gamma KM}$ 与 $\gtri{B\Gamma\Lambda}$ 之差等于 $\gtri{H\Theta K}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop43}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 43 的古代另证与全部 96 种情形详述（{\sffamily Heib.\,II,\,254--264}）\boxid{Eut.I.43}]
+\heibtag{II, 254--259}\textbf{一、古代部分传本保存的另证（不经由命题 I.41）}：因为由命题 37 有 $\grect{Z\Gamma}{\Gamma\Delta} = \gsq{\Gamma B}$，所以 $\gseg{Z\Gamma} : \gseg{\Gamma B} = \gseg{\Gamma B} : \gseg{\Gamma\Delta}$\euclidref{VI.17}，从而建在 $\gseg{\Gamma Z}$ 与 $\gseg{\Gamma B}$ 上的相似形之比等于 $\gseg{Z\Gamma} : \gseg{\Gamma\Delta}$\euclidref{VI.19 推论}。然而 $\gsq{Z\Gamma} : \gsq{\Gamma B} = \gtri{EZ\Gamma} : \gtri{\Lambda\Gamma B}$，且 $\gseg{Z\Gamma} : \gseg{\Gamma\Delta} = \gtri{EZ\Gamma} : \gtri{E\Gamma\Delta}$\euclidref{VI.1}，所以
+\begin{equation*}
+  \gtri{E\Gamma Z} : \gtri{B\Lambda\Gamma} = \gtri{E\Gamma Z} : \gtri{E\Gamma\Delta} \implies \gtri{E\Gamma\Delta} = \gtri{B\Gamma\Lambda}.
+\end{equation*}
+由此，在双曲线中施以转比、在椭圆中施以反比与分比，均得 $\gtri{E\Gamma Z} : \text{四边形}\,E\Lambda BZ = \gtri{E\Gamma Z} : \gtri{E\Delta Z}$，从而\textbf{切点三角形 $\gtri{E\Delta Z}$ 等于四边形 $\mathrm{E}\Lambda\mathrm{BZ}$}！
+
+又因为 $\gsq{\Gamma Z} : \gsq{\Gamma B} = \gtri{E\Gamma Z} : \gtri{\Lambda\Gamma B}$，在双曲线中施以分比，在椭圆中连续施以“反比—转比—反比”（即 $\gsq{B\Gamma} : \gsq{\Gamma Z} = \gtri{\Lambda B\Gamma} : \gtri{EZ\Gamma}$，转比得 $\gsq{B\Gamma} : \grect{AZ}{ZB} = \gtri{\Lambda B\Gamma} : \text{四边形}\,\Lambda BZE$，因据\euclidref{II.5}有 $\gsq{\Gamma B} - \gsq{\Gamma Z} = \grect{AZ}{ZB}$，再取反比），都得到
+\begin{equation*}
+  \grect{AZ}{ZB} : \gsq{B\Gamma} = \text{四边形}\,E\Lambda BZ : \gtri{\Lambda B\Gamma}.
+\end{equation*}
+同理 $\gsq{\Gamma B} : \grect{AK}{KB} = \gtri{\Lambda\Gamma B} : \text{四边形}\,M\Lambda BK$。取首末比得 $\grect{AZ}{ZB} : \grect{AK}{KB} = \text{四边形}\,E\Lambda BZ : \text{四边形}\,\Lambda BKM$。但由命题 21 与相似三角形又有 $\grect{AZ}{ZB} : \grect{AK}{KB} = \gsq{EZ} : \gsq{HK} = \gtri{E\Delta Z} : \gtri{H\Theta K}$，所以 $\gtri{E\Delta Z} : \gtri{H\Theta K} = \text{四边形}\,E\Lambda BZ : \text{四边形}\,M\Lambda BK$。更比并由 $\gtri{E\Delta Z} = \text{四边形}\,E\Lambda BZ$ 就得到 $\gtri{H\Theta K} = \text{四边形}\,M\Lambda BK$，从而 $\gtri{M\Gamma K}$ 与 $\gtri{\Lambda B\Gamma}$ 相差 $\gtri{H\Theta K}$。
+
+\heibtag{II, 259--264}\textbf{二、全部分情形统计（总计 96 种）}：
+\begin{itemize}
+  \item \textbf{双曲线共 12 种情形}：包含与命题 42 抛物线完全对应的 11 种位置情形，再加上第 12 种——当点 $\mathrm{H}$ 恰与切点 $\mathrm{E}$ 重合时，立即得到 $\gtri{E\Delta Z} + \gtri{\Lambda B\Gamma} = \gtri{\Gamma ZE}$（因 $\gtri{E\Delta Z} = \text{四边形}\,\Lambda BZE$）。
+  \item \textbf{椭圆共 42 种情形（圆周也同样有 42 种）}：当 $\mathrm{H}$ 与 $\mathrm{E}$ 重合或在 $\mathrm{E}$ 内侧时各有 1 种（共 2 种）；当 $\mathrm{H}$ 在 $\mathrm{E}$ 外侧且 $\gseg{HK}$ 落在 $\mathrm{Z},\Gamma$ 之间时，$\Theta$ 有 5 种位置；当 $\gseg{HK}$ 恰落在中心 $\Gamma$ 上时，$\Theta$ 有 5 种位置（此时有 $\gtri{H\Theta\Gamma} = \gtri{\Lambda B\Gamma}$，即对应第 41 题古注中的中心退化情形）；当 $\gseg{HK}$ 落在 $\Gamma,\mathrm{A}$ 之间时，$\Theta$ 有 7 种位置（此时 $\gtri{\Lambda B\Gamma}$ 与 $\gtri{H\Theta K}$ 之差构成在 $\gseg{AB}$ 下方由 $\gseg{\Lambda\Gamma}$ 延长所截的三角形）；而当 $\mathrm{H}$ 取在椭圆另一侧（直径下方）时，按 $\mathrm{K}$ 落在 $\mathrm{B},\mathrm{Z}$ 之间（7 种）、恰在 $\mathrm{Z}$ 上（5 种）、落在 $\mathrm{Z},\Gamma$ 之间（5 种）、恰在中心 $\Gamma$ 上（3 种，仍有 $\gtri{H\Theta K} = \gtri{\Lambda B\Gamma}$）及落在 $\Gamma,\mathrm{A}$ 之间（3 种）共计 23 种。总计 $2 + 5 + 5 + 7 + 7 + 5 + 5 + 3 + 3 = 42$ 种。连同双曲线 12 种与圆周 42 种，本命题总计 $12 + 42 + 42 = 96$ 种情形。
+\end{itemize}
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 有心曲线的面积不变量]
+命题 I.43 是抛物线命题 I.42 在有心圆锥曲线中的推广：将抛物线的“平行四边形 $\mathrm{HZ}$”替换为“中心三角形 $\gtri{\Gamma KM}$ 与顶点三角形 $\gtri{\Gamma B\Lambda}$ 之差（四边形 $\Lambda\mathrm{BKM}$）”。在斜坐标系中，设 $\mathrm{E}(x_0, y_0)$，$\mathrm{H}(x, y)$，那么
+\begin{equation*}
+  S(\gtri{\Gamma B\Lambda}) = \frac{a^2 y_0}{2x_0}\sin\omega, \qquad S(\gtri{\Gamma KM}) = \frac{x^2 y_0}{2x_0}\sin\omega, \qquad S(\gtri{HK\Theta}) = \frac{a^2 y^2 y_0}{2 b^2 x_0}\sin\omega.
+\end{equation*}
+于是等式 $S(\gtri{\Gamma KM}) \mp S(\gtri{HK\Theta}) = S(\gtri{\Gamma B\Lambda})$ 消去公共因子 $\frac{y_0}{2x_0}\sin\omega$ 后恰好就是 $\frac{x^2}{a^2} \mp \frac{y^2}{b^2} = 1$！当 $\mathrm{H} = \mathrm{E}$ 时得到的特例 $\gtri{E\Gamma\Delta} = \gtri{B\Gamma\Lambda}$ 更是后文命题 I.50 的关键枢纽。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.44
+% =============================================================================
+\begin{apollprop}{I.44}{对置截线跨支切线平行三角形的面积差定理}{Heiberg I, 132--137}
+\heibergpage{I, 132--137}%
+
+\begin{protasis}
+如果一条直线与对置截线的其中一支相切并与直径相交，从切点向直径按序引一条纵坐标线，过另一支截线的顶点作一条平行于该纵坐标线的直线并与过切点和中心的直线相交；又在另一支截线上任取一点向直径引两条直线，一条平行于切线，另一条平行于切点纵坐标线；那么，这两条直线围成的三角形，比纵坐标线在截线中心处截出的三角形，小出建在半直径上且与之相似的三角形。
+\end{protasis}
+
+\begin{diorismos}
+对置截线两支为 $\mathrm{AZ},\mathrm{BE}$，直径为 $\gseg{AB}$，中心为 $\Gamma$；$\gseg{ZH}$ 切左支 $\mathrm{ZA}$ 于 $\mathrm{Z}$，中心线 $\gseg{Z\Gamma E}$ 交右支 $\mathrm{BE}$ 于 $\mathrm{E}$；在右支 $\mathrm{BE}$ 上任取一点 $\mathrm{N}$。
+\end{diorismos}
+
+\begin{geomobjects}
+对置截线 $\mathrm{AZ},\mathrm{BE}$ 及其直径 $\gseg{AB}$；中心 $\Gamma$；左支切线 $\gseg{ZH}$ 与纵坐标线 $\gseg{ZO}$；中心直线 $\gseg{Z\Gamma E}$；右支顶点纵坐标线 $\gseg{B\Lambda}$；右支上任一点 $\mathrm{N}$；纵坐标线 $\gseg{N\Theta}$（交 $\gseg{\Gamma E}$ 于 $\mathrm{M}$）；$\gseg{NK} \parallel \gseg{ZH}$；辅助右支切线 $\gseg{E\Delta}$ 与纵坐标线 $\gseg{E\Xi}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFortyFour
+  \caption{卷 I 命题 44：对置截线两支在对称点处的切线互相平行，从而 $\gtri{N\Theta K} = \gtri{\Gamma M\Theta} - \gtri{\Gamma B\Lambda}$（Heiberg I, p.\,135 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有对置截线 $\mathrm{AZ},\mathrm{BE}$，其直径为 $\gseg{AB}$，中心为 $\Gamma$。从左支 $\mathrm{ZA}$ 上一点 $\mathrm{Z}$ 作切线 $\gseg{ZH}$，按序引纵坐标线 $\gseg{ZO}$；连接 $\gseg{\Gamma Z}$ 并延长交右支于 $\mathrm{E}$\apollref{I.29}；过 $\mathrm{B}$ 作 $\gseg{B\Lambda} \parallel \gseg{ZO}$ 交 $\gseg{\Gamma E}$ 于 $\Lambda$。在右支 $\mathrm{BE}$ 上任取一点 $\mathrm{N}$，按序引纵坐标线 $\gseg{N\Theta}$（交 $\gseg{\Gamma E}$ 于 $\mathrm{M}$），并作 $\gseg{NK} \parallel \gseg{ZH}$。我要证明：
+\begin{equation*}
+  \gtri{N\Theta K} = \gtri{\Gamma M\Theta} - \gtri{\Gamma B\Lambda}.
+\end{equation*}
+
+过点 $\mathrm{E}$ 作右支 $\mathrm{BE}$ 的切线 $\gseg{E\Delta}$，并按序引纵坐标线 $\gseg{E\Xi}$\heibnote{Heiberg I, p.\,134 校勘注：第 21 行手稿 V 误作 $\mathrm{EZ}$，p 本校订为 $\mathrm{E}\Xi$；第 23 行手稿 V 误作 $\mathrm{ZE}\Gamma$，据 p 本与欧托基奥斯古注校订为 $\mathrm{Z}\Gamma\mathrm{E}$。}。既然 $\mathrm{ZA},\mathrm{BE}$ 是以 $\gseg{AB}$ 为直径的对置截线，$\gseg{Z\Gamma E}$ 是过中心的直线，而 $\gseg{ZH},\gseg{E\Delta}$ 是两支在 $\mathrm{Z},\mathrm{E}$ 处的切线，因此 $\gseg{\Delta E} \parallel \gseg{ZH}$\transnote{对称点切线平行性的详细证明，见下方欧托基奥斯古注。}。又因为 $\gseg{NK} \parallel \gseg{ZH}$，所以 $\gseg{NK} \parallel \gseg{E\Delta}$\euclidref{I.30}；且 $\gseg{M\Theta} \parallel \gseg{B\Lambda}$。
+
+于是，在双曲线 $\mathrm{BE}$ 中，直径为 $\gseg{AB}$，中心为 $\Gamma$，切线为 $\gseg{\Delta E}$，纵坐标线为 $\gseg{E\Xi}$，$\gseg{B\Lambda} \parallel \gseg{E\Xi}$，且从曲线上一点 $\mathrm{N}$ 引出的纵坐标线为 $\gseg{N\Theta}$、平行于切线 $\gseg{\Delta E}$ 的直线为 $\gseg{KN}$；因此，直接据命题 43\apollref{I.43}立即得到 $\gtri{N\Theta K}$ 比 $\gtri{\Theta M\Gamma}$ 小出 $\gtri{B\Gamma\Lambda}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop44}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 44 对置截线对称点切线平行的证明（{\sffamily Heib.\,II,\,264--265}）\boxid{Eut.I.44}]
+\heibtag{II, 264--265}\textbf{对“$\gseg{ZH} \parallel \gseg{E\Delta}$”（Heib.\,I,\,134, 21--24）的补证}：因为 $\mathrm{AZ}$ 是双曲线，$\gseg{ZH}$ 为切线，$\gseg{ZO}$ 为纵坐标线，由命题 37 有 $\grect{O\Gamma}{\Gamma H} = \gsq{\Gamma A}$；同理在右支 $\mathrm{BE}$ 中有 $\grect{\Xi\Gamma}{\Gamma\Delta} = \gsq{\Gamma B}$。所以 $\grect{O\Gamma}{\Gamma H} : \gsq{A\Gamma} = \grect{\Xi\Gamma}{\Gamma\Delta} : \gsq{B\Gamma}$，更比并由 $\gsq{A\Gamma} = \gsq{\Gamma B}$ 得 $\grect{O\Gamma}{\Gamma H} = \grect{\Xi\Gamma}{\Gamma\Delta}$。而由命题 30 与相似三角形已有 $\gseg{O\Gamma} = \gseg{\Gamma\Xi}$，因此 $\gseg{H\Gamma} = \gseg{\Gamma\Delta}$；又由命题 30 有 $\gseg{Z\Gamma} = \gseg{\Gamma E}$，且对顶角 $\gang{Z\Gamma H} = \gang{E\Gamma\Delta}$，因此 $\gtri{Z\Gamma H} \cong \gtri{E\Gamma\Delta}$\euclidref{I.4}，从而 $\gseg{ZH} = \gseg{E\Delta}$ 且内错角 $\gang{\Gamma ZH} = \gang{\Gamma E\Delta}$，于是 $\gseg{ZH} \parallel \gseg{E\Delta}$\euclidref{I.27}。
+
+本命题同样有 12 种位置情形，与命题 43 的双曲线情形完全一致，证明也完全相同。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 中心对称下切线簇的平行性]
+欧托基奥斯补证的引理 $\gseg{ZH} = \gseg{E\Delta}$ 且 $\gseg{ZH} \parallel \gseg{E\Delta}$，揭示了对置截线关于中心 $\Gamma$ 的点对称性不仅保持曲线自身（命题 I.30），而且将一支上的切线映射为另一支上的平行切线。这一引理还将紧接着在命题 I.48 与 I.51 中反复使用。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.45
+% =============================================================================
+\begin{apollprop}{I.45}{关于第二直径的切线平行三角形面积差/和定理}{Heiberg I, 136--141}
+\heibergpage{I, 136--141}%
+
+\begin{protasis}
+如果一条直线与双曲线、椭圆或圆周相切并与第二直径相交，从切点向这同一条第二直径作一条平行于第一直径的直线，再过切点与中心作一直线并延长；又在截线上任取一点向第二直径引两条直线，一条平行于切线，另一条平行于上述从切点引出的平行线；那么，这两条直线围成的三角形，在双曲线中比“从该点所引平行线在中心处截出的三角形”大出以切线为底、截线中心为顶点的三角形；而在椭圆与圆周中，它与中心处截出的三角形之和，等于以切线为底、截线中心为顶点的三角形。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周为 $\mathrm{AB}\Gamma$，第一直径为 $\gseg{A\Theta}$（中心为 $\Theta$），第二直径为 $\gseg{\Theta\Delta}$；切线 $\gseg{\Gamma M\Lambda}$ 切于 $\Gamma$、交第一直径于 $\mathrm{M}$、交第二直径于 $\Lambda$；$\gseg{\Gamma\Delta} \parallel \gseg{A\Theta}$；曲线上任取一点 $\mathrm{B}$，作 $\gseg{BE} \parallel \gseg{\Lambda\Gamma}$、$\gseg{BZ} \parallel \gseg{\Gamma\Delta}$（交 $\gseg{\Theta\Gamma}$ 或其延长线于 $\mathrm{H}$）。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周 $\mathrm{AB}\Gamma$；第一直径 $\gseg{A\Theta}$（中心 $\Theta$）；第二直径 $\gseg{\Theta\Delta}$；切线 $\gseg{\Gamma M\Lambda}$；平行线 $\gseg{\Gamma\Delta} \parallel \gseg{A\Theta}$；中心射线 $\gseg{\Theta\Gamma}$；曲线上任一点 $\mathrm{B}$；平行线 $\gseg{BE} \parallel \gseg{\Lambda\Gamma}$ 与 $\gseg{BZ} \parallel \gseg{\Gamma\Delta}$（交 $\gseg{\Theta\Gamma}$ 于 $\mathrm{H}$）；纵坐标线 $\gseg{\Gamma K}, \gseg{BN} \parallel \gseg{\Delta\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFortyFive
+  \caption{卷 I 命题 45：关于第二直径的三角形面积恒等式（Heiberg I, pp.\,138--139 双曲线与椭圆点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周 $\mathrm{AB}\Gamma$，其第一直径为 $\gseg{A\Theta}$，第二直径为 $\gseg{\Theta\Delta}$，中心为 $\Theta$；切线 $\gseg{\Gamma M\Lambda}$ 切截线于 $\Gamma$，作 $\gseg{\Gamma\Delta} \parallel \gseg{A\Theta}$，连接 $\gseg{\Theta\Gamma}$ 并延长；在截线上任取一点 $\mathrm{B}$，作 $\gseg{BE} \parallel \gseg{\Lambda\Gamma}$、$\gseg{BZ} \parallel \gseg{\Gamma\Delta}$ 交第二直径于 $\mathrm{E},\mathrm{Z}$（且 $\gseg{BZ}$ 与 $\gseg{\Theta\Gamma}$ 交于 $\mathrm{H}$）。我要证明：
+\begin{itemize}
+  \item 在双曲线中，$\gtri{BEZ} = \gtri{H\Theta Z} + \gtri{\Lambda\Gamma\Theta}$；
+  \item 在椭圆与圆周中，$\gtri{BEZ} + \gtri{ZH\Theta} = \gtri{\Gamma\Lambda\Theta}$。
+\end{itemize}
+
+过 $\Gamma,\mathrm{B}$ 分别作 $\gseg{\Gamma K},\gseg{BN} \parallel \gseg{\Delta\Theta}$ 交第一直径于 $\mathrm{K},\mathrm{N}$。因为 $\gseg{\Gamma M}$ 是切线且 $\gseg{\Gamma K}$ 为纵坐标线，由命题 39\apollref{I.39}有
+\begin{equation*}
+  \gseg{\Gamma K} : \gseg{K\Theta} = (\gseg{MK} : \gseg{K\Gamma}) \gcomp (\text{直边} : \text{横边}).
+\end{equation*}
+由相似三角形\euclidref{VI.4}有 $\gseg{MK} : \gseg{K\Gamma} = \gseg{\Gamma\Delta} : \gseg{\Delta\Lambda}$，因此
+\begin{equation*}
+  \gseg{\Gamma K} : \gseg{K\Theta} = (\gseg{\Gamma\Delta} : \gseg{\Delta\Lambda}) \gcomp (\text{直边} : \text{横边}).
+\end{equation*}
+注意到：$\gtri{\Gamma\Delta\Lambda}$ 可视为建在 $\gseg{K\Theta}$（即 $\gseg{\Gamma\Delta}$）上的图形，而 $\gtri{\Gamma K\Theta}$（即全等于它的 $\gtri{\Gamma\Delta\Theta}$）可视为建在纵坐标线 $\gseg{\Gamma K}$（即 $\gseg{\Delta\Theta}$）上的图形。因此，由第 41 题对两倍平行四边形所证的定理\apollref{I.41}，取半即知：在双曲线中，$\gtri{\Gamma\Delta\Lambda}$ 比 $\gtri{\Gamma K\Theta}$ 大出“建在 $\gseg{A\Theta}$ 上相似于 $\gtri{\Gamma\Delta\Lambda}$ 的三角形”；在椭圆与圆周中，$\gtri{\Gamma\Delta\Theta} + \gtri{\Gamma\Delta\Lambda}$ 等于同一个建在 $\gseg{A\Theta}$ 上相似于 $\gtri{\Gamma\Delta\Lambda}$ 的三角形。
+
+然而，在图中几何上显然又有 $\gtri{\Gamma\Delta\Lambda}$ 与 $\gtri{\Gamma\Delta\Theta}$ 恰相差 $\gtri{\Gamma\Theta\Lambda}$（在双曲线中 $\gtri{\Gamma\Delta\Lambda} - \gtri{\Gamma\Delta\Theta} = \gtri{\Gamma\Theta\Lambda}$；在椭圆中 $\gtri{\Gamma\Delta\Lambda} + \gtri{\Gamma\Delta\Theta} = \gtri{\Gamma\Theta\Lambda}$）。因此，$\gtri{\Gamma\Theta\Lambda}$ 恰等于建在 $\gseg{A\Theta}$ 上相似于 $\gtri{\Gamma\Delta\Lambda}$ 的三角形！
+
+最后，因为 $\gtri{BZE} \sim \gtri{\Gamma\Delta\Lambda}$ 且 $\gtri{HZ\Theta} \sim \gtri{\Gamma\Delta\Theta}$\euclidref{I.29, VI.4}，它们对应边保持完全相同的比\transnote{因此将 $\gseg{\Gamma K}:\gseg{K\Theta}$ 与 $\gseg{\Gamma\Delta}:\gseg{\Delta\Lambda}$ 替换为 $\gseg{HZ}$、$\gseg{Z\Theta}$、$\gseg{BZ}$、$\gseg{ZE}$ 的对应边之比，仍精确满足命题 I.41 的复合比条件。}；其中 $\gtri{BZE}$ 建在中心截距 $\gseg{N\Theta}$（即 $\gseg{BZ}$）上，而 $\gtri{HZ\Theta}$ 建在纵坐标线 $\gseg{BN}$（即 $\gseg{Z\Theta}$）上。于是再据命题 41\apollref{I.41}，在双曲线中 $\gtri{BZE}$ 比 $\gtri{H\Theta Z}$ 大出建在 $\gseg{A\Theta}$ 上相似于 $\gtri{\Gamma\Delta\Lambda}$ 的三角形——也就是大出 $\gtri{\Gamma\Lambda\Theta}$；在椭圆与圆周中 $\gtri{BZE} + \gtri{H\Theta Z}$ 等于 $\gtri{\Gamma\Lambda\Theta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop45}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 45 的情形统计与推广（{\sffamily Heib.\,II,\,264--269}）\boxid{Eut.I.45}]
+\heibtag{II, 264--269}本命题同样包含多种位置情形：在双曲线中，依据动点 $\mathrm{B}$ 重合于 $\mathrm{A}$ 或 $\Gamma$、落在 $\mathrm{A},\Gamma$ 之间、落在 $\Gamma$ 外侧或落在双曲线另一侧，以及点 $\Delta,\Lambda$ 与点 $\mathrm{Z},\mathrm{E}$ 相对于第二直径端点的上下位置，共分 20 种情形\heibnote{Heiberg II, p.\,267 脚注指出：欧托基奥斯此处总计声称双曲线有 20 种情形，但文中实际漏举了 $\Delta,\Lambda$ 落在第二直径端点下方的一支，且分类略显含混；在椭圆与圆周中各有与命题 43 相同的 42 种情形，因此总数为 $20 + 42 + 42 = 104$（希腊字母数字 \greek{ρδʹ}，手稿误作 \greek{ρʹ}“100”，Heiberg 据总数校订为 \greek{ρδʹ}）。}；而在椭圆与圆周中，情形划分与命题 43 相同（各 42 种），所以全题总计 104 种情形。此外，本命题的结论同样可以对对置截线证明。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 命题 I.43 的共轭直径对偶与纯综合巧妙转译]
+命题 I.45 是命题 I.43 关于第二直径的完全对偶。令人惊叹的是，阿波罗尼奥斯并没有另起炉灶重证，而是直接用矩形 $\Theta\mathrm{K}\Gamma\Delta$ 的对边相等（$\gseg{\Gamma K} = \gseg{\Delta\Theta}$、$\gseg{K\Theta} = \gseg{\Gamma\Delta}$）把第二直径上的三角形直接映射回第一直径上的命题 I.41 框架中，在半页纸内同时解决了双曲线、椭圆与圆！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.46
+% =============================================================================
+\begin{apollprop}{I.46}{抛物线中平行于原直径的任意直线都是新直径}{Heiberg I, 140--143}
+\heibergpage{I, 140--143}%
+
+\begin{protasis}
+如果一条直线与抛物线相切并与直径相交，那么过切点沿抛物线同侧方向所作平行于直径的直线，必平分抛物线内部所有平行于该切线的直线段。
+\end{protasis}
+
+\begin{diorismos}
+抛物线原直径为 $\gseg{AB\Delta}$（顶点为 $\mathrm{B}$），切线 $\gseg{A\Gamma}$ 交直径于 $\mathrm{A}$；过切点 $\Gamma$ 作 $\gseg{\Theta\Gamma M} \parallel \gseg{A\Delta}$；在抛物线上任取一点 $\Lambda$，作弦 $\gseg{\Lambda NZ} \parallel \gseg{A\Gamma}$ 交 $\gseg{\Theta\Gamma M}$ 于 $\mathrm{N}$、再交抛物线于 $\mathrm{Z}$、交原直径于 $\mathrm{E}$。
+\end{diorismos}
+
+\begin{geomobjects}
+抛物线及其原直径 $\gseg{AB\Delta}$（顶点 $\mathrm{B}$）；切线 $\gseg{A\Gamma}$；新直径 $\gseg{\Theta\Gamma M} \parallel \gseg{A\Delta}$；曲线上一点 $\Lambda$；平行于切线的弦 $\gseg{\Lambda NZE}$（交 $\gseg{\Theta\Gamma M}$ 于 $\mathrm{N}$，交抛物线于 $\mathrm{Z}$，交原直径于 $\mathrm{E}$）；三条原纵坐标线 $\gseg{B\Theta},\gseg{KZH},\gseg{\Lambda M\Delta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFortySix
+  \caption{卷 I 命题 46：平行于抛物线原直径的射线 $\gseg{\Gamma M}$ 必平分平行于切线 $\gseg{A\Gamma}$ 的一切弦 $\gseg{\Lambda Z}$（Heiberg I, p.\,140 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一抛物线，其直径为 $\gseg{AB\Delta}$，切线为 $\gseg{A\Gamma}$；过 $\Gamma$ 作 $\gseg{\Theta\Gamma M} \parallel \gseg{A\Delta}$；在抛物线上任取一点 $\Lambda$，作 $\gseg{\Lambda NZE} \parallel \gseg{A\Gamma}$。我要证明：$\gseg{\Lambda N} = \gseg{NZ}$。
+
+按序引纵坐标线 $\gseg{B\Theta}$、$\gseg{KZH}$、$\gseg{\Lambda M\Delta}$\heibnote{Heiberg I, p.\,140 校勘注：第 23 行手稿 V 误作 $\mathrm{ZHK}$ 与 $\Lambda\mathrm{M}$，分别据 p 本与 Commandino 校订为 $\mathrm{KZH}$ 与 $\Lambda\mathrm{M}\Delta$。}。由第 42 题所证的定理\apollref{I.42}可知，
+\begin{equation*}
+  \gtri{E\Lambda\Delta} = \text{平行四边形}\,\mathrm{BM}, \qquad \gtri{EZH} = \text{平行四边形}\,\mathrm{BK}.
+\end{equation*}
+两式相减，就得到剩余的平行四边形 $\mathrm{HM}$ 等于剩余的四边形 $\Lambda\mathrm{ZH}\Delta$。再从两者中同时减去公共的五边形 $\mathrm{M}\Delta\mathrm{HZN}$，从而得到
+\begin{equation*}
+  \gtri{KZN} = \gtri{\Lambda MN}.
+\end{equation*}
+又因为 $\gseg{KZ} \parallel \gseg{\Lambda M}$，所以 $\gtri{KZN}$ 与 $\gtri{\Lambda MN}$ 相似且面积相等，从而对应边必相等\euclidref{VI.22 推论}，即 $\gseg{ZN} = \gseg{\Lambda N}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop46}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 46 的其他位置情形（{\sffamily Heib.\,II,\,268--269}）\boxid{Eut.I.46}]
+\heibtag{II, 268--269}本定理依命题 42 的不同图式有若干分情形。举例而言：
+\begin{enumerate}
+  \item 如果交点 $\mathrm{Z}$ 恰好落在顶点 $\mathrm{B}$ 上，由命题 42 直接有 $\gtri{B\Lambda\Delta} = \text{平行四边形}\,\Theta\mathrm{B}\Delta\mathrm{M}$，同时减去公共四边形 $\mathrm{NM}\Delta\mathrm{B}$，立即得到 $\gtri{\Lambda NM} = \gtri{N\Theta B}$，从而 $\gseg{\Lambda N} = \gseg{NB}$；
+  \item 如果 $\mathrm{Z}$ 落在抛物线另一支（原直径下方），那么由命题 42 有 $\gtri{\Lambda E\Delta} = \text{平行四边形}\,\Theta\mathrm{B}\Delta\mathrm{M} = \text{平行四边形}\,\mathrm{KH}\Delta\mathrm{M} + \gtri{HZE} = \gtri{ZKN} + \text{五边形}\,NE\Delta M$；同时减去公共五边形 $\mathrm{NE}\Delta\mathrm{M}$，仍得 $\gtri{\Lambda NM} = \gtri{KZN}$，从而 $\gseg{\Lambda N} = \gseg{NZ}$。
+\end{enumerate}
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 抛物线“一切平行于轴的射线都是直径”]
+如果一条平行于切线 $\gseg{A\Gamma}$ 的弦 $\gseg{\Lambda Z}$ 总被射线 $\gseg{\Gamma M}$ 平分，那么依照第一卷第一组定义 4，$\gseg{\Gamma M}$ 自身就是一条完全合法的\textbf{抛物线直径}！阿波罗尼奥斯用短短五行“裁剪五边形”的纯面积证明，完成了通常在解析几何中需要联立直线与抛物线方程并用韦达定理求中点的核心定理。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.47
+% =============================================================================
+\begin{apollprop}{I.47}{双曲线、椭圆与圆中过中心的任意直线都是新直径}{Heiberg I, 142--145}
+\heibergpage{I, 142--145}%
+
+\begin{protasis}
+如果一条直线与双曲线、椭圆或圆周相切并与直径相交，那么过切点与中心沿截线同侧方向所引的直线，必平分截线内部所有平行于该切线的直线段。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周的原直径为 $\gseg{AB}$，中心为 $\Gamma$；切线 $\gseg{\Delta E}$ 交原直径于 $\Delta$；过中心 $\Gamma$ 与切点 $\mathrm{E}$ 的直线延长后作为新直径候选；在曲线上任取一点 $\mathrm{N}$，作弦 $\gseg{NH} \parallel \gseg{\Delta E}$（交新直径于 $\mathrm{O}$，交原直径于 $\Theta$）。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周及其直径 $\gseg{AB}$；中心 $\Gamma$；切线 $\gseg{\Delta E}$；中心射线 $\gseg{\Gamma E}$；曲线上一点 $\mathrm{N}$；平行于切线的弦 $\gseg{\Theta NOH}$（交原直径于 $\Theta$，交 $\gseg{\Gamma E}$ 于 $\mathrm{O}$，交曲线于 $\mathrm{H}$）；三条原纵坐标线 $\gseg{\Xi NZ},\gseg{B\Lambda},\gseg{HMK}$（交 $\gseg{\Gamma E}$ 于 $\Xi,\Lambda,\mathrm{M}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFortySeven
+  \caption{卷 I 命题 47：过中心与切点 $\mathrm{E}$ 的直线 $\gseg{\Gamma E}$ 必平分平行于切线 $\gseg{\Delta E}$ 的一切弦 $\gseg{NH}$（Heiberg I, p.\,143 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AB}$，中心为 $\Gamma$；作切线 $\gseg{\Delta E}$，连接 $\gseg{\Gamma E}$ 并延长；在截线上任取一点 $\mathrm{N}$，作 $\gseg{\Theta NOH} \parallel \gseg{\Delta E}$\heibnote{Heiberg I, p.\,142 校勘注：第 16 行手稿 V 多一字母作 $\Theta\mathrm{NOH}\Lambda$，第 20 行误作 $\mathrm{BNZ}$ 与 $\Lambda\mathrm{B}\Xi\mathrm{Z}$，均据 p 本校订。}。我要证明：$\gseg{NO} = \gseg{OH}$。
+
+按序引纵坐标线 $\gseg{\Xi NZ}$、$\gseg{B\Lambda}$、$\gseg{HMK}$。由第 43 题所证的定理\apollref{I.43}可知，
+\begin{equation*}
+  \gtri{\Theta NZ} = \text{四边形}\,\Lambda\mathrm{BZ}\Xi, \qquad \gtri{H\Theta K} = \text{四边形}\,\Lambda\mathrm{BKM}.
+\end{equation*}
+两式相减，就得到剩余的四边形 $\mathrm{NHKZ}$ 等于剩余的四边形 $\mathrm{MKZ}\Xi$。再从两者中同时减去公共的五边形 $\mathrm{ONZKM}$，于是得到
+\begin{equation*}
+  \gtri{OMH} = \gtri{N\Xi O}.
+\end{equation*}
+又因为 $\gseg{MH} \parallel \gseg{N\Xi}$，所以这对相似三角形面积相等必对应边相等\euclidref{VI.22 推论}，即 $\gseg{NO} = \gseg{OH}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop47}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 47 的位置情形补充（{\sffamily Heib.\,II,\,268--271}）\boxid{Eut.I.47}]
+\heibtag{II, 268--271}本定理在双曲线中的分情形个数与命题 46 在抛物线中相同，都可依命题 43 的各情形推证；在椭圆中也可依命题 43 各情形同理完成。例如，当椭圆上另一端点 $\mathrm{H}$ 取在 $\mathrm{E}$ 的外侧（使 $\gseg{\Theta H}$ 与中心线交于 $\mathrm{O}$ 且过 $\mathrm{N}$ 的纵坐标线落在另一侧，交点记作 $\Pi$）时，由命题 43 有
+\begin{equation*}
+  \gtri{\Lambda A\Gamma} = \gtri{\Theta H\Phi} + \gtri{\Phi\Gamma M} = \gtri{\Theta O\Gamma} + \gtri{OHM},
+\end{equation*}
+同时又有 $\gtri{\Lambda A\Gamma} = \gtri{\Xi\Pi\Gamma} + \text{四边形}\,\Lambda A\Pi\Xi = \gtri{\Xi\Pi\Gamma} + \gtri{NO\Pi}$。因此 $\gtri{\Xi\Pi\Gamma} + \gtri{NO\Pi} = \gtri{\Theta O\Gamma} + \gtri{OMH}$；减去公共的 $\gtri{\Theta O\Gamma}$（合并重叠部分后），就得到 $\gtri{\Xi ON} = \gtri{HOM}$；由 $\gseg{N\Xi} \parallel \gseg{MH}$ 仍得 $\gseg{NO} = \gseg{OH}$。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 椭圆、双曲线一切中心直线都是直径]
+命题 I.47 与 I.46 结构如出一辙：把抛物线的命题 I.42 换成有心曲线的命题 I.43，把平行于原直径换成过中心 $\Gamma$，同样用一次减法消去公共五边形 $\mathrm{ONZKM}$，立即得到 $\gseg{NO} = \gseg{OH}$。这标志着阿波罗尼奥斯正式打破了“最初截圆锥时轴三角形所决定的唯一特权直径”的束缚。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.48
+% =============================================================================
+\begin{apollprop}{I.48}{过对置截线中心的直线也平分另一支上的平行弦}{Heiberg I, 144--145}
+\heibergpage{I, 144--145}%
+
+\begin{protasis}
+如果一条直线与对置截线的其中一支相切并与直径相交，过切点与中心所引直线延长后截于另一支截线，那么在另一支截线内部平行于上述切线所引的任意直线段，都必被这条延长直线平分。
+\end{protasis}
+
+\begin{diorismos}
+对置截线以 $\gseg{AB}$ 为直径、$\Gamma$ 为中心；$\gseg{K\Lambda}$ 切左支 $\mathrm{A}$ 于 $\Lambda$，中心线 $\gseg{\Lambda\Gamma}$ 延长交右支 $\mathrm{B}$ 于 $\mathrm{E}$；在右支 $\mathrm{B}$ 上任取一点 $\mathrm{N}$，作弦 $\gseg{NH} \parallel \gseg{\Lambda K}$ 交 $\gseg{\Lambda\Gamma E}$ 延长线于 $\mathrm{O}$。
+\end{diorismos}
+
+\begin{geomobjects}
+对置截线两支 $\mathrm{A},\mathrm{B}$ 及其直径 $\gseg{AB}$；中心 $\Gamma$；左支切线 $\gseg{K\Lambda}$；中心直线 $\gseg{\Lambda\Gamma E}$；辅助右支切线 $\gseg{E\Delta}$；右支弦 $\gseg{NH} \parallel \gseg{\Lambda K}$（交 $\gseg{\Gamma E}$ 延长线于 $\mathrm{O}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFortyEight
+  \caption{卷 I 命题 48：过对置截线中心 $\Gamma$ 的直线 $\gseg{\Lambda\Gamma E}$ 同时平分另一支上平行于 $\gseg{K\Lambda}$ 的弦 $\gseg{NH}$（Heiberg I, p.\,145 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有对置截线，其直径为 $\gseg{AB}$，中心为 $\Gamma$；直线 $\gseg{K\Lambda}$ 与截线 $\mathrm{A}$ 相切于 $\Lambda$，连接 $\gseg{\Lambda\Gamma}$ 并延长交另一支 $\mathrm{B}$ 于 $\mathrm{E}$；在截线 $\mathrm{B}$ 上任取一点 $\mathrm{N}$，过 $\mathrm{N}$ 作 $\gseg{NH} \parallel \gseg{\Lambda K}$（交 $\gseg{\Lambda\Gamma E}$ 延长线于 $\mathrm{O}$）。我要证明：$\gseg{NO} = \gseg{OH}$。
+
+过点 $\mathrm{E}$ 作右支截线的切线 $\gseg{E\Delta}$。由对置截线对称点切线的性质（参见命题 44 古注）可知 $\gseg{E\Delta} \parallel \gseg{\Lambda K}$，从而 $\gseg{E\Delta} \parallel \gseg{NH}$\euclidref{I.30}。既然 $\mathrm{BNH}$ 是以 $\Gamma$ 为中心的双曲线，$\gseg{\Delta E}$ 与之相切，连线 $\gseg{\Gamma E}$ 延长入曲线内部，且过曲线上点 $\mathrm{N}$ 所作弦 $\gseg{NH}$ 平行于切线 $\gseg{\Delta E}$，因此直接根据前文关于双曲线的命题 47\apollref{I.47}，立即得到 $\gseg{NO} = \gseg{OH}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop48}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 48（{\sffamily Heib.\,II,\,270--271}）\boxid{Eut.I.48}]
+\heibtag{II, 270--271}本命题的各项位置情形，与命题 47 中关于双曲线图式所论述的情形完全相同。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 对置截线全局直径的确立]
+结合命题 I.47 与 I.48 可知：过对置截线中心 $\Gamma$ 且与一支相交的任意直线，延长后既交另一支且中点在 $\Gamma$（I.29--30），又同时平分两支中一切平行于两切点公方向切线的弦，因此是对置截线整体的真正直径。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.49
+% =============================================================================
+\begin{apollprop}{I.49}{抛物线更换新直径后的新直边与特征关系定理}{Heiberg I, 146--149}
+\heibergpage{I, 146--149}%
+
+\begin{protasis}
+如果一条直线与抛物线相切并与直径相交，过切点作一条平行于直径的直线，过顶点作一条平行于纵坐标线的直线；并且作一条新线段，使它与切线长两倍之比，等于切线被顶点纵坐标线和切点所截线段与上述平行线被切点和顶点纵坐标线所截线段之比；那么，从抛物线上任一点〔平行于切线〕引向这条过切点平行于直径的直线的任意线段，以它为边的正方形，等于由上述新线段和该线段从切点起所截线段围成的矩形。
+\end{protasis}
+
+\begin{diorismos}
+抛物线原直径为 $\gseg{MB\Gamma}$（顶点为 $\mathrm{B}$），切线 $\gseg{\Gamma\Delta}$ 切于 $\Delta$、交原直径于 $\Gamma$；新直径 $\gseg{Z\Delta N} \parallel \gseg{B\Gamma}$；顶点纵坐标线 $\gseg{ZB}$ 交切线于 $\mathrm{E}$、交新直径于 $\mathrm{Z}$；新直边 $\mathrm{H}$ 由比例 $\gseg{E\Delta} : \gseg{\Delta Z} = \gseg{H} : 2\gseg{\Gamma\Delta}$ 确定。注：题述中括号内“〔平行于切线〕”（\greek{παρὰ τὴν ἐφαπτομένην}）为古希腊手稿所脱，Memus 与 Heiberg 据文意及例示部分校补\heibnote{Heiberg I, p.\,146--147 校勘注：题述中脱漏“\greek{παρὰ τὴν ἐφαπτομένην}”（平行于切线），Heiberg 在拉丁译文中加方括号补出，并在校勘记注明 Memus 早已察觉此处脱文。}。
+\end{diorismos}
+
+\begin{geomobjects}
+抛物线及其原直径 $\gseg{MB\Gamma}$（顶点 $\mathrm{B}$）；切线 $\gseg{\Gamma\Delta}$；新直径 $\gseg{Z\Delta N} \parallel \gseg{B\Gamma}$；过顶点纵坐标线 $\gseg{ZB}$（交 $\gseg{\Gamma\Delta}$ 于 $\mathrm{E}$）；新直边 $\mathrm{H}$；曲线上任一点 $\mathrm{K}$；新纵坐标线 $\gseg{K\Lambda\Pi} \parallel \gseg{\Gamma\Delta}$（交新直径于 $\Lambda$、交 $\gseg{ZB}$ 于 $\mathrm{O}$、交原直径于 $\Pi$）；原纵坐标线 $\gseg{\Delta\Xi},\gseg{KNM}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFortyNine
+  \caption{卷 I 命题 49：以新直径 $\gseg{\Delta\Lambda N}$ 为基准时，新纵坐标线 $\gseg{K\Lambda}$ 满足 $\gsq{K\Lambda} = \grect{H}{\Delta\Lambda}$（Heiberg I, p.\,147 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一抛物线，其直径为 $\gseg{MB\Gamma}$，切线为 $\gseg{\Gamma\Delta}$；过 $\Delta$ 作 $\gseg{Z\Delta N} \parallel \gseg{B\Gamma}$，过顶点 $\mathrm{B}$ 按序引纵坐标线 $\gseg{ZB}$（交 $\gseg{\Gamma\Delta}$ 于 $\mathrm{E}$），并作线段 $\mathrm{H}$ 使
+\begin{equation*}
+  \gseg{E\Delta} : \gseg{\Delta Z} = \gseg{H} : 2\gseg{\Gamma\Delta}.
+\end{equation*}
+在抛物线上任取一点 $\mathrm{K}$，过 $\mathrm{K}$ 作 $\gseg{K\Lambda\Pi} \parallel \gseg{\Gamma\Delta}$（交新直径于 $\Lambda$，交原直径于 $\Pi$）。我要证明：$\gsq{K\Lambda} = \grect{H}{\Delta\Lambda}$，也就是以 $\gseg{\Delta\Lambda}$ 为新直径时，其对应的直边正是 $\mathrm{H}$\apollref{I.11}。
+
+按序引原纵坐标线 $\gseg{\Delta\Xi}$ 与 $\gseg{KNM}$。因为 $\gseg{\Gamma\Delta}$ 与抛物线相切且 $\gseg{\Delta\Xi}$ 为纵坐标线，由前文定理\apollref{I.35}有 $\gseg{\Gamma B} = \gseg{B\Xi}$；而在平行四边形 $\mathrm{ZB}\Xi\Delta$ 中 $\gseg{B\Xi} = \gseg{Z\Delta}$\euclidref{I.34}，所以 $\gseg{\Gamma B} = \gseg{Z\Delta}$。因此，相似三角形 $\gtri{E\Gamma B}$ 与 $\gtri{EZ\Delta}$ 相等\euclidref{VI.19}。
+
+在两相等三角形上同时加上公共图形 $\mathrm{ZEBMN}$，就得到四边形 $\mathrm{Z}\Gamma\mathrm{MN}$ 等于平行四边形 $\mathrm{ZM}$；但由命题 42\apollref{I.42}知平行四边形 $\mathrm{ZM}$ 等于 $\gtri{K\Pi M}$，所以四边形 $\mathrm{Z}\Gamma\mathrm{MN} = \gtri{K\Pi M}$。再从两者中同时减去公共四边形 $\Lambda\Pi\mathrm{MN}$，从而得到
+\begin{equation*}
+  \gtri{K\Lambda N} = \text{平行四边形}\,\Lambda\Gamma\text{（即}\,\Delta\Gamma\Pi\Lambda\text{）}.
+\end{equation*}
+又因为对顶角 $\gang{\Delta\Lambda\Pi} = \gang{K\Lambda N}$\euclidref{I.15}，由面积相等的三角形与平行四边形的夹角邻边乘积关系（详见下方欧托基奥斯古注引理），立即得到
+\begin{equation*}
+  \grect{K\Lambda}{\Lambda N} = 2\grect{\Delta\Lambda}{\Delta\Gamma}.
+\end{equation*}
+
+又因为按作图有 $\gseg{E\Delta} : \gseg{\Delta Z} = \gseg{H} : 2\gseg{\Gamma\Delta}$，而由相似三角形\euclidref{VI.4}有 $\gseg{E\Delta} : \gseg{\Delta Z} = \gseg{K\Lambda} : \gseg{\Lambda N}$，所以 $\gseg{H} : 2\gseg{\Gamma\Delta} = \gseg{K\Lambda} : \gseg{\Lambda N}$。然而，
+\begin{equation*}
+  \gseg{K\Lambda} : \gseg{\Lambda N} = \gsq{K\Lambda} : \grect{K\Lambda}{\Lambda N}, \qquad \gseg{H} : 2\gseg{\Gamma\Delta} = \grect{H}{\Delta\Lambda} : 2\grect{\Gamma\Delta}{\Delta\Lambda}.
+\end{equation*}
+因此
+\begin{equation*}
+  \gsq{K\Lambda} : \grect{K\Lambda}{\Lambda N} = \grect{H}{\Delta\Lambda} : 2\grect{\Gamma\Delta}{\Delta\Lambda}.
+\end{equation*}
+更比\euclidref{V.16}并代入已证等式 $\grect{K\Lambda}{\Lambda N} = 2\grect{\Gamma\Delta}{\Delta\Lambda}$，立即得到
+\begin{equation*}
+  \gsq{K\Lambda} = \grect{H}{\Delta\Lambda}.
+\end{equation*}
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop49}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 49 与命题 50 的面积乘积引理（{\sffamily Heib.\,II,\,270--273}）\boxid{Eut.I.49}]
+\heibtag{II, 270--273}\textbf{引理一（对“$\gtri{K\Lambda N} = \text{平行四边形}\,\Delta\Lambda\Pi\Gamma$ 且 $\gang{\Delta\Lambda\Pi} = \gang{K\Lambda N} \implies \grect{K\Lambda}{\Lambda N} = 2\grect{\Delta\Lambda}{\Delta\Gamma}$”，Heib.\,I,\,148, 3--6）}：将 $\gtri{K\Lambda N}$ 与平行四边形 $\Delta\Lambda\Pi\Gamma$ 单独绘出如下：
+
+\begin{center}
+  \figEutociusPropFortyNine
+\end{center}
+
+过 $\mathrm{N}$ 作 $\gseg{NP} \parallel \gseg{\Lambda K}$，过 $\mathrm{K}$ 作 $\gseg{KP} \parallel \gseg{\Lambda N}$，于是 $\Lambda\mathrm{P}$ 为平行四边形且面积为 $\gtri{K\Lambda N}$ 的两倍\euclidref{I.34}，从而等于平行四边形 $\Delta\Pi$ 的两倍。再延长 $\gseg{\Delta\Gamma},\gseg{\Lambda\Pi}$ 至 $\Sigma,\mathrm{T}$，取 $\gseg{\Gamma\Sigma} = \gseg{\Delta\Gamma}$、$\gseg{\Pi T} = \gseg{\Lambda\Pi}$，连接 $\gseg{\Sigma T}$；这样 $\Delta\mathrm{T}$ 也是平行四边形且面积为 $\Delta\Pi$ 的两倍\euclidref{VI.1}，所以 $\Lambda\mathrm{P} = \Delta\Sigma$（即 $\Delta\mathrm{T}$）。两平行四边形又因对顶角相等而等角，由等积等角平行四边形夹等角两边成反比\euclidref{VI.14}，有 $\gseg{K\Lambda} : \gseg{\Lambda T} = \gseg{\Delta\Lambda} : \gseg{\Lambda N}$，即 $\gseg{K\Lambda} : \gseg{\Delta\Sigma} = \gseg{\Delta\Lambda} : \gseg{\Lambda N}$，因此 $\grect{K\Lambda}{\Lambda N} = \grect{\Delta\Lambda}{\Delta\Sigma} = 2\grect{\Delta\Lambda}{\Delta\Gamma}$。
+
+\textbf{引理二（推广至梯形，专供下题命题 50 调用）}：如果 $\gseg{\Delta\Gamma} \parallel \gseg{\Lambda\Pi}$，但 $\gseg{\Gamma\Pi}$ 不平行于 $\gseg{\Delta\Lambda}$，那么 $\Delta\Gamma\Pi\Lambda$ 是一个梯形，此时同样有
+\begin{equation*}
+  \grect{K\Lambda}{\Lambda N} = \grect{\Delta\Lambda}{(\gseg{\Gamma\Delta} + \gseg{\Lambda\Pi})}.
+\end{equation*}
+证明完全相同：将 $\Lambda\mathrm{P}$ 补为平行四边形，再延长 $\gseg{\Delta\Gamma},\gseg{\Lambda\Pi}$ 使 $\gseg{\Gamma\Sigma} = \gseg{\Lambda\Pi}$ 且 $\gseg{\Pi T} = \gseg{\Delta\Gamma}$，连接 $\gseg{\Sigma T}$，于是平行四边形 $\Delta\mathrm{T}$ 的面积恰好等于梯形 $\Delta\Pi$ 的两倍，其余推导一字不差。这一引理在下文（Heib.\,I,\,152, 14）将会派上大用场。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 抛物线斜直径通径公式 $p' = p / \sin^2\theta$]
+在原直角坐标系（以轴为 $x$ 轴、原通径为 $p$）下，如果新顶点 $\Delta$ 的坐标为 $(x_0, y_0)$，切线倾角为 $\theta$，那么 $\gseg{E\Delta} = \frac{1}{2}\gseg{\Gamma\Delta}$，$\gseg{\Delta Z} = x_0$，而 $\gseg{\Gamma\Delta} = \sqrt{4x_0^2 + y_0^2}$。于是阿波罗尼奥斯的新直边公式给出
+\begin{equation*}
+  p' = \gseg{H} = 2\gseg{\Gamma\Delta}\cdot\frac{\gseg{E\Delta}}{\gseg{\Delta Z}} = \frac{\gsq{\Gamma\Delta}}{x_0} = \frac{4x_0^2 + p x_0}{x_0} = p + 4x_0 = \frac{p}{\sin^2\theta}!
+\end{equation*}
+更妙的是，对于任意斜纵坐标方向，阿波罗尼奥斯的纯比例定义 $\gseg{H} = 2\gseg{\Gamma\Delta}\cdot\frac{\gseg{E\Delta}}{\gseg{\Delta Z}}$ 完全不依赖直角或三角函数，仅以一次仿射变换就证明了抛物线方程在新斜坐标系下形式绝对不变：$y'^2 = p' x'$！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.50
+% =============================================================================
+\begin{apollprop}{I.50}{双曲线、椭圆与圆更换新直径后的新直边与特征关系定理}{Heiberg I, 148--155}
+\heibergpage{I, 148--151}%
+
+\begin{protasis}
+如果一条直线与双曲线、椭圆或圆周相切并与直径相交，过切点与中心作一直线并延长，过顶点作一条平行于纵坐标线的直线与该过切点和中心的直线相交；并且作一条新线段，使它与切线长两倍之比，等于切线被切点和顶点纵坐标线所截线段与过切点和中心的直线被切点和顶点纵坐标线所截线段之比；那么，从截线上任一点平行于切线引向该过切点与中心直线的任意线段，以它为边的正方形，等于贴合在上述新线段上、宽等于该线段至切点所截线段的矩形——在双曲线中超出一个相似于“以两倍中心切点距与上述新线段围成矩形”的图形，在椭圆与圆周中则亏缺一个这样的相似图形。
+\end{protasis}
+
+\begin{diorismos}
+双曲线、椭圆或圆周的原直径为 $\gseg{AB}$，中心为 $\Gamma$；切线 $\gseg{\Delta E}$ 交原直径于 $\Delta$；过中心的新横边为 $\gseg{EK} = 2\gseg{E\Gamma}$；过顶点 $\mathrm{B}$ 的纵坐标线 $\gseg{BZH}$ 交切线于 $\mathrm{Z}$、交 $\gseg{\Gamma E}$ 于 $\mathrm{H}$；过 $\mathrm{E}$ 作 $\gseg{E\Theta} \perp \gseg{E\Gamma}$，长度由比例 $\gseg{ZE} : \gseg{EH} = \gseg{E\Theta} : 2\gseg{E\Delta}$ 确定。
+\end{diorismos}
+
+\begin{geomobjects}
+双曲线、椭圆或圆周及其直径 $\gseg{AB}$；中心 $\Gamma$；切线 $\gseg{\Delta E}$；新直径 $\gseg{K\Gamma E}$（$\gseg{\Gamma K} = \gseg{E\Gamma}$）；过顶点纵坐标线 $\gseg{BZH}$；新直边 $\gseg{E\Theta} \perp \gseg{E\Gamma}$；射线 $\gseg{\Theta K}$（或其延长线）；曲线上任一点 $\Lambda$；新纵坐标线 $\gseg{\Lambda M\Xi} \parallel \gseg{E\Delta}$（交新直径于 $\mathrm{M}$、交原直径于 $\Xi$）；原纵坐标线 $\gseg{\Lambda PN} \parallel \gseg{BH}$（交新直径于 $\mathrm{P}$、交原直径于 $\mathrm{N}$）；$\gseg{M\Pi} \parallel \gseg{E\Theta}$（交 $\gseg{\Theta K}$ 所在直线于 $\Pi$）；辅助平行线 $\gseg{\Gamma\Sigma O} \parallel \gseg{K\Pi}$（交 $\gseg{E\Theta}$ 于 $\Sigma$、交 $\gseg{M\Pi}$ 于 $\mathrm{O}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFifty
+  \caption{卷 I 命题 50：更换中心新直径 $\gseg{EK}$ 与新直边 $\gseg{E\Theta}$ 后，新纵坐标线满足 $\gsq{\Lambda M} = \grect{EM}{M\Pi}$（Heiberg I, pp.\,150--151 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线、椭圆或圆周，其直径为 $\gseg{AB}$，中心为 $\Gamma$；作切线 $\gseg{\Delta E}$，连接 $\gseg{\Gamma E}$ 并向两端延长，截取 $\gseg{\Gamma K} = \gseg{E\Gamma}$；过 $\mathrm{B}$ 按序引纵坐标线 $\gseg{BZH}$（交 $\gseg{\Delta E}$ 于 $\mathrm{Z}$、交 $\gseg{\Gamma E}$ 于 $\mathrm{H}$）；过 $\mathrm{E}$ 作 $\gseg{E\Theta} \perp \gseg{E\Gamma}$，并取其长度满足\heibnote{Heiberg I, p.\,150 校勘注：第 21 行手稿 V 原误作 $\Xi\mathrm{E}$ 与 $\mathrm{H}$，后经第一手改正为 $\mathrm{ZE}$ 与 $\mathrm{EH}$（与 p 本合）。}
+\begin{equation*}
+  \gseg{ZE} : \gseg{EH} = \gseg{E\Theta} : 2\gseg{E\Delta},
+\end{equation*}
+连接 $\gseg{\Theta K}$ 并延长。在截线上任取一点 $\Lambda$，过 $\Lambda$ 作 $\gseg{\Lambda M\Xi} \parallel \gseg{E\Delta}$（交 $\gseg{E\Gamma}$ 于 $\mathrm{M}$、交 $\gseg{AB}$ 于 $\Xi$），作 $\gseg{\Lambda PN} \parallel \gseg{BH}$（交 $\gseg{E\Gamma}$ 于 $\mathrm{P}$、交 $\gseg{AB}$ 于 $\mathrm{N}$），并作 $\gseg{M\Pi} \parallel \gseg{E\Theta}$（交 $\gseg{\Theta K}$ 所在直线于 $\Pi$）。我要证明：
+\begin{equation*}
+  \gsq{\Lambda M} = \grect{EM}{M\Pi},
+\end{equation*}
+即以 $\gseg{EK}$ 为横边、$\gseg{E\Theta}$ 为直边，满足双曲线超出或椭圆亏缺的特征面积关系\apollref{I.12, I.13}。
+
+过中心 $\Gamma$ 作 $\gseg{\Gamma\Sigma O} \parallel \gseg{K\Pi}$（交 $\gseg{E\Theta}$ 于 $\Sigma$、交 $\gseg{M\Pi}$ 于 $\mathrm{O}$）。因为 $\gseg{E\Gamma} = \gseg{\Gamma K}$，且 $\gseg{E\Gamma} : \gseg{K\Gamma} = \gseg{E\Sigma} : \gseg{\Sigma\Theta}$\euclidref{VI.2}，所以 $\gseg{E\Sigma} = \gseg{\Sigma\Theta} = \tfrac{1}{2}\gseg{E\Theta}$。由 $\gseg{ZE} : \gseg{EH} = \gseg{\Theta E} : 2\gseg{E\Delta}$，就得到
+\begin{equation*}
+  \gseg{ZE} : \gseg{EH} = \gseg{\Sigma E} : \gseg{E\Delta}.
+\end{equation*}
+又由相似三角形\euclidref{VI.4}有 $\gseg{ZE} : \gseg{EH} = \gseg{\Lambda M} : \gseg{MP}$，因此
+\begin{equation*}
+  \gseg{\Lambda M} : \gseg{MP} = \gseg{\Sigma E} : \gseg{E\Delta}.
+\end{equation*}
+
+\heibergpage{I, 152--155}%
+其次，根据前文第 43 题\apollref{I.43}（及其古注已证 $\gtri{HB\Gamma} = \gtri{\Gamma\Delta E}$），我们已有：
+\begin{itemize}
+  \item 在双曲线中，$\gtri{PN\Gamma} = \gtri{HB\Gamma} + \gtri{\Lambda N\Xi} = \gtri{\Gamma\Delta E} + \gtri{\Lambda N\Xi}$；从两边同时减去公共的 $\gtri{E\Gamma\Delta}$ 与四边形 $\mathrm{NPM}\Xi$，就得到 $\gtri{\Lambda MP} = \text{梯形}\,ME\Delta\Xi$；
+  \item 在椭圆与圆周中，$\gtri{PN\Gamma} + \gtri{\Lambda N\Xi} = \gtri{HB\Gamma} = \gtri{\Gamma\Delta E}$；从两边同时减去公共的 $\gtri{M\Xi\Gamma}$（并对剩余部分作面积补减），同样得到 $\gtri{\Lambda MP} = \text{梯形}\,ME\Delta\Xi$。
+\end{itemize}
+又因为 $\gseg{M\Xi} \parallel \gseg{\Delta E}$，且对顶角 $\gang{\Lambda MP} = \gang{EM\Xi}$\euclidref{I.15}，根据欧托基奥斯在命题 49 古注中证得的梯形面积乘积引理，立即得到
+\begin{equation*}
+  \grect{\Lambda M}{MP} = \grect{EM}{(\gseg{E\Delta} + \gseg{M\Xi})}.
+\end{equation*}
+
+再由平行线截出的相似三角形\euclidref{VI.4}，有 $\gseg{M\Gamma} : \gseg{\Gamma E} = \gseg{M\Xi} : \gseg{E\Delta}$，同时也有 $\gseg{M\Gamma} : \gseg{\Gamma E} = \gseg{MO} : \gseg{E\Sigma}$；于是 $\gseg{MO} : \gseg{E\Sigma} = \gseg{M\Xi} : \gseg{\Delta E}$。施以合比\euclidref{V.18}，得
+\begin{equation*}
+  (\gseg{MO} + \gseg{\Sigma E}) : \gseg{E\Sigma} = (\gseg{M\Xi} + \gseg{E\Delta}) : \gseg{E\Delta}.
+\end{equation*}
+更比\euclidref{V.16}后得
+\begin{equation*}
+  (\gseg{MO} + \gseg{\Sigma E}) : (\gseg{M\Xi} + \gseg{E\Delta}) = \gseg{\Sigma E} : \gseg{E\Delta}.
+\end{equation*}
+将左端的前后项同乘以 $\gseg{EM}$，又注意到右端 $\gseg{\Sigma E} : \gseg{E\Delta} = \gseg{ZE} : \gseg{EH} = \gseg{\Lambda M} : \gseg{MP} = \gsq{\Lambda M} : \grect{\Lambda M}{MP}$，从而
+\begin{equation*}
+  \grect{(\gseg{MO} + \gseg{E\Sigma})}{ME} : \grect{(\gseg{M\Xi} + \gseg{E\Delta})}{EM} = \gsq{\Lambda M} : \grect{\Lambda M}{MP}.
+\end{equation*}
+再次更比\euclidref{V.16}，并代入已证等式 $\grect{\Lambda M}{MP} = \grect{ME}{(\gseg{M\Xi} + \gseg{E\Delta})}$，就得到
+\begin{equation*}
+  \gsq{\Lambda M} = \grect{EM}{(\gseg{MO} + \gseg{E\Sigma})}.
+\end{equation*}
+最后，因为 $\gseg{\Sigma E} = \gseg{\Sigma\Theta}$，而在平行四边形 $\Sigma\Theta\Pi\mathrm{O}$ 中 $\gseg{\Sigma\Theta} = \gseg{O\Pi}$\euclidref{I.34}，所以 $\gseg{MO} + \gseg{E\Sigma} = \gseg{MO} + \gseg{O\Pi} = \gseg{M\Pi}$\transnote{在椭圆图中（Heib.\,I,\,151），点 $\mathrm{O}$ 落在 $\mathrm{M}$ 与 $\Pi$ 之外或另一侧，此时须将上述合比相应改为分比，同样得到 $\gseg{M\Pi} = \gseg{O\Pi} - \gseg{OM}$ 或对应有向差，使贴合矩形亏缺相似形；此处仅举双曲线（加号）情形的写实推导，椭圆情形对称替换合比为分比即可。}。由此最终证得
+\begin{equation*}
+  \gsq{\Lambda M} = \grect{EM}{M\Pi}.
+\end{equation*}
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop50}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 50 与 51（{\sffamily Heib.\,II,\,272--273}）\boxid{Eut.I.50}]
+\heibtag{II, 272--273}本命题的各项位置情形与命题 43 完全相同；对下一题命题 51 而言也是如此。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 一般共轭直径斜坐标系下的方程绝对不变性]
+命题 I.50 是整个第一卷的理论巅峰！它证明了：对于双曲线或椭圆上的任意一点 $\mathrm{E}$，只要以过中心与 $\mathrm{E}$ 的新直径 $\gseg{EK} = 2a'$ 为新横轴，以 $\mathrm{E}$ 处的切线方向为新纵轴，再定义新直边 $p' = \gseg{E\Theta} = 2\gseg{E\Delta}\cdot\frac{\gseg{ZE}}{\gseg{EH}}$，那么圆锥曲线在这个全新斜坐标系下的方程仍保持完全相同的规范形式：
+\begin{equation*}
+  y'^2 = p' x' \pm \frac{p'}{2a'} x'^2 \qquad\text{（双曲线取加号，椭圆取减号）}.
+\end{equation*}
+并且新共轭半直径满足 $b'^2 = \frac{1}{2} a' p'$，这与后世解析几何中的\textbf{阿波罗尼奥斯共轭直径定理}（$a'^2 \pm b'^2 = a^2 \pm b^2$，$a'b'\sin\theta = ab$，见第七卷）严丝合缝！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.51
+% =============================================================================
+\begin{apollprop}{I.51}{对置截线更换新直径时两支共享同一新直边与特征关系}{Heiberg I, 154--157}
+\heibergpage{I, 154--157}%
+
+\begin{protasis}
+如果一条直线与对置截线的任一支相切并与直径相交，过切点与中心作一直线并延长至另一支截线，过顶点作一条平行于纵坐标线的直线与该过切点和中心的直线相交；并且作一条新线段，使它与切线长两倍之比，等于切线被顶点纵坐标线和切点所截线段与过切点和中心的直线被切点和顶点纵坐标线所截线段之比；那么，在两支截线中任一支内，从截线上任一点平行于切线引向该过切点与中心直线的任意线段，以它为边的正方形，都等于贴合在上述新线段上、宽等于该线段至切点所截线段的矩形，且超出一个相似于“以对置截线两支间线段与上述新线段围成矩形”的图形。
+\end{protasis}
+
+\begin{diorismos}
+对置截线两支为 $\mathrm{B}\Gamma,\mathrm{AZ}$，原直径为 $\gseg{AB}$，中心为 $\mathrm{E}$；$\gseg{\Gamma\Delta}$ 切 $\mathrm{B}\Gamma$ 支于 $\Gamma$，中心直线 $\gseg{\Gamma EZ}$ 交另一支于 $\mathrm{Z}$；过顶点 $\mathrm{B}$ 的纵坐标线 $\gseg{B\Lambda H}$ 交切线于 $\Lambda$、交 $\gseg{\Gamma E}$ 于 $\mathrm{H}$；新直边 $\mathrm{K}$ 满足 $\gseg{\Lambda\Gamma} : \gseg{\Gamma H} = \gseg{K} : 2\gseg{\Gamma\Delta}$。
+\end{diorismos}
+
+\begin{geomobjects}
+对置截线 $\mathrm{B}\Gamma,\mathrm{AZ}$ 及其原直径 $\gseg{AB}$；中心 $\mathrm{E}$；$\mathrm{B}\Gamma$ 支切线 $\gseg{\Gamma\Delta}$；新直径 $\gseg{\Gamma EZ}$；顶点纵坐标线 $\gseg{B\Lambda H}$；新直边 $\mathrm{K}$；辅助 $\mathrm{AZ}$ 支切线 $\gseg{MZ}$ 与顶点纵坐标线 $\gseg{A\Xi N}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFiftyOne
+  \caption{卷 I 命题 51：对置截线两支 $\mathrm{B}\Gamma,\mathrm{AZ}$ 关于任意中心新直径 $\gseg{\Gamma EZ}$ 共享同一新直边 $\mathrm{K}$（Heiberg I, p.\,157 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有对置截线 $\mathrm{B}\Gamma,\mathrm{AZ}$，其直径为 $\gseg{AB}$，中心为 $\mathrm{E}$；作 $\mathrm{B}\Gamma$ 支的切线 $\gseg{\Gamma\Delta}$，连接 $\gseg{\Gamma E}$ 并延长交另一支于 $\mathrm{Z}$；过 $\mathrm{B}$ 按序引纵坐标线 $\gseg{B\Lambda H}$（交 $\gseg{\Gamma\Delta}$ 于 $\Lambda$、交 $\gseg{\Gamma E}$ 于 $\mathrm{H}$），并作线段 $\mathrm{K}$ 使
+\begin{equation*}
+  \gseg{\Lambda\Gamma} : \gseg{\Gamma H} = \gseg{K} : 2\gseg{\Gamma\Delta}.
+\end{equation*}
+
+首先，在 $\mathrm{B}\Gamma$ 支内，平行于 $\gseg{\Gamma\Delta}$ 引向 $\gseg{E\Gamma}$ 延长线的各线段，其平方都等于贴合在 $\mathrm{K}$ 上、宽为至切点 $\Gamma$ 所截线段且超出相似于 $\grect{\Gamma Z}{K}$ 图形的矩形，这一点由前文命题 50\apollref{I.50}立即可知——因为由命题 30\apollref{I.30}已有 $\gseg{Z\Gamma} = 2\gseg{\Gamma E}$。
+
+我现在进一步证明：在另一支 $\mathrm{ZA}$ 中，完全相同的性质也成立。
+
+过点 $\mathrm{Z}$ 作 $\mathrm{AZ}$ 支的切线 $\gseg{MZ}$，并过顶点 $\mathrm{A}$ 按序引纵坐标线 $\gseg{A\Xi N}$（交 $\gseg{MZ}$ 于 $\Xi$、交 $\gseg{EZ}$ 于 $\mathrm{N}$）。既然 $\mathrm{B}\Gamma,\mathrm{AZ}$ 是对置截线，且 $\gseg{\Gamma\Delta},\gseg{MZ}$ 分别是两支在对称点 $\Gamma,\mathrm{Z}$ 处的切线，那么 $\gseg{\Gamma\Delta}$ 与 $\gseg{MZ}$ 必相等且平行（参见命题 44 古注）；同时又有 $\gseg{\Gamma E} = \gseg{EZ}$，从而 $\gseg{E\Delta} = \gseg{EM}$\euclidref{I.4}\heibnote{Heiberg I, p.\,157 脚注指出：原文此处“$\gseg{\Gamma E} = \gseg{EZ}$，从而 $\gseg{E\Delta} = \gseg{EM}$”一句实际上在后续推导中并未用到，属于冗余交代。}。又因为 $\gseg{B\Lambda H} \parallel \gseg{A\Xi N}$ 且 $\gseg{\Gamma\Delta} \parallel \gseg{MZ}$，由相似三角形\euclidref{VI.4}立即得到 $\gseg{\Lambda\Gamma} : \gseg{\Gamma H} = \gseg{\Xi Z} : \gseg{ZN}$。既已知 $\gseg{\Lambda\Gamma} : \gseg{\Gamma H} = \gseg{K} : 2\gseg{\Gamma\Delta} = \gseg{K} : 2\gseg{MZ}$，于是同样有
+\begin{equation*}
+  \gseg{\Xi Z} : \gseg{ZN} = \gseg{K} : 2\gseg{ZM}.
+\end{equation*}
+由此，将命题 50\apollref{I.50}应用于双曲线 $\mathrm{AZ}$（以 $\gseg{AB}$ 为直径、$\gseg{MZ}$ 为切线、$\gseg{AN}$ 为顶点纵坐标线），便知在 $\mathrm{AZ}$ 支内平行于 $\gseg{ZM}$ 引向 $\gseg{EZ}$ 延长线的任意线段，其平方都等于贴合在 $\mathrm{K}$ 上、宽为至切点 $\mathrm{Z}$ 所截线段且超出相似于 $\grect{\Gamma Z}{K}$ 图形的矩形。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop51}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 从“轴平面截线”彻底解放为平面内禀几何对象]
+命题 I.51 是直径变换理论的收官之作。至此，抛物线（I.46, I.49）、双曲线与椭圆（I.47, I.50）、对置截线（I.48, I.51）全部完成了从“三维圆锥轴截面生成的特权原始直径”向“平面内任意新直径与新共轭纵坐标方向”的完全等价转化。紧随其后的总后记（Epilogue），正是阿波罗尼奥斯亲自宣告这一历史性突破的宣言。
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 卷 I 命题 51 之后的总后记 / 推论（Heiberg I, 158--159）
+% =============================================================================
+\subsection*{直径变换理论总后记（\greek{Πόρισμα} / Epilogus）}
+\addcontentsline{toc}{subsection}{直径变换理论总后记（命题 51 后）}
+\heibergpage{I, 158--159}%
+
+\noindent\textbf{【原著总述】}\heibnote{Heiberg I, p.\,158 校勘注：手稿 p 在本段段首加标“\greek{πόρισμα}”（推论），主手稿 V 无标题。第 13 行“\greek{συμπαραβαλλομένων}”（一并比较/参照）被 Halley 改作“\greek{συμπαραλαμβανομένων}”（一并取用），Heiberg 保留手稿原文。}以上各项既已证明，由此便同时一目了然：
+\begin{enumerate}
+  \item 在抛物线中，每一条平行于由生成过程所得原直径（\greek{ἡ ἐκ τῆς γενέσεως διάμετρος}）引出的直线都是直径\apollref{I.46}；而在双曲线、椭圆与对置截线中，每一条过中心所引的直线都是直径\apollref{I.47, I.48}；
+  \item 在抛物线中，平行于切线引向每一条直径的线段，其平方都等于贴合在同一条对应直边上的矩形\apollref{I.49}；在双曲线与对置截线中，它们等于贴合在对应直边上并超出同一特征图形的矩形\apollref{I.50, I.51}；在椭圆中，它们等于贴合在对应直边上并亏缺同一特征图形的矩形\apollref{I.50}；
+  \item 因此，前文关于各种圆锥截线在参照\textbf{原始直径}（\greek{ἀρχικαὶ διάμετροι}）时所证明的一切性质，在改取任何\textbf{其他直径}时也同样完全成立。
+\end{enumerate}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 51 之后总后记释义（{\sffamily Heib.\,II,\,274--275}）\boxid{Eut.I.Epil}]
+\heibtag{II, 274--275}阿波罗尼奥斯所说的“由生成过程所得的直径”（Heib.\,I,\,158, 2），指的是在圆锥中截平面与过轴三角形的公共交线；这条直线他也称之为“原始直径”（Heib.\,I,\,158, 14）。他在本段指出：前文各定理中在假定原始直径条件下所证明的一切截线特征关系（\greek{συμπτώματα}），在改以任何其他直径为基准时也同样全部成立。
+\end{eutociuscomment}

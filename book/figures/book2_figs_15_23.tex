@@ -1,0 +1,578 @@
+% =============================================================================
+% book/figures/book2_figs_15_23.tex
+% 第二卷 命题 15--23 及欧托基奥斯古注 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 219--235 与 (1893) Vol. 2 p. 302
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 2.15：卷 II 命题 15 —— 对置截线共享同一对渐近线（Heiberg I, p. 219）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropFifteen}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\a{1.25}
+  \def\b{0.78}
+  \coordinate (G) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (D) at (-\a, \b);
+  \coordinate (E) at (-\a, -\b);
+  \coordinate (Z) at (\a, \b);
+  \coordinate (H) at (\a, -\b);
+
+  % 公共渐近线 ΔΓH 与 EΓZ
+  \draw[mainline] (-2.15, {2.15*\b/\a}) -- (2.15, {-2.15*\b/\a});
+  \draw[mainline] (-2.15, {-2.15*\b/\a}) -- (2.15, {2.15*\b/\a});
+
+  % 对置截线两支 A, B
+  \draw[conic, domain=-1.15:1.15, samples=70, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.15:1.15, samples=70, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 直径 AB 与顶点切线 ΔAE, ZBH
+  \draw[mainline] (-2.20, 0) -- (2.20, 0);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (Z) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    G/below/{$\Gamma$},
+    A/below left/{$\mathrm{A}$},
+    B/above right/{$\mathrm{B}$},
+    D/above/{$\Delta$},
+    E/below/{$\mathrm{E}$},
+    Z/above/{$\mathrm{Z}$},
+    H/below/{$\mathrm{H}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.16：卷 II 命题 16 —— 割邻补角两边的直线交对置两支各一点且外截段相等（Heiberg I, p. 221）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropSixteen}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\a{1.25}
+  \def\b{0.78}
+  \def\yL{0.72}
+  \pgfmathsetmacro{\xK}{\yL*\a/\b}
+  \pgfmathsetmacro{\xM}{\a*sqrt(1 + (\yL/\b)^2)}
+  \coordinate (G) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (Th) at (-\xK, \yL);
+  \coordinate (K) at (\xK, \yL);
+  \coordinate (Lam) at (-\xM, \yL);
+  \coordinate (M) at (\xM, \yL);
+
+  % 公共渐近线 ΔΓH 与 EΓZ
+  \draw[mainline] (-2.25, {2.25*\b/\a}) -- (2.25, {-2.25*\b/\a});
+  \draw[mainline] (-2.25, {-2.25*\b/\a}) -- (2.25, {2.25*\b/\a});
+  \node[lbl, above right] at (-2.00, {2.00*\b/\a}) {$\Delta$};
+  \node[lbl, above left] at (2.00, {2.00*\b/\a}) {$\mathrm{Z}$};
+  \node[lbl, below right] at (-1.95, {-1.95*\b/\a}) {$\mathrm{E}$};
+  \node[lbl, below left] at (1.95, {-1.95*\b/\a}) {$\mathrm{H}$};
+
+  % 对置截线两支
+  \draw[conic, domain=-1.22:1.22, samples=70, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.22:1.22, samples=70, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+
+  % 直径 AΓB 与平行割线 ΛΘKM
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] ($(Lam)+(-0.35,0)$) -- ($(M)+(0.35,0)$);
+
+  \foreach \p/\pos/\lab in {
+    G/below/{$\Gamma$},
+    A/left/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$},
+    Th/above right/{$\Theta$},
+    K/above left/{$\mathrm{K}$},
+    Lam/below left/{$\Lambda$},
+    M/below right/{$\mathrm{M}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.17：卷 II 命题 17 —— 共轭对置截线共享同一对渐近线（Heiberg I, p. 223）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropSeventeen}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\a{1.35}
+  \def\b{0.85}
+  \coordinate (E) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (G) at (0, \b);
+  \coordinate (D) at (0, -\b);
+  \coordinate (Z) at (-\a, \b);
+  \coordinate (H) at (-\a, -\b);
+  \coordinate (K) at (\a, \b);
+  \coordinate (Th) at (\a, -\b);
+
+  % 渐近线 ZEΘ 与 KEH
+  \draw[mainline] (-2.15, {2.15*\b/\a}) -- (2.15, {-2.15*\b/\a});
+  \draw[mainline] (-2.15, {-2.15*\b/\a}) -- (2.15, {2.15*\b/\a});
+
+  % 四支共轭双曲线
+  \draw[conic, domain=-1.02:1.02, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.02:1.02, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.02:1.02, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {\b*cosh(\t)});
+  \draw[conic, domain=-1.02:1.02, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {-\b*cosh(\t)});
+
+  % 切线平行四边形 ZHΘK 与共轭直径 AB, ΓΔ
+  \draw[mainline] (Z) -- (K) -- (Th) -- (H) -- cycle;
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (G) -- (D);
+
+  \foreach \p/\pos/\lab in {
+    E/below left/{$\mathrm{E}$},
+    A/left/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$},
+    G/above/{$\Gamma$},
+    D/below/{$\Delta$},
+    Z/above/{$\mathrm{Z}$},
+    K/above/{$\mathrm{K}$},
+    H/below/{$\mathrm{H}$},
+    Th/below/{$\Theta$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.18：卷 II 命题 18 —— 与共轭截线一支相交并两端落外的直线必交相邻两支各一点（Heiberg I, p. 222）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropEighteen}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\a{1.25}
+  \def\b{0.78}
+  % 四支共轭双曲线，直线 EZ 切于上支 Γ (y = b) 交渐近线于 E, Z 并交左右两支 A, B
+  \coordinate (G) at (0, \b);
+  \coordinate (D) at (0, -\b);
+  \coordinate (E) at (-\a, \b);
+  \coordinate (Z) at (\a, \b);
+  \pgfmathsetmacro{\xOut}{\a*sqrt(2)}
+
+  % 渐近线 HΘ, KΛ
+  \draw[mainline] (-2.25, {2.25*\b/\a}) -- (2.25, {-2.25*\b/\a});
+  \draw[mainline] (-2.25, {-2.25*\b/\a}) -- (2.25, {2.25*\b/\a});
+  \node[lbl, below left] at (-1.85, {1.85*\b/\a}) {$\mathrm{H}$};
+  \node[lbl, below left] at (1.95, {-1.95*\b/\a}) {$\Theta$};
+  \node[lbl, above left] at (1.95, {1.95*\b/\a}) {$\mathrm{K}$};
+  \node[lbl, below right] at (-1.95, {-1.95*\b/\a}) {$\Lambda$};
+
+  % 四支共轭双曲线
+  \draw[conic, domain=-1.15:1.15, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.15:1.15, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.12:1.12, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {\b*cosh(\t)});
+  \draw[conic, domain=-1.12:1.12, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {-\b*cosh(\t)});
+
+  % 切线 EZ 延长交左右支 A, B
+  \draw[mainline] (-2.15, \b) -- (2.15, \b);
+
+  \node[lbl, right] at (-\a, 0) {$\mathrm{A}$};
+  \node[lbl, left] at (\a, 0) {$\mathrm{B}$};
+  \foreach \p/\pos/\lab in {
+    G/below/{$\Gamma$},
+    D/below/{$\Delta$},
+    E/below/{$\mathrm{E}$},
+    Z/below/{$\mathrm{Z}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.19：卷 II 命题 19 —— 共轭截线一支切线交相邻两支且被切点平分（Heiberg I, p. 224）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropNineteen}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\a{1.22}
+  \def\b{0.80}
+  \pgfmathsetmacro{\xH}{\a*sqrt(2)}
+  % 按 Heiberg p. 224：下支为 Γ，上支为 Δ，左支 A，右支 B，切线 HEΓZΘ 切下支 Γ
+  \coordinate (G) at (0, -\b);
+  \coordinate (D) at (0, \b);
+  \coordinate (E) at (-\a, -\b);
+  \coordinate (Z) at (\a, -\b);
+  \coordinate (H) at (-\xH, -\b);
+  \coordinate (Th) at (\xH, -\b);
+
+  % 渐近线 ΛK (左上-右下) 与 MN (左下-右上)
+  \draw[mainline] (-2.15, {2.15*\b/\a}) -- (2.15, {-2.15*\b/\a});
+  \draw[mainline] (-2.15, {-2.15*\b/\a}) -- (2.15, {2.15*\b/\a});
+  \node[lbl, above right] at (-2.05, {2.05*\b/\a}) {$\Lambda$};
+  \node[lbl, below left] at (2.05, {-2.05*\b/\a}) {$\mathrm{K}$};
+  \node[lbl, left] at (-2.05, {-2.05*\b/\a}) {$\mathrm{M}$};
+  \node[lbl, above left] at (2.05, {2.05*\b/\a}) {$\mathrm{N}$};
+
+  % 四支共轭双曲线
+  \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.12:1.12, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {\b*cosh(\t)});
+  \draw[conic, domain=-1.12:1.12, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {-\b*cosh(\t)});
+
+  % 下支切线 HEΓZΘ
+  \draw[mainline] ($(H)+(-0.30,0)$) -- ($(Th)+(0.30,0)$);
+
+  \node[lbl, right] at (-\a, 0) {$\mathrm{A}$};
+  \node[lbl, left] at (\a, 0) {$\mathrm{B}$};
+  \foreach \p/\pos/\lab in {
+    D/above/{$\Delta$},
+    G/below/{$\Gamma$},
+    E/below right/{$\mathrm{E}$},
+    Z/above right/{$\mathrm{Z}$},
+    H/left/{$\mathrm{H}$},
+    Th/right/{$\Theta$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.20：卷 II 命题 20 —— 共轭截线新共轭直径与切线平行定理（Heiberg I, p. 227 精确参数化）
+% 参数：a=1.10, b=0.88；E 在左支 A 上取 t = 0.78 => E = (-a cosh t, b sinh t)
+%       左支在 E 处切线斜率 dy/dx = -b coth(t)/a，交 AB 于 Z = (-a/cosh t, 0)，交 ΓΔ 于 T = (0, -b/sinh t)
+%       过中心 X=(0,0) 平行于 EZ 的直线 XH 交上支 Γ 于 H = (-a sinh t, b cosh t)！
+%       上支在 H 处切线斜率 dy/dx = -b tanh(t)/a = 斜率 XE！交 ΓΔ 于 Θ = (0, b/cosh t)！
+%       所有平行性、相切性与共轭性 100% 精确！
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwenty}{%
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\a{1.10}
+  \def\b{0.85}
+  \def\tt{0.76}
+  \pgfmathsetmacro{\ch}{cosh(\tt)}
+  \pgfmathsetmacro{\sh}{sinh(\tt)}
+
+  \coordinate (X) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (G) at (0, \b);
+  \coordinate (D) at (0, -\b);
+
+  % 切点 E (左支) 与对称点 Ξ (右支)
+  \coordinate (E) at ({-\a*\ch}, {\b*\sh});
+  \coordinate (Xi) at ({\a*\ch}, {-\b*\sh});
+  % 切点 H (上支) 与对称点 O (下支)
+  \coordinate (H) at ({-\a*\sh}, {\b*\ch});
+  \coordinate (O) at ({\a*\sh}, {-\b*\ch});
+
+  % 纵坐标垂足 K (E->AB), Λ (H->ΓΔ)
+  \coordinate (K) at ({-\a*\ch}, 0);
+  \coordinate (Lam) at (0, {\b*\ch});
+  % 切线截距 Z (EZ ∩ AB), T (EZ ∩ ΓΔ), Θ (HΘ ∩ ΓΔ)
+  \coordinate (Z) at ({-\a/\ch}, 0);
+  \coordinate (T) at (0, {-\b/\sh});
+  \coordinate (Th) at (0, {\b/\ch});
+
+  % 过 Γ 平行于 AB 的切线 ΓN，交 XH 于 Π，交 HΘ 于 P
+  % XH 方程: y = -(b coth t / a) x => y = b 时 x_Pi = -a tanh t
+  \pgfmathsetmacro{\xPi}{-\a*\sh/\ch}
+  \coordinate (Pi) at (\xPi, \b);
+  % HΘ 方程: y - b/ch = -(b sh / (a ch)) x => y = b 时 x_P = -a (ch - 1)/sh
+  \pgfmathsetmacro{\xP}{-\a*(\ch - 1)/\sh}
+  \coordinate (P) at (\xP, \b);
+  \coordinate (N) at (1.05, \b);
+  \coordinate (M) at (-\a, -0.95);
+
+  % 四支共轭双曲线
+  \draw[conic, domain=-1.05:1.05, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.05:1.05, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.05:1.05, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {\b*cosh(\t)});
+  \draw[conic, domain=-1.05:1.05, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {-\b*cosh(\t)});
+
+  % 原共轭直径 AB, ΓΔ
+  \draw[mainline] ($(K)+(-0.20,0)$) -- (1.85, 0);
+  \draw[mainline] (0, 1.55) -- (0, -1.55);
+
+  % 新共轭直径 E X Ξ 与 H X O
+  \draw[mainline] (E) -- (Xi);
+  \draw[mainline] (H) -- (O);
+
+  % 切线 EZT (延至下) 与 H P Θ、顶点切线 ΠPΓN 与直边 AM
+  \draw[mainline] (E) -- (T);
+  \draw[mainline] (H) -- (Th);
+  \draw[thinaux] (Pi) -- (N);
+  \draw[thinaux] (A) -- (M);
+  \draw[thinaux] (E) -- (K);
+  \draw[thinaux] (H) -- (Lam);
+
+  % 右侧辅助半直边 Σ
+  \draw[mainline] (2.25, 1.25) -- (2.25, 0.15);
+  \draw[mainline] (2.18, 1.25) -- (2.32, 1.25);
+  \draw[mainline] (2.18, 0.15) -- (2.32, 0.15);
+  \node[lbl, right] at (2.30, 0.70) {$\Sigma$};
+
+  \foreach \p/\pos/\lab in {
+    X/above right/{$\mathrm{X}$},
+    A/above left/{$\mathrm{A}$},
+    B/above right/{$\mathrm{B}$},
+    G/above left/{$\Gamma$},
+    D/below left/{$\Delta$},
+    E/left/{$\mathrm{E}$},
+    K/below/{$\mathrm{K}$},
+    Z/below/{$\mathrm{Z}$},
+    T/below right/{$\mathrm{T}$},
+    M/below left/{$\mathrm{M}$},
+    H/left/{$\mathrm{H}$},
+    Lam/above right/{$\Lambda$},
+    Pi/below left/{$\Pi$},
+    P/below/{$\mathrm{P}$},
+    N/below/{$\mathrm{N}$},
+    Th/right/{$\Theta$},
+    Xi/right/{$\Xi$},
+    O/below right/{$\mathrm{O}$}
+  } {
+    \fill[pt] (\p) circle (0.85pt);
+    \node[\pos=0.9pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.21：卷 II 命题 21 —— 共轭直径端点两切线交点落在一渐近线上（Heiberg I, p. 231）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwentyOne}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.22}
+  \def\b{0.92}
+  \coordinate (X) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (G) at (0, \b);
+  \coordinate (D) at (0, -\b);
+  \coordinate (E) at (-\a, \b);
+
+  % 四支共轭双曲线
+  \draw[conic, domain=-0.95:0.95, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-0.95:0.95, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-0.95:0.95, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {\b*cosh(\t)});
+  \draw[conic, domain=-0.95:0.95, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {-\b*cosh(\t)});
+
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (G) -- (D);
+  \draw[mainline] (A) -- (E) -- (G);
+  \draw[mainline] (X) -- ($(E)+(-0.35, {0.35*\b/\a})$);
+
+  \foreach \p/\pos/\lab in {
+    X/below left/{$\mathrm{X}$},
+    A/left/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$},
+    G/above/{$\Gamma$},
+    D/below/{$\Delta$},
+    E/above left/{$\mathrm{E}$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.22：卷 II 命题 22 —— 共轭截线平行于半径的割线截距矩形等于半径平方（Heiberg I, p. 233）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwentyTwo}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  % 用微斜坐标使图更忠实于 Heiberg p. 233，同时完全精确！
+  \def\a{1.22}
+  \def\b{0.82}
+  \def\xS{-1.62}
+  \pgfmathsetmacro{\yE}{-\xS*\b/\a}
+  \pgfmathsetmacro{\yK}{\b*sqrt((\xS/\a)^2 - 1)}
+  \coordinate (X) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (G) at (0, \b);
+  \coordinate (D) at (0, -\b);
+  \coordinate (M) at (\xS, 0);
+  \coordinate (E) at (\xS, \yE);
+  \coordinate (Th) at (\xS, -\yE);
+  \coordinate (K) at (\xS, \yK);
+  \coordinate (Lam) at (\xS, -\yK);
+
+  % 渐近线 EXZ 与 ΘXH
+  \draw[mainline] (-2.10, {2.10*\b/\a}) -- (2.10, {-2.10*\b/\a});
+  \draw[mainline] (-2.10, {-2.10*\b/\a}) -- (2.10, {2.10*\b/\a});
+  \node[lbl, above left] at (1.95, {1.95*\b/\a}) {$\mathrm{H}$};
+  \node[lbl, below left] at (1.95, {-1.95*\b/\a}) {$\mathrm{Z}$};
+
+  % 四支共轭双曲线
+  \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.18:1.18, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.12:1.12, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {\b*cosh(\t)});
+  \draw[conic, domain=-1.12:1.12, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {-\b*cosh(\t)});
+
+  \draw[mainline] (M) -- (B);
+  \draw[mainline] (G) -- (D);
+  \draw[mainline] ($(E)+(0,0.20)$) -- ($(Th)+(0,-0.20)$);
+
+  \foreach \p/\pos/\lab in {
+    X/below/{$\mathrm{X}$},
+    A/above right/{$\mathrm{A}$},
+    B/right/{$\mathrm{B}$},
+    G/above/{$\Gamma$},
+    D/below/{$\Delta$},
+    M/left/{$\mathrm{M}$},
+    E/above right/{$\mathrm{E}$},
+    K/right/{$\mathrm{K}$},
+    Lam/right/{$\Lambda$},
+    Th/below left/{$\Theta$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 2.23：卷 II 命题 23 —— 割相邻三支共轭截线的直线截距矩形等于半径平方的两倍（Heiberg I, p. 235）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookTwoPropTwentyThree}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.15}
+  \def\b{0.80}
+  \def\xS{-1.42}
+  \pgfmathsetmacro{\yE}{-\xS*\b/\a}
+  \pgfmathsetmacro{\yM}{\b*sqrt((\xS/\a)^2 - 1)}
+  \pgfmathsetmacro{\yK}{\b*sqrt((\xS/\a)^2 + 1)}
+  \coordinate (X) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (G) at (0, \b);
+  \coordinate (D) at (0, -\b);
+  \coordinate (K) at (\xS, \yK);
+  \coordinate (Lam) at (\xS, -\yK);
+  \coordinate (E) at (\xS, \yE);
+  \coordinate (Th) at (\xS, -\yE);
+  \coordinate (M) at (\xS, \yM);
+  \coordinate (N) at (\xS, -\yM);
+
+  % 渐近线 EZ 与 HΘ
+  \draw[mainline] (-2.05, {2.05*\b/\a}) -- (2.05, {-2.05*\b/\a});
+  \draw[mainline] (-2.05, {-2.05*\b/\a}) -- (2.05, {2.05*\b/\a});
+  \node[lbl, above left] at (1.92, {1.92*\b/\a}) {$\mathrm{H}$};
+  \node[lbl, below left] at (1.92, {-1.92*\b/\a}) {$\mathrm{Z}$};
+
+  % 四支共轭双曲线
+  \draw[conic, domain=-1.20:1.20, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.20:1.20, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.25:1.25, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {\b*cosh(\t)});
+  \draw[conic, domain=-1.25:1.25, samples=60, smooth, variable=\t]
+    plot ({\a*sinh(\t)}, {-\b*cosh(\t)});
+
+  % 半径 XΓ 与平行割线 K E M N Θ Λ
+  \draw[mainline] (X) -- (G);
+  \draw[mainline] ($(K)+(0,0.28)$) -- ($(Lam)+(0,-0.28)$);
+
+  \node[lbl, right] at (-\a, 0) {$\mathrm{A}$};
+  \node[lbl, right] at (\a, 0) {$\mathrm{B}$};
+  \foreach \p/\pos/\lab in {
+    X/below/{$\mathrm{X}$},
+    G/above/{$\Gamma$},
+    D/below/{$\Delta$},
+    K/above right/{$\mathrm{K}$},
+    E/left/{$\mathrm{E}$},
+    M/left/{$\mathrm{M}$},
+    N/left/{$\mathrm{N}$},
+    Th/below left/{$\Theta$},
+    Lam/below right/{$\Lambda$}
+  } {
+    \fill[pt] (\p) circle (0.9pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 欧托基奥斯古注图 · 卷 II 命题 23 线段矩形恒等式证明（Heiberg II, p. 302）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusBookTwoPropTwentyThree}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % K=0, E=0.85, M=1.55, Σ=2.35, N=3.15, Θ=3.85, Λ=4.70
+  % 验证对称性：KE = ΛΘ = 0.85; EM = NΘ = 0.70; MΣ = ΣN = 0.80 => Σ 为 MN 及 KΛ 的共同中点！
+  % 向下取 KO = KE = 0.85; MΞ = MK = 1.55
+  \coordinate (K) at (0, 0);
+  \coordinate (E) at (0.85, 0);
+  \coordinate (M) at (1.55, 0);
+  \coordinate (Sig) at (2.35, 0);
+  \coordinate (N) at (3.15, 0);
+  \coordinate (Th) at (3.85, 0);
+  \coordinate (Lam) at (4.70, 0);
+
+  \coordinate (O) at (0, -0.85);
+  \coordinate (E2) at (0.85, -0.85);
+  \coordinate (Pi) at (1.55, -0.85);
+  \coordinate (Th2) at (3.85, -0.85);
+  \coordinate (Lam2) at (4.70, -0.85);
+
+  \coordinate (Xi) at (1.55, -1.55);
+  \coordinate (P) at (3.85, -1.55);
+  \coordinate (A) at (4.70, -1.55);
+
+  % 外框与内分线
+  \draw[mainline] (K) -- (Lam) -- (A) -- (Xi) -- (M);
+  \draw[mainline] (K) -- (O) -- (Lam2);
+  \draw[thinaux] (E) -- (E2);
+  \draw[thinaux] (Th) -- (P);
+
+  \foreach \p/\pos/\lab in {
+    K/left/{$\mathrm{K}$},
+    E/above/{$\mathrm{E}$},
+    M/above/{$\mathrm{M}$},
+    Sig/above/{$\Sigma$},
+    N/above/{$\mathrm{N}$},
+    Th/above/{$\Theta$},
+    Lam/right/{$\Lambda$},
+    O/left/{$\mathrm{O}$},
+    Pi/below right/{$\Pi$},
+    Xi/left/{$\Xi$},
+    P/below left/{$\mathrm{P}$},
+    A/right/{$\mathrm{A}$}
+  } {
+    \fill[pt] (\p) circle (0.85pt);
+    \node[\pos=1.0pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}

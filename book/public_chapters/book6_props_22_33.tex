@@ -1,0 +1,529 @@
+% =============================================================================
+% book/public_chapters/book6_props_22_33.tex
+% 第六卷 命题 22--33（相似截段续论与直圆锥截入/包含给定截线的三维作图问题）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book VI, pp. 81--92）
+% =============================================================================
+
+\section{相似截段续论与平行截面相似性（命题 22--27）}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.22
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.22}{两相似双曲线或椭圆中与直边成比例截距所截对应截段彼此相似}{Halley 1710, pp.\,81--82}
+\halleypage{81--82}%
+
+\begin{protasis}
+在两条相似的双曲线或两条相似的椭圆中，如果按前题命题 21 的相同条件向主轴作垂线（使从顶点起的轴截段与各自的直边成相同比例），那么前题在抛物线中所证明的关于截段相似与唯一性的全部结论都同样成立。
+\end{protasis}
+
+\begin{geomobjects}
+两条相似双曲线或两条相似椭圆 $\gseg{AB}$、$\gseg{EZ}$，中心 $\Lambda$、$\mathrm{T}$，主轴 $\gseg{A\Lambda}$、$\gseg{ET}$，直边 $\gseg{A\Pi}$、$\gseg{EP}$；垂线 $\gseg{BM}$、$\gseg{\Delta Z}$ 与 $\gseg{Z\gamma}$、$\gseg{X\delta}$ 满足 $\gseg{AM}:\gseg{A\Pi}=\gseg{E\gamma}:\gseg{EP}$ 且 $\gseg{AZ}:\gseg{A\Pi}=\gseg{E\delta}:\gseg{EP}$；弦 $\gseg{\Delta B}$、$\gseg{XZ}$ 延长交主轴于 $\mathrm{K}$、$\sigma$，其中点为 $\Theta$、$\xi$；直径 $\gseg{\Gamma\Theta\Lambda}$、$\gseg{H\xi T}$ 及垂线 $\gseg{\Gamma N}$、$\gseg{Ho}$；切线 $\gseg{\Gamma\gamma}\parallel\gseg{\Delta K}$ 与 $\gseg{H\theta}\parallel\gseg{X\sigma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwentyTwoHyp
+  \par\smallskip{\small （a）相似双曲线情形}
+  \par\medskip
+  \figBookSixPropTwentyTwoEll
+  \par\smallskip{\small （b）相似椭圆情形}
+  \caption{卷 VI 命题 22：相似双曲线与相似椭圆中成比例轴截距所截斜截段 $\gseg{B\Gamma\Delta}\sim\gseg{ZHX}$（Halley pp.\,81--82 点标）}
+  \label{fig:VI.22}
+\end{figure}
+
+\begin{apollproof}
+沿用前题命题 21 的作图，并将截段直径 $\gseg{\Gamma\Theta}$、$\gseg{H\xi}$ 延长至两条截线的中心 $\Lambda$、$\mathrm{T}$，在点 $\Gamma$、$\mathrm{H}$ 处作切线 $\gseg{\Gamma\gamma}$、$\gseg{H\theta}$（分别平行于底弦 $\gseg{\Delta K}$、$\gseg{X\sigma}$）。因为两条截线相似，根据命题 12\apollref{VI.12}，它们的横轴与直边之比相等；又因为 $\gseg{AM}$、$\gseg{E\gamma}$ 与两条直边成相同比例，所以按命题 12 与定义 7\apollref{VI.Def7} 立即知道，直截段 $\gseg{BAO}\sim\gseg{ZE\Sigma}$（沿用前题将垂线 $\gseg{BM}$、$\gseg{Z\gamma}$ 延长至对侧曲线的端点 $\mathrm{O}$、$\Sigma$）且 $\gseg{\Delta A}\sim\gseg{XE}$。
+
+下面证明斜截段 $\gseg{B\Gamma\Delta}\sim\gseg{ZHX}$。由截线的相似性及题设比例，有 $\gseg{AM}:\gseg{MB}=\gseg{E\gamma}:\gseg{\gamma Z}$、$\gseg{ZA}:\gseg{AM}=\gseg{\delta E}:\gseg{E\gamma}$ 及 $\gseg{\Delta Z}:\gseg{ZA}=\gseg{X\delta}:\gseg{\delta E}$；首末相消得到 $\gseg{\Delta Z}:\gseg{BM}=\gseg{\delta X}:\gseg{\gamma Z}$，进而 $\gseg{ZK}:\gseg{KM}=\gseg{\delta\sigma}:\gseg{\sigma\gamma}$，取转比得到 $\gseg{KZ}:\gseg{ZM}=\gseg{\sigma\delta}:\gseg{\delta\gamma}$。结合 $\gseg{ZM}:\gseg{ZA}=\gseg{\delta\gamma}:\gseg{\delta E}$ 与 $\gseg{ZA}:\gseg{\Delta Z}=\gseg{E\delta}:\gseg{\delta X}$，两次首末相消得到 $\gseg{KZ}:\gseg{\Delta Z}=\gseg{\sigma\delta}:\gseg{\delta X}$；因为 $\mathrm{Z}$、$\delta$ 处都是直角，所以 $\triangle\mathrm{K\Delta Z}\sim\triangle\sigma\mathrm{X\delta}$，从而两条底弦与主轴的夹角相等（$\angle\mathrm{K}=\angle\sigma$），而且平行切线 $\gseg{\Gamma\gamma}$、$\gseg{H\theta}$ 与主轴的夹角也相等（$\angle\gamma=\angle\theta$）。
+
+其次，由截线特征图形相似及卷 I 命题 37\apollref{I.37}，有
+\[
+\grect{\Lambda N}{N\gamma}:\gsq{\Gamma N}=\grect{To}{o\theta}:\gsq{Ho}.
+\]
+又因为 $\triangle\Gamma\mathrm{N\gamma}\sim\triangle\mathrm{Ho\theta}$，有 $\gsq{\Gamma N}:\gsq{N\gamma}=\gsq{Ho}:\gsq{o\theta}$；首末相消就得到 $\gseg{\Lambda N}:\gseg{N\gamma}=\gseg{To}:\gseg{o\theta}$，进而 $\gseg{\Lambda N}:\gseg{\Gamma N}=\gseg{To}:\gseg{Ho}$。因此两直角三角形 $\triangle\Lambda\mathrm{N\Gamma}\sim\triangle\mathrm{ToH}$，从而 $\angle\Lambda=\angle\mathrm{T}$ 且 $\triangle\Gamma\gamma\Lambda\sim\triangle\mathrm{H\theta T}$。
+
+再由相似三角形与平行线 $\gseg{\gamma\Gamma}\parallel\gseg{\Theta K}$、$\gseg{H\theta}\parallel\gseg{\sigma\xi}$，得到 $\gseg{\gamma K}:\gseg{\Gamma\Theta}=\gseg{\sigma\theta}:\gseg{H\xi}$。再由 $\gseg{AM}:\gseg{MB}=\gseg{E\gamma}:\gseg{\gamma Z}$ 与 $\gseg{MB}:\gseg{MK}=\gseg{Z\gamma}:\gseg{\gamma\sigma}$ 得到 $\gseg{AM}:\gseg{MK}=\gseg{E\gamma}:\gseg{\gamma\sigma}$，取合比或分比得到 $\gseg{AM}:\gseg{AK}=\gseg{E\gamma}:\gseg{E\sigma}$；结合复合比 $\gseg{A\Lambda}:\gseg{AM}=\gseg{ET}:\gseg{E\gamma}$ 推得 $\gseg{A\Lambda}:\gseg{AK}=\gseg{TE}:\gseg{E\sigma}$，进而得到 $\gseg{A\Lambda}:\gseg{\Lambda K}=\gseg{ET}:\gseg{T\sigma}$。另一方面，根据卷 I 命题 37\apollref{I.37} 与 $\triangle\Lambda\mathrm{N\Gamma}\sim\triangle\mathrm{ToH}$，有
+\[
+\gsq{A\Lambda}:\gsq{\Lambda\gamma}=\gseg{N\Lambda}:\gseg{\Lambda\gamma}=\gseg{oT}:\gseg{T\theta}=\gsq{ET}:\gsq{T\theta},
+\]
+从而 $\gseg{A\Lambda}:\gseg{\Lambda\gamma}=\gseg{ET}:\gseg{T\theta}$。将上两式相消得到 $\gseg{\Lambda\gamma}:\gseg{\Lambda K}=\gseg{T\theta}:\gseg{T\sigma}$，取分比或合比得到 $\gseg{\Lambda\gamma}:\gseg{\gamma K}=\gseg{T\theta}:\gseg{\theta\sigma}$；结合 $\gseg{\Gamma\gamma}:\gseg{\gamma\Lambda}=\gseg{\theta H}:\gseg{\theta T}$ 推出 $\gseg{\Gamma\gamma}:\gseg{\gamma K}=\gseg{\theta H}:\gseg{\theta\sigma}$；最后与已证的 $\gseg{\gamma K}:\gseg{\Gamma\Theta}=\gseg{\theta\sigma}:\gseg{H\xi}$ 首末相消，就得到
+\[
+\gseg{\Gamma\gamma}:\gseg{\Gamma\Theta}=\gseg{\theta H}:\gseg{H\xi}.
+\]
+既然切线与主轴的夹角相等（$\angle\gamma=\angle\theta$），且切线与截段直径成相同比例，所以按本卷命题 18\apollref{VI.18}，截段 $\gseg{B\Gamma\Delta}$ 与截段 $\gseg{ZHX}$ 相似且相似放置。至于任何其他非对应截段 $\gseg{\iota\zeta}$，同理依照命题 19 与命题 20\apollref{VI.19, VI.20} 归谬可知它绝不与上述截段相似。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop22}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.23
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.23}{两不相似双曲线或椭圆无任何截段可以相似}{Halley 1710, pp.\,82--83}
+\halleypage{82--83}%
+
+\begin{protasis}
+在两条不相似的圆锥截线中，其中一条的任何一部分都不可能相似于另一条的任何一部分。（本命题先证明两条都是双曲线或两条都是椭圆的情形。）
+\end{protasis}
+
+\begin{geomobjects}
+两条不相似的双曲线或椭圆 $\gseg{AB}$、$\gseg{\Gamma\Delta}$，中心 $\mathrm{K}$、$\Lambda$，主轴 $\gseg{AK}$、$\gseg{\Gamma\Lambda}$；假定相似的截段 $\gseg{BE}$、$\gseg{\Delta Z}$，底弦中点 $\mathrm{H}$、$\Theta$；截段直径 $\gseg{HMK}$、$\gseg{\Theta N\Lambda}$；纵坐标线 $\gseg{M\Pi}$、$\gseg{NX}$ 与切线 $\gseg{MP}$、$\gseg{N\Xi}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwentyThreeHyp
+  \par\smallskip{\small （a）不相似双曲线情形}
+  \par\medskip
+  \figBookSixPropTwentyThreeEll
+  \par\smallskip{\small （b）不相似椭圆情形}
+  \caption{卷 VI 命题 23：不相似的双曲线或椭圆不存在任何相似截段（Halley p.\,83 点标）}
+  \label{fig:VI.23}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$、$\gseg{\Gamma\Delta}$ 为两条不相似的双曲线或两条不相似的椭圆；如果可能，设截段 $\gseg{BE}$ 相似于截段 $\gseg{\Delta Z}$。连接两底弦 $\gseg{BE}$、$\gseg{\Delta Z}$ 并取它们的中点 $\mathrm{H}$、$\Theta$，过两中心 $\mathrm{K}$、$\Lambda$ 引直线 $\gseg{HMK}$、$\gseg{\Theta N\Lambda}$，根据卷 I 命题 47\apollref{I.47}，它们分别是两条截线的直径。
+
+如果这两条直径恰好是两截线的主轴，那么平行于底弦的各弦恰好是主轴的垂直纵坐标线，按定义 2 与定义 7\apollref{VI.Def2, VI.Def7} 立即知道两截线本身相似，这与题设不相似相矛盾！
+
+如果这两条直径不是主轴，设两截线的主轴为 $\gseg{AK}$、$\gseg{\Gamma\Lambda}$，从点 $\mathrm{M}$、$\mathrm{N}$ 向主轴作垂线 $\gseg{M\Pi}$、$\gseg{NX}$ 并作切线 $\gseg{MP}$、$\gseg{N\Xi}$。按命题 18\apollref{VI.18} 的必要性论证，必然有 $\triangle\mathrm{MPK}\sim\triangle\mathrm{N\Xi\Lambda}$；于是由高线比例（帕普斯卷 VII 引理 3 与引理 5 的逆定理）得到
+\[
+\grect{K\Pi}{\Pi P}:\gsq{M\Pi}=\grect{\Lambda X}{X\Xi}:\gsq{NX}.
+\]
+然而根据卷 I 命题 37\apollref{I.37}，左端等于 $\gseg{AB}$ 的横轴与其直边之比，右端等于 $\gseg{\Gamma\Delta}$ 的横轴与其直边之比；从而两截线的特征图形相似，再根据本卷命题 12\apollref{VI.12} 就推得两截线 $\gseg{AB}$、$\gseg{\Gamma\Delta}$ 彼此相似——这与不相似的假设相矛盾！因此，不相似的双曲线或椭圆绝不存在相似截段。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop23}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.24
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.24}{不同种类的圆锥截线无任何截段可以相似}{Halley 1710, p.\,83}
+\halleypage{83}%
+
+\begin{protasis}
+如果截线 $\gseg{ABE}$ 为抛物线而 $\gseg{\Gamma\Delta Z}$ 为双曲线或椭圆（或者一条为双曲线而另一条为椭圆），那么它们的任何截段都不可能彼此相似。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{ABE}$（截段 $\gseg{BE}$ 及其直径 $\gseg{MH}$）与双曲线或椭圆 $\gseg{\Gamma\Delta Z}$（截段 $\gseg{\Delta Z}$ 及其直径 $\gseg{N\Theta}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwentyFour
+  \caption{卷 VI 命题 24：抛物线与双曲线或椭圆之间不存在任何相似截段（Halley p.\,83 点标）}
+  \label{fig:VI.24}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{ABE}$ 为抛物线，$\gseg{\Gamma\Delta Z}$ 为双曲线或椭圆；如果可能，假设截段 $\gseg{BE}$ 相似于截段 $\gseg{\Delta Z}$。按定义 7\apollref{VI.Def7}，在两个截段内可以作数目相等、分别平行于底弦 $\gseg{BE}$、$\gseg{\Delta Z}$ 的各条弦，使它们与两截段直径 $\gseg{MH}$、$\gseg{N\Theta}$ 从顶点 $\mathrm{M}$、$\mathrm{N}$ 起所截出的各段各自成相同比例，并且两直径上的各截段也彼此成相同比例。然而根据卷 I 命题 20 与命题 21\apollref{I.20, I.21}（适用于任意直径），完全沿用命题 14\apollref{VI.14} 对整条截线的反证推演，就会立刻导出矛盾。同理，如果一条是双曲线而另一条是椭圆，也完全沿用命题 15\apollref{VI.15} 的论证归于荒谬。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop24}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.25
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.25}{三种圆锥截线的任何弧段都不可能是圆弧}{Halley 1710, pp.\,83--84}
+\halleypage{83--84}%
+
+\begin{protasis}
+三种圆锥截线（抛物线、双曲线、椭圆）的任何一部分都不可能是圆弧。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线 $\gseg{AB\Gamma E}$；假想成为圆弧的一段 $\gseg{AB\Gamma}$；弧内三组互不平行的平行弦对及其各弦中点 $\mathrm{M}$、$\mathrm{N}$ 与 $\mathrm{O}$、$\Xi$ 与 $\Pi$、$\mathrm{X}$ 的连线 $\gseg{MN}$、$\gseg{O\Xi}$、$\gseg{\Pi X}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwentyFive
+  \caption{卷 VI 命题 25：如果圆锥截线含有一段圆弧，那么三组互不平行弦的中点连线 $\gseg{O\Xi}$、$\gseg{MN}$、$\gseg{\Pi X}$ 将给出三条不同的轴，与卷 II 命题 48 矛盾（Halley p.\,84 点标）}
+  \label{fig:VI.25}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma E}$ 为任意一条圆锥截线。我断言：它的任何一部分都不可能是圆弧。
+
+否则，假设弧段 $\gseg{AB\Gamma}$ 是一段圆弧。在弧段 $\gseg{AB\Gamma}$ 内任意作三条互不平行的弦，并分别为它们各作一条平行弦，得到三组方向互不相同的平行弦对；取这六条弦各自的中点 $\mathrm{M}$、$\mathrm{N}$ 与 $\mathrm{O}$、$\Xi$ 以及 $\Pi$、$\mathrm{X}$，分别连接每组平行弦的中点，得到三条直线 $\gseg{MN}$、$\gseg{O\Xi}$、$\gseg{\Pi X}$。因为 $\gseg{AB\Gamma}$ 是圆弧，根据《几何原本》卷 III 命题 3\euclidref{III.3}，这三条连线都是该圆的直径，从而\textbf{各自垂直平分}所对应的平行弦对。然而同时，根据卷 II 命题 28\apollref{II.28}，每条连线过两条平行弦的中点，所以又都是该圆锥截线的直径；既然它们又各自与所平分的平行弦成直角，那么 $\gseg{MN}$、$\gseg{O\Xi}$、$\gseg{\Pi X}$ 必然同时成为该圆锥截线的三条\textbf{轴}！因为三组平行弦互不平行，这三条轴绝不重合——于是该圆锥截线至少拥有三条不同的轴，这与卷 II 命题 48\apollref{II.48}（任何非圆圆锥截线至多有两条轴）直接矛盾！因此，三种圆锥截线的任何一部分都不可能是圆弧。
+\end{apollproof}
+
+\begin{modernnote}[现代微分几何视角 · 曲率非常数与对称轴上界]
+在微积分中，圆是平面上唯一具有恒定非零曲率的曲线，而抛物线、双曲线、椭圆的曲率都不是常数函数（随点连续变化），因此绝无任何非退化弧段能与圆弧重合。阿波罗尼奥斯的纯综合证明极为精妙：圆拥有\textbf{无穷多条对称轴}（任意方向平行弦的中垂线都是轴），而任意非圆圆锥截线至多只有两条轴——仅用三组不平行弦便一举证伪。
+\end{modernnote}
+
+\leanref{Apollonius.Book6.Prop25}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.26
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.26}{两平行平面截圆锥所得双曲线彼此相似但不全等}{Halley 1710, p.\,84}
+\halleypage{84}%
+
+\begin{protasis}
+如果用两个彼此平行的平面截割圆锥，并且两个平面向上延长至圆锥顶点上方时都对向圆锥的顶外角，那么由此截得的两条双曲线彼此相似，但不全等。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥 $\gseg{AB\Gamma\Delta}$；两个平行截平面，与圆锥底面的交线为 $\gseg{\Theta M}$、$\gseg{KN}$；过底面圆心垂直于 $\gseg{\Theta M}$、$\gseg{KN}$ 的底径 $\gseg{B\Lambda H\Gamma}$ 及过该底径与圆锥轴的轴截面三角形 $\triangle\mathrm{AB\Gamma}$；两截平面与轴截面的交线 $\gseg{\Delta\Lambda}$、$\gseg{ZH}$（延长至圆锥顶点上方交 $\gseg{\Gamma A}$ 延长线于 $\mathrm{O}$、$\mathrm{E}$）；过顶点 $\mathrm{A}$ 平行于 $\gseg{\Delta\Lambda}$、$\gseg{ZH}$ 的直线 $\gseg{A\Pi}$（交 $\gseg{B\Gamma}$ 于 $\Pi$）；两双曲线对应的直边 $\gseg{\Delta\Sigma}$、$\gseg{ZI}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwentySix
+  \caption{卷 VI 命题 26：两平行平面截圆锥产生相似但不全等的双曲线 $\gseg{K\Delta N}$、$\gseg{\Theta ZM}$（Halley p.\,84 点标）}
+  \label{fig:VI.26}
+\end{figure}
+
+\begin{apollproof}
+设两个平行平面截圆锥 $\gseg{AB\Gamma\Delta}$，与底面交于平行弦 $\gseg{\Theta M}$、$\gseg{KN}$；过底圆圆心作垂径 $\gseg{B\Lambda H\Gamma}\perp\gseg{\Theta M}$、$\gseg{KN}$，并作过 $\gseg{B\Gamma}$ 与圆锥轴的轴截面 $\triangle\mathrm{AB\Gamma}$，它与两个截平面交于 $\gseg{\Delta\Lambda}$、$\gseg{ZH}$（反向延长交 $\gseg{\Gamma A}$ 延长线于 $\mathrm{O}$、$\mathrm{E}$）。我断言：双曲线 $\gseg{\Theta ZM}$ 相似于双曲线 $\gseg{K\Delta N}$，但二者不全等。
+
+过圆锥顶点 $\mathrm{A}$ 作 $\gseg{A\Pi}\parallel\gseg{\Delta\Lambda}$、$\gseg{ZH}$ 交 $\gseg{B\Gamma}$ 于 $\Pi$；分别作直边 $\gseg{\Delta\Sigma}$、$\gseg{ZI}$ 使
+\[
+\gseg{O\Delta}:\gseg{\Delta\Sigma}=\gsq{A\Pi}:\grect{B\Pi}{\Pi\Gamma}=\gseg{EZ}:\gseg{ZI}.
+\]
+因为 $\gseg{B\Lambda}\perp\gseg{KN}$ 且 $\gseg{BH}\perp\gseg{M\Theta}$，根据卷 I 命题 12\apollref{I.12}，$\gseg{\Delta\Sigma}$、$\gseg{ZI}$ 正是两双曲线关于横直径 $\gseg{O\Delta}$、$\gseg{EZ}$ 的直边；又因为 $\gseg{\Delta\Lambda}\parallel\gseg{ZH}$ 且 $\gseg{KN}\parallel\gseg{\Theta M}$，所以 $\angle\Delta\Lambda\mathrm{K}=\angle\mathrm{ZH\Theta}$，而且已经证得 $\gseg{O\Delta}:\gseg{\Delta\Sigma}=\gseg{EZ}:\gseg{ZI}$，因此两个特征图形 $\gseg{O\Delta\Sigma}$ 与 $\gseg{EZI}$ 彼此相似。根据本卷命题 12\apollref{VI.12}（一般斜直径情形为命题 13\apollref{VI.13}），这两条双曲线彼此相似。又因为由平行线截割可知 $\gseg{O\Delta}>\gseg{EZ}$，所以矩形 $\grect{O\Delta}{\Delta\Sigma}>\grect{EZ}{ZI}$，根据本卷命题 2\apollref{VI.2}，这两条双曲线不全等。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop26}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.27
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.27}{两平行平面截圆锥所得椭圆彼此相似但不全等}{Halley 1710, pp.\,84--85}
+\halleypage{84--85}%
+
+\begin{protasis}
+如果用两个彼此平行的平面截割圆锥，使两平面都与过顶点的轴截面三角形的两条腰相交，并且既不平行于圆锥底面，也不处于底面的逆平行位置，那么由此截得的两条椭圆彼此相似，但不全等。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥 $\gseg{AB\Gamma}$；两个平行截平面，与底面所在平面交于 $\gseg{\Theta M}$、$\gseg{KN}$；过底圆心垂直于 $\gseg{\Theta M}$、$\gseg{KN}$ 的直线 $\gseg{B\Gamma H\Lambda}$ 及轴截面 $\triangle\mathrm{AB\Gamma}$；两截平面与轴截面的交线 $\gseg{ZEH}$、$\gseg{\Delta O\Lambda}$；过顶点 $\mathrm{A}$ 平行于 $\gseg{ZH}$、$\gseg{\Delta\Lambda}$ 的直线 $\gseg{A\Pi}$（交 $\gseg{B\Gamma}$ 延长线于 $\Pi$）；两椭圆 $\gseg{ZPE}$、$\gseg{\Delta XO}$ 及其直边 $\gseg{ZI}$、$\gseg{\Delta\Sigma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwentySeven
+  \caption{卷 VI 命题 27：两平行平面截圆锥产生相似但不全等的椭圆 $\gseg{ZPE}$、$\gseg{\Delta XO}$（Halley p.\,85 点标）}
+  \label{fig:VI.27}
+\end{figure}
+
+\begin{apollproof}
+设两个平行平面截圆锥 $\gseg{AB\Gamma}$，与底面所在平面交于平行直线 $\gseg{\Theta M}$、$\gseg{KN}$；从底圆圆心向 $\gseg{\Theta M}$、$\gseg{KN}$ 作垂线 $\gseg{B\Gamma H\Lambda}$，并作过该直线与圆锥轴的轴截面 $\triangle\mathrm{AB\Gamma}$，它与两截平面分别交于 $\gseg{ZEH}$、$\gseg{\Delta O\Lambda}$。我断言：椭圆 $\gseg{ZPE}$ 与椭圆 $\gseg{\Delta XO}$ 彼此相似，但不全等。
+
+过顶点 $\mathrm{A}$ 作 $\gseg{A\Pi}\parallel\gseg{ZH}$、$\gseg{\Delta\Lambda}$ 交底径 $\gseg{B\Gamma}$ 延长线于 $\Pi$。根据卷 I 命题 13\apollref{I.13}，椭圆 $\gseg{\Delta XO}$ 的直径 $\gseg{O\Delta}$ 与其直边 $\gseg{\Delta\Sigma}$ 之比，以及椭圆 $\gseg{ZPE}$ 的直径 $\gseg{EZ}$ 与其直边 $\gseg{ZI}$ 之比，都等于 $\gsq{A\Pi}:\grect{B\Pi}{\Pi\Gamma}$，从而
+\[
+\gseg{O\Delta}:\gseg{\Delta\Sigma}=\gseg{EZ}:\gseg{ZI}.
+\]
+又因为 $\gseg{K\Lambda}\parallel\gseg{\Theta H}$ 且 $\gseg{\Delta\Lambda}\parallel\gseg{ZH}$，两纵坐标线与各自直径所夹的角相等（$\angle\mathrm{K\Lambda\Delta}=\angle\Theta\mathrm{HZ}$）；因此两椭圆在对应直径上的特征图形彼此相似，按本卷命题 12--13\apollref{VI.12, VI.13} 可知椭圆 $\gseg{ZPE}$ 相似于椭圆 $\gseg{\Delta XO}$。最后，因为 $\gseg{EZ}>\gseg{O\Delta}$，矩形 $\grect{EZ}{ZI}>\grect{O\Delta}{\Delta\Sigma}$，所以根据本卷命题 2\apollref{VI.2}，两椭圆不全等。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop27}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+\needspace{12\baselineskip}
+\section[直圆锥截入与寻找包含圆锥（命题 28--33）]{在给定直圆锥上截出给定圆锥曲线与寻找包含直圆锥（命题 28--33）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 VI.28
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.28}{作图题：在给定直圆锥上截出全等于给定抛物线的截面}{Halley 1710, pp.\,85--86}
+\halleypage{85--86}%
+
+\begin{protasis}
+在给定的直圆锥上，求作一条全等于给定抛物线的截线。
+\end{protasis}
+
+\begin{geomobjects}
+给定直圆锥，轴截面等腰三角形 $\triangle\mathrm{AB\Gamma}$；给定抛物线 $\gseg{\Delta E}$，主轴 $\gseg{\Delta\Lambda}$、直边 $\gseg{\Delta Z}$；在母线 $\gseg{AB}$ 上所取的顶点 $\mathrm{H}$ 使 $\gseg{\Delta Z}:\gseg{AH}=\gsq{B\Gamma}:\grect{AB}{A\Gamma}$；平行线 $\gseg{H\Theta}\parallel\gseg{A\Gamma}$（交底径 $\gseg{B\Gamma}$ 于 $\Theta$）；过 $\gseg{H\Theta}$ 垂直于平面 $\triangle\mathrm{AB\Gamma}$ 的截平面所截出的抛物线 $\gseg{KHM}$（底弦 $\gseg{KM}\perp\gseg{B\Gamma}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropTwentyEight
+  \caption{卷 VI 命题 28：在给定直圆锥 $\triangle\mathrm{AB\Gamma}$ 上唯一截出全等于给定抛物线 $\gseg{\Delta E}$ 的截面 $\gseg{KHM}$（Halley p.\,85 点标）}
+  \label{fig:VI.28}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定直圆锥的轴截面为等腰三角形 $\triangle\mathrm{AB\Gamma}$，给定抛物线为 $\gseg{\Delta E}$（主轴 $\gseg{\Delta\Lambda}$、直边 $\gseg{\Delta Z}$）。在母线 $\gseg{AB}$（或其延长线）上取点 $\mathrm{H}$，使
+\[
+\gseg{\Delta Z}:\gseg{AH}=\gsq{\Gamma B}:\grect{AB}{A\Gamma}.
+\]
+过点 $\mathrm{H}$ 作直线 $\gseg{H\Theta}\parallel\gseg{A\Gamma}$，并过 $\gseg{H\Theta}$ 作垂直于轴截面平面 $\triangle\mathrm{AB\Gamma}$ 的平面截割圆锥，设所得以 $\gseg{H\Theta}$ 为主轴的抛物线为 $\gseg{KHM}$。我断言：$\gseg{KHM}$ 全等于给定抛物线 $\gseg{\Delta E}$。
+
+因为截面垂直于直圆锥的轴截面 $\triangle\mathrm{AB\Gamma}$，所以 $\gseg{H\Theta}$ 是截线 $\gseg{KHM}$ 的主轴；根据卷 I 命题 11\apollref{I.11}，截线 $\gseg{KHM}$ 的直边与 $\gseg{AH}$ 之比等于 $\gsq{B\Gamma}:\grect{AB}{A\Gamma}$。然而按作法，$\gseg{\Delta Z}:\gseg{AH}$ 恰好等于同一比例；因此 $\gseg{\Delta Z}$ 等于截线 $\gseg{KHM}$ 的直边。根据本卷命题 1\apollref{VI.1}，抛物线 $\gseg{KHM}$ 全等于抛物线 $\gseg{\Delta E}$。
+
+我进一步断言：在该圆锥上，再无任何另一条顶点落在母线 $\gseg{AB}$ 上的抛物线全等于 $\gseg{\Delta E}$。因为直圆锥中一切截线的主轴都必然落在某个轴截面内且截平面垂直于该轴截面；所以凡是顶点在母线 $\gseg{AB}$ 上的抛物线，其主轴必然位于平面 $\triangle\mathrm{AB\Gamma}$ 内且平行于 $\gseg{A\Gamma}$。如果它的顶点异于 $\mathrm{H}$，那么它的直边与该顶点到 $\mathrm{A}$ 的距离之比仍然始终等于 $\gsq{B\Gamma}:\grect{AB}{A\Gamma}=\gseg{\Delta Z}:\gseg{AH}$，所以它的直边必然不等于 $\gseg{\Delta Z}$，从而根据命题 1\apollref{VI.1} 绝不能全等于 $\gseg{\Delta E}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop28}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.29
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.29}{作图题：在给定直圆锥上截出全等于给定双曲线的截面（含限定条件）}{Halley 1710, pp.\,86--87}
+\halleypage{86--87}%
+
+\begin{protasis}
+在给定的直圆锥上，求作一条全等于给定双曲线的截线。限定条件：圆锥轴平方与底圆半径平方之比，不得大于给定双曲线的横直径（主轴）与其直边之比。
+\end{protasis}
+
+\begin{geomobjects}
+给定直圆锥，轴截面等腰三角形 $\triangle\mathrm{AB\Gamma}$、圆锥轴 $\gseg{A\Theta}$（$\Theta$ 为底径 $\gseg{B\Gamma}$ 的中点）；给定双曲线 $\gseg{\Delta E}$，横直径 $\gseg{H\Delta}$、直边 $\gseg{\Delta Z}$。情形一（等号）：平行于轴 $\gseg{A\Theta}$ 且长度等于 $\gseg{H\Delta}$ 的截段 $\gseg{\Pi N}$（跨顶外角 $\angle\mathrm{BA\Pi}$，延长交底径于 $\mathrm{I}$）。情形二（严格小于）：$\triangle\mathrm{AB\Gamma}$ 的外接圆（直径 $\gseg{AP}$），点 $\gamma$ 满足 $\gseg{A\Theta}:\gseg{\Theta\gamma}=\gseg{H\Delta}:\gseg{\Delta Z}$，平行于底径的弦 $\gseg{Z\gamma X}\parallel\gseg{B\Gamma}$，射线 $\gseg{AMZ}$、$\gseg{AKX}$；两条分别平行于 $\gseg{AX}$、$\gseg{AZ}$ 且长度等于 $\gseg{H\Delta}$ 的截段 $\gseg{\Pi N}$、$\gseg{\xi O}$（延长至底径 $\mathrm{I}$、$\Lambda$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookSixPropTwentyNineA
+    \par\smallskip{\small （a）临界等号情形（唯一解 $\gseg{\Pi NI}\parallel\gseg{A\Theta}$）}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookSixPropTwentyNineB
+    \par\smallskip{\small （b）严格不等情形（借外接圆得双解 $\gseg{\Pi NI}$、$\gseg{\xi O\Lambda}$）}
+  \end{minipage}
+  \caption{卷 VI 命题 29：在给定直圆锥上截出全等于给定双曲线 $\gseg{\Delta E}$ 的临界唯一解与外接圆双解构造（Halley pp.\,86--87 点标）}
+  \label{fig:VI.29}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定直圆锥的轴截面为 $\triangle\mathrm{AB\Gamma}$、轴为 $\gseg{A\Theta}$，给定双曲线为 $\gseg{\Delta E}$、横直径为 $\gseg{H\Delta}$、直边为 $\gseg{\Delta Z}$。
+
+\textbf{情形一（临界等号）：}设 $\gsq{A\Theta}:\gsq{B\Theta}=\gseg{H\Delta}:\gseg{\Delta Z}$。根据帕普斯卷 VII 引理 6，在顶外角 $\angle\mathrm{BA\Pi}$ 内插入平行于圆锥轴 $\gseg{A\Theta}$ 且长度等于 $\gseg{H\Delta}$ 的线段 $\gseg{\Pi N}$（$\mathrm{N}$ 在 $\gseg{AB}$ 上、$\Pi$ 在 $\gseg{\Gamma A}$ 延长线上，向下延伸至底径 $\mathrm{I}$），并过 $\gseg{\Pi NI}$ 作垂直于平面 $\triangle\mathrm{AB\Gamma}$ 的截平面。根据卷 I 命题 12\apollref{I.12}，所截双曲线的横直径 $\gseg{\Pi N}$ 与其直边之比等于 $\gsq{A\Theta}:\grect{\Gamma\Theta}{\Theta B}=\gsq{A\Theta}:\gsq{B\Theta}=\gseg{H\Delta}:\gseg{\Delta Z}$；又因为 $\gseg{\Pi N}=\gseg{H\Delta}$，所以它的直边等于 $\gseg{\Delta Z}$，从而根据本卷命题 2\apollref{VI.2}，所截双曲线全等于 $\gseg{\Delta E}$。并且这个解在母线 $\gseg{AB}$ 上唯一：因为如果另有一条全等双曲线，它的轴既不能平行于 $\gseg{\Pi N}$（否则截段不等），从 $\mathrm{A}$ 作其平行线 $\gseg{AM}$ 交底径于 $\mathrm{M}\neq\Theta$，就必然有 $\gsq{AM}>\gsq{A\Theta}$ 且 $\grect{BM}{M\Gamma}<\grect{B\Theta}{\Theta\Gamma}$，导致 $\gsq{AM}:\grect{BM}{M\Gamma}>\gseg{H\Delta}:\gseg{\Delta Z}$，产生矛盾！
+
+\textbf{情形二（严格小于）：}设 $\gsq{A\Theta}:\gsq{\Theta B}<\gseg{H\Delta}:\gseg{\Delta Z}$。作 $\triangle\mathrm{AB\Gamma}$ 的外接圆，延长圆锥轴 $\gseg{A\Theta}$ 交圆周于直径对端点 $\mathrm{P}$。因为 $\gsq{\Theta B}=\grect{A\Theta}{\Theta P}$，所以 $\gseg{A\Theta}:\gseg{\Theta P}=\gsq{A\Theta}:\gsq{\Theta B}<\gseg{H\Delta}:\gseg{\Delta Z}$。在线段 $\gseg{\Theta P}$ 内取点 $\gamma$ 使 $\gseg{A\Theta}:\gseg{\Theta\gamma}=\gseg{H\Delta}:\gseg{\Delta Z}$，过 $\gamma$ 作平行弦 $\gseg{Z\gamma X}\parallel\gseg{B\Gamma}$ 交圆周于两点 $\mathrm{Z}$、$\mathrm{X}$，并连接 $\gseg{AMZ}$、$\gseg{AKX}$（分别交底径 $\gseg{B\Gamma}$ 于 $\mathrm{M}$、$\mathrm{K}$）。再根据帕普斯引理 6，在顶外角内分别插入等于 $\gseg{H\Delta}$ 的两条线段 $\gseg{\Pi N}\parallel\gseg{AX}$ 与 $\gseg{\xi O}\parallel\gseg{AZ}$，过它们作垂直于 $\triangle\mathrm{AB\Gamma}$ 的两个截平面，得到两条双曲线（主轴分别为 $\gseg{\Pi NI}$ 与 $\gseg{\xi O\Lambda}$）。
+
+因为 $\gseg{Z\gamma X}\parallel\gseg{B\Gamma}$，所以 $\gseg{H\Delta}:\gseg{\Delta Z}=\gseg{A\Theta}:\gseg{\Theta\gamma}=\gseg{AM}:\gseg{MZ}=\gsq{AM}:\grect{AM}{MZ}$；而由圆的相交弦性质\euclidref{III.35}，$\grect{AM}{MZ}=\grect{BM}{M\Gamma}$。因此根据卷 I 命题 12\apollref{I.12}，以 $\gseg{\xi O\Lambda}$ 为轴的双曲线的特征图形全等于 $\gseg{\Delta E}$ 的特征图形，从而这两条双曲线全等；同理以 $\gseg{\Pi NI}$ 为轴的双曲线也全等于 $\gseg{\Delta E}$。而且在母线 $\gseg{AB}$ 上绝无第三条全等双曲线：假设存在第三条，从 $\mathrm{A}$ 作其平行线 $\gseg{AT}$ 交底径于 $\mathrm{T}$、交弦 $\gseg{ZX}$ 于 $\delta$、交圆周于 $\tau$，那么一方面 $\gseg{H\Delta}:\gseg{\Delta Z}=\gsq{AT}:\grect{BT}{T\Gamma}=\gsq{AT}:\grect{AT}{T\tau}=\gseg{AT}:\gseg{T\tau}$，另一方面又等于 $\gseg{A\Theta}:\gseg{\Theta\gamma}=\gseg{AT}:\gseg{T\delta}$，迫使 $\tau$ 与 $\delta$ 重合，这与 $\gseg{AT}$ 异于 $\gseg{AM}$、$\gseg{AK}$ 相矛盾！
+
+\textbf{情形三（大于，不可能）：}如果 $\gsq{A\Theta}:\gsq{B\Theta}>\gseg{H\Delta}:\gseg{\Delta Z}$，那么在该直圆锥中绝不可能截出全等于 $\gseg{\Delta E}$ 的双曲线：因为对任意穿入 $\triangle\mathrm{AB\Gamma}$ 内部的直线 $\gseg{AM}$，都有 $\gsq{AM}\ge\gsq{A\Theta}$ 且 $\grect{BM}{M\Gamma}\le\grect{B\Theta}{\Theta\Gamma}$，所以 $\gsq{AM}:\grect{BM}{M\Gamma}\ge\gsq{A\Theta}:\gsq{B\Theta}>\gseg{H\Delta}:\gseg{\Delta Z}$，永远无法等于 $\gseg{H\Delta}:\gseg{\Delta Z}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop29}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.30
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.30}{作图题：在给定直圆锥上截出全等于给定椭圆的截面}{Halley 1710, pp.\,87--88}
+\halleypage{87--88}%
+
+\begin{protasis}
+在给定的直圆锥上，求作一条全等于给定椭圆的截线。（总有解，无需限定条件。）
+\end{protasis}
+
+\begin{geomobjects}
+给定直圆锥，轴截面等腰三角形 $\triangle\mathrm{AB\Gamma}$ 及其外接圆；给定椭圆 $\gseg{\Delta E}$，长轴 $\gseg{\Delta H}$、直边 $\gseg{\Delta Z}$；过顶点 $\mathrm{A}$ 割外接圆于弧 $\gseg{A\Gamma}$ 上点 $\Xi$ 并交底径延长线于 $\mathrm{M}$ 的直线 $\gseg{A\Xi M}$（满足 $\gseg{AM}:\gseg{M\Xi}=\gseg{\Delta H}:\gseg{\Delta Z}$）；三角形内平行截段 $\gseg{O\Pi}\parallel\gseg{AM}$ 且 $\gseg{O\Pi}=\gseg{\Delta H}$（$\mathrm{O}$ 在 $\gseg{AB}$ 上、$\Pi$ 在 $\gseg{A\Gamma}$ 上）；反证用的另一割线 $\gseg{A\Sigma T}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropThirty
+  \caption{卷 VI 命题 30：在给定直圆锥 $\triangle\mathrm{AB\Gamma}$ 上借外接圆割线 $\gseg{A\Xi M}$ 唯一截出全等于给定椭圆 $\gseg{\Delta E}$ 的截面（长轴 $\gseg{O\Pi}$，Halley p.\,88 点标）}
+  \label{fig:VI.30}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定直圆锥的轴截面为 $\triangle\mathrm{AB\Gamma}$，给定椭圆为 $\gseg{\Delta E}$（长轴 $\gseg{\Delta H}$、直边 $\gseg{\Delta Z}$）。作 $\triangle\mathrm{AB\Gamma}$ 的外接圆；过点 $\mathrm{A}$ 引直线 $\gseg{A\Xi M}$（交圆弧 $\gseg{A\Gamma}$ 于 $\Xi$、交 $\gseg{B\Gamma}$ 延长线于 $\mathrm{M}$）使 $\gseg{AM}:\gseg{M\Xi}=\gseg{\Delta H}:\gseg{\Delta Z}$（这毫无困难即可做到，因为 $\gseg{\Delta H}>\gseg{\Delta Z}$）。在 $\triangle\mathrm{AB\Gamma}$ 内部插入平行于 $\gseg{AM}$ 且长度等于 $\gseg{\Delta H}$ 的线段 $\gseg{O\Pi}$，再过 $\gseg{O\Pi}$ 作垂直于平面 $\triangle\mathrm{AB\Gamma}$ 的平面截割圆锥，设所得椭圆以 $\gseg{O\Pi}$ 为长轴。我断言：这个椭圆全等于给定椭圆 $\gseg{\Delta E}$。
+
+根据卷 I 命题 13\apollref{I.13}，所截椭圆的横直径 $\gseg{O\Pi}$ 与其直边之比等于 $\gsq{AM}:\grect{BM}{M\Gamma}$。然而由圆的割线性质\euclidref{III.36}，$\grect{BM}{M\Gamma}=\grect{AM}{M\Xi}$，所以
+\[
+\gseg{O\Pi}:\text{所截椭圆的直边}=\gsq{AM}:\grect{AM}{M\Xi}=\gseg{AM}:\gseg{M\Xi}=\gseg{\Delta H}:\gseg{\Delta Z}.
+\]
+又按作法 $\gseg{O\Pi}=\gseg{\Delta H}$，所以两个椭圆的特征图形全等；根据本卷命题 2\apollref{VI.2}，所截椭圆全等于给定椭圆 $\gseg{\Delta E}$。
+
+我进一步断言：在该直圆锥上，不存在任何另一条离圆锥顶点 $\mathrm{A}$ 较近的顶点落在母线 $\gseg{AB}$ 上且全等于 $\gseg{\Delta E}$ 的椭圆。否则，这另一椭圆的长轴也必然落在平面 $\triangle\mathrm{AB\Gamma}$ 内且不平行于 $\gseg{O\Pi}$；过 $\mathrm{A}$ 作它的平行线 $\gseg{A\Sigma T}$ 交圆弧 $\gseg{A\Gamma}$ 于 $\Sigma$、交底径延长线于 $\mathrm{T}$，那么由卷 I 命题 13\apollref{I.13} 与圆的割线性质\euclidref{III.36} 同样推得 $\gseg{AT}:\gseg{T\Sigma}=\gseg{\Delta H}:\gseg{\Delta Z}=\gseg{AM}:\gseg{M\Xi}$。然而当点 $\mathrm{T}$ 沿 $\gseg{B\Gamma}$ 延长线移动时，比值 $\gseg{AT}:\gseg{T\Sigma}$ 严格单调变化，绝不可能在两个不同位置取相同的值！因此，全等椭圆在母线 $\gseg{AB}$ 上唯一。
+\end{apollproof}
+
+\begin{modernnote}[现代几何解读 · 命题 28--30 的三维限定条件]
+设直圆锥的半顶角为 $\alpha$（即 $\cot\alpha = \gseg{A\Theta}/\gseg{B\Theta}$）：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item \textbf{抛物线（命题 28）与椭圆（命题 30）}：任何直圆锥上都\textbf{总可唯一截出}给定的抛物线（调节截点高度匹配直边/通径 $p$）或椭圆（调节截平面倾角与高度匹配长轴 $2a$ 与离心率 $e$）；
+  \item \textbf{双曲线（命题 29）}：双曲线两条渐近线的半夹角 $\beta = \arctan(b/a)$ 满足 $\cot^2\beta = a^2/b^2 = \gseg{H\Delta}/\gseg{\Delta Z}$。由于圆锥母线与轴的夹角最大为 $\alpha$，所截双曲线渐近线的夹角不可能超过 $2\alpha$，因此充要限定条件恰好是 $\cot^2\alpha \le \cot^2\beta \iff \alpha \ge \beta$。当 $\alpha = \beta$ 时截平面必须平行于圆锥轴（唯一解）；当 $\alpha > \beta$ 时存在对称的两种倾斜截法（双解）。
+\end{itemize}
+\end{modernnote}
+
+\leanref{Apollonius.Book6.Prop30}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.31
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.31}{作图题：求作相似于给定直圆锥且包含给定抛物线的直圆锥}{Halley 1710, pp.\,88--89}
+\halleypage{88--89}%
+
+\begin{protasis}
+求作一个直圆锥，使其相似于给定的直圆锥，并且按定义 8\apollref{VI.Def8}“被给定的抛物线所包含”（即包含给定抛物线，使该抛物线位于所作直圆锥的锥面上）。
+\end{protasis}
+
+\begin{geomobjects}
+给定抛物线 $\gseg{AB\Gamma}$，主轴 $\gseg{A\Lambda}$、直边 $\gseg{A\Delta}$；给定直圆锥，轴截面等腰三角形 $\triangle\mathrm{EZK}$；沿轴 $\gseg{A\Lambda}$ 垂直于抛物线平面所立的平面 $\Theta\mathrm{A}\Lambda$；在该平面内作线段 $\gseg{AM}$ 使 $\angle\mathrm{MA\Lambda}=\angle\mathrm{EZK}$ 且 $\gseg{A\Delta}:\gseg{AM}=\gseg{KZ}:\gseg{ZE}$；以 $\gseg{AM}$ 为底所作的等腰三角形 $\triangle\mathrm{A\Theta M}\sim\triangle\mathrm{ZEK}$（即所求直圆锥的轴截面，底圆以 $\gseg{AM}$ 为直径且垂直于平面 $\triangle\mathrm{A\Theta M}$）；反证用的另一圆锥顶点 $\mathrm{I}$ 及其母线 $\gseg{AI}$、$\gseg{IN}$（延长 $\gseg{AM}$ 至 $\Xi$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropThirtyOne
+  \caption{卷 VI 命题 31：过给定抛物线 $\gseg{AB\Gamma}$ 构造相似于给定直圆锥 $\triangle\mathrm{EZK}$ 的唯一同侧直圆锥 $\triangle\mathrm{A\Theta M}$（Halley p.\,89 点标）}
+  \label{fig:VI.31}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定抛物线为 $\gseg{AB\Gamma}$（主轴 $\gseg{A\Lambda}$、直边 $\gseg{A\Delta}$），给定直圆锥的轴截面为等腰三角形 $\triangle\mathrm{EZK}$。沿主轴 $\gseg{A\Lambda}$ 立一个垂直于抛物线平面的平面 $\Theta\mathrm{A}\Lambda$；在此垂直平面内从 $\mathrm{A}$ 作线段 $\gseg{AM}$，使 $\angle\mathrm{MA\Lambda}=\angle\mathrm{EZK}$ 且 $\gseg{A\Delta}:\gseg{AM}=\gseg{KZ}:\gseg{ZE}$；以 $\gseg{AM}$ 为底作等腰三角形 $\triangle\mathrm{A\Theta M}\sim\triangle\mathrm{ZEK}$，再以 $\Theta$ 为顶点、以 $\gseg{AM}$ 为直径且垂直于平面 $\triangle\mathrm{A\Theta M}$ 的圆为底作直圆锥。我断言：这个直圆锥 $\mathrm{A\Theta M}$ 相似于给定圆锥 $\mathrm{EZK}$，并且包含给定抛物线 $\gseg{AB\Gamma}$（即按定义 8\apollref{VI.Def8}“被抛物线 $\gseg{AB\Gamma}$ 所包含”）。
+
+因为 $\angle\mathrm{MA\Lambda}=\angle\mathrm{EZK}=\angle\Theta\mathrm{MA}$，内错角相等，所以 $\gseg{A\Lambda}\parallel\gseg{\Theta M}$（圆锥母线），于是抛物线所在平面截该圆锥必然产生一条以 $\gseg{A\Lambda}$ 为主轴的抛物线。又由作法与等腰三角形相似（$\gseg{A\Theta}=\gseg{\Theta M}$），有
+\[
+\gseg{A\Delta}:\gseg{AM}=\gseg{KZ}:\gseg{ZE}=\gseg{AM}:\gseg{M\Theta}=\gseg{AM}:\gseg{A\Theta},
+\]
+所以 $\gsq{AM}=\grect{A\Delta}{A\Theta}$，从而 $\gsq{AM}:\grect{A\Theta}{\Theta M}=\gseg{A\Delta}:\gseg{A\Theta}$。根据卷 I 命题 11\apollref{I.11}，所截抛物线的直边正是 $\gseg{A\Delta}$。因为二者同为抛物线、共享主轴 $\gseg{A\Lambda}$ 且直边相等，按本卷命题 1\apollref{VI.1} 二者完全重合，即抛物线 $\gseg{AB\Gamma}$ 确实位于直圆锥 $\mathrm{A\Theta M}$ 的锥面上；又因为 $\triangle\mathrm{A\Theta M}\sim\triangle\mathrm{EZK}$，所以两直圆锥相似。
+
+我进一步断言：在抛物线平面的同一侧，再无任何另一个相似于 $\mathrm{EZK}$ 的直圆锥包含抛物线 $\gseg{AB\Gamma}$。否则，假设存在另一个顶点为 $\mathrm{I}$ 的相似直圆锥；过它的轴作垂直于抛物线平面的轴截面，交线必然为主轴 $\gseg{A\Lambda}$，所以按立体几何引理（帕普斯卷 VII 引理 7），顶点 $\mathrm{I}$ 必然落在平面 $\Theta\mathrm{A}\Lambda$ 内。设该圆锥的两条母线为 $\gseg{AI}$、$\gseg{IN}$，那么 $\gseg{IN}\parallel\gseg{A\Lambda}$ 且 $\angle\mathrm{AIN}=\angle\mathrm{ZEK}=\angle\mathrm{A\Theta M}$，所以 $\gseg{AI}$ 必然与 $\gseg{\Theta A}$ 共线。延长 $\gseg{AM}$ 交 $\gseg{IN}$ 于 $\Xi$，根据卷 I 命题 11\apollref{I.11} 必然有 $\gsq{A\Xi}:\grect{AI}{I\Xi}=\gseg{A\Delta}:\gseg{AI}$；但由相似三角形可知 $\gsq{A\Xi}:\grect{AI}{I\Xi}=\gsq{AM}:\grect{A\Theta}{\Theta M}=\gseg{A\Delta}:\gseg{A\Theta}$，从而 $\gseg{A\Theta}=\gseg{AI}$，产生矛盾！
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop31}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.32
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.32}{作图题：求作相似于给定直圆锥且包含给定双曲线的直圆锥（含限定条件）}{Halley 1710, pp.\,89--91}
+\halleypage{89--91}%
+
+\begin{protasis}
+求作一个直圆锥，使其相似于给定的直圆锥，并且按定义 8\apollref{VI.Def8}“被给定的双曲线所包含”（即包含给定双曲线）。限定条件：给定直圆锥轴平方与其底圆半径平方之比，不得大于给定双曲线建在主轴上的特征图形的横边（主轴）与其直边之比。
+\end{protasis}
+
+\begin{geomobjects}
+给定双曲线 $\gseg{AB\Gamma}$，主轴 $\gseg{A\Lambda}$、横直径 $\gseg{AN}$、直边 $\gseg{A\Delta}$；给定直圆锥，轴截面等腰三角形 $\triangle\mathrm{EZK}$、轴 $\gseg{EH}$（延长 $\gseg{KE}$ 至 $\delta$）；沿轴 $\gseg{A\Lambda}$ 垂直于双曲线平面所立的平面 $\Theta\mathrm{A}\Lambda$；在该平面内建在 $\gseg{NA}$ 上包含顶外角 $\angle\delta\mathrm{EZ}$ 的弓形圆弧 $\gseg{N\Theta A}$（补全圆周，取弧 $\gseg{A\Theta N}$ 的中点 $\Theta$，作垂直直径 $\gseg{\Theta\Sigma P}\perp\gseg{AN}$）。情形一（等号）：延长 $\gseg{N\Theta}$ 交过 $\mathrm{A}$ 平行于 $\gseg{\Theta P}$ 的直线于 $\mathrm{M}$，得直圆锥 $\triangle\Theta\mathrm{AM}$。情形二（严格小于）：点 $\gamma$ 满足 $\gseg{P\Sigma}:\gseg{\Sigma\gamma}=\gseg{NA}:\gseg{A\Delta}$，平行弦 $\gseg{I\gamma Z}\parallel\gseg{NA}$ 交圆弧于双解顶点 $\mathrm{I}$、$\mathrm{Z}$；连 $\gseg{IP}$ 交 $\gseg{AN}$ 于 $\mathrm{X}$，作 $\gseg{AO}\parallel\gseg{IP}$ 交 $\gseg{NI}$ 延长线于 $\mathrm{O}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropThirtyTwo
+  \caption{卷 VI 命题 32：在垂直轴平面内借弓形圆弧 $\gseg{N\Theta A}$ 求作包含给定双曲线 $\gseg{AB\Gamma}$ 且相似于直圆锥 $\triangle\mathrm{EZK}$ 的圆锥（等号唯一解顶点 $\Theta$，严格小于双解顶点 $\mathrm{I}$、$\mathrm{Z}$，Halley p.\,90 点标）}
+  \label{fig:VI.32}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定双曲线为 $\gseg{AB\Gamma}$（主轴 $\gseg{A\Lambda}$、横直径 $\gseg{AN}$、直边 $\gseg{A\Delta}$），给定直圆锥的轴截面为 $\triangle\mathrm{EZK}$（轴 $\gseg{EH}$，延长 $\gseg{KE}$ 至 $\delta$）。沿主轴 $\gseg{A\Lambda}$ 立垂直于双曲线平面的平面 $\Theta\mathrm{A}\Lambda$；根据《几何原本》卷 III 命题 33\euclidref{III.33}，在此平面内建在 $\gseg{NA}$ 上作包含角等于 $\angle\delta\mathrm{EZ}$ 的弓形圆弧 $\gseg{N\Theta A}$；补全整圆，取弧 $\gseg{A\Theta N}$ 的中点 $\Theta$，并过 $\Theta$ 作直径 $\gseg{\Theta\Sigma P}\perp\gseg{AN}$。
+
+\textbf{情形一（临界等号）：}设 $\gsq{EH}:\gsq{ZH}=\gseg{AN}:\gseg{A\Delta}$。延长 $\gseg{N\Theta}$ 过 $\Theta$，与过 $\mathrm{A}$ 平行于 $\gseg{\Theta P}$ 的直线交于 $\mathrm{M}$。因为弧 $\gseg{NP}=\text{弧 }\gseg{PA}$，所以 $\angle\mathrm{N\Theta P}=\angle\mathrm{A\Theta P}$，结合 $\gseg{AM}\parallel\gseg{\Theta P}$ 可得 $\angle\Theta\mathrm{MA}=\angle\mathrm{MA\Theta}$，即 $\gseg{\Theta A}=\gseg{\Theta M}$；同时外角 $\angle\mathrm{A\Theta N}=\angle\delta\mathrm{EZ}$，所以顶角 $\angle\mathrm{A\Theta M}=\angle\mathrm{ZEK}$，从而等腰三角形 $\triangle\mathrm{A\Theta M}\sim\triangle\mathrm{ZEK}$。以 $\Theta$ 为顶点、以 $\gseg{AM}$ 为直径（垂直于平面 $\Theta\mathrm{A}\Lambda$）的圆为底作直圆锥，作垂线 $\gseg{\Theta\Pi}\perp\gseg{AM}$（平行于 $\gseg{AN}$）。由相似三角形得到
+\[
+\gsq{\Theta\Pi}:\grect{M\Pi}{\Pi A}=\gsq{EH}:\grect{KH}{HZ}=\gseg{NA}:\gseg{A\Delta}.
+\]
+因此根据卷 I 命题 12\apollref{I.12}，双曲线所在平面截该圆锥所生的双曲线正以 $\gseg{A\Lambda}$ 为主轴、$\gseg{AN}$ 为横直径、$\gseg{A\Delta}$ 为直边，按本卷命题 2\apollref{VI.2} 与给定双曲线 $\gseg{AB\Gamma}$ 完全重合。而且在平面同侧这个圆锥唯一：如果另有一顶点 $\mathrm{I}$ 落在弧 $\gseg{A\Theta N}$ 上，连接 $\gseg{PXI}$ 并作 $\gseg{AO}\parallel\gseg{IP}$、$\gseg{\xi I}\parallel\gseg{AN}$，由相似三角形 $\triangle\mathrm{AIO}\sim\triangle\mathrm{ZEK}$ 与等比关系就会迫使 $\gseg{A\xi}=\gseg{\xi O}$，进而 $\gseg{NX}=\gseg{XA}$，这与“唯有直径 $\gseg{\Theta P}$ 垂直平分弦 $\gseg{AN}$ 于 $\Sigma$”相矛盾！
+
+\textbf{情形二（严格小于）：}设 $\gsq{EH}:\gsq{HZ}<\gseg{NA}:\gseg{A\Delta}$。依照情形一的相似三角形 $\triangle\mathrm{A\Theta M}\sim\triangle\mathrm{ZEK}$，注意到 $\grect{M\Pi}{\Pi A}=\gsq{\Pi A}=\gsq{\Theta\Sigma}$ 且 $\gsq{\Theta\Pi}=\gsq{A\Sigma}=\grect{P\Sigma}{\Sigma\Theta}$，所以
+\[
+\gseg{P\Sigma}:\gseg{\Sigma\Theta}=\grect{P\Sigma}{\Sigma\Theta}:\gsq{\Sigma\Theta}=\gsq{EH}:\gsq{ZH}<\gseg{NA}:\gseg{A\Delta}.
+\]
+于是可以在 $\gseg{\Theta\Sigma}$ 内取点 $\gamma$ 使 $\gseg{P\Sigma}:\gseg{\Sigma\gamma}=\gseg{NA}:\gseg{A\Delta}$，过 $\gamma$ 作平行弦 $\gseg{I\gamma Z}\parallel\gseg{NA}$ 交圆弧 $\gseg{A\Theta N}$ 于两点 $\mathrm{I}$、$\mathrm{Z}$；连接 $\gseg{IN}$、$\gseg{IA}$、$\gseg{IP}$（交 $\gseg{NA}$ 于 $\mathrm{X}$），并过 $\mathrm{A}$ 作 $\gseg{AO}\parallel\gseg{IP}$（交 $\gseg{NI}$ 延长线于 $\mathrm{O}$）。同样可以证明等腰三角形 $\triangle\mathrm{OIA}\sim\triangle\mathrm{ZEK}$；再以 $\mathrm{I}$ 为顶点、以 $\gseg{AO}$ 为直径的圆为底作直圆锥，作 $\gseg{I\xi}\parallel\gseg{AN}$ 交 $\gseg{AO}$ 于 $\xi$。由平行线与圆的相交弦性质\euclidref{III.35}，有
+\[
+\gseg{AN}:\gseg{A\Delta}=\gseg{P\Sigma}:\gseg{\Sigma\gamma}=\gseg{PX}:\gseg{XI}=\grect{PX}{XI}:\gsq{XI}=\grect{NX}{XA}:\gsq{IX};
+\]
+又由平行四边形 $\gseg{A\xi IX}$ 可知 $\gseg{XA}:\gseg{IX}=\gseg{I\xi}:\gseg{\xi A}$ 且 $\gseg{XN}:\gseg{XI}=\gseg{I\xi}:\gseg{\xi O}$，相乘得到 $\grect{NX}{XA}:\gsq{IX}=\gsq{I\xi}:\grect{A\xi}{\xi O}$。于是 $\gsq{I\xi}:\grect{A\xi}{\xi O}=\gseg{NA}:\gseg{A\Delta}$，根据卷 I 命题 12 与本卷命题 2\apollref{I.12, VI.2}，以 $\mathrm{I}$ 为顶点的直圆锥确实包含给定双曲线 $\gseg{AB\Gamma}$ 且相似于 $\mathrm{EZK}$。同理，以对称点 $\mathrm{Z}$ 为顶点也可以作出第二个同侧相似直圆锥。并且绝无第三个同侧相似圆锥（否则设第三顶点 $\mathrm{T}$ 在弧 $\gseg{AIN}$ 上，连接 $\gseg{TP}$ 交 $\gseg{NA}$ 于 $\tau$ 将得到 $\gseg{P\tau}:\gseg{\tau T}=\gseg{P\Sigma}:\gseg{\Sigma\gamma}$，迫使 $\mathrm{T}$ 落在弦 $\gseg{I\gamma Z}$ 上，产生矛盾）。
+
+\textbf{情形三（大于，不可能）：}如果 $\gsq{EH}:\gsq{ZH}>\gseg{AN}:\gseg{A\Delta}$，那么不可能存在相似于 $\mathrm{EZK}$ 且包含双曲线 $\gseg{AB\Gamma}$ 的直圆锥：否则假设顶点 $\mathrm{I}$ 落在弧 $\gseg{A\Theta N}$ 上，就会得到 $\gseg{PX}:\gseg{XI}=\gseg{AN}:\gseg{A\Delta}<\gseg{P\Sigma}:\gseg{\Sigma\Theta}$，然而圆内弦分比始终满足 $\gseg{PX}:\gseg{XI}\ge\gseg{P\Sigma}:\gseg{\Sigma\Theta}$，这是荒谬的！
+\end{apollproof}
+
+\leanref{Apollonius.Book6.Prop32}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VI.33
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VI.33}{作图题：求作相似于给定直圆锥且包含给定椭圆的直圆锥}{Halley 1710, pp.\,91--92}
+\halleypage{91--92}%
+
+\begin{protasis}
+求作一个直圆锥，使其相似于给定的直圆锥，并且按定义 8\apollref{VI.Def8}“被给定的椭圆所包含”（即包含给定椭圆；总有同侧双解，无需限定条件）。
+\end{protasis}
+
+\begin{geomobjects}
+给定椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、直边 $\gseg{A\Delta}$；给定直圆锥，轴截面等腰三角形 $\triangle\mathrm{EZK}$；沿长轴 $\gseg{A\Gamma}$ 垂直于椭圆平面所立的平面；在该平面内建在 $\gseg{A\Gamma}$ 上包含顶角 $\angle\mathrm{ZEK}$ 的圆弧 $\gseg{A\Theta\Gamma}$（中点 $\Theta$）；从 $\Theta$ 引对称的两条射线 $\gseg{\Theta I\Lambda}$ 与 $\gseg{\Theta N\Xi}$（分别交圆弧于 $\mathrm{I}$、$\mathrm{N}$，交长轴延长线于 $\Lambda$、$\Xi$）使 $\gseg{\Theta\Lambda}:\gseg{\Lambda I}=\gseg{\Theta\Xi}:\gseg{\Xi N}=\gseg{A\Gamma}:\gseg{A\Delta}$；连线 $\gseg{AI}$、$\gseg{I\Gamma}$，平行线 $\gseg{I\Pi}\parallel\gseg{A\Gamma}$ 与 $\gseg{AM\Pi}\parallel\gseg{\Theta\Lambda}$（交 $\gseg{I\Gamma}$ 于 $\mathrm{M}$）；两个所求相似直圆锥的顶点 $\mathrm{I}$、$\mathrm{N}$（反证用的第三顶点 $\mathrm{O}$ 及射线 $\gseg{\Theta OX}$、平行线 $\gseg{AP}$、$\gseg{OP}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookSixPropThirtyThree
+  \caption{卷 VI 命题 33：沿给定椭圆长轴 $\gseg{A\Gamma}$ 立垂直平面并作含角 $\angle\mathrm{ZEK}$ 的圆弧 $\gseg{A\Theta\Gamma}$，构造包含该椭圆的双相似直圆锥（顶点 $\mathrm{I}$、$\mathrm{N}$，Halley p.\,92 点标）}
+  \label{fig:VI.33}
+\end{figure}
+
+\begin{apollproof}[作毕]
+设给定椭圆为 $\gseg{AB\Gamma}$（长轴 $\gseg{A\Gamma}$、直边 $\gseg{A\Delta}$），给定直圆锥为 $\triangle\mathrm{EZK}$。沿长轴 $\gseg{A\Gamma}$ 立一个垂直于椭圆平面的平面，在此平面内建在 $\gseg{A\Gamma}$ 上作包含角等于 $\angle\mathrm{ZEK}$ 的圆弧 $\gseg{A\Theta\Gamma}$，取弧中点 $\Theta$。从 $\Theta$ 向两侧各引一条直线 $\gseg{\Theta I\Lambda}$ 与 $\gseg{\Theta N\Xi}$（交圆弧于 $\mathrm{I}$、$\mathrm{N}$，交长轴 $\gseg{A\Gamma}$ 延长线于 $\Lambda$、$\Xi$），使
+\[
+\gseg{\Theta\Lambda}:\gseg{\Lambda I}=\gseg{\Theta\Xi}:\gseg{\Xi N}=\gseg{A\Gamma}:\gseg{A\Delta}.
+\]
+连接 $\gseg{AI}$、$\gseg{I\Gamma}$，过 $\mathrm{I}$ 作 $\gseg{I\Pi}\parallel\gseg{A\Gamma}$，过 $\mathrm{A}$ 作 $\gseg{AM\Pi}\parallel\gseg{\Theta\Lambda}$（交 $\gseg{I\Gamma}$ 于 $\mathrm{M}$、交 $\gseg{I\Pi}$ 于 $\Pi$），并以 $\mathrm{I}$ 为顶点、以 $\gseg{AM}$ 为直径的圆为底作直圆锥。我断言：这个直圆锥相似于 $\mathrm{EZK}$，并且包含给定椭圆 $\gseg{AB\Gamma}$（即按定义 8\apollref{VI.Def8}“被给定椭圆 $\gseg{AB\Gamma}$ 所包含”）。
+
+因为圆周角 $\angle\Theta\mathrm{I\Gamma}=\angle\Theta\mathrm{A\Gamma}$（同弧所对），而且因为 $\gseg{\Theta\Lambda}\parallel\gseg{AM}$ 有 $\angle\Theta\mathrm{I\Gamma}=\angle\mathrm{IMA}$，所以 $\angle\Theta\mathrm{A\Gamma}=\angle\mathrm{IMA}$；又顶角 $\angle\mathrm{MIA}=\angle\mathrm{A\Theta\Gamma}$，所以余角也相等，从而 $\triangle\mathrm{AIM}\sim\triangle\mathrm{A\Theta\Gamma}$。因为 $\Theta$ 为弧中点，等腰三角形 $\triangle\mathrm{A\Theta\Gamma}\sim\triangle\mathrm{EZK}$，因此等腰三角形 $\triangle\mathrm{AMI}\sim\triangle\mathrm{EZK}$，两个直圆锥确实彼此相似。
+
+再证明这个圆锥包含给定椭圆 $\gseg{AB\Gamma}$：椭圆平面截该圆锥所生的椭圆以 $\gseg{A\Gamma}$ 为长轴。由作法及圆的割线性质\euclidref{III.36}（$\grect{\Theta\Lambda}{\Lambda I}=\grect{\Gamma\Lambda}{\Lambda A}$）\halleynote{Halley 1710（p.\,92 行 13）将此处第二次出现的“矩形 $\Gamma\Lambda\mathrm{A}$”误排作 \textit{quadratum ex $\Gamma\Lambda\mathrm{A}$}（前一句正确写作 \textit{rectangulum $\Gamma\Lambda\mathrm{A}$}），显然是排版笔误，此处直接译为矩形 $\grect{\Gamma\Lambda}{\Lambda A}$。}，有
+\[
+\gseg{\Gamma A}:\gseg{A\Delta}=\gseg{\Theta\Lambda}:\gseg{\Lambda I}=\grect{\Theta\Lambda}{\Lambda I}:\gsq{\Lambda I}=\grect{\Gamma\Lambda}{\Lambda A}:\gsq{\Lambda I}.
+\]
+又由平行四边形 $\gseg{\Pi A\Lambda I}$ 容易得到相似比 $\grect{\Gamma\Lambda}{\Lambda A}:\gsq{\Lambda I}=\gsq{\Pi I}:\grect{A\Pi}{\Pi M}$；因此
+\[
+\gseg{\Gamma A}:\gseg{A\Delta}=\gsq{I\Pi}:\grect{A\Pi}{\Pi M}.
+\]
+根据卷 I 命题 13\apollref{I.13}，所截椭圆的直边恰好为 $\gseg{A\Delta}$。因此按本卷命题 2\apollref{VI.2}，所截椭圆与给定椭圆 $\gseg{AB\Gamma}$ 全等并完全重合，即以 $\mathrm{I}$ 为顶点的直圆锥包含该给定椭圆（Halley 1710 按定义 8\apollref{VI.Def8} 措辞写作“该椭圆包含所作圆锥”）。
+
+完全同理，以对称点 $\mathrm{N}$ 为顶点、以 $\gseg{AN}$、$\gseg{N\Gamma}$ 为两条母线也可以作出第二个同侧相似直圆锥。最后，在椭圆平面同侧绝不可能存在第三个相似于 $\mathrm{EZK}$ 且包含 $\gseg{AB\Gamma}$ 的直圆锥：假设存在第三顶点 $\mathrm{O}$（依照前题论证也必然落在圆弧 $\gseg{A\Theta\Gamma}$ 上），连接 $\gseg{\Theta O}$ 并延长交 $\gseg{\Gamma A}$ 延长线于 $\mathrm{X}$，作 $\gseg{AP}\parallel\gseg{\Theta X}$、$\gseg{OP}\parallel\gseg{A\Gamma}$，那么仿照前述推演就得到 $\gseg{\Theta X}:\gseg{XO}=\gseg{\Gamma A}:\gseg{A\Delta}=\gseg{\Theta\Lambda}:\gseg{\Lambda I}$——然而割线分比随位置严格单调变化，这个等式绝不可能对 $\mathrm{O}\neq\mathrm{I}$、$\mathrm{N}$ 成立！因此同侧恰有两个相似直圆锥。
+\end{apollproof}
+
+\begin{modernnote}[第六卷全卷收束 · 从平面全等相似到三维直圆锥对偶重构]
+第六卷以 33 道极其凝练的命题，完成了圆锥曲线理论中两大现代视角下的基础构建：
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+  \item \textbf{欧氏变换群下的完全分类（命题 1--25）}：在全等群下，抛物线由直边（通径 $p$）唯一决定，双曲线与椭圆由特征图形（特征矩形 $(d,p)$）唯一决定；在相似群下，一切抛物线互相似，双曲线与椭圆由离心率 $e$（等价于 $d:p$）唯一分类；并借纯综合几何证明了圆锥曲线的\textbf{局部刚性（命题 6）}与\textbf{非恒定曲率性（命题 25，无一弧段为圆弧）}；
+  \item \textbf{三维空间对偶重构（命题 26--33）}：命题 28--30（在给定圆锥上截出给定曲线）与命题 31--33（过给定曲线构造给定顶角的圆锥）构成一组完美的空间对偶问题。值得一提的是，在命题 31--33 中，如果让圆锥顶角 $\angle\mathrm{ZEK}$ 连续变化，直圆锥顶点 $\Theta$、$\mathrm{I}$、$\mathrm{N}$ 在垂直轴平面内扫出的轨迹恰好是现代射影几何中著名的\textbf{共焦圆锥曲线（focal conics）}——椭圆的圆锥顶点轨迹是垂直平面内的共焦双曲线，双曲线的圆锥顶点轨迹是共焦椭圆，抛物线的圆锥顶点轨迹是另一条共焦抛物线。
+\end{enumerate}
+\end{modernnote}
+
+\leanref{Apollonius.Book6.Prop33}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

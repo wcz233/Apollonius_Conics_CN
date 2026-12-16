@@ -1,0 +1,262 @@
+% =============================================================================
+% book/figures/book3_figs_53_56.tex
+% 第三卷 命题 53--56（三线/四线轨迹问题基石定理组）100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 439--451
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 3.53：卷 III 命题 53 —— 直径两端向曲线上动点连线截两端平行切线的矩形等于特征图形（Heiberg I, p. 439）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFiftyThree}{%
+\begin{tikzpicture}[geom, scale=1.08]
+  % 斜纵标椭圆：x = a*cos t + k*b*sin t, y = b*sin t（k = 0.25 使纵标方向略向右倾）
+  \def\a{1.70} \def\b{0.92} \def\k{0.25}
+  \coordinate (A) at (-\a, 0);
+  \coordinate (G) at (\a, 0);
+  % 动点 B：t = 104 deg
+  \pgfmathsetmacro{\ct}{cos(104)}
+  \pgfmathsetmacro{\st}{sin(104)}
+  \coordinate (Z) at ({\a*\ct}, 0);
+  \coordinate (B) at ({\a*\ct + \k*\b*\st}, {\b*\st});
+  % 过 A, Γ 平行于纵标方向 (k, 1) 的直线 AΔ, ΓE：
+  % sΔ = 2*b*st/(1 - ct), sE = 2*b*st/(1 + ct)
+  \pgfmathsetmacro{\sD}{2*\b*\st/(1 - \ct)}
+  \pgfmathsetmacro{\sE}{2*\b*\st/(1 + \ct)}
+  \coordinate (D) at ({-\a + \k*\sD}, {\sD});
+  \coordinate (E) at ({\a + \k*\sE}, {\sE});
+
+  % 上半椭圆弧（对合生成）
+  \draw[conic, domain=0:180, samples=80, smooth, variable=\t]
+    plot ({\a*cos(\t) + \k*\b*sin(\t)}, {\b*sin(\t)});
+  % 直径 AΓ、两端平行切线 AΔ, ΓE、纵坐标线 BZ
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (G) -- (E);
+  \draw[thinaux] (B) -- (Z);
+  % 两束射影连线 ABE, ΓBΔ
+  \draw[mainline, accentink] (A) -- (E);
+  \draw[mainline, accentink] (G) -- (D);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, Z/below/{$\mathrm{Z}$}, G/right/{$\Gamma$},
+    D/above left/{$\Delta$}, B/above/{$\mathrm{B}$}, E/above right/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.54：卷 III 命题 54 —— 单支圆锥截线三线轨迹基本定理（Heiberg I, p. 441）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFiftyFour}{%
+\begin{tikzpicture}[geom, scale=1.06]
+  % 椭圆弧（精确中心在 (0,0)，a = 1.45, b = 1.15，左侧顶点 B(-a, 0)）
+  \def\a{1.45} \def\b{1.15}
+  \pgfmathsetmacro{\cpA}{cos(130)} \pgfmathsetmacro{\spA}{sin(130)}
+  \pgfmathsetmacro{\xA}{\a*\cpA}   \pgfmathsetmacro{\yA}{\b*\spA}
+  \pgfmathsetmacro{\xD}{\a/\cpA}
+  \coordinate (B) at (-\a, 0);
+  \coordinate (A) at (\xA, \yA);
+  \coordinate (G) at (\xA, -\yA);
+  \coordinate (E) at (\xA, 0);
+  \coordinate (D) at (\xD, 0);
+  % 切线 AΔ 斜率 m = yA / (xA - xD) > 0；ΓΔ 斜率 -m
+  \pgfmathsetmacro{\m}{\yA/(\xA - \xD)}
+  % 顶点切线 MBN（x = -a）
+  \pgfmathsetmacro{\yM}{\m*(-\a - \xD)}
+  \coordinate (M) at (-\a, \yM);
+  \coordinate (N) at (-\a, -\yM);
+  % 曲线上动点 Θ（phi = 152 deg，使 B, O, E 与 M, K 清晰分开）及其对称点 Ξ
+  \pgfmathsetmacro{\cpTh}{cos(152)} \pgfmathsetmacro{\spTh}{sin(152)}
+  \pgfmathsetmacro{\xTh}{\a*\cpTh}  \pgfmathsetmacro{\yTh}{\b*\spTh}
+  \coordinate (Th) at (\xTh, \yTh);
+  \coordinate (Xi) at (\xTh, -\yTh);
+  \coordinate (O)  at (\xTh, 0);
+  \pgfmathsetmacro{\yK}{\m*(\xTh - \xD)}
+  \coordinate (K)   at (\xTh, \yK);
+  \coordinate (Lam) at (\xTh, -\yK);
+  % ΓΘ (斜率 mGTh < 0) 延至交 AZ (∥ ΓΔ, 斜率 -m) 于 Z：
+  % y + yA = mGTh*(x - xA) 且 y - yA = -m*(x - xA) => xZ = xA + 2*yA/(mGTh + m)
+  \pgfmathsetmacro{\mGTh}{(\yTh + \yA)/(\xTh - \xA)}
+  \pgfmathsetmacro{\xZ}{\xA + 2*\yA/(\mGTh + \m)}
+  \pgfmathsetmacro{\yZ}{\yA - \m*(\xZ - \xA)}
+  \coordinate (Z) at (\xZ, \yZ);
+  % AΘ (斜率 mATh > m) 延至交 ΓH (∥ AΔ, 斜率 +m) 于 H：
+  % y - yA = mATh*(x - xA) 且 y + yA = m*(x - xA) => xH = xA - 2*yA/(mATh - m)
+  \pgfmathsetmacro{\mATh}{(\yTh - \yA)/(\xTh - \xA)}
+  \pgfmathsetmacro{\xH}{\xA - 2*\yA/(\mATh - \m)}
+  \pgfmathsetmacro{\yH}{-\yA + \m*(\xH - \xA)}
+  \coordinate (H) at (\xH, \yH);
+
+  % 椭圆弧 ABΓ
+  \draw[conic, domain=124:236, samples=75, smooth, variable=\t]
+    plot ({\a*cos(\t)}, {\b*sin(\t)});
+  % 切线 AΔ, ΓΔ 与切点弦 AΓ、直径 ΔBE
+  \draw[mainline] (D) -- (A);
+  \draw[mainline] (D) -- (G);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (D) -- (E);
+  % 平行切线 AZ, ΓH
+  \draw[mainline] (A) -- (Z);
+  \draw[mainline] (G) -- (H);
+  % 割线 ΓΘZ, AΘH（主结论线）
+  \draw[mainline, accentink] (G) -- (Z);
+  \draw[mainline, accentink] (A) -- (H);
+  % 辅助平行线 MBN, KΘOΞΛ
+  \draw[thinaux] (M) -- (N);
+  \draw[thinaux] (K) -- (Lam);
+
+  \foreach \p/\pos/\lab in {
+    Z/above left/{$\mathrm{Z}$}, A/above right/{$\mathrm{A}$},
+    M/above left/{$\mathrm{M}$}, K/above left/{$\mathrm{K}$},
+    Th/above right/{$\Theta$}, D/left/{$\Delta$},
+    B/below left/{$\mathrm{B}$}, O/below right/{$\mathrm{O}$},
+    E/right/{$\mathrm{E}$}, N/below left/{$\mathrm{N}$},
+    Xi/below right/{$\Xi$}, Lam/below left/{$\Lambda$},
+    G/below right/{$\Gamma$}, H/left/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.55：卷 III 命题 55 —— 对置截线分切两支时的三线轨迹定理（Heiberg I, p. 445）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFiftyFive}{%
+\begin{tikzpicture}[geom, scale=1.08]
+  % 对置截线 x^2/a^2 - y^2/b^2 = 1（a = 0.72, b = 0.36）
+  \def\a{0.72} \def\b{0.36}
+  \pgfmathsetmacro{\shA}{sinh(0.30)} \pgfmathsetmacro{\chA}{cosh(0.30)}
+  \pgfmathsetmacro{\xA}{-\a*\chA}    \pgfmathsetmacro{\yA}{\b*\shA}
+  \pgfmathsetmacro{\xD}{\a*\chA}     \pgfmathsetmacro{\yD}{\b*\shA}
+  \pgfmathsetmacro{\yH}{-\b/\shA}
+  \coordinate (A) at (\xA, \yA);
+  \coordinate (D) at (\xD, \yD);
+  \coordinate (H) at (0, \yH);
+  % 平行线 ΓHE (y = yH)
+  \pgfmathsetmacro{\xE}{\a*sqrt(1 + (\yH/\b)*(\yH/\b))}
+  \coordinate (G) at (-\xE, \yH);
+  \coordinate (E) at (\xE, \yH);
+  % 平行于切线的直线 AM, ΔM 交于菱形顶 M = (0, 2*yA - yH)
+  \coordinate (M) at (0, {2*\yA - \yH});
+  \pgfmathsetmacro{\m}{(\yA - \yH)/\xD}
+  % 动点 Z（t = 1.15）与水平线 BKΛZ
+  \pgfmathsetmacro{\shZ}{sinh(1.15)} \pgfmathsetmacro{\chZ}{cosh(1.15)}
+  \pgfmathsetmacro{\xZ}{\a*\chZ}     \pgfmathsetmacro{\yZ}{\b*\shZ}
+  \coordinate (Z)   at (\xZ, \yZ);
+  \coordinate (B)   at (-\xZ, \yZ);
+  \coordinate (K)   at ({-(\yZ - \yH)/\m}, \yZ);
+  \coordinate (Lam) at ({(\yZ - \yH)/\m}, \yZ);
+  % AZ 与 ΔM(y - yA = -m*(x - xD)) 交于 N
+  \pgfmathsetmacro{\mAZ}{(\yZ - \yA)/(\xZ - \xA)}
+  \pgfmathsetmacro{\xN}{(\m*\xD + \mAZ*\xA)/(\m + \mAZ)}
+  \pgfmathsetmacro{\yN}{\yA + \mAZ*(\xN - \xA)}
+  \coordinate (N) at (\xN, \yN);
+  % ZΔ 延至交 AM(y - yA = m*(x - xA)) 于 Θ
+  \pgfmathsetmacro{\mZD}{(\yZ - \yA)/(\xZ - \xD)}
+  \pgfmathsetmacro{\xTh}{(\m*\xA - \mZD*\xD)/(\m - \mZD)}
+  \pgfmathsetmacro{\yTh}{\yA + \m*(\xTh - \xA)}
+  \coordinate (Th) at (\xTh, \yTh);
+
+  % 对置截线
+  \draw[conic, domain=-1.92:1.25, samples=75, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.92:1.25, samples=75, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  % 切线 AH(延至 K), ΔH(延至 Λ) 及平行线 AM(延至 Θ), ΔM
+  \draw[mainline] (K) -- (H) -- (Lam);
+  \draw[mainline] (M) -- (Th);
+  \draw[mainline] (M) -- (D);
+  % 水平弦 AΔ, ΓHE, BKΛZ
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (G) -- (E);
+  \draw[thinaux] (B) -- (Z);
+  % 主连线 ANZ, ZΔΘ
+  \draw[mainline, accentink] (A) -- (Z);
+  \draw[mainline, accentink] (Z) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    M/above/{$\mathrm{M}$}, B/left/{$\mathrm{B}$},
+    K/above/{$\mathrm{K}$}, Lam/above/{$\Lambda$},
+    Z/right/{$\mathrm{Z}$}, A/left/{$\mathrm{A}$},
+    N/below left/{$\mathrm{N}$}, D/below right/{$\Delta$},
+    G/left/{$\Gamma$}, H/below/{$\mathrm{H}$},
+    E/right/{$\mathrm{E}$}, Th/below left/{$\Theta$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.56：卷 III 命题 56 —— 对置截线切同支而动点在对支的三线轨迹定理（Heiberg I, p. 449）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFiftySix}{%
+\begin{tikzpicture}[geom, scale=0.94]
+  % 对置截线 x^2/a^2 - y^2/b^2 = 1（a = 0.80, b = 0.80），右支 AB，左支 ΓΔ
+  \def\a{0.80} \def\b{0.80}
+  \coordinate (O) at (0, 0);
+  \coordinate (D) at (-\a, 0);
+  % 切点 A, B（cosh tA = 1.32）
+  \pgfmathsetmacro{\chA}{1.32}
+  \pgfmathsetmacro{\shA}{sqrt(\chA*\chA - 1)}
+  \pgfmathsetmacro{\xA}{\a*\chA} \pgfmathsetmacro{\yA}{\b*\shA}
+  \pgfmathsetmacro{\xE}{\a/\chA}
+  \coordinate (A)   at (\xA, \yA);
+  \coordinate (B)   at (\xA, -\yA);
+  \coordinate (Lam) at (\xA, 0);
+  \coordinate (E)   at (\xE, 0);
+  % 切线 AE 斜率 m = yA / (xA - xE) > 0；BE 斜率 -m
+  \pgfmathsetmacro{\m}{\yA/(\xA - \xE)}
+  % 过 Δ(-a, 0) 切线 ΘΔZ
+  \pgfmathsetmacro{\yTh}{\m*(\xE + \a)}
+  \coordinate (Th) at (-\a, \yTh);
+  \coordinate (Z)  at (-\a, -\yTh);
+  % 左支动点 Γ（cosh tG = 1.65）及对称点 Π，纵线 KΓΞΠH
+  \pgfmathsetmacro{\chG}{1.65}
+  \pgfmathsetmacro{\shG}{sqrt(\chG*\chG - 1)}
+  \pgfmathsetmacro{\xG}{-\a*\chG} \pgfmathsetmacro{\yG}{\b*\shG}
+  \coordinate (G)  at (\xG, \yG);
+  \coordinate (Pi) at (\xG, -\yG);
+  \coordinate (Xi) at (\xG, 0);
+  \pgfmathsetmacro{\yK}{\m*(\xE - \xG)}
+  \coordinate (K) at (\xG, \yK);
+  \coordinate (H) at (\xG, -\yK);
+  % 过 A 平行于 BE (斜率 -m) 交 ΓB 延长线于 M；过 B 平行于 AE (斜率 +m) 交 ΓA 延长线于 N
+  \pgfmathsetmacro{\mGB}{(-\yA - \yG)/(\xA - \xG)}
+  \pgfmathsetmacro{\xM}{(\yA + \m*\xA + \yA + \mGB*\xA)/(\m + \mGB)}
+  \pgfmathsetmacro{\yM}{\yA - \m*(\xM - \xA)}
+  \coordinate (M) at (\xM, \yM);
+  \pgfmathsetmacro{\mGA}{(\yA - \yG)/(\xA - \xG)}
+  \pgfmathsetmacro{\xN}{(\yA + \m*\xA + \yA - \mGA*\xA)/(\m - \mGA)}
+  \pgfmathsetmacro{\yN}{-\yA + \m*(\xN - \xA)}
+  \coordinate (N) at (\xN, \yN);
+
+  % 对置截线
+  \draw[conic, domain=-1.18:1.18, samples=70, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.05:1.05, samples=65, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  % 直径 ΞΔOEΛ
+  \draw[mainline] (Xi) -- ({\xA + 0.45}, 0);
+  % 切线 AEZH（延至 A 略上）, BEΘK（延至 B 略下）
+  \draw[mainline] (H) -- ($(E)!1.20!(A)$);
+  \draw[mainline] (K) -- ($(E)!1.20!(B)$);
+  % 切点弦 AB 与平行切线 AM, BN
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] (A) -- (M);
+  \draw[mainline] (B) -- (N);
+  % 辅助纵线 ΘΔZ, KΓΞΠH
+  \draw[thinaux] (Th) -- (Z);
+  \draw[thinaux] (K) -- (H);
+  % 主割线 ΓBM, ΓAN
+  \draw[mainline, accentink] (G) -- (M);
+  \draw[mainline, accentink] (G) -- (N);
+
+  \foreach \p/\pos/\lab in {
+    K/left/{$\mathrm{K}$}, G/left/{$\Gamma$},
+    Xi/below left/{$\Xi$}, Pi/left/{$\Pi$}, H/left/{$\mathrm{H}$},
+    Th/above right/{$\Theta$}, D/above right/{$\Delta$},
+    Z/below right/{$\mathrm{Z}$}, O/below/{$\mathrm{O}$},
+    E/above left/{$\mathrm{E}$}, Lam/below right/{$\Lambda$},
+    A/above/{$\mathrm{A}$}, B/below/{$\mathrm{B}$},
+    N/right/{$\mathrm{N}$}, M/below right/{$\mathrm{M}$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}

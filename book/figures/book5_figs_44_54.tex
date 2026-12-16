@@ -1,0 +1,1208 @@
+% =============================================================================
+% book/figures/book5_figs_44_54.tex
+% 第五卷 命题 44--54（多法线交点定理、渐屈线 / 曲率中心分界定理及阿拉伯古注）
+% 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Halley (1710) Book V, pp. 27--42
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 5.44：卷 V 命题 44 —— 抛物线两法线交点 O 引出任意第三射线（Halley pp. 27--28）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFortyFour}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 抛物线开口向右：顶点 Δ(0,0)，水平轴 ΔH，y^2 = p*x，p = 1.6 (p/2 = 0.8)
+  % 取两条法线足点：Γ(xN=0.35, yG=sqrt(1.6*0.35)=0.7483) 与 B(xPi=1.80, yB=sqrt(1.6*1.80)=1.6971)
+  % 法线方程：y - y0 = -(2*y0/p)*(x - x0) = -(y0/0.8)*(x - x0)
+  % 两法线交点 O：xH = 0.8 + xN + xPi + sqrt(xN*xPi) (精确求交！)
+  \pgfmathsetmacro{\pp}{1.6}
+  \pgfmathsetmacro{\halfp}{0.5*\pp}
+  \pgfmathsetmacro{\xN}{0.32}
+  \pgfmathsetmacro{\xPi}{1.75}
+  \pgfmathsetmacro{\yG}{sqrt(\pp*\xN)}
+  \pgfmathsetmacro{\yB}{sqrt(\pp*\xPi)}
+  \pgfmathsetmacro{\xE}{\xN + \halfp}
+  \pgfmathsetmacro{\xZ}{\xPi + \halfp}
+  % 求法线 ΓE 与 BZ 精确交点 O(xH, yO)
+  % yO = -(yG/halfp)*(xH - xE) = -(yB/halfp)*(xH - xZ)
+  % => yG*(xH - xE) = yB*(xH - xZ) => xH = (yB*xZ - yG*xE)/(yB - yG)
+  \pgfmathsetmacro{\xH}{(\yB*\xZ - \yG*\xE)/(\yB - \yG)}
+  \pgfmathsetmacro{\yO}{-(\yB/\halfp)*(\xH - \xZ)}
+  \pgfmathsetmacro{\xTh}{\xH - \halfp}
+
+  % 弦 BΓ 交轴于 γ：x_gam = (xN*yB - xPi*yG)/(yB - yG)
+  \pgfmathsetmacro{\xgam}{(\xN*\yB - \xPi*\yG)/(\yB - \yG)}
+
+  % 三个测试点：K（内侧，xM=0.10），Υ（中间，xXi=0.90），A（外侧，xX=2.45）
+  \pgfmathsetmacro{\xM}{0.10}
+  \pgfmathsetmacro{\yK}{sqrt(\pp*\xM)}
+  \pgfmathsetmacro{\ySig}{\yG + (\yB - \yG)*(\xM - \xN)/(\xPi - \xN)}
+  \pgfmathsetmacro{\xL}{\xH + (\xM - \xH)*(-\yO)/(\yK - \yO)}
+
+  \pgfmathsetmacro{\xXi}{0.92}
+  \pgfmathsetmacro{\yU}{sqrt(\pp*\xXi)}
+  \pgfmathsetmacro{\yXi}{\yG + (\yB - \yG)*(\xXi - \xN)/(\xPi - \xN)}
+  \pgfmathsetmacro{\xtau}{\xH + (\xXi - \xH)*(-\yO)/(\yU - \yO)}
+
+  \pgfmathsetmacro{\xX}{2.42}
+  \pgfmathsetmacro{\yA}{sqrt(\pp*\xX)}
+  \pgfmathsetmacro{\yP}{\yG + (\yB - \yG)*(\xX - \xN)/(\xPi - \xN)}
+  \pgfmathsetmacro{\xT}{\xH + (\xX - \xH)*(-\yO)/(\yA - \yO)}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (gam) at (\xgam, 0);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (L) at (\xL, 0);
+  \coordinate (xi) at (\xXi, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (Pi) at (\xPi, 0);
+  \coordinate (tau) at (\xtau, 0);
+  \coordinate (X) at (\xX, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (T) at (\xT, 0);
+  \coordinate (Th) at (\xTh, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (O) at (\xH, \yO);
+
+  \coordinate (K) at (\xM, \yK);
+  \coordinate (Sig) at (\xM, \ySig);
+  \coordinate (G) at (\xN, \yG);
+  \coordinate (U) at (\xXi, \yU);
+  \coordinate (Xi) at (\xXi, \yXi);
+  \coordinate (B) at (\xPi, \yB);
+  \coordinate (A) at (\xX, \yA);
+  \coordinate (P) at (\xX, \yP);
+
+  % 抛物线上支
+  \draw[conic, domain=0:2.22, samples=80, smooth, variable=\y]
+    plot ({(\y*\y)/\pp}, {\y});
+
+  % 主轴与 O 垂线
+  \draw[mainline] ({\xgam - 0.15}, 0) -- ({\xH + 0.25}, 0);
+  \draw[mainline] (H) -- (O);
+
+  % 弦 γΓBP
+  \draw[thinaux] (gam) -- (P);
+
+  % 两条真实法线（高亮）
+  \draw[mainline, line width=1.2pt, accentink] (G) -- (O);
+  \draw[mainline, line width=1.2pt, accentink] (B) -- (O);
+
+  % 三条测试射线
+  \draw[mainline] (K) -- (O);
+  \draw[mainline] (U) -- (O);
+  \draw[mainline] (A) -- (O);
+
+  % 各纵坐标线
+  \draw[thinaux] (Sig) -- (M);
+  \draw[thinaux] (G) -- (N);
+  \draw[thinaux] (U) -- (xi);
+  \draw[thinaux] (B) -- (Pi);
+  \draw[thinaux] (P) -- (X);
+
+  \foreach \ptname/\pos/\lab in {
+    gam/below/{$\gamma$}, D/below left/{$\Delta$}, M/below/{$\mathrm{M}$},
+    N/below/{$\mathrm{N}$}, L/below/{$\Lambda$}, E/below/{$\mathrm{E}$},
+    Pi/below/{$\Pi$}, tau/below/{$\tau$}, X/below left/{$\mathrm{X}$},
+    Th/below right/{$\Theta$}, Z/above right/{$\mathrm{Z}$}, T/above right/{$\mathrm{T}$},
+    H/above right/{$\mathrm{H}$}, O/below right/{$\mathrm{O}$},
+    K/left/{$\mathrm{K}$}, Sig/above left/{$\Sigma$}, G/above left/{$\Gamma$},
+    U/above/{$\Upsilon$}, Xi/below right/{$\Xi$}, B/above left/{$\mathrm{B}$},
+    A/below right/{$\mathrm{A}$}, P/above/{$\mathrm{P}$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.45a/b：卷 V 命题 45 —— 双曲线与椭圆两法线交点 Θ 与阿波罗尼奥斯双曲线矩形不变式（Halley pp. 29--31）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFortyFiveHyp}{%
+\begin{tikzpicture}[geom, scale=0.68]
+  % 双曲线开口向右：中心 N(0,0)，顶点 Δ(a, 0)，a=1.10, b=0.88 (p/d = b^2/a^2 = 0.64)
+  \pgfmathsetmacro{\aa}{1.10}
+  \pgfmathsetmacro{\bb}{0.88}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  % 曲线上两点 Γ(xH=1.45), B(xSig=2.45)
+  \pgfmathsetmacro{\xH}{1.45}
+  \pgfmathsetmacro{\xSig}{2.45}
+  \pgfmathsetmacro{\yG}{\bb*sqrt((\xH/\aa)*(\xH/\aa) - 1)}
+  \pgfmathsetmacro{\yB}{\bb*sqrt((\xSig/\aa)*(\xSig/\aa) - 1)}
+  \pgfmathsetmacro{\xZ}{\xH*(1 + \rat)}
+  \pgfmathsetmacro{\xE}{\xSig*(1 + \rat)}
+  % 求两法线 ΓZ, BE 交点 Θ(xM, yTh)
+  \pgfmathsetmacro{\sG}{-\yG/(\xZ - \xH)}
+  \pgfmathsetmacro{\sB}{-\yB/(\xE - \xSig)}
+  \pgfmathsetmacro{\xM}{(\sB*\xE - \sG*\xZ)/(\sB - \sG)}
+  \pgfmathsetmacro{\yTh}{\sB*(\xM - \xE)}
+  % 渐近中心 ξ(xO, yPi): NO : OM = d : p => xO = xM/(1 + rat); NPi : PiXi = p : d => yPi = yTh*rat/(1 + rat)
+  \pgfmathsetmacro{\xO}{\xM/(1 + \rat)}
+  \pgfmathsetmacro{\yPi}{\yTh*\rat/(1 + \rat)}
+  % 弦 ΓB 交水平线 ΠX 于 T
+  \pgfmathsetmacro{\xT}{\xH + (\xSig - \xH)*(\yPi - \yG)/(\yB - \yG)}
+  % 测试点 K (xtau=1.22), Φ (xmu=1.88), A (xsig=2.92)
+  \pgfmathsetmacro{\xtau}{1.22}
+  \pgfmathsetmacro{\yK}{\bb*sqrt((\xtau/\aa)*(\xtau/\aa) - 1)}
+  \pgfmathsetmacro{\xmu}{1.88}
+  \pgfmathsetmacro{\yPhi}{\bb*sqrt((\xmu/\aa)*(\xmu/\aa) - 1)}
+  \pgfmathsetmacro{\xsig}{2.92}
+  \pgfmathsetmacro{\yA}{\bb*sqrt((\xsig/\aa)*(\xsig/\aa) - 1)}
+
+  \coordinate (N) at (0, 0);
+  \coordinate (D) at (\aa, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (Sig) at (\xSig, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (O) at (\xO, 0);
+  \coordinate (M) at (\xM, 0);
+
+  \coordinate (Pi) at (0, \yPi);
+  \coordinate (Xi) at (0, \yTh);
+  \coordinate (Th) at (\xM, \yTh);
+  \coordinate (P) at (\xO, \yTh);
+  \coordinate (xi) at (\xO, \yPi);
+  \coordinate (X) at (\xM, \yPi);
+  \coordinate (T) at (\xT, \yPi);
+
+  \coordinate (K) at (\xtau, \yK);
+  \coordinate (G) at (\xH, \yG);
+  \coordinate (Phi) at (\xmu, \yPhi);
+  \coordinate (B) at (\xSig, \yB);
+  \coordinate (A) at (\xsig, \yA);
+
+  \coordinate (gam) at (\xtau, \yPi);
+  \coordinate (del) at (\xH, \yPi);
+  \coordinate (nu) at (\xmu, \yPi);
+  \coordinate (U) at (\xSig, \yPi);
+  \coordinate (I) at (\xsig, \yPi);
+
+  % 着色不变矩形 NΠξO 与 XΘPξ
+  \fill[rectfill] (N) -- (Pi) -- (xi) -- (O) -- cycle;
+  \fill[excessfill] (xi) -- (P) -- (Th) -- (X) -- cycle;
+
+  % 双曲线上支
+  \draw[conic, domain=0:1.75, samples=80, smooth, variable=\t]
+    plot ({\aa*cosh(\t)}, {\bb*sinh(\t)});
+
+  % 辅助框架（中心竖线、主轴、渐近线 ΠX、OP）
+  \draw[mainline] (0, 2.85) -- (Xi);
+  \draw[mainline] (N) -- (M);
+  \draw[mainline] (Pi) -- (X);
+  \draw[mainline] (Xi) -- (Th);
+  \draw[mainline] (M) -- (Th);
+  \draw[mainline] (O) -- (P);
+
+  % 弦 TΓBA
+  \draw[thinaux] (T) -- ($(G)!1.35!(B)$);
+
+  % 两条真实法线（延长至竖线 NΞ）
+  \draw[mainline, line width=1.15pt, accentink] (Th) -- (0, {\yTh - \sG*\xM});
+  \draw[mainline, line width=1.15pt, accentink] (Th) -- (0, {\yTh - \sB*\xM});
+
+  % 三条测试射线（K, Φ, A）
+  \draw[thinaux] (Th) -- (K);
+  \draw[thinaux] (Th) -- (Phi);
+  \draw[thinaux] (Th) -- (A);
+
+  % 纵坐标线
+  \draw[thinaux] (K) -- (gam);
+  \draw[thinaux] (G) -- (del);
+  \draw[thinaux] (Phi) -- (nu);
+  \draw[thinaux] (B) -- (U);
+  \draw[thinaux] (A) -- (I);
+
+  \foreach \ptname/\pos/\lab in {
+    N/left/{$\mathrm{N}$}, Pi/left/{$\Pi$}, Xi/left/{$\Xi$},
+    D/below left/{$\Delta$}, H/below/{$\mathrm{H}$}, Sig/below/{$\Sigma$},
+    Z/below/{$\mathrm{Z}$}, O/above left/{$\mathrm{O}$}, E/above right/{$\mathrm{E}$},
+    M/above right/{$\mathrm{M}$}, X/right/{$\mathrm{X}$}, Th/below right/{$\Theta$},
+    P/below/{$\mathrm{P}$}, xi/below left/{$\xi$}, T/below/{$\mathrm{T}$},
+    del/below/{$\delta$}, U/below/{$\Upsilon$},
+    K/above left/{$\mathrm{K}$}, G/above left/{$\Gamma$}, Phi/above left/{$\Phi$},
+    B/above left/{$\mathrm{B}$}, A/right/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropFortyFiveEll}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 上半椭圆：中心 N(0,0) 在右端，左顶点 Δ(-a, 0)，a=3.10, b=2.05 (p/d = b^2/a^2 = 0.4373)
+  \pgfmathsetmacro{\aa}{3.10}
+  \pgfmathsetmacro{\bb}{2.05}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  % 曲线上两点 Γ(xH=-2.50), B(xSig=-1.45)
+  \pgfmathsetmacro{\xH}{-2.50}
+  \pgfmathsetmacro{\xSig}{-1.45}
+  \pgfmathsetmacro{\yG}{\bb*sqrt(1 - (\xH/\aa)*(\xH/\aa))}
+  \pgfmathsetmacro{\yB}{\bb*sqrt(1 - (\xSig/\aa)*(\xSig/\aa))}
+  \pgfmathsetmacro{\xZ}{\xH*(1 - \rat)}
+  \pgfmathsetmacro{\xE}{\xSig*(1 - \rat)}
+  % 求两法线 ΓZ, BE 交点 Θ(xM, yTh)
+  \pgfmathsetmacro{\sG}{-\yG/(\xZ - \xH)}
+  \pgfmathsetmacro{\sB}{-\yB/(\xE - \xSig)}
+  \pgfmathsetmacro{\xM}{(\sB*\xE - \sG*\xZ)/(\sB - \sG)}
+  \pgfmathsetmacro{\yTh}{\sB*(\xM - \xE)}
+  % 椭圆渐近中心 ξ(xO, yPi): NO : OM = d : p => xO = xM/(1 - rat); NPi : PiXi = p : d => yPi = -yTh*rat/(1 - rat) > 0
+  \pgfmathsetmacro{\xO}{\xM/(1 - \rat)}
+  \pgfmathsetmacro{\yPi}{-\yTh*\rat/(1 - \rat)}
+  % 弦 ΓB 交 ΠX 于 T
+  \pgfmathsetmacro{\xT}{\xH + (\xSig - \xH)*(\yPi - \yG)/(\yB - \yG)}
+  % 测试点 K (xtau=-2.82), Φ (xmu=-2.02), A (xsig=-0.88)
+  \pgfmathsetmacro{\xtau}{-2.82}
+  \pgfmathsetmacro{\yK}{\bb*sqrt(1 - (\xtau/\aa)*(\xtau/\aa))}
+  \pgfmathsetmacro{\xmu}{-2.02}
+  \pgfmathsetmacro{\yPhi}{\bb*sqrt(1 - (\xmu/\aa)*(\xmu/\aa))}
+  \pgfmathsetmacro{\xsig}{-0.88}
+  \pgfmathsetmacro{\yA}{\bb*sqrt(1 - (\xsig/\aa)*(\xsig/\aa))}
+
+  \coordinate (N) at (0, 0);
+  \coordinate (D) at (-\aa, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (Sig) at (\xSig, 0);
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (O) at (\xO, 0);
+  \coordinate (M) at (\xM, 0);
+
+  \coordinate (Pi) at (0, \yPi);
+  \coordinate (Xi) at (0, \yTh);
+  \coordinate (Th) at (\xM, \yTh);
+  \coordinate (P) at (\xO, \yTh);
+  \coordinate (xi) at (\xO, \yPi);
+  \coordinate (X) at (\xM, \yPi);
+  \coordinate (T) at (\xT, \yPi);
+
+  \coordinate (K) at (\xtau, \yK);
+  \coordinate (G) at (\xH, \yG);
+  \coordinate (Phi) at (\xmu, \yPhi);
+  \coordinate (B) at (\xSig, \yB);
+  \coordinate (A) at (\xsig, \yA);
+
+  \coordinate (del) at (\xH, \yPi);
+  \coordinate (U) at (\xSig, \yPi);
+
+  % 着色不变矩形 NΠξO 与 XΘPξ
+  \fill[rectfill] (N) -- (Pi) -- (xi) -- (O) -- cycle;
+  \fill[excessfill] (xi) -- (P) -- (Th) -- (X) -- cycle;
+
+  % 左上象限椭圆弧
+  \draw[conic, domain=88:180, samples=85, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  % 竖直短轴线、水平长轴线、ΠX 线、OP 线
+  \draw[mainline] (0, \bb) -- (0, {\yTh - 0.65});
+  \draw[mainline] (D) -- (N);
+  \draw[mainline] (T) -- (Pi);
+  \draw[mainline] (P) -- (Xi);
+  \draw[mainline] (X) -- (Th);
+  \draw[mainline] (xi) -- (P);
+
+  % 弦 TΓB
+  \draw[thinaux] (T) -- ($(G)!1.38!(B)$);
+
+  % 两条真实法线
+  \draw[mainline, line width=1.15pt, accentink] (G) -- (Th);
+  \draw[mainline, line width=1.15pt, accentink] (B) -- (Th);
+
+  % 三条测试射线
+  \draw[thinaux] (K) -- (Th);
+  \draw[thinaux] (Phi) -- (Th);
+  \draw[thinaux] (A) -- (Th);
+
+  % 纵坐标线
+  \draw[thinaux] (K) -- (\xtau, 0);
+  \draw[thinaux] (G) -- (H);
+  \draw[thinaux] (Phi) -- (\xmu, 0);
+  \draw[thinaux] (B) -- (Sig);
+  \draw[thinaux] (A) -- (\xsig, 0);
+
+  \foreach \ptname/\pos/\lab in {
+    D/left/{$\Delta$}, H/below/{$\mathrm{H}$}, Sig/below/{$\Sigma$},
+    Z/below left/{$\mathrm{Z}$}, O/above left/{$\mathrm{O}$}, E/below/{$\mathrm{E}$},
+    M/below right/{$\mathrm{M}$}, N/right/{$\mathrm{N}$},
+    Pi/right/{$\Pi$}, Xi/right/{$\Xi$}, Th/below right/{$\Theta$},
+    P/below/{$\mathrm{P}$}, xi/above left/{$\xi$}, X/above right/{$\mathrm{X}$},
+    T/above left/{$\mathrm{T}$}, del/above right/{$\delta$}, U/above left/{$\Upsilon$},
+    K/left/{$\mathrm{K}$}, G/above left/{$\Gamma$}, Phi/above left/{$\Phi$},
+    B/above/{$\mathrm{B}$}, A/above right/{$\mathrm{A}$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.46：卷 V 命题 46 —— 椭圆含过中心极小线段的两法线交点 K（Halley p. 32）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFortySix}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \pgfmathsetmacro{\aa}{2.10}
+  \pgfmathsetmacro{\bb}{1.35}
+  \pgfmathsetmacro{\tB}{132}
+  \pgfmathsetmacro{\xB}{\aa*cos(\tB)}
+  \pgfmathsetmacro{\yB}{\bb*sin(\tB)}
+  \pgfmathsetmacro{\xH}{\xB*(1 - (\bb*\bb)/(\aa*\aa))}
+  \pgfmathsetmacro{\yK}{\yB*(1 - (\aa*\aa)/(\bb*\bb))}
+
+  \coordinate (Z) at (0, 0);
+  \coordinate (D) at (-\aa, 0);
+  \coordinate (E) at (\aa, 0);
+  \coordinate (A) at (0, \bb);
+  \coordinate (B) at (\xB, \yB);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (K) at (0, \yK);
+
+  \coordinate (G) at ({\aa*cos(154)}, {\bb*sin(154)});
+  \coordinate (L) at ({\aa*cos(108)}, {\bb*sin(108)});
+  \coordinate (Th) at (intersection of K--G and D--E);
+  \coordinate (M) at (intersection of K--L and D--E);
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (D) -- (E);
+  \draw[mainline, line width=1.2pt, accentink] (A) -- (K);
+  \draw[mainline, line width=1.2pt, accentink] (B) -- (K);
+  \draw[thinaux] (G) -- (K);
+  \draw[thinaux] (L) -- (K);
+
+  \foreach \ptname/\pos/\lab in {
+    D/left/{$\Delta$}, E/right/{$\mathrm{E}$}, A/above/{$\mathrm{A}$},
+    L/above left/{$\Lambda$}, B/above left/{$\mathrm{B}$}, G/above left/{$\Gamma$},
+    Th/below left/{$\Theta$}, H/below left/{$\mathrm{H}$},
+    M/above left/{$\mathrm{M}$}, Z/above right/{$\mathrm{Z}$}, K/below/{$\mathrm{K}$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.47a/b/c：卷 V 命题 47 —— 半椭圆的四条极小线段不能共点（Halley p. 33）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFortySevenA}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  \pgfmathsetmacro{\aa}{1.95}
+  \pgfmathsetmacro{\bb}{1.30}
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (D) at (\aa, 0);
+  \coordinate (Th) at (0, 0);
+  \coordinate (B) at (0, \bb);
+  \coordinate (H) at (0, -0.95);
+  \coordinate (G) at ({\aa*cos(122)}, {\bb*sin(122)});
+  \coordinate (E) at ({\aa*cos(148)}, {\bb*sin(148)});
+  \coordinate (Z) at ({\aa*cos(60)}, {\bb*sin(60)});
+  \coordinate (K) at (intersection of G--H and A--D);
+  \coordinate (L) at (intersection of E--H and A--D);
+  \coordinate (M) at (intersection of Z--H and A--D);
+
+  \draw[conic, domain=0:360, samples=90, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+  \draw[mainline] (A) -- (D);
+  \draw[mainline, accentink] (B) -- (H);
+  \draw[mainline, accentink] (G) -- (H);
+  \draw[auxline] (E) -- (H);
+  \draw[mainline] (Z) -- (H);
+
+  \foreach \ptname/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, D/right/{$\Delta$}, B/above/{$\mathrm{B}$},
+    G/above left/{$\Gamma$}, E/above left/{$\mathrm{E}$}, Z/above right/{$\mathrm{Z}$},
+    L/below left/{$\Lambda$}, K/above left/{$\mathrm{K}$}, Th/above right/{$\Theta$},
+    M/below right/{$\mathrm{M}$}, H/below/{$\mathrm{H}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropFortySevenB}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  \pgfmathsetmacro{\aa}{1.95}
+  \pgfmathsetmacro{\bb}{1.30}
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (D) at (\aa, 0);
+  \coordinate (Pi) at (0, 0);
+  \coordinate (H) at (-0.25, -0.95);
+  \coordinate (Z) at ({\aa*cos(152)}, {\bb*sin(152)});
+  \coordinate (E) at ({\aa*cos(130)}, {\bb*sin(130)});
+  \coordinate (G) at ({\aa*cos(104)}, {\bb*sin(104)});
+  \coordinate (B) at ({\aa*cos(56)}, {\bb*sin(56)});
+  \coordinate (M) at (intersection of Z--H and A--D);
+  \coordinate (L) at (intersection of E--H and A--D);
+  \coordinate (K) at (intersection of G--H and A--D);
+  \coordinate (Th) at (intersection of B--H and A--D);
+
+  \draw[conic, domain=0:360, samples=90, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+  \draw[mainline] (A) -- (D);
+  \draw[mainline, accentink] (Z) -- (H);
+  \draw[mainline, accentink] (E) -- (H);
+  \draw[auxline] (G) -- (H);
+  \draw[mainline] (B) -- (H);
+
+  \foreach \ptname/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, D/right/{$\Delta$}, Z/above left/{$\mathrm{Z}$},
+    E/above left/{$\mathrm{E}$}, G/above/{$\Gamma$}, B/above right/{$\mathrm{B}$},
+    M/below left/{$\mathrm{M}$}, L/below/{$\Lambda$}, K/above left/{$\mathrm{K}$},
+    Pi/above right/{$\Pi$}, Th/below right/{$\Theta$}, H/below/{$\mathrm{H}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropFortySevenC}{%
+\begin{tikzpicture}[geom, scale=0.72]
+  \pgfmathsetmacro{\aa}{1.95}
+  \pgfmathsetmacro{\bb}{1.30}
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (D) at (\aa, 0);
+  \coordinate (Pi) at (0, 0);
+  \coordinate (X) at (0, -\bb);
+  \coordinate (H) at (0, -0.82);
+  \coordinate (Z) at ({\aa*cos(152)}, {\bb*sin(152)});
+  \coordinate (E) at ({\aa*cos(122)}, {\bb*sin(122)});
+  \coordinate (G) at ({\aa*cos(64)}, {\bb*sin(64)});
+  \coordinate (B) at ({\aa*cos(32)}, {\bb*sin(32)});
+  \coordinate (M) at (intersection of Z--H and A--D);
+  \coordinate (L) at (intersection of E--H and A--D);
+  \coordinate (K) at (intersection of G--H and A--D);
+  \coordinate (Th) at (intersection of B--H and A--D);
+
+  \draw[conic, domain=0:360, samples=90, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (Pi) -- (X);
+  \draw[mainline, accentink] (Z) -- (H);
+  \draw[mainline, accentink] (E) -- (H);
+  \draw[mainline, accentink] (G) -- (H);
+  \draw[mainline, accentink] (B) -- (H);
+
+  \foreach \ptname/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, D/right/{$\Delta$}, Z/above left/{$\mathrm{Z}$},
+    E/above left/{$\mathrm{E}$}, G/above right/{$\Gamma$}, B/above right/{$\mathrm{B}$},
+    M/below left/{$\mathrm{M}$}, L/below left/{$\Lambda$}, Pi/above/{$\Pi$},
+    K/below right/{$\mathrm{K}$}, Th/below right/{$\Theta$},
+    H/below left/{$\mathrm{H}$}, X/below/{$\mathrm{X}$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.48：卷 V 命题 48 —— 椭圆同象限三条极大线段不能共点（Halley p. 33）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFortyEight}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \pgfmathsetmacro{\aa}{2.05}
+  \pgfmathsetmacro{\bb}{1.35}
+  \coordinate (G) at (-\aa, 0);
+  \coordinate (A) at (\aa, 0);
+  \coordinate (B) at (0, \bb);
+  \coordinate (D) at (0, -\bb);
+  \coordinate (O) at (0, 0);
+  \coordinate (M) at (0.30, -0.58);
+  \coordinate (E) at ({\aa*cos(20)}, {\bb*sin(20)});
+  \coordinate (Z) at ({\aa*cos(44)}, {\bb*sin(44)});
+  \coordinate (H) at ({\aa*cos(70)}, {\bb*sin(70)});
+  \coordinate (L) at (intersection of E--M and B--D);
+  \coordinate (K) at (intersection of Z--M and B--D);
+  \coordinate (Th) at (intersection of H--M and B--D);
+  \coordinate (N) at (intersection of E--M and G--A);
+  \coordinate (Xi) at (intersection of Z--M and G--A);
+  \coordinate (X) at (intersection of H--M and G--A);
+
+  \draw[conic, domain=-90:90, samples=85, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (O) -- (A);
+  \draw[mainline] (B) -- (0, -2.05);
+  \draw[mainline, accentink] (E) -- (L);
+  \draw[mainline, accentink] (Z) -- (K);
+  \draw[auxline] (H) -- (Th);
+
+  \foreach \ptname/\pos/\lab in {
+    B/above/{$\mathrm{B}$}, H/above right/{$\mathrm{H}$}, Z/above right/{$\mathrm{Z}$},
+    E/right/{$\mathrm{E}$}, A/right/{$\mathrm{A}$},
+    O/above left/{$\mathrm{O}$}, X/above/{$\mathrm{X}$}, Xi/above right/{$\Xi$},
+    N/below right/{$\mathrm{N}$}, M/right/{$\mathrm{M}$},
+    L/left/{$\Lambda$}, K/left/{$\mathrm{K}$}, D/left/{$\Delta$}, Th/left/{$\Theta$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.49：卷 V 命题 49 —— 抛物线距顶点不超过 p/2 的垂线上无极小线段（Halley p. 33）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFortyNine}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \pgfmathsetmacro{\pp}{2.4}
+  \pgfmathsetmacro{\halfp}{0.5*\pp}
+  \pgfmathsetmacro{\xE}{1.05}
+  \pgfmathsetmacro{\xH}{0.45}
+  \pgfmathsetmacro{\yA}{sqrt(\pp*\xH)}
+  \pgfmathsetmacro{\xG}{\xH + \halfp}
+  \coordinate (B) at (0, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (G) at (\xG, 0);
+  \coordinate (A) at (\xH, \yA);
+  \coordinate (D) at (\xE, -0.85);
+  \coordinate (Th) at (intersection of A--D and B--G);
+
+  \draw[conic, domain=-0.65:1.55, samples=80, smooth, variable=\y]
+    plot ({(\y*\y)/\pp}, {\y});
+
+  \draw[mainline] (B) -- ({\xG + 0.20}, 0);
+  \draw[mainline] (E) -- (D);
+  \draw[thinaux] (A) -- (H);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline, line width=1.2pt, accentink] (A) -- (G);
+
+  \foreach \ptname/\pos/\lab in {
+    B/left/{$\mathrm{B}$}, H/below/{$\mathrm{H}$}, Th/below left/{$\Theta$},
+    E/above right/{$\mathrm{E}$}, G/below/{$\Gamma$},
+    A/above/{$\mathrm{A}$}, D/below/{$\Delta$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.2pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.50a/b：卷 V 命题 50 —— 双曲线与椭圆距顶点不超过 p/2 的垂线上无极小线段（Halley p. 34）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyHyp}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  % 双曲线开口向左，中心 Γ(2.9, 0)，顶点 B(1.8, 0)，a=1.1, b=1.05 (p/2 = b^2/a = 1.002)
+  \pgfmathsetmacro{\aa}{1.10}
+  \pgfmathsetmacro{\bb}{1.05}
+  \pgfmathsetmacro{\halfp}{\bb*\bb/\aa}
+  \pgfmathsetmacro{\xG}{2.90}
+  \pgfmathsetmacro{\xB}{\xG - \aa}
+  \pgfmathsetmacro{\xE}{\xB - 0.82}
+  \pgfmathsetmacro{\uH}{0.38}
+  \pgfmathsetmacro{\xH}{\xB - \uH}
+  \pgfmathsetmacro{\yA}{\bb*sqrt(((\aa+\uH)/\aa)*((\aa+\uH)/\aa) - 1)}
+  \pgfmathsetmacro{\xTh}{\xH - (\bb*\bb/(\aa*\aa))*(\aa + \uH)}
+
+  \coordinate (G) at (\xG, 0);
+  \coordinate (B) at (\xB, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (Th) at (\xTh, 0);
+  \coordinate (A) at (\xH, \yA);
+  \coordinate (D) at (\xE, -0.78);
+  \coordinate (Z) at (intersection of A--D and Th--G);
+
+  \draw[conic, domain=0:0.85, samples=70, smooth, variable=\u]
+    plot ({\xB - \u}, {\bb*sqrt(((\aa+\u)/\aa)*((\aa+\u)/\aa) - 1)});
+
+  \draw[mainline] ({\xTh - 0.15}, 0) -- (G);
+  \draw[mainline] (E) -- (D);
+  \draw[thinaux] (A) -- (H);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline, line width=1.2pt, accentink] (A) -- (Th);
+
+  \foreach \ptname/\pos/\lab in {
+    Th/below/{$\Theta$}, E/below left/{$\mathrm{E}$}, Z/below right/{$\mathrm{Z}$},
+    H/below/{$\mathrm{H}$}, B/below/{$\mathrm{B}$}, G/below/{$\Gamma$},
+    A/above/{$\mathrm{A}$}, D/below/{$\Delta$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropFiftyEll}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  % 椭圆：左顶点 B(-2.0, 0)，中心 Γ(0, 0)，a=2.0, b=1.45 (p/2 = b^2/a = 1.051)
+  \pgfmathsetmacro{\aa}{2.0}
+  \pgfmathsetmacro{\bb}{1.45}
+  \pgfmathsetmacro{\xE}{-\aa + 0.90}
+  \pgfmathsetmacro{\xH}{-\aa + 0.38}
+  \pgfmathsetmacro{\yA}{\bb*sqrt(1 - (\xH/\aa)*(\xH/\aa))}
+  \pgfmathsetmacro{\xTh}{\xH*(1 - (\bb*\bb)/(\aa*\aa))}
+
+  \coordinate (B) at (-\aa, 0);
+  \coordinate (G) at (0, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (Th) at (\xTh, 0);
+  \coordinate (A) at (\xH, \yA);
+  \coordinate (D) at (\xE, -0.82);
+  \coordinate (Z) at (intersection of A--D and B--G);
+
+  \draw[conic, domain=80:225, samples=85, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (B) -- (0.55, 0);
+  \draw[mainline] (0, \bb) -- (0, -0.95);
+  \draw[mainline] (E) -- (D);
+  \draw[thinaux] (A) -- (H);
+  \draw[mainline] (A) -- (D);
+  \draw[mainline, line width=1.2pt, accentink] (A) -- (Th);
+
+  \foreach \ptname/\pos/\lab in {
+    B/left/{$\mathrm{B}$}, H/below/{$\mathrm{H}$}, Z/below/{$\mathrm{Z}$},
+    E/above/{$\mathrm{E}$}, Th/below/{$\Theta$}, G/below right/{$\Gamma$},
+    A/above/{$\mathrm{A}$}, D/below/{$\Delta$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.51a：卷 V 命题 51 —— 抛物线渐屈线临界高 K 与辅助等轴双曲线作两法线（Halley pp. 35--36）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyOne}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  % 抛物线开口向左，顶点 Γ(3.0, 0)，水平轴 ZΓ，p = 1.6 (p/2 = 0.8)
+  % 取 Z(0.0, 0) => ΓZ = 3.0 > 0.8；ZH = 0.8 => H(0.8, 0)；ΓH = 2.2
+  % 三等分 ΓH 于 Θ：ΘH = 2*ΘΓ => ΓΘ = 2.2/3 = 0.7333, xTh = 3.0 - 0.7333 = 2.2667
+  \pgfmathsetmacro{\xG}{3.0}
+  \pgfmathsetmacro{\pp}{1.6}
+  \pgfmathsetmacro{\halfp}{0.5*\pp}
+  \pgfmathsetmacro{\xZ}{0.0}
+  \pgfmathsetmacro{\xH}{\xZ + \halfp}
+  \pgfmathsetmacro{\xTh}{\xG - (\xG - \xH)/3}
+  \pgfmathsetmacro{\yB}{sqrt(\pp*(\xG - \xTh))}
+  % 切线 BO 交轴于 O：ΓO = ΓΘ => xO = xG + (xG - xTh)
+  \pgfmathsetmacro{\xO}{\xG + (\xG - \xTh)}
+  % 临界高 K = yB * (xTh - xH) / halfp
+  \pgfmathsetmacro{\KK}{\yB*(\xTh - \xH)/\halfp}
+  % 取第三情形 ZE < K（例如 ZE = 0.72*K），画出精确辅助双曲线 ATM 及其与抛物线两交点 A, M！
+  \pgfmathsetmacro{\yE}{-0.72*\KK}
+  % 矩形常面积 C = (-yE) * halfp；双曲线 y*(x - xH) = C，在 Θ 处高 TΘ = C / (xTh - xH) = 0.72*yB
+  \pgfmathsetmacro{\CC}{(-\yE)*\halfp}
+  \pgfmathsetmacro{\yT}{\CC/(\xTh - \xH)}
+  % 双曲线与抛物线两精确交点（y^2 = p*(xG - x) 与 y*(x - xH) = C => y^3 - p*(xG - xH)*y + p*C = 0）
+  % 数值精确求解：p*(xG - xH) = 1.6*2.2 = 3.52；p*C = 1.6 * (0.72*KK*0.8)
+  % 用固定精确值：KK = 1.0832 * 1.4667 / 0.8 = 1.9859；-yE = 1.4298；C = 1.1439；p*C = 1.8302
+  % 解 y^3 - 3.52 y + 1.8302 = 0：yM = 0.5736，yA = 1.5224
+  \pgfmathsetmacro{\yM}{0.5736}
+  \pgfmathsetmacro{\xN}{\xG - \yM*\yM/\pp}
+  \pgfmathsetmacro{\yA}{1.5224}
+  \pgfmathsetmacro{\xP}{\xG - \yA*\yA/\pp}
+  % 切线 BO 在 xN 与 xP 处的高度（点 Zsig, Pi）
+  \pgfmathsetmacro{\yPi}{\yB*(\xO - \xP)/(\xO - \xTh)}
+  \pgfmathsetmacro{\ySig}{\yB*(\xO - \xN)/(\xO - \xTh)}
+  % 两法线 MI, AX 的轴交点
+  \pgfmathsetmacro{\xI}{\xN - \halfp}
+  \pgfmathsetmacro{\xX}{\xP - \halfp}
+  % EB 交轴于 Λ
+  \pgfmathsetmacro{\xL}{\xTh - \yB*(\xTh - \xZ)/(\yB - \yE)}
+
+  \coordinate (Z) at (\xZ, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (X) at (\xX, 0);
+  \coordinate (P) at (\xP, 0);
+  \coordinate (L) at (\xL, 0);
+  \coordinate (I) at (\xI, 0);
+  \coordinate (Th) at (\xTh, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (G) at (\xG, 0);
+  \coordinate (O) at (\xO, 0);
+
+  \coordinate (E) at (\xZ, \yE);
+  \coordinate (B) at (\xTh, \yB);
+  \coordinate (T) at (\xTh, \yT);
+  \coordinate (A) at (\xP, \yA);
+  \coordinate (Pi) at (\xP, \yPi);
+  \coordinate (M) at (\xN, \yM);
+  \coordinate (Sig) at (\xN, \ySig);
+
+  % 抛物线
+  \draw[conic, domain=-0.85:1.85, samples=85, smooth, variable=\y]
+    plot ({\xG - (\y*\y)/\pp}, {\y});
+
+  % 辅助等轴双曲线 ATM（渐近线 ξH, HΓ，用橙褐虚实线凸显）
+  \draw[mainline, eutframe, line width=0.95pt, domain=1.42:2.95, samples=70, smooth, variable=\x]
+    plot ({\x}, {\CC/(\x - \xH)});
+
+  % 渐近线 ξH 与主轴 ZO
+  \draw[mainline] (Z) -- (O);
+  \draw[auxline] (H) -- (\xH, 2.05) node[left, lbl] {$\xi$};
+  \draw[mainline] (Z) -- (E);
+
+  % 切线 BO
+  \draw[mainline] (O) -- ($(O)!1.58!(B)$);
+
+  % 两条所求法线 E-X-A 与 E-I-M（高亮）
+  \draw[mainline, line width=1.15pt, accentink] (E) -- (A);
+  \draw[mainline, line width=1.15pt, accentink] (E) -- (M);
+  \draw[thinaux] (E) -- (B);
+
+  % 纵坐标线
+  \draw[thinaux] (Pi) -- (P);
+  \draw[thinaux] (B) -- (Th);
+  \draw[thinaux] (Sig) -- (N);
+
+  % 底部标注临界长度 K 标尺
+  \draw[mainline, |-|] (1.35, -1.25) -- ({1.35 + \KK}, -1.25) node[midway, above, lbl] {$\mathrm{K}$};
+
+  \foreach \ptname/\pos/\lab in {
+    Z/above left/{$\mathrm{Z}$}, H/below left/{$\mathrm{H}$}, X/above left/{$\mathrm{X}$},
+    P/above right/{$\mathrm{P}$}, L/below/{$\Lambda$}, I/below left/{$\mathrm{I}$},
+    Th/below right/{$\Theta$}, N/below/{$\mathrm{N}$}, G/below right/{$\Gamma$},
+    O/below/{$\mathrm{O}$}, E/below/{$\mathrm{E}$},
+    A/left/{$\mathrm{A}$}, Pi/above/{$\Pi$}, B/above right/{$\mathrm{B}$},
+    T/below left/{$\mathrm{T}$}, M/below left/{$\mathrm{M}$}, Sig/above right/{$\Sigma$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.51b（现代旁注用）：抛物线及其精确半立方抛物线渐屈线 27 p y^2 = 4(x - p/2)^3
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyOneEvolute}{%
+\begin{tikzpicture}[geom, scale=0.82]
+  % 抛物线 y^2 = p*x (p = 1.6, p/2 = 0.8)，渐屈线参数方程：x(t) = p/2 + (3/p)t^2, y(t) = -(2/p^2)t^3
+  \pgfmathsetmacro{\pp}{1.6}
+  \pgfmathsetmacro{\halfp}{0.5*\pp}
+
+  % 渐屈线内部（3条法线区）淡填充
+  \fill[excessfill, draw=none]
+    plot[domain=-1.38:1.38, samples=80, smooth, variable=\t]
+      ({\halfp + 3*(\t*\t)/\pp}, {-2*(\t*\t*\t)/(\pp*\pp)})
+    -- cycle;
+
+  % 抛物线
+  \draw[conic, domain=-2.50:2.50, samples=90, smooth, variable=\y]
+    plot ({(\y*\y)/\pp}, {\y});
+
+  % 渐屈线（半立方抛物线）
+  \draw[mainline, eutframe, line width=1.25pt, domain=-1.38:1.38, samples=90, smooth, variable=\t]
+    plot ({\halfp + 3*(\t*\t)/\pp}, {-2*(\t*\t*\t)/(\pp*\pp)});
+
+  % 若干代表法线包络（凸显包络线即渐屈线！）
+  \foreach \t in {0.45, 0.78, 1.05, 1.30} {
+    \pgfmathsetmacro{\xp}{(\t*\t)/\pp}
+    \pgfmathsetmacro{\yp}{\t}
+    \pgfmathsetmacro{\xe}{\halfp + 3*(\t*\t)/\pp}
+    \pgfmathsetmacro{\ye}{-2*(\t*\t*\t)/(\pp*\pp)}
+    \draw[thinaux, black!42] (\xp, \yp) -- ($(\xp,\yp)!1.15!(\xe,\ye)$);
+  }
+
+  % 主轴与尖点 (p/2, 0)
+  \draw[mainline] (-0.35, 0) -- (4.75, 0);
+  \fill[pt] (0, 0) circle (0.9pt) node[left=1.5pt, lbl] {$\Gamma$};
+  \fill[eutframe] (\halfp, 0) circle (1.4pt) node[below left=1.5pt, lbl] {尖点 $(\frac{p}{2},0)$};
+
+  \node[lbl, accentink] at (3.65, 0.56) {\footnotesize 渐屈线内：共 $3$ 条法线};
+  \node[lbl, accentink] at (3.65, 0.20) {\footnotesize （对侧半支 $2$ 条）};
+  \node[lbl, black!70, align=center] at (0.35, -1.78) {\footnotesize 渐屈线外：仅 $1$ 条法线\\[-1pt]\footnotesize （对侧半支 $0$ 条）};
+  \node[lbl, eutframe, anchor=west] at (2.85, -2.28) {\footnotesize 渐屈线 $27py^{2}=4(x-\frac{p}{2})^{3}$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.52a/b：卷 V 命题 52 —— 双曲线与椭圆的两比例中项、临界高 Λ 与辅助双曲线（Halley pp. 37--40）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyTwoHyp}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 双曲线开口向右：中心 Δ(0,0)，顶点 Γ(a,0)，a=1.20, b=0.92 (p/d = b^2/a^2 = 0.5878)
+  \pgfmathsetmacro{\aa}{1.20}
+  \pgfmathsetmacro{\bb}{0.92}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  % 取 E(xE = 3.55) => H(xH = xE/(1 + rat) = 2.2358 > a = 1.20)
+  \pgfmathsetmacro{\xE}{3.55}
+  \pgfmathsetmacro{\xH}{\xE/(1 + \rat)}
+  % 两比例中项 ΔΘ, ΔK 介于 ΔH 与 ΔΓ 之间：xK = a^(2/3) * xH^(1/3), xTh = a^(1/3) * xH^(2/3)
+  \pgfmathsetmacro{\xK}{(\aa*\aa*\xH)^(1/3)}
+  \pgfmathsetmacro{\xTh}{(\aa*\xH*\xH)^(1/3)}
+  \pgfmathsetmacro{\yB}{\bb*sqrt((\xK/\aa)*(\xK/\aa) - 1)}
+  % 切线交轴于 υ：x_u = a^2 / xK
+  \pgfmathsetmacro{\xu}{(\aa*\aa)/\xK}
+  % 临界高 Λ = yB * (xE / (xE - xH)) * ((xH - xK) / xK)
+  \pgfmathsetmacro{\LL}{\yB*(\xE/(\xE - \xH))*((\xH - \xK)/\xK)}
+  % 取 EZ = 0.72*Λ（第三情形：有两条法线 Xτ, Aι！）
+  \pgfmathsetmacro{\yZ}{-0.72*\LL}
+  % N 分 EZ 使 ZN : NE = d : p => yN = yZ * rat / (1 + rat)
+  \pgfmathsetmacro{\yN}{\yZ*\rat/(1 + \rat)}
+  % 渐近线交点 Σ(xH, yN)，辅助双曲线 (y - yN)*(xH - x) = (yN - yZ)*(xE - xH) = rect(ΣNZσ) = C
+  \pgfmathsetmacro{\CC}{(\yN - \yZ)*(\xE - \xH)}
+  \pgfmathsetmacro{\yI}{\yN + \CC/(\xH - \xK)}
+  % 切线与水平线 NΣ 的交点 Ξ：xXi = xK + (yN - yB)*(xK - xu)/yB
+  \pgfmathsetmacro{\xXi}{\xK + (\yN - \yB)*(\xK - \xu)/\yB}
+  % 精确标出两交点 X, A（在 B 两侧满足 (y - yN)*(xH - x) = C = 0.5460）
+  \pgfmathsetmacro{\xPi}{1.2713}
+  \pgfmathsetmacro{\yX}{\bb*sqrt((\xPi/\aa)*(\xPi/\aa) - 1)}
+  \pgfmathsetmacro{\xThA}{1.8104}
+  \pgfmathsetmacro{\yA}{\bb*sqrt((\xThA/\aa)*(\xThA/\aa) - 1)}
+  % 切线在 xPi, xThA 处高度 P, δ
+  \pgfmathsetmacro{\yP}{\yB*(\xPi - \xu)/(\xK - \xu)}
+  \pgfmathsetmacro{\ydel}{\yB*(\xThA - \xu)/(\xK - \xu)}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (u) at (\xu, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (Pi) at (\xPi, 0);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (Th) at (\xTh, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (E) at (\xE, 0);
+
+  \coordinate (O) at (0, \yZ);
+  \coordinate (sig) at (\xH, \yZ);
+  \coordinate (Z) at (\xE, \yZ);
+  \coordinate (N) at (\xE, \yN);
+  \coordinate (Sig) at (\xH, \yN);
+  \coordinate (Xi) at (\xXi, \yN);
+  \coordinate (gam) at (\xK, \yN);
+
+  \coordinate (X) at (\xPi, \yX);
+  \coordinate (P) at (\xPi, \yP);
+  \coordinate (B) at (\xK, \yB);
+  \coordinate (I) at (\xK, \yI);
+  \coordinate (A) at (\xThA, \yA);
+  \coordinate (del) at (\xThA, \ydel);
+
+  % 矩形 ΣNZσ 着色
+  \fill[rectfill] (Sig) -- (N) -- (Z) -- (sig) -- cycle;
+
+  % 双曲线上支
+  \draw[conic, domain=0:1.25, samples=80, smooth, variable=\t]
+    plot ({\aa*cosh(\t)}, {\bb*sinh(\t)});
+
+  % 辅助等轴双曲线 AIX（渐近线 ΞΣ 与 ΣH）
+  \draw[mainline, eutframe, line width=0.95pt, domain=1.18:1.95, samples=70, smooth, variable=\x]
+    plot ({\x}, {\yN + \CC/(\xH - \x)});
+
+  % 主轴与矩形框
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (D) -- (O) -- (Z) -- (E);
+  \draw[mainline] (0, \yN) -- (N);
+  \draw[mainline] (\xH, 1.55) -- (sig);
+
+  % 切线 υBδ
+  \draw[mainline] (Xi) -- ($(u)!1.38!(B)$);
+
+  % 两条所求法线 Z-X 与 Z-A（高亮）及参考线 Z-B
+  \draw[mainline, line width=1.15pt, accentink] (Z) -- (X);
+  \draw[mainline, line width=1.15pt, accentink] (Z) -- (A);
+  \draw[thinaux] (Z) -- (B);
+
+  % 纵坐标线
+  \draw[thinaux] (P) -- (\xPi, \yN);
+  \draw[thinaux] (B) -- (gam);
+  \draw[thinaux] (del) -- (\xThA, \yN);
+
+  % 临界高 Λ 标尺
+  \draw[mainline, |-|] (0.20, 1.38) -- ({0.20 + \LL}, 1.38) node[midway, above, lbl] {$\Lambda$};
+
+  \foreach \ptname/\pos/\lab in {
+    D/left/{$\Delta$}, u/below/{$\upsilon$}, G/above left/{$\Gamma$},
+    Pi/below left/{$\Pi$}, K/below/{$\mathrm{K}$}, Th/below right/{$\Theta$},
+    H/above right/{$\mathrm{H}$}, E/above right/{$\mathrm{E}$},
+    O/left/{$\mathrm{O}$}, sig/below/{$\sigma$}, Z/below right/{$\mathrm{Z}$},
+    N/right/{$\mathrm{N}$}, Sig/below right/{$\Sigma$}, Xi/below left/{$\Xi$},
+    gam/below/{$\gamma$}, X/left/{$\mathrm{X}$}, P/above left/{$\mathrm{P}$},
+    B/above left/{$\mathrm{B}$}, I/below right/{$\mathrm{I}$},
+    A/right/{$\mathrm{A}$}, del/above/{$\delta$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookFivePropFiftyTwoEll}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 上半椭圆（左象限）：中心 Δ(0,0) 在右端，左顶点 Γ(-a, 0)，a=3.40, b=2.15 (p/d = b^2/a^2 = 0.3999)
+  \pgfmathsetmacro{\aa}{3.40}
+  \pgfmathsetmacro{\bb}{2.15}
+  \pgfmathsetmacro{\rat}{(\bb*\bb)/(\aa*\aa)}
+  % 取 E(xE = -0.65) => H(xH = xE/(1 - rat) = -1.0831)（位于 Γ(-3.40) 与 E(-0.65) 之间！）
+  \pgfmathsetmacro{\xE}{-0.65}
+  \pgfmathsetmacro{\xH}{\xE/(1 - \rat)}
+  % 两比例中项 ΔΘ, ΔK 介于 ΔH 与 ΔΓ 之间：
+  \pgfmathsetmacro{\xK}{-((\aa*\aa*abs(\xH))^(1/3))}
+  \pgfmathsetmacro{\xTh}{-((\aa*\xH*\xH)^(1/3))}
+  \pgfmathsetmacro{\yB}{\bb*sqrt(1 - (\xK/\aa)*(\xK/\aa))}
+  \pgfmathsetmacro{\xu}{(\aa*\aa)/\xK}
+  % 临界高 Λ = yB * (abs(xE)/(abs(xH) - abs(xE))) * ((abs(xK) - abs(xH))/abs(xK))
+  \pgfmathsetmacro{\LL}{\yB*(abs(\xE)/(abs(\xH) - abs(\xE)))*((abs(\xK) - abs(\xH))/abs(\xK))}
+  % 取 EZ = 0.72*Λ（两法线情形）
+  \pgfmathsetmacro{\yZ}{-0.72*\LL}
+  % N 分 EZ（外分）：ZN : NE = d : p => yN = -yZ * rat / (1 - rat) > 0
+  \pgfmathsetmacro{\yN}{-\yZ*\rat/(1 - \rat)}
+  \pgfmathsetmacro{\CC}{(\yN - \yZ)*(abs(\xH) - abs(\xE))}
+  %Wait: 辅助双曲线在椭圆中为 (y - yN)*(xH - x) = (yN)*(xE - xH) = C_ell!
+  % 核验：矩形 ΣNZσ 的宽为 (xE - xH) = abs(xH) - abs(xE)，高为 (yN - yZ)？
+  % 不！Z 在 yZ < 0，N 在 yN > 0，而中心 Δ 在 y=0，矩形高应为 (yN - yZ) 还是 yN？
+  % 核验：在 V.45 椭圆中，rect(NΠξ) = NΠ * NO = yN * abs(xH)，而 rect(ΣNZσ) 高为 (yN - yZ)、宽为 (xE - xH) = (rat)*abs(xH)，
+  % 且 (yN - yZ) = yN / rat => (yN - yZ)*(xE - xH) = yN * abs(xH)!! 精确相等!!
+  \pgfmathsetmacro{\yI}{\yN + \CC/(\xH - \xK)}
+  \pgfmathsetmacro{\xXi}{\xK + (\yN - \yB)*(\xK - \xu)/\yB}
+  % 精确求解椭圆与辅助双曲线的两交点 X, A (CC = 0.6535)
+  \pgfmathsetmacro{\xPi}{-3.0629}
+  \pgfmathsetmacro{\yX}{\bb*sqrt(1 - (\xPi/\aa)*(\xPi/\aa))}
+  \pgfmathsetmacro{\xThA}{-1.5864}
+  \pgfmathsetmacro{\yA}{\bb*sqrt(1 - (\xThA/\aa)*(\xThA/\aa))}
+  \pgfmathsetmacro{\yP}{\yB*(\xPi - \xu)/(\xK - \xu)}
+  \pgfmathsetmacro{\ydel}{\yB*(\xThA - \xu)/(\xK - \xu)}
+
+  \coordinate (D) at (0, 0);
+  \coordinate (G) at (-\aa, 0);
+  \coordinate (u) at (\xu, 0);
+  \coordinate (Pi) at (\xPi, 0);
+  \coordinate (K) at (\xK, 0);
+  \coordinate (Th) at (\xTh, 0);
+  \coordinate (H) at (\xH, 0);
+  \coordinate (E) at (\xE, 0);
+
+  \coordinate (O) at (0, \yZ);
+  \coordinate (sig) at (\xH, \yZ);
+  \coordinate (Z) at (\xE, \yZ);
+  \coordinate (N) at (\xE, \yN);
+  \coordinate (Sig) at (\xH, \yN);
+  \coordinate (Xi) at (\xXi, \yN);
+  \coordinate (gam) at (\xK, \yN);
+
+  \coordinate (X) at (\xPi, \yX);
+  \coordinate (P) at (\xPi, \yP);
+  \coordinate (B) at (\xK, \yB);
+  \coordinate (I) at (\xK, \yI);
+  \coordinate (A) at (\xThA, \yA);
+  \coordinate (del) at (\xThA, \ydel);
+
+  \fill[rectfill] (Sig) -- (N) -- (Z) -- (sig) -- cycle;
+
+  % 左上象限椭圆弧
+  \draw[conic, domain=88:180, samples=85, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  % 辅助等轴双曲线 AIX
+  \draw[mainline, eutframe, line width=0.95pt, domain=-3.20:-1.55, samples=70, smooth, variable=\x]
+    plot ({\x}, {\yN + \CC/(\xH - \x)});
+
+  \draw[mainline] (u) -- (D);
+  \draw[mainline] (0, \bb) -- (O) -- (sig);
+  \draw[mainline] (Xi) -- (0, \yN);
+  \draw[mainline] (\xH, \bb) -- (sig);
+  \draw[mainline] (N) -- (Z);
+
+  % 切线 υBδ
+  \draw[mainline] (u) -- ($(u)!1.62!(B)$);
+
+  % 两条所求法线 Z-X 与 Z-A（高亮）
+  \draw[mainline, line width=1.15pt, accentink] (Z) -- (X);
+  \draw[mainline, line width=1.15pt, accentink] (Z) -- (A);
+  \draw[thinaux] (Z) -- (B);
+
+  \draw[thinaux] (P) -- (Pi);
+  \draw[thinaux] (B) -- (K);
+  \draw[thinaux] (del) -- (\xThA, 0);
+
+  \draw[mainline, |-|] (-1.00, 1.72) -- ({-1.00 + \LL}, 1.72) node[midway, above, lbl] {$\Lambda$};
+
+  \foreach \ptname/\pos/\lab in {
+    u/below/{$\upsilon$}, G/below/{$\Gamma$}, Pi/below/{$\Pi$},
+    K/below/{$\mathrm{K}$}, Th/below left/{$\Theta$}, H/above right/{$\mathrm{H}$},
+    E/above right/{$\mathrm{E}$}, D/right/{$\Delta$},
+    sig/below/{$\sigma$}, Z/below/{$\mathrm{Z}$}, O/right/{$\mathrm{O}$},
+    N/above right/{$\mathrm{N}$}, Sig/above right/{$\Sigma$}, Xi/above left/{$\Xi$},
+    gam/above left/{$\gamma$}, X/left/{$\mathrm{X}$}, P/above left/{$\mathrm{P}$},
+    B/above left/{$\mathrm{B}$}, I/below right/{$\mathrm{I}$},
+    A/right/{$\mathrm{A}$}, del/above/{$\delta$}
+  } { \fill[pt] (\ptname) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.52c（现代旁注用）：椭圆四尖点星形渐屈线与双曲线渐屈线全域图
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyTwoEvolute}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左侧：椭圆 (a=2.15, b=1.30) 及其精确四尖点渐屈线 (x = c^2/a cos^3 t, y = -c^2/b sin^3 t)
+  \begin{scope}[shift={(-3.55, 0)}]
+    \pgfmathsetmacro{\aa}{2.15}
+    \pgfmathsetmacro{\bb}{1.30}
+    \pgfmathsetmacro{\ccsq}{\aa*\aa - \bb*\bb}
+    \pgfmathsetmacro{\xa}{\ccsq/\aa}
+    \pgfmathsetmacro{\yb}{\ccsq/\bb}
+
+    \fill[excessfill, draw=none]
+      plot[domain=0:360, samples=120, smooth, variable=\t]
+        ({\xa*(cos(\t))^3}, {\yb*(sin(\t))^3}) -- cycle;
+
+    \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+      plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+    \draw[mainline, eutframe, line width=1.2pt, domain=0:360, samples=120, smooth, variable=\t]
+      plot ({\xa*(cos(\t))^3}, {\yb*(sin(\t))^3});
+
+    \draw[thinaux] ({-\aa - 0.35}, 0) -- ({\aa + 0.35}, 0);
+    \draw[thinaux] (0, {-\yb - 0.25}) -- (0, {\yb + 0.25});
+
+    \node[lbl, accentink] at (0, 0.26) {\scriptsize 内部：$4$ 条法线};
+    \node[lbl, black!70, align=center] at (0, -2.72) {\scriptsize 椭圆四尖点渐屈线\\[-1pt]\scriptsize $(ax)^{2/3}+(by)^{2/3}=(a^{2}-b^{2})^{2/3}$};
+  \end{scope}
+
+  % 右侧：双曲线 (a=1.05, b=0.85) 及其精确双支渐屈线 (x = c^2/a cosh^3 t, y = -c^2/b sinh^3 t)
+  \begin{scope}[shift={(3.55, 0)}]
+    \pgfmathsetmacro{\aa}{1.05}
+    \pgfmathsetmacro{\bb}{0.85}
+    \pgfmathsetmacro{\ccsq}{\aa*\aa + \bb*\bb}
+    \pgfmathsetmacro{\xa}{\ccsq/\aa}
+    \pgfmathsetmacro{\yb}{\ccsq/\bb}
+
+    \draw[conic, domain=-1.28:1.28, samples=80, smooth, variable=\t]
+      plot ({\aa*cosh(\t)}, {\bb*sinh(\t)});
+    \draw[conic, domain=-1.28:1.28, samples=80, smooth, variable=\t]
+      plot ({-\aa*cosh(\t)}, {\bb*sinh(\t)});
+
+    \draw[mainline, eutframe, line width=1.2pt, domain=-0.82:0.82, samples=80, smooth, variable=\t]
+      plot ({\xa*(cosh(\t))^3}, {\yb*(sinh(\t))^3});
+    \draw[mainline, eutframe, line width=1.2pt, domain=-0.82:0.82, samples=80, smooth, variable=\t]
+      plot ({-\xa*(cosh(\t))^3}, {\yb*(sinh(\t))^3});
+
+    \draw[thinaux] (-3.25, 0) -- (3.25, 0);
+    \draw[thinaux] (0, -2.10) -- (0, 2.10);
+
+    \node[lbl, accentink] at (0, 0.26) {\scriptsize 外部：$2$ 条};
+    \node[lbl, eutframe] at (2.68, 0.30) {\scriptsize $4$ 条};
+    \node[lbl, black!70, align=center] at (0, -2.72) {\scriptsize 双曲线双支渐屈线\\[-1pt]\scriptsize $(ax)^{2/3}-(by)^{2/3}=(a^{2}+b^{2})^{2/3}$};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.52-Schol：阿拉伯文译者古注 —— 圆与等轴双曲线求两比例中项（Halley p. 40）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyTwoSchol}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % 矩形 ABΓΔ：B(0,0) 在右下，A(-a, 0) 在左，Γ(0, b) 在上，Δ(-a, b)
+  % 取 AB = a = 2.0, BΓ = b = 1.0 => 两比例中项为 2^(2/3) = 1.5874, 2^(1/3) = 1.2599
+  % 精确坐标：xK = -a - KA = -2.0 - 1.2599 = -3.2599；yL = b + ΛΓ = 1.0 + 1.5874 = 2.5874
+  % 双曲线 (-x)*y = a*b = 2.0（渐近线为负 x 轴 BZ 与正 y 轴 BH）
+  \pgfmathsetmacro{\aa}{2.0}
+  \pgfmathsetmacro{\bb}{1.0}
+  \pgfmathsetmacro{\xE}{-0.5*\aa}
+  \pgfmathsetmacro{\yE}{0.5*\bb}
+  \pgfmathsetmacro{\rr}{0.5*sqrt(\aa*\aa + \bb*\bb)}
+  \pgfmathsetmacro{\KA}{(\aa*\bb*\bb)^(1/3)}
+  \pgfmathsetmacro{\LG}{(\aa*\aa*\bb)^(1/3)}
+  \pgfmathsetmacro{\xK}{-\aa - \KA}
+  \pgfmathsetmacro{\yL}{\bb + \LG}
+  % 直线 K-Δ-Θ-Λ 方程：x/xK + y/yL = 1；交双曲线于 Δ(-a, b) 与 Θ(-xTh, yTh)
+  % 由 ΔK = ΘΛ（II.8）：xTh = xK - (-a) = -KA，yTh = yL - b = LG！
+  \pgfmathsetmacro{\xTh}{-\KA}
+  \pgfmathsetmacro{\yTh}{\LG}
+  % 切线 ZΔH 平行于 AΓ：过 Δ(-a, b)，斜率 b/a => 交负 x 轴于 Z(-2a, 0)，交正 y 轴于 H(0, 2b)
+  % 交圆弧 AΓ 于 N：按圆方程 (x+a/2)^2 + (y-b/2)^2 = (a^2+b^2)/4，易得 N(xN, yN)
+  % ZΔH 方程 y = b + (b/a)*(x + a) = (b/a)*x + 2b；代入圆方程化简得：
+  % xN = -a*(a^2 - b^2)/(a^2 + b^2) = -2*(3/5) = -1.2，yN = b*(3*b^2 + a^2)/(a^2 + b^2)?
+  % 核验：在 x = -1.2 时，y = 0.5*(-1.2) + 2 = 1.4；(-1.2+1)^2 + (1.4-0.5)^2 = 0.04 + 0.81 = 0.85?
+  % 圆半径平方 R^2 = (4 + 1)/4 = 1.25！重算直线 y = 0.5x + 2 与 (x+1)^2 + (y-0.5)^2 = 1.25：
+  % (x+1)^2 + (0.5x + 1.5)^2 = 1.25 => 1.25 x^2 + 3.5 x + 2.0 = 0 => (x+2)(1.25x + 1) = 0 => xN = -0.8, yN = 1.6!!
+  % 核验：(-0.8+1)^2 + (1.6-0.5)^2 = 0.04 + 1.21 = 1.25!! 精确！
+  \pgfmathsetmacro{\xN}{-0.8}
+  \pgfmathsetmacro{\yN}{1.6}
+
+  \coordinate (B) at (0, 0);
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (G) at (0, \bb);
+  \coordinate (D) at (-\aa, \bb);
+  \coordinate (E) at (\xE, \yE);
+  \coordinate (Z) at ({-2*\aa}, 0);
+  \coordinate (H) at (0, {2*\bb});
+  \coordinate (K) at (\xK, 0);
+  \coordinate (L) at (0, \yL);
+  \coordinate (Th) at (\xTh, \yTh);
+  \coordinate (N) at (\xN, \yN);
+
+  % 外接圆 ABΓΔ
+  \draw[conic] (E) circle (\rr);
+
+  % 等轴双曲线 ΘΔM：y = (a*b)/(-x) = 2/(-x)
+  \draw[mainline, eutframe, line width=1.1pt, domain=-3.25:-0.78, samples=75, smooth, variable=\x]
+    plot ({\x}, {-(\aa*\bb)/\x});
+
+  % 矩形与两条渐近线 BZ, BH
+  \draw[mainline] (Z) -- (B) -- (L);
+  \draw[thinaux] (A) -- (D) -- (G) -- (A);
+  \draw[mainline] (Z) -- (H);
+  \draw[mainline, line width=1.15pt, accentink] (K) -- (L);
+
+  \foreach \ptname/\pos/\lab in {
+    Z/below/{$\mathrm{Z}$}, K/below/{$\mathrm{K}$}, A/below/{$\mathrm{A}$}, B/below right/{$\mathrm{B}$},
+    G/right/{$\Gamma$}, H/right/{$\mathrm{H}$}, L/right/{$\Lambda$},
+    D/above left/{$\Delta$}, E/below right/{$\mathrm{E}$},
+    Th/above left/{$\Theta$}, N/above/{$\mathrm{N}$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+  \node[lbl, eutframe] at (-2.95, 0.85) {$\mathrm{M}$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.53：卷 V 命题 53 —— 椭圆过中心短轴延长线上 Δ（ΔA:AE >= d:p）无斜法线（Halley p. 41）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyThree}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 椭圆水平长轴 BΓ (a=2.10)，竖直短轴 (b=1.30)，中心 E(0,0)，A(0, b)
+  % 临界点 y_crit = (a^2 - b^2)/b = 2.092；取 Δ 在下方 yD = -2.25（故 ΔA/AE >= a^2/b^2）
+  \pgfmathsetmacro{\aa}{2.10}
+  \pgfmathsetmacro{\bb}{1.30}
+  \pgfmathsetmacro{\yD}{-2.25}
+  \pgfmathsetmacro{\tK}{134}
+  \pgfmathsetmacro{\xK}{\aa*cos(\tK)}
+  \pgfmathsetmacro{\yK}{\bb*sin(\tK)}
+  \pgfmathsetmacro{\xL}{\xK*(1 - (\bb*\bb)/(\aa*\aa))}
+
+  \coordinate (E) at (0, 0);
+  \coordinate (B) at (-\aa, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (A) at (0, \bb);
+  \coordinate (D) at (0, \yD);
+  \coordinate (K) at (\xK, \yK);
+  \coordinate (H) at (\xK, 0);
+  \coordinate (Z) at (0, \yK);
+  \coordinate (L) at (\xL, 0);
+  \coordinate (Th) at (intersection of K--D and B--G);
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (B) -- (G);
+  \draw[mainline] (A) -- (D);
+  \draw[thinaux] (K) -- (H);
+  \draw[thinaux] (K) -- (Z);
+  \draw[mainline] (K) -- (D);
+  \draw[mainline, line width=1.2pt, accentink] (K) -- (L);
+
+  \foreach \ptname/\pos/\lab in {
+    B/left/{$\mathrm{B}$}, H/below left/{$\mathrm{H}$}, Th/below left/{$\Theta$},
+    L/below/{$\Lambda$}, E/below right/{$\mathrm{E}$}, G/right/{$\Gamma$},
+    A/above/{$\mathrm{A}$}, Z/above right/{$\mathrm{Z}$},
+    K/above left/{$\mathrm{K}$}, D/below/{$\Delta$}
+  } { \fill[pt] (\ptname) circle (0.82pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 5.54：卷 V 命题 54 —— 椭圆短轴上 Δ（ΔA:AE < d:p）向每象限恰有一条斜法线（Halley pp. 41--42）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFivePropFiftyFour}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 椭圆水平长轴 BΓ (a=2.10)，竖直短轴 (b=1.30)，中心 E(0,0)，A(0, b)
+  % 取 Δ(0, -1.10) 严格位于尖点 y_crit = -2.092 之内
+  \pgfmathsetmacro{\aa}{2.10}
+  \pgfmathsetmacro{\bb}{1.30}
+  \pgfmathsetmacro{\yD}{-1.05}
+  % 分点 H 满足 ΔH : HE = a^2 : b^2 => (yH - yD)/yH = a^2/b^2 => yH = (-yD)/(a^2/b^2 - 1)
+  \pgfmathsetmacro{\yH}{(-\yD)/((\aa*\aa)/(\bb*\bb) - 1)}
+  \pgfmathsetmacro{\xTh}{-\aa*sqrt(1 - (\yH/\bb)*(\yH/\bb))}
+  \pgfmathsetmacro{\xL}{\xTh*(1 - (\bb*\bb)/(\aa*\aa))}
+
+  \coordinate (E) at (0, 0);
+  \coordinate (B) at (-\aa, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (A) at (0, \bb);
+  \coordinate (D) at (0, \yD);
+  \coordinate (H) at (0, \yH);
+  \coordinate (Th) at (\xTh, \yH);
+  \coordinate (K) at (\xTh, 0);
+  \coordinate (L) at (\xL, 0);
+
+  \draw[conic, domain=0:360, samples=100, smooth, variable=\t]
+    plot ({\aa*cos(\t)}, {\bb*sin(\t)});
+
+  \draw[mainline] (B) -- (G);
+  \draw[mainline] (A) -- (0, -\bb);
+  \draw[thinaux] (Th) -- (H);
+  \draw[thinaux] (Th) -- (K);
+  \draw[mainline] (L) -- (D);
+  \draw[mainline, line width=1.25pt, accentink] (Th) -- (L);
+
+  \foreach \ptname/\pos/\lab in {
+    B/left/{$\mathrm{B}$}, K/below/{$\mathrm{K}$}, L/below/{$\Lambda$},
+    E/below right/{$\mathrm{E}$}, G/right/{$\Gamma$},
+    A/above/{$\mathrm{A}$}, H/right/{$\mathrm{H}$},
+    Th/above left/{$\Theta$}, D/below right/{$\Delta$}
+  } { \fill[pt] (\ptname) circle (0.85pt); \node[\pos=1.1pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}

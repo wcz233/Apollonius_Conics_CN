@@ -1,0 +1,737 @@
+% =============================================================================
+% book/public_chapters/book5_preface_01_12.tex
+% 第五卷：致阿塔罗斯序言及命题 1--12（基础梯形面积引理、顶点与轴上极小线段及平方差公式）
+% 100% 纯公有领域直译（主据 Halley 1710 Oxford 拉丁译本 Book V, pp. 1--12，
+% 并据 Ludwig Nix 1889 阿拉伯文校勘德译本参校序言及命题 1--7）
+% 现代学术书面汉语风格，遵循 la-to-zh / grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\chapter{极大极小线段、法线与渐屈线}
+\booksubtitle{\textit{Conicorum Liber V} \quad $\cdot$ \quad \textit{De Maximis et Minimis}（致阿塔罗斯序与命题 1--77 全本）}
+
+% -----------------------------------------------------------------------------
+% 第五卷序言（致阿塔罗斯书）
+% -----------------------------------------------------------------------------
+\section*{阿波罗尼奥斯致阿塔罗斯序言}
+\addcontentsline{toc}{section}{第五卷序言（致阿塔罗斯书）}
+\markright{第五卷序言（致阿塔罗斯书）}
+\halleypage{1}%
+\apollid{V.Praef}\quad\textbf{阿波罗尼奥斯致阿塔罗斯（Attalus）：你好。}\halleynote{从第五卷起，《圆锥曲线论》的希腊文原本已经亡佚，传世仅存公元 9 世纪巴格达“智慧宫”学者萨比特·伊本·库拉（Thābit ibn Qurra）受巴努·穆萨（Banū Mūsā）三兄弟委托译出的阿拉伯文译本（主抄本为牛津博德利图书馆藏 MS.\,Marsh 667）。牛津抄本卷五开篇题记为：“阿波罗尼奥斯《圆锥曲线论》第五卷，萨比特·伊本·库拉译，巴努·穆萨校订”（Nix 1889, p.\,21）。本译文以埃德蒙·哈雷（Edmond Halley）1710 年牛津全本拉丁译本为主底本（全卷点标沿用 Halley 还原的希腊大写字母体系，以便与前四卷无缝衔接），凡是 Nix 1889 已经校勘出版的序言及命题 V.1--7，均直接参校萨比特的阿拉伯文本。}
+
+我在本第五卷中编撰了关于极大线段与极小线段的各命题。应当指出，无论是前人还是与我们同时代的学者，对极小线段学说都只是浅尝辄止，因而他们只借助极小线段证明了哪些直线与圆锥截线相切以及其逆命题——也就是说，切线因相切而具有怎样的性质，反过来，凡是具有这种性质的直线就是切线。
+
+至于我们，则已经在第一卷中证明了这些内容，而且在证明时并未动用极小线段学说；因为我们希望把这些命题安排在论述三种圆锥截线生成的篇章附近，借以表明：在三种截线的每一种中，都会涌现出无穷多的性质与必然推论，恰如对原初（横）直径所成立的那样。\halleynote{此处直接据萨比特·伊本·库拉的阿拉伯文本（Nix 1889, pp.\,9, 21--22）译出。Halley 1710（p.\,1）误读了阿拉伯文此句，译作“我们原拟在论证这些问题时也像前文三种截线基础篇那样兼顾任意直径，但因由此派生的性质不计其数，所以眼下仅尝试阐明就主轴（即主要直径）而言情形如何”。Nix 1889 核对牛津抄本指出，阿波罗尼奥斯此处并非解释为何卷 V 限于主轴，而是说明为何卷 I 已脱离极小线段理论、紧接三类曲线生成命题（I.11--13）便直接推证了切线与任意直径的普遍对称性（I.32--51）。}
+
+至于论述极小线段的各命题，我们经过细致考察，将它们分别归类、独立处理，并与前述极大线段学说相衔接。这是因为我们认为，凡是研习这门学问的人，无论对于几何问题的分类与限定条件（\greek{διορισμοί}），还是对于问题的综合，都迫切需要这些定理——更何况这一课题本身，也原本就值得深入探究。祝安好。
+
+\begin{modernnote}[现代几何与历史导览 · 第五卷在数学史上的里程碑地位]
+第五卷（共 77 题）公认为阿波罗尼奥斯《圆锥曲线论》的巅峰，也是整个古代几何学中距离现代微分几何与变分法最近的一座高峰。卷中虽然没有出现微分符号，却以纯综合几何方法系统建立了：（1）点到圆锥曲线距离平方的精确二次展开（命题 1--11）；（2）法线即极大极小线段的充要刻画（命题 27--33）；（3）从平面上任意一点向圆锥曲线可引法线条数的分界曲线——即现代微分几何中的\textbf{渐屈线（evolute）}与\textbf{曲率中心（center of curvature）}（命题 51--52）；以及（4）借助辅助等轴双曲线作任意点法线的几何解法（命题 55--63）。直到 17 世纪惠更斯（Huygens）研究摆线渐屈线、牛顿与莱布尼茨创立微积分，近代数学才重新追上并超越本卷的深度。
+\end{modernnote}
+
+% =============================================================================
+\section{基础面积引理与主轴顶点极小线段（命题 1--7）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 V.1
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.1}{双曲线或椭圆纵坐标平方的梯形面积表示}{Halley 1710, p.\,2}
+\halleypage{2}%
+
+\begin{protasis}
+如果在双曲线或椭圆的主顶点处向轴作垂线，使其等于直边的一半，并从该垂线的端点向截线中心连线，同时从截线上任意一点向轴作纵坐标线，那么这条纵坐标线的平方等于由上述所作直线与直边的一半所围四边形面积的两倍。\halleynote{Halley 拉丁本称 \emph{latus rectum}（萨比特阿拉伯文本作 \emph{al-ḍilʿ al-qāʾim}），即第一卷的“直边”（现代解析几何常称“通径”，在主轴情形下也称“正焦弦”），全卷统一译为“直边”。此外，萨比特阿拉伯文本（Nix 1889, p.\,22）此处作“直径（diameter）”，表明此引理实际上对双曲线与椭圆的任意直径都成立；Halley 1710 译作“主顶点”与“轴（Axis）”，因为本卷后续命题（V.5, 6, 9, 10, 11 等）只对主轴应用此引理。对椭圆而言，命题 1 处理纵坐标落在顶点与中心之间的情形，命题 2 与命题 3 分别补充落在中心处以及越过中心的情形。}
+\end{protasis}
+
+\begin{geomobjects}
+双曲线或椭圆 $\gseg{AB}$；主轴 $\gseg{B\Gamma}$（顶点 $\mathrm{B}$、对顶点 $\Gamma$），中心 $\Delta$；直边 $\gseg{BE}\perp\gseg{B\Gamma}$，其中点 $\mathrm{H}$（即 $\gseg{BH}=\frac{1}{2}\gseg{BE}$）；连线 $\gseg{\Delta H}$；纵坐标线 $\gseg{AZ}$（与 $\gseg{BE}$ 平行），延长交 $\gseg{\Delta H}$（或其延长线）于 $\Theta$；辅助连线 $\gseg{E\Gamma}$（交 $\gseg{Z\Theta}$ 延长线于 $\mathrm{K}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropOneHyp
+    \par\smallskip{\small （a）双曲线情形}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \figBookFivePropOneEll
+    \par\smallskip{\small （b）椭圆情形}
+  \end{minipage}
+  \caption{卷 V 命题 1：纵坐标平方 $\gsq{AZ}$ 等于直角梯形 $\gseg{BZH\Theta}$ 面积的两倍（Halley p.\,2 点标）}
+  \label{fig:V.1}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为双曲线或椭圆，其主轴为 $\gseg{B\Gamma}$，中心为 $\Delta$，截线的直边为 $\gseg{BE}$，$\gseg{BH}$ 为 $\gseg{BE}$ 的一半。连接 $\gseg{\Delta H}$，并作任意纵坐标线 $\gseg{AZ}$（它必平行于 $\gseg{BE}$），延长交 $\gseg{\Delta H}$ 于 $\Theta$。我断言：$\gsq{AZ}$ 等于四边形 $\gseg{BZH\Theta}$ 面积的两倍。
+
+从点 $\mathrm{E}$ 连接直线 $\gseg{E\Gamma}$，由于 $\Delta,\mathrm{H}$ 分别是 $\gseg{B\Gamma},\gseg{BE}$ 的中点，$\gseg{E\Gamma}$ 必平行于 $\gseg{\Delta H}$\euclidref{VI.2}；延长 $\gseg{Z\Theta}$ 交 $\gseg{E\Gamma}$ 于 $\mathrm{K}$。于是 $\gseg{\Theta K}$ 平行且等于 $\gseg{HE}$\euclidref{I.34}，从而等于 $\gseg{BH}$。两边同加公共线段 $\gseg{Z\Theta}$，就得到
+\[
+\gseg{ZK}=\gseg{BH}+\gseg{Z\Theta},
+\]
+从而
+\[
+\grect{ZK}{BZ}=\grect{(\gseg{BH}+\gseg{Z\Theta})}{BZ}.
+\]
+但根据卷 I 命题 12 与命题 13\apollref{I.12, I.13}，矩形 $\grect{ZK}{BZ}$ 等于 $\gsq{AZ}$。因此
+\[
+\gsq{AZ}=\grect{(\gseg{BH}+\gseg{Z\Theta})}{BZ}.
+\]
+然而，以两底之和 $\gseg{Z\Theta}+\gseg{BH}$ 与高 $\gseg{BZ}$ 所围矩形的面积，恰好等于梯形 $\gseg{BZH\Theta}$ 面积的两倍。因此，$\gsq{AZ}$ 等于四边形 $\gseg{BZH\Theta}$ 面积的两倍。
+\end{apollproof}
+
+\begin{modernnote}[现代解析解读 · 曲线方程的“积分面积”可视化]
+记横轴全长 $\gseg{B\Gamma}=d=2a$，直边（现代解析几何常称通径 $p$，主轴情形也称正焦弦）$\gseg{BE}=p$，横坐标 $\gseg{BZ}=x$，纵坐标 $\gseg{AZ}=y$。在双曲线（取 $+$）与椭圆（取 $-$）中，直线 $\gseg{\Delta H}$ 在 $x$ 处的高度为 $\gseg{Z\Theta}=\frac{p}{2}\pm\frac{p}{d}x$，因此直角梯形 $\gseg{BZH\Theta}$ 面积的两倍恰好就是
+\[
+2\cdot\frac{1}{2}\bigl(\gseg{BH}+\gseg{Z\Theta}\bigr)\cdot\gseg{BZ}
+=\left(p\pm\frac{p}{d}x\right)x = px \pm \frac{p}{d}x^{2} = y^{2}.
+\]
+阿波罗尼奥斯之所以在卷 V 开篇将 $y^{2}$ 改写成梯形面积的两倍，正是为了把后文（命题 5, 6, 9, 10, 11）中两点距离平方 $y^{2}+(x-x_{0})^{2}$ 的求和与相减，完全转化为同一坐标系内两个线性边界图元（梯形与 $45^{\circ}$ 等腰直角三角形）的几何拼割——无需任何代数展开，就能一目了然地读出二次余项！
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop1}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.2
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.2}{过椭圆中心的纵坐标平方的三角形面积表示}{Halley 1710, p.\,2}
+\halleypage{2}%
+
+\begin{protasis}
+如果椭圆的纵坐标线恰好落在中心 $\Delta$ 处（记为 $\gseg{A\Delta}$），取 $\gseg{BZ}$ 为直边 $\gseg{BE}$ 的一半并连接 $\gseg{\Delta Z}$，那么 $\gsq{A\Delta}$ 等于三角形 $\gtri{BZ\Delta}$ 面积的两倍。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆（主轴 $\gseg{B\Gamma}$，中心 $\Delta$）；直边 $\gseg{BE}$，其中点 $\mathrm{Z}$；过中心的纵坐标线 $\gseg{A\Delta}$（即半短轴）；连线 $\gseg{\Delta Z}$ 与 $\gseg{\Gamma E}$（$\gseg{\Gamma E}$ 交 $\gseg{A\Delta}$ 延长线于 $\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTwo
+  \caption{卷 V 命题 2：半短轴平方 $\gsq{A\Delta}$ 等于三角形 $\gtri{BZ\Delta}$ 面积的两倍（Halley p.\,2 点标）}
+  \label{fig:V.2}
+\end{figure}
+
+\begin{apollproof}
+连接直线 $\gseg{\Gamma E}$，设它交 $\gseg{A\Delta}$ 延长线于 $\mathrm{H}$。因为 $\gseg{BZ}=\gseg{ZE}$，而且 $\gseg{\Delta H}$ 平行于 $\gseg{BE}$ 并经过 $\gseg{B\Gamma}$ 中点 $\Delta$，所以 $\gseg{\Delta H}=\frac{1}{2}\gseg{BE}=\gseg{ZE}=\gseg{BZ}$\euclidref{VI.2}。于是矩形 $\grect{\Delta H}{\Delta B}$ 等于三角形 $\gtri{\Delta ZB}$ 面积的两倍。又根据卷 I 命题 13\apollref{I.13}，矩形 $\grect{\Delta H}{\Delta B}$ 等于 $\gsq{A\Delta}$。因此，$\gsq{A\Delta}$ 等于三角形 $\gtri{\Delta ZB}$ 面积的两倍。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop2}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.3
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.3}{越过椭圆中心的纵坐标平方的三角形面积差表示}{Halley 1710, p.\,2}
+\halleypage{2}%
+
+\begin{protasis}
+如果椭圆的纵坐标线落在中心 $\Delta$ 的另一侧（即越过中心 $\Delta$），记为 $\gseg{AZ}$；取 $\gseg{BH}$ 为直边 $\gseg{BE}$ 的一半，连接 $\gseg{H\Delta}$ 并沿直线延长，过点 $\mathrm{Z}$ 作 $\gseg{Z\Theta}$ 平行于 $\gseg{BE}$ 交 $\gseg{H\Delta}$ 延长线于 $\Theta$；那么 $\gsq{AZ}$ 等于两三角形 $\gtri{B\Delta H}$ 与 $\gtri{Z\Delta\Theta}$ 面积之差的两倍。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆（主轴 $\gseg{B\Gamma}$，中心 $\Delta$）；直边 $\gseg{BE}$ 及其半段 $\gseg{BH}$；越过中心的纵坐标线 $\gseg{AZ}$（延长交椭圆另一半于 $\Lambda$）；直线 $\gseg{H\Delta}$ 延长交 $\gseg{Z\Theta}$ 于 $\Theta$，并交过 $\Gamma$ 所作 $\gseg{BE}$ 的平行线 $\gseg{\Gamma K}$ 于 $\mathrm{K}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropThree
+  \caption{卷 V 命题 3：越过中心的纵坐标平方 $\gsq{AZ}$ 等于两三角形面积差 $\gtri{B\Delta H}-\gtri{Z\Delta\Theta}$ 的两倍（Halley p.\,2 点标）}
+  \label{fig:V.3}
+\end{figure}
+
+\begin{apollproof}
+过点 $\Gamma$ 作 $\gseg{\Gamma K}$ 平行于 $\gseg{BE}$，交 $\gseg{H\Delta}$ 延长线于点 $\mathrm{K}$；补全椭圆 $\gseg{AB}$ 的另一半，并延长 $\gseg{AZ}$ 交曲线于 $\Lambda$。由于 $\gseg{\Gamma K}=\gseg{BH}$ 就是顶点 $\Gamma$ 处的直边的一半，根据本卷命题 1\apollref{V.1}，$\gsq{Z\Lambda}$ 等于四边形 $\gseg{\Gamma K\Theta Z}$ 面积的两倍。又因为轴平分纵坐标弦，$\gseg{Z\Lambda}=\gseg{ZA}$，从而 $\gsq{AZ}$ 等于四边形 $\gseg{\Gamma K\Theta Z}$ 面积的两倍。\halleynote{Halley 1710（p.\,2）在此句排印误漏“duplo（两倍）”一词，印作 \emph{adeoque quadratum ex AZ æquale est quadrilatero $\Gamma K\Theta Z$}；萨比特的阿拉伯文本（Nix 1889, p.\,23：\emph{dem doppelten Viereck}）及 Halley 紧随其后的结论句都保留“两倍”，此处据此补正。}
+
+而四边形 $\gseg{\Gamma K\Theta Z}$ 恰好等于三角形 $\gtri{\Gamma\Delta K}$ 与 $\gtri{Z\Delta\Theta}$ 面积之差；其中三角形 $\gtri{\Gamma\Delta K}$ 等于三角形 $\gtri{B\Delta H}$，因为 $\gseg{B\Delta}=\gseg{\Delta\Gamma}$ 且 $\gseg{BH}\parallel\gseg{\Gamma K}$\euclidref{I.26}。因此，$\gsq{AZ}$ 等于两三角形 $\gtri{B\Delta H}$ 与 $\gtri{Z\Delta\Theta}$ 面积之差的两倍。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop3}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.4
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.4}{抛物线轴上距顶点半直边处的极小线段及平方差公式}{Halley 1710, p.\,3}
+\halleypage{3}%
+
+\begin{protasis}
+如果在抛物线的轴上取一点，使其到截线顶点的距离等于直边的一半，并从该点向截线引任意直线，那么其中最短的一条必是连向截线顶点的那一条；而且越靠近这条最短线的线段短于越远离它的线段；此外，所引任意其他线段的平方超出这条极小线段平方的差，等于从该线段端点向轴所作垂线与顶点之间截段的平方。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB\Gamma}$，主轴 $\gseg{\Gamma E}$（顶点 $\Gamma$）；轴上点 $\mathrm{Z}$ 满足 $\gseg{\Gamma Z}=\frac{1}{2}p$；顶点处直边的一半 $\gseg{\Gamma M}=\gseg{\Gamma Z}$；从 $\mathrm{Z}$ 向曲线所引线段 $\gseg{HZ},\gseg{\Theta Z},\gseg{BZ},\gseg{AZ}$（其中 $\gseg{BZ}\perp\gseg{\Gamma E}$）；各端点向轴所作纵坐标线 $\gseg{HK},\gseg{\Theta\Lambda},\gseg{BZ},\gseg{AE}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFour
+  \caption{卷 V 命题 4：抛物线轴上 $\gseg{\Gamma Z}=p/2$ 处的极小线段 $\gseg{\Gamma Z}$ 与距离平方差公式 $\gsq{ZH}-\gsq{Z\Gamma}=\gsq{\Gamma K}$（Halley p.\,3 点标）}
+  \label{fig:V.4}
+\end{figure}
+
+\begin{apollproof}
+设抛物线的轴为 $\gseg{\Gamma E}$，在轴上取 $\gseg{\Gamma Z}$ 等于直边的一半，并从点 $\mathrm{Z}$ 向截线 $\gseg{AB\Gamma}$ 引直线 $\gseg{AZ},\gseg{BZ},\gseg{\Theta Z},\gseg{HZ}$，其中 $\gseg{BZ}$ 垂直于轴。我断言：从点 $\mathrm{Z}$ 连向顶点的 $\gseg{\Gamma Z}$ 短于从 $\mathrm{Z}$ 引向截线 $\gseg{AB\Gamma}$ 的任何其他直线；越靠近它的线段短于越远离它的线段；并且其中每一条线段的平方，都等于 $\gsq{\Gamma Z}$ 加上顶点 $\Gamma$ 与该端点向轴所作垂线的垂足之间截段的平方。
+
+从各点向轴作垂线（纵坐标线）$\gseg{HK},\gseg{\Theta\Lambda},\gseg{AE}$，并设 $\gseg{\Gamma M}$ 等于直边的一半，从而 $\gseg{\Gamma Z}=\gseg{\Gamma M}$。根据卷 I 命题 11\apollref{I.11}，
+\[
+\gsq{HK}=2\grect{\Gamma M}{\Gamma K}=2\grect{\Gamma Z}{\Gamma K}.
+\]
+两边同加 $\gsq{KZ}$，得
+\[
+2\grect{\Gamma Z}{\Gamma K}+\gsq{KZ}=\gsq{HK}+\gsq{KZ}=\gsq{HZ}.
+\]
+但根据《几何原本》卷 II 命题 7\euclidref{II.7}，因为点 $\mathrm{K}$ 位于线段 $\gseg{\Gamma Z}$ 内部，有
+\[
+2\grect{Z\Gamma}{\Gamma K}+\gsq{ZK}=\gsq{\Gamma Z}+\gsq{\Gamma K}.
+\]
+于是 $\gsq{ZH}=\gsq{\Gamma Z}+\gsq{\Gamma K}$，即 $\gsq{ZH}$ 超出 $\gsq{Z\Gamma}$ 的差等于 $\gsq{\Gamma K}$。
+
+同理可证，$\gsq{Z\Theta}$ 与 $\gsq{AZ}$ 超出 $\gsq{\Gamma Z}$ 的差分别等于截段的平方 $\gsq{\Gamma\Lambda}$ 与 $\gsq{\Gamma E}$。\halleynote{Halley 1710（p.\,3）用斜体字补出了 $\gseg{Z\Theta},\gseg{BZ},\gseg{AZ}$ 的逐项论证（萨比特的阿拉伯文本见 Nix 1889, pp.\,23--24，将 $\Theta,\mathrm{B},\mathrm{A}$ 合并略述），逻辑完全严密，尤其当点 $\mathrm{E}$ 落在 $\mathrm{Z}$ 之外时，仍由《几何原本》卷 II 命题 7 有 $2\grect{\Gamma Z}{\Gamma E}+\gsq{ZE}=\gsq{\Gamma Z}+\gsq{\Gamma E}$。}至于垂直于轴的 $\gseg{BZ}$，由于 $\gsq{BZ}=2\grect{\Gamma M}{\Gamma Z}=2\gsq{\Gamma Z}$，所以 $\gsq{BZ}$ 超出 $\gsq{\Gamma Z}$ 的差恰好等于 $\gsq{\Gamma Z}$ 本身。
+
+由此显然可见：因为 $\gseg{\Gamma E}>\gseg{\Gamma Z}>\gseg{\Gamma\Lambda}>\gseg{\Gamma K}$，必有
+\[
+\gseg{AZ}>\gseg{BZ}>\gseg{\Theta Z}>\gseg{HZ}>\gseg{\Gamma Z}.
+\]
+因此，$\gseg{\Gamma Z}$ 是全部所引线段中最短的一条，且越靠近它的线段短于越远离它的线段；并且任意其他线段的平方超出极小线段平方的差，等于从该线段端点向轴所作垂线与截线顶点之间截段的平方。
+\end{apollproof}
+
+\begin{modernnote}[现代解析解读 · 顶点曲率圆的精确半径]
+设抛物线方程为 $y^{2}=px$，轴上定点为 $\mathrm{Z}=(p/2,\,0)$。对曲线上任一点 $(x,y)$，其到 $\mathrm{Z}$ 的距离平方为
+\[
+\bigl(x-\tfrac{p}{2}\bigr)^{2}+y^{2}
+= x^{2}-px+\tfrac{p^{2}}{4}+px
+= \left(\tfrac{p}{2}\right)^{2}+x^{2}.
+\]
+一次项 $-px$ 与 $+px$ 恰好完全抵消！由此即知：以 $\mathrm{Z}=(p/2,\,0)$ 为圆心、半径 $R=p/2$ 的圆，不仅在顶点 $\Gamma$ 与抛物线相切且整个圆位于抛物线内部，而且其二阶曲率与抛物线在顶点处的曲率完全一致——这正是抛物线顶点处的\textbf{密切圆（osculating circle）}，而 $\mathrm{Z}=(p/2,\,0)$ 即抛物线顶点处的\textbf{曲率中心}（渐屈线的尖点）！
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop4}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.5
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.5}{双曲线轴上距顶点半直边处的极小线段及平方差公式}{Halley 1710, pp.\,3--4}
+\halleypage{3--4}%
+
+\begin{protasis}
+如果在双曲线的轴上取一点，使其到截线顶点的距离等于直边的一半，那么此处成立与抛物线完全相同的结论，只是所引各线段的平方超出极小线段平方的差，各自等于以纵坐标线与截线顶点之间截段为一边所作的矩形，且该矩形相似于以横轴及“横轴与直边之和”所围成的矩形，其中每一截段都与横轴相对应。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB\Gamma}$，横轴 $\gseg{\Delta\Gamma}$（顶点 $\Gamma$、对顶点 $\Delta$、中心 $\Upsilon$），轴射线 $\gseg{\Gamma E}$；轴上点 $\mathrm{Z}$ 满足 $\gseg{\Gamma Z}=\frac{1}{2}p$；直边 $\gseg{\Gamma\Sigma}$（中点 $\mathrm{K}$，即 $\gseg{\Gamma K}=\gseg{\Gamma Z}$），反向延长 $\gseg{\Sigma\Gamma}$ 至 $\gamma$ 使 $\gseg{\Gamma\gamma}=\gseg{\Delta\Gamma}$；射线 $\gseg{\Upsilon K}$ 与 $\gseg{KZ}$；曲线上点 $\Theta,\mathrm{H},\mathrm{B},\mathrm{A}$ 及其纵坐标线 $\gseg{\Theta MIN},\gseg{H\Lambda\Xi},\gseg{BZO},\gseg{AXE\Pi}$（其中 $\mathrm{M},\Lambda,\mathrm{Z},\mathrm{E}$ 在轴上，$\mathrm{I},\mathrm{X}$ 在直线 $\gseg{KZ}$ 上，$\mathrm{N},\Xi,\mathrm{O},\Pi$ 在直线 $\gseg{\Upsilon K}$ 上）；平行于 $\gseg{\Gamma M}$ 的辅助垂线 $\gseg{PN},\gseg{K\xi},\gseg{TI}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropFive
+  \caption{卷 V 命题 5：双曲线轴上 $\gseg{\Gamma Z}=p/2$ 处的极小线段 $\gseg{\Gamma Z}$ 与平方差矩形 $\gseg{PNIT}$（Halley p.\,4 点标）}
+  \label{fig:V.5}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为双曲线，主轴为 $\gseg{\Delta\Gamma E}$，取 $\gseg{\Gamma Z}$ 等于直边的一半；从点 $\mathrm{Z}$ 向截线引任意条直线 $\gseg{ZA},\gseg{ZB},\gseg{ZH},\gseg{Z\Theta}$。我断言：$\gseg{\Gamma Z}$ 短于从 $\mathrm{Z}$ 引向截线的任何其他直线；越靠近它的线段短于越远离它的线段；并且所引各线段 $\gseg{ZA},\gseg{ZB},\gseg{ZH},\gseg{Z\Theta}$ 各自的平方超出 $\gsq{\Gamma Z}$ 的差，分别等于以顶点 $\Gamma$ 至其纵坐标垂足之间的截段为一边、且相似于以横轴 $\gseg{\Delta\Gamma}$ 及“横轴 $\gseg{\Delta\Gamma}$ 与直边之和”所围矩形的矩形。
+
+作直边 $\gseg{\Gamma\Sigma}$，取其中点 $\mathrm{K}$，并设截线中心为 $\Upsilon$。连接并延长直线 $\gseg{\Upsilon K}$ 与 $\gseg{KZ}$，使向轴 $\gseg{\Gamma E}$ 所作的各纵坐标线分别交这两条直线于各点，即 $\gseg{\Theta MIN}$、$\gseg{H\Lambda\Xi}$、$\gseg{AXE\Pi}$，并延长垂线 $\gseg{BZ}$ 交 $\gseg{\Upsilon K}$ 延长线于 $\mathrm{O}$；再作平行于 $\gseg{\Gamma M}$ 的直线 $\gseg{PN},\gseg{K\xi},\gseg{TI}$。
+
+首先考察 $\gseg{\Theta Z}$。根据本卷命题 1\apollref{V.1}，$\gsq{\Theta M}$ 等于四边形 $\gseg{\Gamma KMN}$ 面积的两倍；又因为 $\gseg{\Gamma Z}=\gseg{\Gamma K}$，三角形 $\gtri{ZMI}$ 为等腰直角三角形，即 $\gseg{ZM}=\gseg{MI}$，所以 $\gsq{ZM}$ 等于三角形 $\gtri{ZMI}$ 面积的两倍。因此
+\[
+\gsq{\Theta Z}=\gsq{\Theta M}+\gsq{MZ}=2\bigl(\text{四边形 }\gseg{\Gamma KMN}+\gtri{ZMI}\bigr)=2\bigl(\gtri{\Gamma KZ}+\gtri{IKN}\bigr).
+\]
+然而，由于 $\gseg{\Gamma Z}=\gseg{\Gamma K}$，$\gsq{\Gamma Z}$ 等于三角形 $\gtri{\Gamma KZ}$ 面积的两倍；又矩形 $\gseg{PNIT}$ 等于三角形 $\gtri{IKN}$ 面积的两倍。因此，$\gsq{\Gamma Z}$ 小于 $\gsq{\Theta Z}$ 的差恰好等于矩形 $\gseg{PNIT}$。
+
+其次确定矩形 $\gseg{PNIT}$ 的形状。因为
+\[
+\gseg{\Delta\Gamma}:\gseg{\Gamma\Sigma}=\gseg{\Upsilon\Gamma}:\gseg{\Gamma K}=\gseg{K\xi}:\gseg{\xi N},
+\]
+而且由于 $\gseg{IM}=\gseg{MZ}$ 有 $\gseg{K\xi}=\gseg{\xi I}$，所以
+\[
+\gseg{\Delta\Gamma}:\gseg{\Gamma\Sigma}=\gseg{\xi I}:\gseg{\xi N},
+\]
+即横轴与直边之比等于 $\gseg{\xi I}:\gseg{\xi N}$。取反比得 $\gseg{\Gamma\Sigma}:\gseg{\Delta\Gamma}=\gseg{\xi N}:\gseg{I\xi}$，再取合比\euclidref{V.18}得
+\[
+(\gseg{\Delta\Gamma}+\gseg{\Gamma\Sigma}):\gseg{\Delta\Gamma}=\gseg{IN}:\gseg{\xi I}.
+\]
+又因为 $\gseg{\xi I}=\gseg{TI}$，从而 $\gseg{TI}:\gseg{NI}=\gseg{\Delta\Gamma}:(\gseg{\Delta\Gamma}+\gseg{\Gamma\Sigma})$。反向延长 $\gseg{\Sigma\Gamma}$ 至 $\gamma$，使 $\gseg{\Gamma\gamma}=\gseg{\Delta\Gamma}$，就得到 $\gseg{TI}:\gseg{IN}=\gseg{\Gamma\Delta}:\gseg{\gamma\Sigma}$。这两组成比例的边夹等角（均为直角），因此它们所围矩形 $\grect{TI}{IN}$（即矩形 $\gseg{PNIT}$）与 $\grect{\Gamma\Delta}{\gamma\Sigma}$ 彼此相似，且边 $\gseg{TI}$（它等于 $\gseg{\Gamma M}$）对应于横轴 $\gseg{\Gamma\Delta}$。由此可见，矩形 $\gseg{PNIT}$ 正是以 $\gseg{\Gamma M}$ 为边、相似于以 $\gseg{\Gamma\Delta}$ 与 $\gseg{\Gamma\Delta}+\gseg{\Gamma\Sigma}$ 所围矩形的矩形。因此，$\gsq{\Theta Z}$ 超出 $\gsq{\Gamma Z}$ 的差等于该矩形。完全同理可证，$\gsq{HZ}$ 超出 $\gsq{\Gamma Z}$ 的差等于以 $\gseg{\Gamma\Lambda}$ 为边的同类相似矩形。
+
+再次，我断言 $\gsq{BZ}$ 超出 $\gsq{\Gamma Z}$ 的差也等于以 $\gseg{\Gamma Z}$ 为边的同类相似矩形。因为根据本卷命题 1\apollref{V.1}，$\gsq{BZ}$ 等于四边形 $\gseg{\Gamma KOZ}$ 面积的两倍，而 $\gsq{\Gamma Z}$ 等于三角形 $\gtri{\Gamma KZ}$ 面积的两倍，所以 $\gsq{BZ}-\gsq{\Gamma Z}=2\,\gtri{ZKO}$。显然，面积等于 $\gtri{ZKO}$ 两倍的矩形正建在边 $\gseg{\Gamma Z}$ 上，且与上述矩形相似。
+
+最后，我断言 $\gsq{AZ}$ 也具有同样性质。根据本卷命题 1\apollref{V.1}，$\gsq{AE}$ 等于四边形 $\gseg{\Gamma K\Pi E}$ 面积的两倍，又 $\gsq{ZE}$ 等于三角形 $\gtri{XZE}$ 面积的两倍（因为 $\gseg{ZE}=\gseg{XE}$）；所以
+\[
+\gsq{AZ}=\gsq{AE}+\gsq{EZ}=2\bigl(\text{四边形 }\gseg{\Gamma K\Pi E}+\gtri{XZE}\bigr)=2\bigl(\gtri{XK\Pi}+\gtri{\Gamma KZ}\bigr).
+\]
+减去 $\gsq{\Gamma Z}=2\,\gtri{\Gamma KZ}$，就得到 $\gsq{AZ}-\gsq{\Gamma Z}=2\,\gtri{XK\Pi}$。用前面同样的方法可证，面积等于 $\gtri{XK\Pi}$ 两倍的矩形建在边 $\gseg{\Gamma E}$ 上，且与上述矩形相似。
+
+综上所述，各线段平方超出 $\gsq{\Gamma Z}$ 的差分别是建在 $\gseg{\Gamma E},\gseg{\Gamma Z},\gseg{\Gamma\Lambda},\gseg{\Gamma M}$ 上的彼此相似的矩形，且随着截段长度严格递减：建在 $\gseg{\Gamma E}$ 上的大于建在 $\gseg{\Gamma Z}$ 上的，后者大于建在 $\gseg{\Gamma\Lambda}$ 上的，再大于建在 $\gseg{\Gamma M}$ 上的。因此，$\gseg{\Gamma Z}$ 是全部所引线段中最短的一条；其余线段中越靠近它的越短，越远离它的越长；并且每条所引线段的平方都等于极小线段平方加上建在对应截段上的上述相似矩形。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop5}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.6
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.6}{椭圆长轴上距顶点半直边处的极小线段、极大线段及平方差公式}{Halley 1710, pp.\,5--6}
+\halleypage{5--6}%
+
+\begin{protasis}
+沿用上一命题的条件，但改设截线为椭圆、该轴为它的长轴；那么从给定点向截线所引一切直线中，最短的是等于直边一半的那一条，最长的是长轴的其余部分；其余各线段中，越靠近极小线段的短于越远离它的；而且所引任意其他线段的平方超出极小线段平方的差，等于以纵坐标线与截线顶点之间截段为一边所作的矩形，该矩形相似于以横轴及“横轴超出其直边之差”所围成的矩形，其中横轴与该截段相对应。\halleynote{Nix 1889（pp.\,15--16）指出，现存阿拉伯文抄本在本命题题述句中误漏“平方（quadrata）”一词，径称线段之差等于矩形面积；Halley 1710（p.\,5）与 Nix 都根据证明结尾（“每条线段平方超出极小线段平方的差”）予以补正。}
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$（顶点 $\Gamma$、对顶点 $\mathrm{A}$、中心 $\mathrm{I}$）；点 $\Delta$ 在长轴上且 $\gseg{\Gamma\Delta}=\frac{1}{2}p$；直边的一半 $\gseg{\Gamma\Theta}=\gseg{\Gamma\Delta}$；过 $\mathrm{A}$ 作平行于纵坐标线的直线 $\gseg{A\Sigma}$；直线 $\gseg{\Theta I}$ 延长交 $\gseg{A\Sigma}$ 于 $\mathrm{O}$，直线 $\gseg{\Theta\Delta}$ 延长交 $\gseg{A\Sigma}$ 于 $\Sigma$；曲线上点 $\mathrm{Z},\mathrm{E},\mathrm{B},\mathrm{H}$ 及其水平纵坐标线 $\gseg{ZK\xi N},\gseg{E\Lambda},\gseg{B\Delta X},\gseg{PH\Pi M}$（其中 $\mathrm{K},\Lambda,\Delta,\mathrm{M}$ 在长轴上，$\xi,\mathrm{P}$ 在 $\gseg{\Theta\Sigma}$ 上，$\mathrm{N},\mathrm{X},\Pi$ 在 $\gseg{\Theta O}$ 上）；平行于长轴 $\gseg{\Gamma A}$ 的垂线 $\gseg{\xi T},\gseg{N\Upsilon}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSix
+  \caption{卷 V 命题 6：椭圆长轴上 $\gseg{\Gamma\Delta}=p/2$ 处的极小线段 $\gseg{\Gamma\Delta}$、极大线段 $\gseg{\Delta A}$ 与平方差矩形 $\gseg{\xi N\Upsilon T}$（Halley pp.\,5--6 点标）}
+  \label{fig:V.6}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其长轴为 $\gseg{A\Gamma}$，取 $\gseg{\Gamma\Delta}$ 等于直边的一半，并从点 $\Delta$ 向截线引直线 $\gseg{\Delta Z},\gseg{\Delta E},\gseg{\Delta B},\gseg{\Delta H}$。我断言：$\gseg{\Delta\Gamma}$ 是从 $\Delta$ 所引各直线中最短的一条，$\gseg{\Delta A}$ 是其中最长的一条；其余各线段中越靠近 $\gseg{\Delta\Gamma}$ 的短于越远离它的；并且 $\gsq{\Delta Z}$ 超出 $\gsq{\Delta\Gamma}$ 的差等于以纵坐标垂足与顶点 $\Gamma$ 之间截段为边、且相似于以长轴 $\gseg{\Gamma A}$ 及“长轴超出其直边之差”所围矩形的矩形。
+
+作直边的一半 $\gseg{\Gamma\Theta}$，设椭圆中心为 $\mathrm{I}$，作垂直于长轴的纵坐标线 $\gseg{ZKN},\gseg{E\Lambda},\gseg{B\Delta X}$ 与 $\gseg{PH\Pi M}$，并过点 $\mathrm{A}$ 作与它们平行的直线 $\gseg{A\Sigma}$；连接 $\gseg{\Theta I}$ 延长交 $\gseg{A\Sigma}$ 于 $\mathrm{O}$，连接 $\gseg{\Theta\Delta}$ 延长交 $\gseg{A\Sigma}$ 于 $\Sigma$；再作平行于长轴 $\gseg{\Gamma A}$ 的两条垂线 $\gseg{\xi T},\gseg{N\Upsilon}$。
+
+首先考察 $\gseg{\Delta Z}$。根据本卷命题 1\apollref{V.1}，$\gsq{ZK}$ 等于四边形 $\gseg{\Gamma\Theta NK}$ 面积的两倍；又因为 $\gseg{\Delta\Gamma}=\gseg{\Gamma\Theta}$，有 $\gseg{K\Delta}=\gseg{K\xi}$，所以 $\gsq{\Delta K}$ 等于三角形 $\gtri{K\Delta\xi}$ 面积的两倍。两式相加得
+\[
+\gsq{\Delta Z}=\gsq{ZK}+\gsq{\Delta K}=2\bigl(\text{四边形 }\gseg{\Gamma\Theta NK}+\gtri{K\Delta\xi}\bigr)=2\bigl(\gtri{\Delta\Gamma\Theta}+\gtri{\Theta\xi N}\bigr).
+\]
+但 $\gsq{\Delta\Gamma}$ 等于三角形 $\gtri{\Delta\Gamma\Theta}$ 面积的两倍，而矩形 $\gseg{\xi N\Upsilon T}$ 等于三角形 $\gtri{\xi\Theta N}$ 面积的两倍。因此，$\gsq{\Delta Z}$ 超出 $\gsq{\Delta\Gamma}$ 的差等于矩形 $\gseg{\xi N\Upsilon T}$。
+
+又因为
+\[
+\gseg{I\Gamma}:\gseg{\Gamma\Delta}\text{（即 }\gseg{\Gamma\Theta}\text{）}=\gseg{A\Gamma}:\text{直边},
+\]
+而由相似三角形 $\gtri{N\Upsilon\Theta}\sim\gtri{I\Gamma\Theta}$ 可知 $\gseg{N\Upsilon}:\gseg{\Upsilon\Theta}=\gseg{I\Gamma}:\gseg{\Gamma\Theta}$，从而 $\gseg{N\Upsilon}:\gseg{\Upsilon\Theta}=\gseg{A\Gamma}:\text{直边}$。又因为 $\gseg{N\Upsilon}=\gseg{\xi T}=\gseg{\Theta T}$，所以 $\gseg{\Theta T}:\gseg{\Upsilon\Theta}=\gseg{A\Gamma}:\text{直边}$。取转比\euclidref{V.19 推论}得
+\[
+\gseg{\Gamma A}:(\gseg{\Gamma A}-\text{直边})=\gseg{\Theta T}:\gseg{T\Upsilon}.
+\]
+既然 $\gseg{\Theta T}=\gseg{\xi T}$ 且 $\gseg{T\Upsilon}=\gseg{\xi N}$，就有 $\gseg{T\xi}:\gseg{\xi N}=\gseg{A\Gamma}:(\gseg{A\Gamma}-\text{直边})$；其中边 $\gseg{T\xi}=\gseg{\Gamma K}$ 对应于长轴 $\gseg{A\Gamma}$。因此矩形 $\gseg{\xi N\Upsilon T}$ 正是建在 $\gseg{\Gamma K}$ 上、且相似于以 $\gseg{A\Gamma}$ 及“$\gseg{A\Gamma}$ 超出直边之差”所围矩形的矩形。同理可知，$\gsq{E\Delta}$ 超出 $\gsq{\Delta\Gamma}$ 的差等于建在 $\gseg{\Gamma\Lambda}$ 上的同类相似矩形。
+
+其次考察垂直于轴的 $\gseg{\Delta B}$。由本卷命题 1\apollref{V.1} 可知 $\gsq{\Delta B}=2\cdot\text{四边形 }\gseg{\Gamma\Delta X\Theta}$，又 $\gsq{\Gamma\Delta}=2\,\gtri{\Gamma\Delta\Theta}$，所以两平方之差等于 $2\,\gtri{\Delta\Theta X}$，它恰好等于建在 $\gseg{\Delta\Gamma}$ 上并与前述矩形相似的矩形。
+
+再次考察垂足 $\mathrm{M}$ 落在中心 $\mathrm{I}$ 另一侧的 $\gseg{\Delta H}$。从对顶点 $\mathrm{A}$ 应用本卷命题 1\apollref{V.1}（或由命题 3\apollref{V.3}），$\gsq{HM}$ 等于四边形 $\gseg{MAO\Pi}$ 面积的两倍；又因为 $\gseg{\Delta\Gamma}=\gseg{\Gamma\Theta}$，有 $\gseg{\Delta M}=\gseg{MP}$，所以 $\gsq{M\Delta}$ 等于三角形 $\gtri{\Delta MP}$ 面积的两倍。因此
+\[
+\gsq{\Delta H}=2\bigl(\text{四边形 }\gseg{MAO\Pi}+\gtri{\Delta MP}\bigr)=2\bigl(\gtri{AIO}+\text{四边形 }\gseg{I\Delta P\Pi}\bigr).
+\]
+由于 $\gtri{AIO}=\gtri{I\Theta\Gamma}$，代入即得
+\[
+\gsq{\Delta H}=2\bigl(\gtri{\Gamma\Theta I}+\text{四边形 }\gseg{I\Delta P\Pi}\bigr)=2\bigl(\gtri{\Delta\Gamma\Theta}+\gtri{P\Theta\Pi}\bigr).
+\]
+减去 $\gsq{\Gamma\Delta}=2\,\gtri{\Delta\Gamma\Theta}$，所以 $\gsq{\Delta H}-\gsq{\Delta\Gamma}=2\,\gtri{P\Theta\Pi}$，它恰好等于建在 $\gseg{\Gamma M}$ 上且与前述矩形相似的矩形。
+
+最后考察轴的剩余部分 $\gseg{\Delta A}$。$\gsq{\Delta A}$ 等于三角形 $\gtri{\Sigma\Delta A}$ 面积的两倍；因为 $\gtri{OIA}=\gtri{\Theta I\Gamma}$，所以
+\[
+\gsq{\Delta A}=2\bigl(\gtri{\Sigma\Theta O}+\gtri{\Delta\Gamma\Theta}\bigr),
+\]
+从而 $\gsq{\Delta A}-\gsq{\Delta\Gamma}=2\,\gtri{\Sigma\Theta O}$。而面积等于 $\gtri{\Sigma\Theta O}$ 两倍的矩形正建在全长轴 $\gseg{A\Gamma}$ 上且与前述矩形相似，即矩形 $\grect{A\Gamma}{(A\Gamma-\text{直边})}$ 本身。
+
+因为建在各截段上的相似矩形严格随截段递增：建在 $\gseg{\Gamma A}$ 上的大于建在 $\gseg{\Gamma M}$ 上的，后者大于建在 $\gseg{\Gamma\Delta}$ 上的，再大于建在 $\gseg{\Gamma\Lambda}$ 上的，又大于建在 $\gseg{\Gamma K}$ 上的；所以 $\gseg{\Gamma\Delta}$ 是从点 $\Delta$ 引向截线各线段中最短的一条，$\gseg{\Delta A}$ 是其中最长的一条；其余各线段中越靠近极小线段的短于越远离它的；并且任意线段平方超出极小线段平方的差都等于建在对应截段上的上述相似矩形。
+\end{apollproof}
+
+\begin{modernnote}[现代解析解读 · 三类圆锥曲线顶点平方差公式的统一]
+把命题 4, 5, 6 合并写成现代解析形式，设三类圆锥曲线以顶点 $\Gamma$ 为原点、主轴为 $x$ 轴，方程统一为 $y^{2}=px+\varepsilon\frac{p}{d}x^{2}$（抛物线 $\varepsilon=0$，双曲线 $\varepsilon=+1$，椭圆长轴 $\varepsilon=-1$）。在轴上取顶点曲率中心 $(p/2,\,0)$，那么曲线上任一点 $(x,y)$ 到该定点的距离平方满足一条极为优美的统一恒等式：
+\[
+\left(x-\frac{p}{2}\right)^{2}+y^{2}-\left(\frac{p}{2}\right)^{2}
+= \left(1+\varepsilon\frac{p}{d}\right)x^{2}
+= \begin{cases}
+x^{2}, & \text{抛物线（V.4）},\\[3pt]
+\dfrac{d+p}{d}\,x^{2}, & \text{双曲线（V.5）},\\[5pt]
+\dfrac{d-p}{d}\,x^{2}, & \text{椭圆长轴（V.6）}.
+\end{cases}
+\]
+注意到对于椭圆长轴，$d=2a>2b^{2}/a=p$，因此系数 $1-p/d=e^{2}>0$（正是离心率的平方！），于是 $(p/2,0)$ 处为严格极小点；而双曲线上系数 $1+p/d=e^{2}>1$，抛物线上系数 $e^{2}=1$——三类曲线的距离平方超额项竟统一为 $\mathbf{e^{2}x^{2}}$！
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop6}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.7
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.7}{顶点极小线段内部任一点的极小线段与单调性}{Halley 1710, p.\,6}
+\halleypage{6}%
+
+\begin{protasis}
+如果在三种圆锥截线的任意一种中，在上述极小线段上任取一点，并从该点向截线引任意直线，那么其中最短的一条必是连接该点与截线顶点的线段；而在轴的同一侧所引的其余各线段中，越靠近这条极小线段的短于越远离它的。
+\end{protasis}
+
+\begin{geomobjects}
+任意圆锥截线 $\gseg{AB\Gamma\Delta}$（顶点 $\Delta$、主轴 $\gseg{\Delta H}$）；前述顶点极小线段 $\gseg{\Delta E}$（长等于 $\frac{1}{2}p$）；位于 $\Delta$ 与 $\mathrm{E}$ 之间的点 $\mathrm{Z}$；曲线同侧三点 $\Gamma,\mathrm{B},\mathrm{A}$ 及连线 $\gseg{Z\Gamma},\gseg{ZB},\gseg{ZA}$、$\gseg{E\Gamma},\gseg{EB},\gseg{EA}$ 与弦 $\gseg{\Delta\Gamma},\gseg{\Gamma B},\gseg{BA}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeven
+  \caption{卷 V 命题 7：顶点极小线段 $\gseg{\Delta E}$ 内部任一点 $\mathrm{Z}$ 到曲线的极小线段仍为 $\gseg{\Delta Z}$（Halley p.\,6 点标）}
+  \label{fig:V.7}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma\Delta}$ 为任意圆锥截线，其轴为 $\gseg{\Delta H}$，轴上极小线段为 $\gseg{\Delta E}$；在 $\Delta$ 与 $\mathrm{E}$ 之间任取一点 $\mathrm{Z}$，从 $\mathrm{Z}$ 向截线引直线 $\gseg{Z\Gamma},\gseg{ZB},\gseg{ZA}$。我断言：$\gseg{\Delta Z}$ 是其中最短的一条，且越靠近它的线段短于越远离它的线段。
+
+连接 $\gseg{\Gamma E}$。由前面各命题\apollref{V.4, V.5, V.6}可知 $\gseg{\Gamma E}>\gseg{\Delta E}$，于是在三角形 $\gtri{\Gamma\Delta E}$ 中大边对大角\euclidref{I.18}，有 $\gang{\Gamma\Delta E}>\gang{\Delta\Gamma E}$；而 $\gang{\Delta\Gamma E}>\gang{\Delta\Gamma Z}$，所以更有 $\gang{Z\Delta\Gamma}>\gang{\Delta\Gamma Z}$，从而在三角形 $\gtri{Z\Delta\Gamma}$ 中大角对大边\euclidref{I.19}，得 $\gseg{\Gamma Z}>\gseg{Z\Delta}$。
+
+同理，因为 $\gseg{BE}>\gseg{\Gamma E}$，有 $\gang{B\Gamma E}>\gang{\Gamma BE}$；又 $\gang{B\Gamma Z}>\gang{B\Gamma E}$ 且 $\gang{\Gamma BE}>\gang{ZB\Gamma}$，所以更有 $\gang{B\Gamma Z}>\gang{ZB\Gamma}$，于是 $\gseg{BZ}>\gseg{Z\Gamma}$。完全同理可证 $\gseg{AZ}>\gseg{BZ}$。因此，$\gseg{\Delta Z}$ 是从点 $\mathrm{Z}$ 引向截线各直线中最短的一条，且其余各线段中越靠近 $\gseg{\Delta Z}$ 的短于越远离它的。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop7}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% =============================================================================
+\section{主轴一般点与椭圆中心的极小线段（命题 8--12）}
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 命题 V.8
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.8}{抛物线轴上距顶点大于半直边处的极小线段（法线）及平方差公式}{Halley 1710, pp.\,6--7}
+\halleypage{6--7}%
+
+\begin{protasis}
+如果在抛物线的轴上取一点，使其到截线顶点的距离大于直边的一半，并从该点向着截线顶点方向在轴上截出一段等于直边一半的线段，再从该截段的端点向轴作垂线交截线于一点，然后连接此交点与最初在轴上所取的点；那么这条连线是从轴上该点向截线可引一切直线中最短的一条；其余各线段中，在极小线段两侧凡是越靠近它的都短于越远离它的；并且所引任意其他线段的平方超出极小线段平方的差，等于从两线段端点向轴所作两纵坐标线之间的轴上截段的平方。\halleynote{Nix 1889（p.\,16）指出，阿拉伯文抄本在命题 8 的举证复述句中与命题 6 类似地误漏了“平方”一词，Halley 1710（p.\,7）已据题述与证明结尾予以补正。}
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB\Gamma}$，主轴 $\gseg{\Gamma\Delta}$（顶点 $\Gamma$）；轴上点 $\mathrm{E}$ 满足 $\gseg{\Gamma E}>\frac{1}{2}p$；截段 $\gseg{ZE}=\frac{1}{2}p$（$\mathrm{Z}$ 在 $\Gamma,\mathrm{E}$ 之间）；顶点处直边的一半 $\gseg{\Gamma N}=\gseg{ZE}$；纵坐标线 $\gseg{ZH}$ 及极小线段 $\gseg{EH}$；曲线上位于 $\mathrm{H}$ 上方的点 $\mathrm{K},\Lambda$（垂足 $\Sigma,\mathrm{M}$）、位于 $\mathrm{E}$ 处的点 $\mathrm{B}$（$\gseg{BE}\perp\gseg{\Gamma\Delta}$）以及位于 $\mathrm{B}$ 下方的点 $\Theta,\mathrm{A}$（垂足 $\Upsilon,\Delta$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropEight
+  \caption{卷 V 命题 8：抛物线轴上 $\gseg{\Gamma E}>p/2$ 处的极小线段（法线）$\gseg{EH}$ 与次法距 $\gseg{ZE}=p/2$（Halley p.\,7 点标）}
+  \label{fig:V.8}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为抛物线，其轴为 $\gseg{\Gamma\Delta}$，在轴上取 $\gseg{\Gamma E}$ 大于直边的一半；令 $\gseg{ZE}$ 等于直边的一半，作 $\gseg{ZH}$ 垂直于 $\gseg{\Gamma E}$ 交截线于 $\mathrm{H}$，并连接 $\gseg{EH}$。我断言：$\gseg{EH}$ 是从点 $\mathrm{E}$ 引向截线各直线中最短的一条；其余引向任意点（如 $\mathrm{A},\mathrm{B},\Gamma$ 等）的直线中，在 $\gseg{EH}$ 两侧越靠近它的短于越远离它的；并且从 $\mathrm{E}$ 引向截线的任意线段（如 $\gseg{EK},\gseg{E\Lambda},\gseg{EA}$ 等）的平方超出 $\gsq{EH}$ 的差，等于其纵坐标垂足与点 $\mathrm{Z}$ 之间截段的平方。
+
+作各点的纵坐标线，其中 $\gseg{BE}$ 垂直于轴，并取 $\gseg{\Gamma N}$ 等于直边的一半。先考察位于 $\mathrm{H}$ 与顶点 $\Gamma$ 之间的点 $\mathrm{K}$。由卷 I 命题 11\apollref{I.11}，
+\[
+\gsq{K\Sigma}=2\grect{\Gamma N}{\Gamma\Sigma}=2\grect{EZ}{\Gamma\Sigma}.
+\]
+又因为点 $\mathrm{Z}$ 在 $\mathrm{E},\Sigma$ 之间，由《几何原本》卷 II 命题 4\euclidref{II.4} 可知
+\[
+\gsq{E\Sigma}=2\grect{EZ}{Z\Sigma}+\gsq{EZ}+\gsq{Z\Sigma}.
+\]
+将两式相加，得
+\[
+\gsq{KE}=\gsq{K\Sigma}+\gsq{\Sigma E}
+=2\grect{EZ}{(\gseg{\Gamma\Sigma}+\gseg{Z\Sigma})}+\gsq{EZ}+\gsq{Z\Sigma}.
+\]
+因为 $\gseg{\Gamma\Sigma}+\gseg{Z\Sigma}=\gseg{\Gamma Z}$，且 $2\grect{EZ}{Z\Gamma}=2\grect{\Gamma N}{\Gamma Z}=\gsq{ZH}$，所以
+\[
+\gsq{EK}=\gsq{ZH}+\gsq{ZE}+\gsq{Z\Sigma}=\gsq{EH}+\gsq{Z\Sigma},
+\]
+即 $\gsq{EK}$ 超出 $\gsq{EH}$ 的差等于 $\gsq{Z\Sigma}$。完全同理可证，$\gsq{E\Lambda}$ 超出 $\gsq{EH}$ 的差等于 $\gsq{ZM}$。至于顶点 $\Gamma$，因为 $2\grect{\Gamma Z}{ZE}=\gsq{ZH}$，由《几何原本》卷 II 命题 4\euclidref{II.4} 立即得到
+\[
+\gsq{\Gamma E}=\gsq{\Gamma Z}+\gsq{ZE}+2\grect{\Gamma Z}{ZE}=\gsq{\Gamma Z}+\gsq{ZE}+\gsq{ZH}=\gsq{EH}+\gsq{\Gamma Z},
+\]
+因此 $\gsq{\Gamma E}$ 超出 $\gsq{EH}$ 的差也等于 $\gsq{\Gamma Z}$。由于 $\gseg{Z\Sigma}<\gseg{ZM}<\gseg{Z\Gamma}$，所以 $\gseg{EH}$ 短于从 $\mathrm{E}$ 引向 $\mathrm{H}$ 与顶点 $\Gamma$ 之间截线弧的一切直线，且越靠近 $\gseg{EH}$ 的越短。
+
+其次考察位于 $\mathrm{H}$ 另一侧的点。对 $\mathrm{B}$（$\gseg{BE}\perp\gseg{\Gamma E}$），由卷 I 命题 11\apollref{I.11} 有
+\[
+\gsq{BE}=2\grect{\Gamma N}{\Gamma E}=2\grect{EZ}{(\gseg{\Gamma Z}+\gseg{ZE})}
+=2\grect{EZ}{\Gamma Z}+2\gsq{EZ}=\gsq{ZH}+\gsq{ZE}+\gsq{ZE}=\gsq{EH}+\gsq{EZ},
+\]
+因此 $\gsq{BE}$ 超出 $\gsq{EH}$ 的差等于 $\gsq{EZ}$。再对垂足 $\Upsilon$ 落在 $\mathrm{E}$ 下方的点 $\Theta$，一方面 $\gsq{\Upsilon\Theta}=2\grect{\Gamma\Upsilon}{ZE}$；另一方面由《几何原本》卷 II 命题 7\euclidref{II.7}，因为 $\mathrm{E}$ 在 $\Upsilon,\mathrm{Z}$ 之间，有
+\[
+\gsq{\Upsilon E}=\gsq{\Upsilon Z}+\gsq{ZE}-2\grect{\Upsilon Z}{ZE}.
+\]
+两式相加，利用 $\gseg{\Gamma\Upsilon}-\gseg{\Upsilon Z}=\gseg{\Gamma Z}$ 得
+\[
+\gsq{\Theta E}=\gsq{\Upsilon\Theta}+\gsq{\Upsilon E}=2\grect{\Gamma Z}{ZE}+\gsq{\Upsilon Z}+\gsq{ZE}
+=\gsq{ZH}+\gsq{ZE}+\gsq{\Upsilon Z}=\gsq{EH}+\gsq{\Upsilon Z},
+\]
+于是 $\gsq{\Theta E}$ 超出 $\gsq{EH}$ 的差等于 $\gsq{\Upsilon Z}$。同理可证，$\gsq{AE}$ 与 $\gsq{EH}$ 之差等于 $\gsq{\Delta Z}$。因为 $\gseg{\Delta Z}>\gseg{\Upsilon Z}>\gseg{ZE}$，所以在 $\mathrm{H}$ 的另一侧也是越靠近 $\gseg{EH}$ 的越短。
+
+综上，$\gseg{EH}$ 是从点 $\mathrm{E}$ 引向截线的一切直线中最短的一条，两侧越靠近它的短于越远离它的，且任意其他线段的平方超出其平方的差等于该线段纵坐标垂足与点 $\mathrm{Z}$ 之间截段的平方。
+\end{apollproof}
+
+\begin{modernnote}[现代解析解读 · 抛物线恒定次法距定律]
+设抛物线为 $y^{2}=px$，轴上定点 $\mathrm{E}=(x_{E},\,0)$ 满足 $x_{E}>p/2$。令 $x_{Z}=x_{E}-p/2>0$，那么曲线上任一点 $(x,y)$ 到 $\mathrm{E}$ 的距离平方经配方即得
+\[
+(x-x_{E})^{2}+px = (x-x_{Z})^{2}+(p-2x_{E}+2x_{Z})x + (x_{E}^{2}-x_{Z}^{2})
+= (x-x_{Z})^{2} + \bigl[px_{Z}+(x_{E}-x_{Z})^{2}\bigr]
+= \gsq{EH}+(x-x_{Z})^{2}!
+\]
+其中 $\gseg{ZE}=x_{E}-x_{Z}=p/2$ 是一个\textbf{与点 $\mathrm{H}$ 位置无关的常数}——这就是解析几何中著名的\textbf{抛物线次法距恒等于半直边（现代称半通径或半正焦弦）$p/2$} 的经典定律。
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop8}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.9
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.9}{双曲线轴上距顶点大于半直边处的极小线段（法线）及平方差公式}{Halley 1710, pp.\,8--9}
+\halleypage{8--9}%
+
+\begin{protasis}
+如果在双曲线的轴上取一点，使其到截线顶点的距离大于直边的一半，并将该给定点与截线中心之间的轴段按横直径对直边之比分割，使靠近中心的一段对应于横直径；再在分点处向轴作垂线交截线于一点，并连接此交点与轴上所取的点；那么这条连线是从该点向截线所引一切直线中最短的一条；其余各线段中，在它两侧越靠近它的短于越远离它的；并且所引任意其他线段的平方超出极小线段平方的差，等于以两纵坐标线之间的轴上截段为边所作的矩形，该矩形相似于以横直径及“横直径与直边之和”所围成的矩形，其中横直径与该截段相对应。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB\Gamma}$，主轴 $\gseg{\Delta\Gamma}$（顶点 $\Gamma$、中心 $\mathrm{H}$）；轴上点 $\mathrm{E}$ 满足 $\gseg{\Gamma E}>\frac{1}{2}p$；分点 $\mathrm{Z}$ 在 $\Gamma,\mathrm{E}$ 之间且 $\gseg{HZ}:\gseg{ZE}=d:p$；纵坐标线 $\gseg{Z\Theta}$ 及极小线段 $\gseg{\Theta E}$；直边的一半 $\gseg{\Gamma I}=\frac{1}{2}p$；射线 $\gseg{HI\delta}$ 交 $\gseg{Z\Theta}$ 延长线于 $\mathrm{X}$，直线 $\gseg{EX}$ 向两方延长（上交 $\gseg{\Gamma I}$ 延长线于 $\mathrm{T}$，下穿纵坐标线）；曲线上点 $\Lambda,\mathrm{K},\Theta,\mathrm{B},\mathrm{M},\mathrm{A}$ 及其纵坐标线垂足 $\mathrm{N},\Sigma,\mathrm{Z},\mathrm{E},\xi,\Delta$，交 $\gseg{H\delta}$ 于 $\mathrm{O},\mathrm{X},\tau,\gamma,\delta$，交 $\gseg{EX}$ 直线于 $\theta,\Upsilon$；平行于主轴 $\gseg{\Gamma\Delta}$ 的垂线 $\gseg{OP},\gseg{X\Pi},\gseg{\theta\sigma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropNine
+  \caption{卷 V 命题 9：双曲线轴上 $\gseg{\Gamma E}>p/2$ 处的极小线段（法线）$\gseg{E\Theta}$ 与平方差矩形 $\gseg{PO\theta\sigma}$（Halley pp.\,8--9 点标）}
+  \label{fig:V.9}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为双曲线，主轴为 $\gseg{\Delta\Gamma}$，中心为 $\mathrm{H}$，且 $\gseg{\Gamma E}$ 大于直边的一半；取点 $\mathrm{Z}$ 位于 $\Gamma,\mathrm{E}$ 之间，使 $\gseg{HZ}:\gseg{ZE}$ 等于横直径与直边之比。在 $\mathrm{Z}$ 处向轴作垂线 $\gseg{Z\Theta}$ 交截线于 $\Theta$，连接 $\gseg{\Theta E}$。我断言：$\gseg{\Theta E}$ 是从点 $\mathrm{E}$ 引向截线各直线中最短的一条；在它两侧越靠近它的短于越远离它的；且任意其他线段的平方超出 $\gsq{\Theta E}$ 的差等于以两纵坐标间截段为边、相似于以横直径及“横直径与直边之和”所围矩形的矩形（截段对应于横直径）。
+
+作直边的一半 $\gseg{\Gamma I}$，连接 $\gseg{HI}$ 并延长至 $\delta$；延长纵坐标线 $\gseg{Z\Theta}$ 交 $\gseg{H\delta}$ 于 $\mathrm{X}$，连接 $\gseg{EX}$ 并向两方延长（上交 $\gseg{\Gamma I}$ 延长线于 $\mathrm{T}$）。再作其余各点的纵坐标线 $\gseg{\Lambda N},\gseg{K\Sigma},\gseg{BE},\gseg{M\xi},\gseg{A\Delta}$，并延长交两直线 $\gseg{H\delta}$ 与 $\gseg{EX}$ 于图中各点。
+
+首先因为
+\[
+\gseg{H\Gamma}:\gseg{\Gamma I}=\text{横直径}:\text{直边}=\gseg{HZ}:\gseg{ZE},
+\]
+而由相似三角形又有 $\gseg{H\Gamma}:\gseg{\Gamma I}=\gseg{HZ}:\gseg{ZX}$，所以 $\gseg{ZX}=\gseg{ZE}$。于是 $\gsq{ZE}=2\,\gtri{EZX}$；又由本卷命题 1\apollref{V.1} 可知 $\gsq{Z\Theta}=2\cdot\text{四边形 }\gseg{\Gamma IZX}$。两式相加，得
+\[
+\gsq{\Theta E}=\gsq{Z\Theta}+\gsq{ZE}=2\cdot\text{四边形 }\gseg{\Gamma IEX}.
+\]
+
+其次考察位于 $\Theta$ 与顶点 $\Gamma$ 之间的点 $\mathrm{K}$。由命题 1\apollref{V.1} 可知 $\gsq{K\Sigma}=2\cdot\text{四边形 }\gseg{\Gamma I\Sigma O}$，又因为 $\gseg{ZX}=\gseg{ZE}$，可知 $\gseg{E\Sigma}=\gseg{\Sigma\theta}$，所以 $\gsq{E\Sigma}=2\,\gtri{E\Sigma\theta}$。两式相加得
+\[
+\gsq{EK}=2\bigl(\text{四边形 }\gseg{\Gamma I\Sigma O}+\gtri{E\Sigma\theta}\bigr)
+=2\bigl(\text{四边形 }\gseg{\Gamma IEX}+\gtri{OX\theta}\bigr).
+\]
+减去 $\gsq{\Theta E}=2\cdot\text{四边形 }\gseg{\Gamma IEX}$，就得到 $\gsq{EK}-\gsq{E\Theta}=2\,\gtri{OX\theta}$。作平行于主轴 $\gseg{\Gamma\Delta}$ 的垂线 $\gseg{OP},\gseg{X\Pi},\gseg{\theta\sigma}$，于是矩形 $\gseg{PO\theta\sigma}$ 的面积等于 $\gtri{OX\theta}$ 的两倍。由相似三角形与 $\gseg{\theta\Pi}=\gseg{X\Pi}$ 得
+\[
+\gseg{\theta\Pi}:\gseg{\Pi O}=\gseg{X\Pi}:\gseg{\Pi O}=\gseg{H\Gamma}:\gseg{\Gamma I}=\text{横直径}:\text{直边},
+\]
+取合比\euclidref{V.18}得 $\gseg{\theta\Pi}:\gseg{\theta O}=\text{横直径}:(\text{横直径}+\text{直边})$。由于 $\gseg{\theta\Pi}=\gseg{\theta\sigma}=\gseg{PO}=\gseg{Z\Sigma}$，所以矩形 $\gseg{PO\theta\sigma}$ 建在 $\gseg{Z\Sigma}$ 上且相似于上述指定矩形，并由 $\gseg{Z\Sigma}$ 对应于横直径。完全同理可证，$\gsq{E\Lambda}-\gsq{E\Theta}$ 等于建在 $\gseg{ZN}$ 上的同类相似矩形。
+
+对于顶点 $\Gamma$，$\gsq{\Gamma E}=2\,\gtri{\Gamma ET}$，而 $\gsq{E\Theta}=2\cdot\text{四边形 }\gseg{\Gamma EIX}$，所以 $\gsq{\Gamma E}-\gsq{E\Theta}=2\,\gtri{IXT}$，它也等于建在 $\gseg{\Gamma Z}$ 上的同类相似矩形。既然 $\gseg{Z\Sigma}<\gseg{ZN}<\gseg{Z\Gamma}$，必有 $\gseg{E\Theta}<\gseg{EK}<\gseg{E\Lambda}<\gseg{E\Gamma}$，因此 $\gseg{E\Theta}$ 短于从 $\mathrm{E}$ 引向 $\Theta$ 与 $\Gamma$ 之间截线弧的一切直线。
+
+再次考察位于 $\Theta$ 另一侧的点。对 $\mathrm{B}$（$\gseg{BE}\perp\gseg{\Gamma\Delta}$），由命题 1\apollref{V.1} 可知 $\gsq{BE}=2\cdot\text{四边形 }\gseg{\Gamma IE\tau}$，减去 $\gsq{E\Theta}=2\cdot\text{四边形 }\gseg{\Gamma IEX}$，得 $\gsq{EB}-\gsq{E\Theta}=2\,\gtri{EX\tau}$，它等于建在 $\gseg{ZE}$ 上的同类相似矩形。对垂足 $\xi$ 落在 $\mathrm{E}$ 下方的点 $\mathrm{M}$，由命题 1\apollref{V.1} 可知 $\gsq{M\xi}=2\cdot\text{四边形 }\gseg{\Gamma I\xi\gamma}$，且 $\gsq{E\xi}=2\,\gtri{E\xi\Upsilon}$；两式相加即得
+\[
+\gsq{ME}=2\bigl(\text{四边形 }\gseg{\Gamma I\xi\gamma}+\gtri{E\xi\Upsilon}\bigr)
+=2\bigl(\gtri{\Upsilon X\gamma}+\text{四边形 }\gseg{\Gamma EIX}\bigr),
+\]
+从而 $\gsq{EM}-\gsq{E\Theta}=2\,\gtri{\Upsilon X\gamma}$，这就是建在 $\gseg{Z\xi}$ 上的同类相似矩形。同理，$\gsq{EA}-\gsq{E\Theta}$ 等于建在 $\gseg{Z\Delta}$ 上的同类相似矩形。因为 $\gseg{EZ}<\gseg{Z\xi}<\gseg{Z\Delta}$，所以 $\gseg{\Theta E}<\gseg{EB}<\gseg{EM}<\gseg{EA}$。
+
+综上，$\gseg{E\Theta}$ 是从点 $\mathrm{E}$ 引向截线的一切直线中最短的一条，两侧越靠近它的短于越远离它的，且任意线段平方超出 $\gsq{\Theta E}$ 的差都等于建在两纵坐标间截段上的上述相似矩形。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop9}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.10
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.10}{椭圆长轴上距顶点大于半直边处的极小线段（法线）及平方差公式}{Halley 1710, pp.\,9--11}
+\halleypage{9--11}%
+
+\begin{protasis}
+如果在椭圆的长轴上取一点（位于顶点与中心之间），使其到截线顶点的距离大于直边的一半，并将截线顶点与该点之间的轴段加以分割，使截线中心与分点之间的线段对分点与最初所取点之间的线段之比，等于横直径与直边之比；再在分点处向轴作垂线交截线于一点，并连接此交点与轴上所取的点；那么这条连线是从该点向截线可引一切直线中最短的一条；其余各线段中，在它两侧越靠近它的短于越远离它的；并且所引任意其他线段的平方超出极小线段平方的差，等于以两纵坐标线之间的轴上截段为边所作的矩形，该矩形相似于以横直径及“横直径超出直边之差”所围成的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$（顶点 $\Gamma$、对顶点 $\mathrm{A}$、中心 $\Delta$）；轴上点 $\mathrm{E}$ 在 $\Gamma,\Delta$ 之间且 $\gseg{\Gamma E}>\frac{1}{2}p$；分点 $\mathrm{Z}$ 在 $\Gamma,\mathrm{E}$ 之间且 $\gseg{\Delta Z}:\gseg{ZE}=\gseg{A\Gamma}:p$；纵坐标线 $\gseg{ZH}$ 及极小线段 $\gseg{EH}$；直边的一半 $\gseg{\Gamma N}=\frac{1}{2}p$；直线 $\gseg{N\Delta}$ 延长交底线于 $\Xi$（依次交各纵坐标线于 $\gamma,\xi,\Sigma,\Delta,\mathrm{O},\Xi$）；直线 $\gseg{E\xi}$ 向两方延长（依次交各纵坐标线于 $\delta,\xi,\mathrm{E},\Upsilon,\sigma,o$）；曲线上点 $\mathrm{K},\Theta,\mathrm{H},\mathrm{B},\Lambda,\mathrm{M}$ 及其轴上垂足 $\mathrm{P},\mathrm{X},\mathrm{Z},\mathrm{E},\Delta,\Pi$；平行于长轴的辅助垂线 $\gseg{\xi\theta},\gseg{\gamma\tau},\gseg{T\delta}$。\halleynote{此处底部最右端交点依 Halley 1710（p.\,10 图及正文 \emph{trianguli $o\xi\Xi$}）记为小写希腊字母 $o$，以区别于纵坐标线 $\gseg{\Pi M}$ 上的大写点标 $\mathrm{O}$。}
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTen
+  \caption{卷 V 命题 10：椭圆长轴上 $\gseg{\Gamma E}>p/2$ 处的极小线段（法线）$\gseg{EH}$ 与平方差矩形 $\gseg{T\delta\gamma\tau}$（Halley p.\,10 点标）}
+  \label{fig:V.10}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其长轴为 $\gseg{A\Gamma}$，中心为 $\Delta$，取点 $\mathrm{E}$ 使 $\gseg{E\Gamma}$ 大于直边的一半（且落在 $\Gamma,\Delta$ 之间），并令分点 $\mathrm{Z}$ 满足 $\gseg{\Delta Z}:\gseg{ZE}=\gseg{A\Gamma}:\text{直边}$。在点 $\mathrm{Z}$ 处向轴作垂线 $\gseg{ZH}$ 交曲线于 $\mathrm{H}$，连接 $\gseg{EH}$。我断言：$\gseg{EH}$ 是从点 $\mathrm{E}$ 引向截线各直线中最短的一条；越靠近它的短于越远离它的；并且任意其他线段的平方超出 $\gsq{EH}$ 的差等于建在点 $\mathrm{Z}$ 与其纵坐标垂足之间截段上、相似于以长轴 $\gseg{A\Gamma}$ 及“长轴超出直边之差”所围矩形的矩形（该截段对应于长轴 $\gseg{A\Gamma}$）。
+
+按图作各点的纵坐标线，其中 $\gseg{BE}\perp\gseg{A\Gamma}$；作直边的一半 $\gseg{\Gamma N}$，连接 $\gseg{N\Delta}$ 交 $\gseg{HZ}$ 延长线于 $\xi$，并连接 $\gseg{E\xi}$ 向两方延长。因为
+\[
+\gseg{\Delta\Gamma}:\gseg{\Gamma N}=\text{横直径}:\text{直边}=\gseg{\Delta Z}:\gseg{ZE},
+\]
+而由相似三角形可知 $\gseg{\Delta\Gamma}:\gseg{\Gamma N}=\gseg{\Delta Z}:\gseg{Z\xi}$，于是 $\gseg{\Delta Z}:\gseg{ZE}=\gseg{\Delta Z}:\gseg{Z\xi}$，从而 $\gseg{ZE}=\gseg{Z\xi}$。作平行于长轴 $\gseg{A\Gamma}$ 的三条垂线 $\gseg{\xi\theta},\gseg{\gamma\tau},\gseg{T\delta}$。
+
+首先，$\gsq{ZE}=2\,\gtri{ZE\xi}$，又由本卷命题 1\apollref{V.1} 可知 $\gsq{ZH}=2\cdot\text{四边形 }\gseg{\Gamma NZ\xi}$；两式相加得
+\[
+\gsq{EH}=2\cdot\text{四边形 }\gseg{\Gamma NE\xi}.
+\]
+
+其次考察位于 $\mathrm{H}$ 与顶点 $\Gamma$ 之间的点 $\Theta$。由命题 1\apollref{V.1} 可知 $\gsq{\Theta X}=2\cdot\text{四边形 }\gseg{\Gamma NX\gamma}$，又因为 $\gseg{ZE}=\gseg{Z\xi}$，可知 $\gseg{EX}=\gseg{X\delta}$，所以 $\gsq{EX}=2\,\gtri{X\delta E}$。两式相加得
+\[
+\gsq{\Theta E}=2\bigl(\text{四边形 }\gseg{\Gamma NE\xi}+\gtri{\gamma\xi\delta}\bigr).
+\]
+减去 $\gsq{EH}=2\cdot\text{四边形 }\gseg{\Gamma NE\xi}$，就得到 $\gsq{E\Theta}-\gsq{EH}=2\,\gtri{\gamma\xi\delta}$，而后者恰好等于矩形 $\grect{T\delta}{\delta\gamma}$（即矩形 $\gseg{T\delta\gamma\tau}$）。
+
+又因为相似三角形有 $\gseg{\Delta Z}:\gseg{Z\xi}=\gseg{\xi\theta}:\gseg{\theta\gamma}$，且由 $\gseg{EZ}=\gseg{Z\xi}$ 得 $\gseg{\theta\xi}=\gseg{\theta\delta}$，所以
+\[
+\gseg{\theta\delta}:\gseg{\theta\gamma}=\gseg{\xi\theta}:\gseg{\theta\gamma}=\gseg{\Delta\Gamma}:\gseg{\Gamma N}=\text{横直径}:\text{直边}.
+\]
+取转比\euclidref{V.19 推论}得
+\[
+\gseg{\theta\delta}:\gseg{\delta\gamma}=\text{横直径}:(\text{横直径}-\text{直边}).
+\]
+由于 $\gseg{\theta\delta}=\gseg{T\delta}=\gseg{ZX}$，所以矩形 $\grect{T\delta}{\delta\gamma}$ 建在 $\gseg{ZX}$ 上，与以横轴及“横轴超出直边之差”所围矩形相似，且 $\gseg{ZX}$ 对应于横轴。完全同理可证，$\gsq{EK}-\gsq{EH}$ 等于建在 $\gseg{ZP}$ 上的同类相似矩形，$\gsq{E\Gamma}-\gsq{EH}$ 等于建在 $\gseg{Z\Gamma}$ 上的同类相似矩形。因为 $\gseg{ZX}<\gseg{ZP}<\gseg{Z\Gamma}$，所以 $\gseg{EH}<\gseg{E\Theta}<\gseg{EK}<\gseg{E\Gamma}$。
+
+再次考察位于 $\mathrm{H}$ 另一侧的各点：
+\begin{enumerate}
+  \item \textbf{垂足为 $\mathrm{E}$ 的点 $\mathrm{B}$}：由命题 1\apollref{V.1} 可知 $\gsq{BE}=2\cdot\text{四边形 }\gseg{\Gamma NE\Sigma}$，减去 $\gsq{EH}=2\cdot\text{四边形 }\gseg{\Gamma NE\xi}$，得 $\gsq{BE}-\gsq{EH}=2\,\gtri{E\xi\Sigma}$，由前法立即得知它等于建在 $\gseg{EZ}$ 上的同类相似矩形。
+  \item \textbf{垂足为中心 $\Delta$ 的点 $\Lambda$}：由命题 2\apollref{V.2} 可知 $\gsq{\Delta\Lambda}=2\,\gtri{\Gamma\Delta N}$，又 $\gsq{\Delta E}=2\,\gtri{\Delta E\Upsilon}$；两式相加得
+  \[
+  \gsq{\Lambda E}=2\bigl(\gtri{\Delta\Upsilon\xi}+\text{四边形 }\gseg{\Gamma NE\xi}\bigr),
+  \]
+  所以 $\gsq{\Lambda E}-\gsq{EH}=2\,\gtri{\Delta\Upsilon\xi}$，这就是建在 $\gseg{\Delta Z}$ 上的同类相似矩形。
+  \item \textbf{垂足 $\Pi$ 越过中心 $\Delta$ 的点 $\mathrm{M}$}：由命题 3\apollref{V.3}（及命题 1）可知 $\gsq{M\Pi}=2\cdot\text{四边形 }\gseg{\Xi O\Pi A}$，又 $\gsq{\Pi E}=2\,\gtri{\Pi E\sigma}$；相加得
+  \[
+  \gsq{ME}=2\bigl(\gtri{\Xi\Delta A}+\text{四边形 }\gseg{E\Delta O\sigma}\bigr).
+  \]
+  因为 $\gtri{\Xi\Delta A}=\gtri{\Gamma\Delta N}$，代入就得到 $\gsq{ME}=2\bigl(\text{四边形 }\gseg{\Gamma NE\xi}+\gtri{O\xi\sigma}\bigr)$，所以 $\gsq{ME}-\gsq{EH}=2\,\gtri{O\xi\sigma}$，这就是建在 $\gseg{Z\Pi}$ 上的同类相似矩形。
+  \item \textbf{对顶点 $\mathrm{A}$}：同理可得 $\gsq{AE}=2\bigl(\gtri{o\xi\Xi}+\text{四边形 }\gseg{\Gamma NE\xi}\bigr)$，从而 $\gsq{AE}-\gsq{EH}=2\,\gtri{o\xi\Xi}$，它等于建在 $\gseg{ZA}$ 上的同类相似矩形。
+\end{enumerate}
+
+由于 $\gseg{EZ}<\gseg{\Delta Z}<\gseg{\Pi Z}<\gseg{AZ}$，所以 $\gseg{BE}<\gseg{E\Lambda}<\gseg{EM}<\gseg{EA}$。综上所述，$\gseg{EH}$ 是从点 $\mathrm{E}$ 引向椭圆 $\gseg{AB\Gamma}$ 一切直线中最短的一条，两侧越靠近它的短于越远离它的，且任意其他线段的平方超出 $\gsq{EH}$ 的差都等于建在对应两纵坐标间截段上的上述相似矩形。
+\end{apollproof}
+
+\begin{modernnote}[现代解析解读 · 有心圆锥曲线的次法距公式]
+在命题 9（双曲线，取 $+$）与命题 10（椭圆长轴，取 $-$）中，以中心为原点建立坐标系，设曲线方程为 $\frac{u^{2}}{a^{2}}\mp\frac{y^{2}}{b^{2}}=1$（从而 $d=2a$，$p=2b^{2}/a$，$p/d=b^{2}/a^{2}$）。如果轴上定点为 $\mathrm{E}=(u_{E},0)$，极小线段端点横坐标为 $u_{Z}$，那么阿波罗尼奥斯的分割条件 $\gseg{HZ}:\gseg{ZE}=d:p$（双曲线）与 $\gseg{\Delta Z}:\gseg{ZE}=d:p$（椭圆）统一给出
+\[
+\frac{u_{Z}}{u_{E}-u_{Z}}=\frac{a^{2}}{b^{2}}\quad(\text{双曲线}),
+\qquad
+\frac{u_{Z}}{u_{Z}-u_{E}}=\frac{a^{2}}{b^{2}}\quad(\text{椭圆}),
+\]
+即统一为\textbf{有心圆锥曲线的次法距公式}：$|u_{E}-u_{Z}|=\frac{b^{2}}{a^{2}}u_{Z}$，等价于 $u_{E}=(1\pm\frac{b^{2}}{a^{2}})u_{Z}=e^{2}u_{Z}$！而且对曲线上任一点 $(u,y)$，其到 $\mathrm{E}$ 的距离平方超出极小距离平方的差依然简洁地等于
+\[
+d^{2}(\mathrm{E},P)-d^{2}(\mathrm{E},P_{0})=\left(1\pm\frac{p}{d}\right)(u-u_{Z})^{2}=e^{2}(u-u_{Z})^{2}.
+\]
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop10}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.11
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.11}{从椭圆中心所引线段的极小（半短轴）、极大（半长轴）与平方差公式}{Halley 1710, p.\,11}
+\halleypage{11}%
+
+\begin{protasis}
+从椭圆中心向截线所引一切直线中，最短的是半短轴，最长的是半长轴；越靠近极大线段的越长，越远离它的越短；并且所引任意其他线段的平方超出极小线段平方的差，等于以纵坐标线与截线中心之间的长轴截段为边所作的矩形，该矩形相似于以横直径及“横直径超出直边之差”所围成的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、短轴 $\gseg{B\Delta}$、中心 $\mathrm{E}$；半长轴 $\gseg{E\Gamma}$（极大）与半短轴 $\gseg{EB}$（极小）；直边的一半 $\gseg{\Gamma\Theta}<\gseg{\Gamma E}$ 及 $\gseg{\Gamma K}=\gseg{\Gamma E}$；连线 $\gseg{\Theta E},\gseg{KE}$；曲线上点 $\mathrm{Z},\mathrm{H}$ 及其向长轴所作纵坐标线 $\gseg{ZI},\gseg{H\Pi}$（延长交 $\gseg{\Theta E},\gseg{KE}$ 于 $\Lambda,\Sigma$ 及 $\mathrm{O}$）；平行于长轴 $\gseg{A\Gamma}$ 的垂线 $\gseg{M\Lambda},\gseg{N\Sigma}$（垂足 $\mathrm{M},\mathrm{N}$ 在半短轴 $\gseg{E\Delta}$ 上）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropEleven
+  \caption{卷 V 命题 11：椭圆中心 $\mathrm{E}$ 到曲线的极小线段 $\gseg{EB}$、极大线段 $\gseg{E\Gamma}$ 与平方差矩形 $\gseg{\Lambda\Sigma NM}$（Halley p.\,11 点标）}
+  \label{fig:V.11}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 为椭圆，其长轴为 $\gseg{A\Gamma}$，短轴为 $\gseg{B\Delta}$，中心为 $\mathrm{E}$。我断言：从中心 $\mathrm{E}$ 引向截线的各直线中，$\gseg{E\Gamma}$ 是最长的一条，$\gseg{EB}$ 是最短的一条；越靠近 $\gseg{E\Gamma}$ 的长于越远离它的；且任意所引线段的平方超出 $\gsq{BE}$ 的差，等于以向长轴 $\gseg{A\Gamma}$ 所作纵坐标垂足与中心 $\mathrm{E}$ 之间截段为边、相似于以 $\gseg{A\Gamma}$ 及“$\gseg{A\Gamma}$ 超出其直边之差”所围矩形的矩形。
+
+从 $\mathrm{E}$ 引直线 $\gseg{EZ},\gseg{EH}$，向长轴作垂线 $\gseg{ZI},\gseg{H\Pi}$；取 $\gseg{\Gamma\Theta}$ 等于直边的一半，因为 $\gseg{A\Gamma}$ 是长轴，必有 $\gseg{\Gamma\Theta}<\gseg{\Gamma E}$。再取 $\gseg{\Gamma K}=\gseg{\Gamma E}$，连接 $\gseg{\Theta E},\gseg{KE}$，延长 $\gseg{H\Pi},\gseg{ZI}$ 分别交 $\gseg{KE}$ 于 $\mathrm{O},\Sigma$（其中 $\gseg{ZI}$ 交 $\gseg{\Theta E}$ 于 $\Lambda$），并作平行于轴 $\gseg{A\Gamma}$ 的直线 $\gseg{M\Lambda},\gseg{N\Sigma}$。
+
+由相似三角形得 $\gseg{E\Gamma}:\gseg{\Gamma K}=\gseg{EI}:\gseg{I\Sigma}$；因为 $\gseg{E\Gamma}=\gseg{\Gamma K}$，所以 $\gseg{EI}=\gseg{\Sigma I}$。于是 $\gsq{IE}=2\,\gtri{EI\Sigma}$；又由本卷命题 1\apollref{V.1} 可知 $\gsq{IZ}=2\cdot\text{四边形 }\gseg{\Gamma\Theta I\Lambda}$。两式相加，得
+\[
+\gsq{ZE}=2\bigl(\gtri{E\Gamma\Theta}+\gtri{E\Lambda\Sigma}\bigr).
+\]
+但根据本卷命题 2\apollref{V.2}，$\gsq{EB}=2\,\gtri{E\Gamma\Theta}$，而 $2\,\gtri{E\Lambda\Sigma}$ 恰好等于矩形 $\gseg{\Lambda\Sigma NM}$；因此 $\gsq{EZ}-\gsq{EB}=\text{矩形 }\gseg{\Lambda\Sigma NM}$。
+
+又因为
+\[
+\gseg{K\Gamma}:\gseg{\Gamma\Theta}=\text{横轴}:\text{直边}=\gseg{\Sigma I}:\gseg{I\Lambda},
+\]
+取转比\euclidref{V.19 推论}得
+\[
+\gseg{\Sigma I}:\gseg{\Sigma\Lambda}=\text{横直径}:(\text{横直径}-\text{直边}).
+\]
+既然 $\gseg{\Sigma I}=\gseg{\Sigma N}=\gseg{\Lambda M}=\gseg{EI}$，所以矩形 $\grect{\Lambda\Sigma}{\Sigma N}$（即矩形 $\gseg{\Lambda\Sigma NM}$）建在 $\gseg{EI}$ 上，且相似于以横直径及“横直径超出直边之差”所围成的矩形。同理可证，$\gsq{EH}-\gsq{EB}$ 等于建在 $\gseg{E\Pi}$ 上的同类相似矩形。
+
+对于半长轴 $\gseg{E\Gamma}$，$\gsq{E\Gamma}=2\,\gtri{\Gamma EK}$，而 $\gsq{BE}=2\,\gtri{\Gamma E\Theta}$，所以两平方之差等于 $2\,\gtri{\Theta EK}$，它恰好等于建在 $\gseg{\Gamma E}$ 上的同类相似矩形。既然 $\gseg{\Gamma E}>\gseg{E\Pi}>\gseg{EI}$，就有 $\gseg{E\Gamma}>\gseg{EH}>\gseg{EZ}>\gseg{EB}$。
+
+因此，从中心 $\mathrm{E}$ 所引各直线中，$\gseg{E\Gamma}$ 是最长的一条，$\gseg{EB}$ 是最短的一条；位于 $\gseg{E\Gamma},\gseg{EB}$ 之间的各线段中，越靠近 $\gseg{E\Gamma}$ 的长于越远离它的；并且任意线段平方超出 $\gsq{EB}$ 的差都等于建在其纵坐标垂足与中心之间截段上的上述相似矩形。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop11}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.12
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.12}{轴上极小线段内部任一点到曲线同侧的极小线段与单调性}{Halley 1710, p.\,12}
+\halleypage{12}%
+
+\begin{protasis}
+如果在按前面已证各命题从圆锥截线的轴向曲线所作的任意一条极小线段上任取一点，并从该点向截线的一侧引任意直线，那么其中最短的一条必是该极小线段紧邻截线的那一部分，而且越靠近它的短于越远离它的。
+\end{protasis}
+
+\begin{geomobjects}
+任意圆锥截线 $\gseg{AB}$（主轴 $\gseg{B\Gamma}$）；从轴上点 $\Gamma$ 所引极小线段 $\gseg{\Gamma A}$；位于 $\Gamma,\mathrm{A}$ 之间的点 $\Delta$；曲线同侧各点 $\mathrm{E},\mathrm{Z},\mathrm{B}$ 及连线 $\gseg{\Delta E},\gseg{\Delta Z},\gseg{\Delta B}$、$\gseg{\Gamma E},\gseg{\Gamma Z}$ 与弦 $\gseg{AE},\gseg{EZ},\gseg{ZB}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropTwelve
+  \caption{卷 V 命题 12：轴上极小线段 $\gseg{\Gamma A}$ 内部任一点 $\Delta$ 到曲线同侧仍以 $\gseg{\Delta A}$ 为极小（Halley p.\,12 点标）}
+  \label{fig:V.12}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为任意圆锥截线，其轴为 $\gseg{B\Gamma}$，$\gseg{\Gamma A}$ 为从轴上点 $\Gamma$ 引向截线的极小线段；在 $\gseg{\Gamma A}$ 上介于 $\Gamma,\mathrm{A}$ 之间任取一点 $\Delta$。我断言：$\gseg{\Delta A}$ 是从点 $\Delta$ 引向截线这一侧各直线中最短的一条，且越靠近它的短于越远离它的。
+
+从 $\Delta$ 引直线 $\gseg{\Delta E},\gseg{\Delta Z},\gseg{\Delta B}$，并连接 $\gseg{Z\Gamma},\gseg{\Gamma E}$ 以及弦 $\gseg{AE},\gseg{EZ},\gseg{ZB}$。因为 $\gseg{\Gamma A}$ 是从 $\Gamma$ 所引的极小线段，所以 $\gseg{E\Gamma}>\gseg{\Gamma A}$；于是在三角形 $\gtri{\Gamma AE}$ 中\euclidref{I.18}有 $\gang{\Gamma AE}>\gang{\Gamma EA}$。又因为 $\gang{\Gamma EA}>\gang{\Delta EA}$，所以更有 $\gang{EA\Delta}>\gang{AE\Delta}$，从而在三角形 $\gtri{\Delta AE}$ 中\euclidref{I.19}得 $\gseg{E\Delta}>\gseg{\Delta A}$。
+
+同理，由 $\gseg{Z\Gamma}>\gseg{\Gamma E}$ 得 $\gang{ZE\Gamma}>\gang{\Gamma ZE}$；而 $\gang{\Delta EZ}>\gang{\Gamma EZ}$ 且 $\gang{\Gamma ZE}>\gang{EZ\Delta}$，所以更有 $\gang{\Delta EZ}>\gang{EZ\Delta}$，于是 $\gseg{Z\Delta}>\gseg{\Delta E}$。完全同理可证 $\gseg{\Delta B}>\gseg{\Delta Z}$。
+
+因此，$\gseg{\Delta A}$ 是从点 $\Delta$ 引向截线这一侧各直线中最短的一条，且越靠近它的短于越远离它的。对于引向截线另一侧的各直线，同理也成立。
+\end{apollproof}
+
+\begin{modernnote}[现代几何解读 · 法线截段仍为局部最短距离（尚未触及曲率中心）]
+以点 $\Gamma$ 为圆心、$\gseg{\Gamma A}$ 为半径作圆，因为 $\gseg{\Gamma A}$ 是从 $\Gamma$ 到曲线的极小线段，该圆必从内侧与圆锥曲线相切于 $\mathrm{A}$。取线段 $\gseg{\Gamma A}$ 内部任一点 $\Delta$，以 $\Delta$ 为圆心、$\gseg{\Delta A}$ 为半径的小圆完全内切于以 $\Gamma$ 为圆心的大圆，因而必然严格内切于圆锥曲线于点 $\mathrm{A}$！这正是本命题的直观本质；同时它也埋下伏笔：如果 $\Delta$ 沿着法线 $\gseg{\Gamma A}$ \textbf{反向延伸超过 $\Gamma$}，该小圆逐渐扩大，直到 $\Delta$ 抵达该点处的\textbf{曲率中心}（命题 51--52）之前，$\gseg{\Delta A}$ 才开始失去极小性！
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop12}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

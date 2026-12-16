@@ -1,0 +1,624 @@
+% =============================================================================
+% book/figures/book3_figs_45_52.tex
+% 第三卷 命题 45--52（中心圆锥曲线焦点、光学反射定律与焦半径和差定值）
+% 100% 自主重绘 TikZ 参数化矢量图（精确椭圆/双曲线焦点坐标）
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 424--437
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 3.45：卷 III 命题 45 —— 两端点切线截点对焦点张直角（Heiberg I, pp. 424--425）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFortyFive}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % （一）椭圆（Heiberg I, p. 424；精确绘制椭圆与焦点 Z, H）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.75} \def\b{1.22}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    % 切点 E：varphi = 112 deg
+    \pgfmathsetmacro{\cp}{cos(112)}
+    \pgfmathsetmacro{\sp}{sin(112)}
+    \coordinate (E) at ({\a*\cp}, {\b*\sp});
+    \coordinate (G) at (-\a, {\b*(1 + \cp)/\sp});
+    \coordinate (D) at (\a, {\b*(1 - \cp)/\sp});
+
+    \draw[conic] (0,0) ellipse [x radius=\a cm, y radius=\b cm];
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (G) -- (D);
+    % 焦点连线 ΓZ, ΔZ, ΓH, ΔH（∠ΓZΔ = ∠ΓHΔ = 90°）
+    \draw[mainline, accentink] (G) -- (Z) -- (D);
+    \draw[mainline, accentink] (G) -- (H) -- (D);
+
+    \foreach \p/\pos/\lab in {
+      A/left/{$\mathrm{A}$}, Z/below/{$\mathrm{Z}$},
+      H/below/{$\mathrm{H}$}, B/right/{$\mathrm{B}$},
+      G/above left/{$\Gamma$}, E/above/{$\mathrm{E}$},
+      D/above right/{$\Delta$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.0, -1.65) {（一）椭圆（p.\,424）};
+  \end{scope}
+
+  % （二）双曲线与对置截线（Heiberg I, p. 425）
+  \begin{scope}[xshift=7.65cm, yshift=-0.10cm]
+    \def\a{1.15} \def\b{0.92}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a + \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    % 切点 E：cosh t = 1.65
+    \pgfmathsetmacro{\ch}{1.65}
+    \pgfmathsetmacro{\sh}{sqrt(\ch*\ch - 1)}
+    \coordinate (E) at ({\a*\ch}, {\b*\sh});
+    \coordinate (G) at (-\a, {-\b*(1 + \ch)/\sh});
+    \coordinate (D) at (\a, {\b*(\ch - 1)/\sh});
+
+    \draw[conic, domain=-1.10:1.22, samples=65, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-1.10:1.10, samples=65, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[mainline] ({-1.22*\c}, 0) -- ({1.50*\c}, 0);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (G) -- (E);
+    \draw[mainline, accentink] (G) -- (Z) -- (D);
+    \draw[mainline, accentink] (G) -- (H) -- (D);
+
+    \foreach \p/\pos/\lab in {
+      Z/above left/{$\mathrm{Z}$}, A/below right/{$\mathrm{A}$},
+      B/below left/{$\mathrm{B}$}, H/below right/{$\mathrm{H}$},
+      G/below/{$\Gamma$}, D/above left/{$\Delta$},
+      E/above/{$\mathrm{E}$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.10, -2.25) {（二）双曲线与对置截线（p.\,425）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.46：卷 III 命题 46 —— 四点共圆导出的切线等角关系（Heiberg I, pp. 426--427）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFortySix}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % （一）对置截线（附以 ΓΔ 为直径的外接虚线圆；Heiberg I, p. 427 左）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.15} \def\b{0.92}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a + \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    \pgfmathsetmacro{\ch}{1.65}
+    \pgfmathsetmacro{\sh}{sqrt(\ch*\ch - 1)}
+    \pgfmathsetmacro{\yG}{-\b*(1 + \ch)/\sh}
+    \pgfmathsetmacro{\yD}{\b*(\ch - 1)/\sh}
+    \coordinate (E) at ({\a*\ch}, {\b*\sh});
+    \coordinate (G) at (-\a, \yG);
+    \coordinate (D) at (\a, \yD);
+    % 外接圆圆心与半径
+    \pgfmathsetmacro{\yc}{0.5*(\yG + \yD)}
+    \pgfmathsetmacro{\rc}{sqrt(\a*\a + 0.25*(\yD - \yG)*(\yD - \yG))}
+
+    \draw[auxline] (0, \yc) circle (\rc cm);
+    \draw[conic, domain=-1.10:1.22, samples=65, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-1.10:1.10, samples=65, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[mainline] ({-1.22*\c}, 0) -- ({1.50*\c}, 0);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (G) -- (E);
+    \draw[mainline, accentink] (G) -- (Z) -- (D);
+    \draw[mainline, accentink] (G) -- (H) -- (D);
+
+    \foreach \p/\pos/\lab in {
+      Z/left/{$\mathrm{Z}$}, A/below right/{$\mathrm{A}$},
+      B/below left/{$\mathrm{B}$}, H/below right/{$\mathrm{H}$},
+      G/below/{$\Gamma$}, D/above left/{$\Delta$},
+      E/above/{$\mathrm{E}$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.05, -2.55) {（一）双曲线与对置截线（p.\,427 左）};
+  \end{scope}
+
+  % （二）椭圆（附以 ΓΔ 为直径的外接虚线圆；Heiberg I, p. 427 右）
+  \begin{scope}[xshift=7.85cm, yshift=-0.10cm]
+    \def\a{1.70} \def\b{1.18}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    \pgfmathsetmacro{\cp}{cos(112)}
+    \pgfmathsetmacro{\sp}{sin(112)}
+    \pgfmathsetmacro{\yG}{\b*(1 + \cp)/\sp}
+    \pgfmathsetmacro{\yD}{\b*(1 - \cp)/\sp}
+    \coordinate (E) at ({\a*\cp}, {\b*\sp});
+    \coordinate (G) at (-\a, \yG);
+    \coordinate (D) at (\a, \yD);
+    \pgfmathsetmacro{\yc}{0.5*(\yG + \yD)}
+    \pgfmathsetmacro{\rc}{sqrt(\a*\a + 0.25*(\yD - \yG)*(\yD - \yG))}
+
+    \draw[auxline] (0, \yc) circle (\rc cm);
+    \draw[conic] (0,0) ellipse [x radius=\a cm, y radius=\b cm];
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (G) -- (D);
+    \draw[mainline, accentink] (G) -- (Z) -- (D);
+    \draw[mainline, accentink] (G) -- (H) -- (D);
+
+    \foreach \p/\pos/\lab in {
+      A/left/{$\mathrm{A}$}, Z/below/{$\mathrm{Z}$},
+      H/below/{$\mathrm{H}$}, B/right/{$\mathrm{B}$},
+      G/above left/{$\Gamma$}, E/above/{$\mathrm{E}$},
+      D/above right/{$\Delta$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.0, -2.45) {（二）椭圆（p.\,427 右）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.47：卷 III 命题 47 —— 焦点连线交点 Θ 至切点 E 垂直于切线 ΓΔ（Heiberg I, pp. 428--429）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFortySeven}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  % （一）对置截线（Heiberg I, p. 428 下）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.05} \def\b{0.85}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a + \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    \pgfmathsetmacro{\ch}{1.65}
+    \pgfmathsetmacro{\sh}{sqrt(\ch*\ch - 1)}
+    \coordinate (E) at ({\a*\ch}, {\b*\sh});
+    \coordinate (M) at ({\a*\ch}, 0);
+    \coordinate (K) at ({\a/\ch}, 0);
+    \coordinate (G) at (-\a, {-\b*(1 + \ch)/\sh});
+    \coordinate (D) at (\a, {\b*(\ch - 1)/\sh});
+    % ΓH 与 ZΔ 的精确交点 Θ = (c*cosh t, c*b*sinh t/(c+a))
+    \pgfmathsetmacro{\xTh}{\c*\ch}
+    \pgfmathsetmacro{\yTh}{\c*\b*\sh/(\c + \a)}
+    \coordinate (Th) at (\xTh, \yTh);
+    % 反证法假设垂足 Λ（在切线延长线上略超 E）
+    \coordinate (Lam) at ($(G)!1.12!(E)$);
+
+    \draw[conic, domain=-1.10:1.25, samples=65, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-1.10:1.10, samples=65, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[mainline] (Z) -- ({\xTh + 0.25}, 0);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (G) -- (Lam);
+    \draw[mainline] (G) -- (Z) -- (Th);
+    \draw[mainline] (G) -- (Th);
+    \draw[mainline] (D) -- (H);
+    % 主法线 EΘ 与辅助线 EM、反证垂线 ΘΛ
+    \draw[mainline, accentink] (E) -- (Th);
+    \draw[thinaux] (E) -- (M);
+    \draw[auxline] (Th) -- (Lam);
+
+    \foreach \p/\pos/\lab in {
+      Z/left/{$\mathrm{Z}$}, A/below left/{$\mathrm{A}$},
+      K/below left/{$\mathrm{K}$}, B/below left/{$\mathrm{B}$},
+      H/below/{$\mathrm{H}$}, M/below/{$\mathrm{M}$},
+      G/below/{$\Gamma$}, D/above left/{$\Delta$},
+      E/above left/{$\mathrm{E}$}, Lam/above/{$\Lambda$},
+      Th/right/{$\Theta$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.35, -2.18) {（一）双曲线与对置截线（p.\,428）};
+  \end{scope}
+
+  % （二）椭圆（Heiberg I, p. 429）
+  \begin{scope}[xshift=8.15cm, yshift=-0.10cm]
+    \def\a{1.55} \def\b{1.05}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    \pgfmathsetmacro{\cp}{cos(118)}
+    \pgfmathsetmacro{\sp}{sin(118)}
+    \coordinate (E) at ({\a*\cp}, {\b*\sp});
+    \coordinate (M) at ({\a*\cp}, 0);
+    \coordinate (K) at ({\a/\cp}, 0);
+    \coordinate (G) at (-\a, {\b*(1 + \cp)/\sp});
+    \coordinate (D) at (\a, {\b*(1 - \cp)/\sp});
+    % 精确交点 Θ = (c*cos phi, c*b*sin phi/(a+c))
+    \pgfmathsetmacro{\xTh}{\c*\cp}
+    \pgfmathsetmacro{\yTh}{\c*\b*\sp/(\a + \c)}
+    \coordinate (Th) at (\xTh, \yTh);
+    % 反证法假设垂足 Λ（在 E 与 Δ 之间）
+    \coordinate (Lam) at ($(E)!0.30!(D)$);
+
+    \draw[conic] (0,0) ellipse [x radius=\a cm, y radius=\b cm];
+    \draw[mainline] (K) -- (B);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (K) -- (D);
+    \draw[mainline] (G) -- (Z) -- (D);
+    \draw[mainline] (G) -- (H) -- (D);
+    \draw[mainline, accentink] (E) -- (Th);
+    \draw[thinaux] (E) -- (M);
+    \draw[auxline] (Th) -- (Lam);
+
+    \foreach \p/\pos/\lab in {
+      K/below/{$\mathrm{K}$}, A/below left/{$\mathrm{A}$},
+      M/below/{$\mathrm{M}$}, Z/below/{$\mathrm{Z}$},
+      H/below/{$\mathrm{H}$}, B/below right/{$\mathrm{B}$},
+      G/above left/{$\Gamma$}, E/above left/{$\mathrm{E}$},
+      Lam/above left/{$\Lambda$}, D/above/{$\Delta$},
+      Th/below right/{$\Theta$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-0.65, -2.08) {（二）椭圆（p.\,429）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.48：卷 III 命题 48 —— 椭圆与双曲线的光学反射定律（Heiberg I, p. 431）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFortyEight}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  % （一）椭圆（Heiberg I, p. 431 左）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.60} \def\b{1.08}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    \pgfmathsetmacro{\cp}{cos(118)}
+    \pgfmathsetmacro{\sp}{sin(118)}
+    \coordinate (E) at ({\a*\cp}, {\b*\sp});
+    \coordinate (K) at ({\a/\cp}, 0);
+    \coordinate (G) at (-\a, {\b*(1 + \cp)/\sp});
+    \coordinate (D) at (\a, {\b*(1 - \cp)/\sp});
+    \coordinate (Th) at ({\c*\cp}, {\c*\b*\sp/(\a + \c)});
+
+    \draw[conic] (0,0) ellipse [x radius=\a cm, y radius=\b cm];
+    \draw[mainline] (K) -- (B);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (K) -- (D);
+    \draw[thinaux] (G) -- (Z) -- (D);
+    \draw[thinaux] (G) -- (H) -- (D);
+    \draw[thinaux] (E) -- (Th);
+    % 焦半径 EZ, EH（光学反射角 ∠ΓEZ = ∠HEΔ）
+    \draw[mainline, accentink] (Z) -- (E) -- (H);
+
+    \foreach \p/\pos/\lab in {
+      K/below/{$\mathrm{K}$}, A/below left/{$\mathrm{A}$},
+      Z/below/{$\mathrm{Z}$}, H/below/{$\mathrm{H}$},
+      B/below right/{$\mathrm{B}$}, G/above left/{$\Gamma$},
+      E/above/{$\mathrm{E}$}, D/above/{$\Delta$},
+      Th/below/{$\Theta$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-0.65, -1.65) {（一）椭圆（p.\,431 左）};
+  \end{scope}
+
+  % （二）对置截线（Heiberg I, p. 431 右）
+  \begin{scope}[xshift=7.45cm, yshift=-0.10cm]
+    \def\a{1.08} \def\b{0.86}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a + \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    \pgfmathsetmacro{\ch}{1.65}
+    \pgfmathsetmacro{\sh}{sqrt(\ch*\ch - 1)}
+    \coordinate (E) at ({\a*\ch}, {\b*\sh});
+    \coordinate (K) at ({\a/\ch}, 0);
+    \coordinate (G) at (-\a, {-\b*(1 + \ch)/\sh});
+    \coordinate (D) at (\a, {\b*(\ch - 1)/\sh});
+    \coordinate (Th) at ({\c*\ch}, {\c*\b*\sh/(\c + \a)});
+
+    \draw[conic, domain=-1.10:1.25, samples=65, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-1.10:1.10, samples=65, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[mainline] (Z) -- ({\c*\ch + 0.15}, 0);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (G) -- (E);
+    \draw[thinaux] (G) -- (Z) -- (Th);
+    \draw[thinaux] (G) -- (Th);
+    \draw[thinaux] (D) -- (H);
+    \draw[thinaux] (E) -- (Th);
+    \draw[mainline, accentink] (Z) -- (E) -- (H);
+
+    \foreach \p/\pos/\lab in {
+      Z/left/{$\mathrm{Z}$}, A/below left/{$\mathrm{A}$},
+      K/below left/{$\mathrm{K}$}, B/below left/{$\mathrm{B}$},
+      H/below/{$\mathrm{H}$}, G/below/{$\Gamma$},
+      D/above left/{$\Delta$}, E/above/{$\mathrm{E}$},
+      Th/right/{$\Theta$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.30, -2.25) {（二）双曲线与对置截线（p.\,431 右）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.49：卷 III 命题 49 —— 焦点至切线垂足 Θ 对主轴张直角（辅助圆定理；Heiberg I, p. 432）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFortyNine}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  % （一）椭圆（Heiberg I, p. 432 左）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.70} \def\b{1.15}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    \pgfmathsetmacro{\cp}{cos(118)}
+    \pgfmathsetmacro{\sp}{sin(118)}
+    \coordinate (E) at ({\a*\cp}, {\b*\sp});
+    \coordinate (G) at (-\a, {\b*(1 + \cp)/\sp});
+    \coordinate (D) at (\a, {\b*(1 - \cp)/\sp});
+    % 自 H(c, 0) 作切线垂足 Θ（必在辅助圆 x^2 + y^2 = a^2 上）
+    \pgfmathsetmacro{\nx}{\cp/\a} \pgfmathsetmacro{\ny}{\sp/\b}
+    \pgfmathsetmacro{\tTh}{(1 - \c*\nx)/(\nx*\nx + \ny*\ny)}
+    \coordinate (Th) at ({\c + \tTh*\nx}, {\tTh*\ny});
+
+    \draw[conic] (0,0) ellipse [x radius=\a cm, y radius=\b cm];
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (G) -- (D);
+    \draw[thinaux] (G) -- (Z) -- (D);
+    \draw[thinaux] (G) -- (H) -- (D);
+    % 垂线 HΘ 及直角三角形 AΘB
+    \draw[mainline, accentink] (H) -- (Th);
+    \draw[mainline, accentink] (A) -- (Th) -- (B);
+
+    \foreach \p/\pos/\lab in {
+      A/left/{$\mathrm{A}$}, Z/below/{$\mathrm{Z}$},
+      H/below/{$\mathrm{H}$}, B/right/{$\mathrm{B}$},
+      G/above left/{$\Gamma$}, E/above left/{$\mathrm{E}$},
+      Th/above/{$\Theta$}, D/above right/{$\Delta$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.0, -1.60) {（一）椭圆（p.\,432 左）};
+  \end{scope}
+
+  % （二）对置截线（Heiberg I, p. 432 右）
+  \begin{scope}[xshift=7.55cm, yshift=-0.10cm]
+    \def\a{1.15} \def\b{0.92}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a + \b*\b)}
+    \coordinate (A) at (-\a, 0);
+    \coordinate (B) at (\a, 0);
+    \coordinate (Z) at (-\c, 0);
+    \coordinate (H) at (\c, 0);
+    \pgfmathsetmacro{\ch}{1.65}
+    \pgfmathsetmacro{\sh}{sqrt(\ch*\ch - 1)}
+    \coordinate (E) at ({\a*\ch}, {\b*\sh});
+    \coordinate (G) at (-\a, {-\b*(1 + \ch)/\sh});
+    \coordinate (D) at (\a, {\b*(\ch - 1)/\sh});
+    \pgfmathsetmacro{\nx}{\ch/\a} \pgfmathsetmacro{\ny}{-\sh/\b}
+    \pgfmathsetmacro{\tTh}{(1 - \c*\nx)/(\nx*\nx + \ny*\ny)}
+    \coordinate (Th) at ({\c + \tTh*\nx}, {\tTh*\ny});
+
+    \draw[conic, domain=-1.10:1.22, samples=65, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-1.10:1.10, samples=65, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[mainline] ({-1.22*\c}, 0) -- ({1.45*\c}, 0);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (G) -- (E);
+    \draw[thinaux] (G) -- (Z) -- (D);
+    \draw[thinaux] (G) -- (H) -- (D);
+    \draw[mainline, accentink] (H) -- (Th);
+    \draw[mainline, accentink] (A) -- (Th) -- (B);
+
+    \foreach \p/\pos/\lab in {
+      Z/left/{$\mathrm{Z}$}, A/below left/{$\mathrm{A}$},
+      B/below left/{$\mathrm{B}$}, H/below right/{$\mathrm{H}$},
+      G/below/{$\Gamma$}, D/above left/{$\Delta$},
+      Th/below left/{$\Theta$}, E/above/{$\mathrm{E}$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.05, -2.25) {（二）双曲线与对置截线（p.\,432 右）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.50：卷 III 命题 50 —— 中心作平行于焦半径的直线至切线等于半主轴（Heiberg I, p. 433）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFifty}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  % （一）对置截线（Heiberg I, p. 433 左；Θ 为中心，ΘΛ ∥ EZ 交切线于 Λ）
+  \begin{scope}[xshift=0cm]
+    \def\a{1.05} \def\b{1.05}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a + \b*\b)}
+    \coordinate (Th) at (0, 0);
+    \coordinate (A)  at (-\a, 0);
+    \coordinate (B)  at (\a, 0);
+    \coordinate (Z)  at (-\c, 0);
+    \coordinate (H)  at (\c, 0);
+    % 取 cosh t = 1.95，使 Λ 与 Δ 清晰分离且 M 落在 Γ, Θ 之间
+    \pgfmathsetmacro{\ch}{1.95}
+    \pgfmathsetmacro{\sh}{sqrt(\ch*\ch - 1)}
+    \coordinate (E) at ({\a*\ch}, {\b*\sh});
+    \coordinate (K) at ({\a/\ch}, 0);
+    \coordinate (G) at (-\a, {-\b*(1 + \ch)/\sh});
+    \coordinate (D) at (\a, {\b*(\ch - 1)/\sh});
+    % Λ 为 H 至切线的垂足，M = 2Λ - E
+    \pgfmathsetmacro{\nx}{\ch/\a} \pgfmathsetmacro{\ny}{-\sh/\b}
+    \pgfmathsetmacro{\tLam}{(1 - \c*\nx)/(\nx*\nx + \ny*\ny)}
+    \pgfmathsetmacro{\xLam}{\c + \tLam*\nx}
+    \pgfmathsetmacro{\yLam}{\tLam*\ny}
+    \coordinate (Lam) at (\xLam, \yLam);
+    \coordinate (M)   at ({2*\xLam - \a*\ch}, {2*\yLam - \b*\sh});
+
+    \draw[conic, domain=-1.05:1.35, samples=70, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-1.05:1.05, samples=65, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[mainline] ({-1.20*\c}, 0) -- ({1.40*\c}, 0);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (G) -- (E);
+    % 平行焦半径线 EZ, ΘΛ, HM 与垂线 HΛ、AΛ, BΛ
+    \draw[mainline, accentink] (Z) -- (E);
+    \draw[mainline, accentink] (Th) -- (Lam);
+    \draw[thinaux] (H) -- (M);
+    \draw[thinaux] (H) -- (E);
+    \draw[thinaux] (H) -- (Lam);
+    \draw[thinaux] (A) -- (Lam) -- (B);
+
+    \foreach \p/\pos/\lab in {
+      Z/below left/{$\mathrm{Z}$}, A/below left/{$\mathrm{A}$},
+      Th/below/{$\Theta$}, K/above/{$\mathrm{K}$},
+      B/below left/{$\mathrm{B}$}, H/below right/{$\mathrm{H}$},
+      G/below/{$\Gamma$}, M/below right/{$\mathrm{M}$},
+      Lam/above left/{$\Lambda$}, D/above/{$\Delta$},
+      E/above/{$\mathrm{E}$}
+    } { \fill[pt] (\p) circle (0.76pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.35, -2.42) {（一）双曲线与对置截线（p.\,433 左）};
+  \end{scope}
+
+  % （二）椭圆（Heiberg I, p. 433 右；取 phi = 128 deg 使 M 落在 Λ, Δ 之间）
+  \begin{scope}[xshift=8.25cm, yshift=-0.10cm]
+    \def\a{1.55} \def\b{1.10}
+    \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}
+    \coordinate (Th) at (0, 0);
+    \coordinate (A)  at (-\a, 0);
+    \coordinate (B)  at (\a, 0);
+    \coordinate (Z)  at (-\c, 0);
+    \coordinate (H)  at (\c, 0);
+    \pgfmathsetmacro{\cp}{cos(128)}
+    \pgfmathsetmacro{\sp}{sin(128)}
+    \coordinate (E) at ({\a*\cp}, {\b*\sp});
+    \coordinate (K) at ({\a/\cp}, 0);
+    \coordinate (G) at (-\a, {\b*(1 + \cp)/\sp});
+    \coordinate (D) at (\a, {\b*(1 - \cp)/\sp});
+    \pgfmathsetmacro{\nx}{\cp/\a} \pgfmathsetmacro{\ny}{\sp/\b}
+    \pgfmathsetmacro{\tLam}{(1 - \c*\nx)/(\nx*\nx + \ny*\ny)}
+    \pgfmathsetmacro{\xLam}{\c + \tLam*\nx}
+    \pgfmathsetmacro{\yLam}{\tLam*\ny}
+    \coordinate (Lam) at (\xLam, \yLam);
+    \coordinate (M)   at ({2*\xLam - \a*\cp}, {2*\yLam - \b*\sp});
+
+    \draw[conic] (0,0) ellipse [x radius=\a cm, y radius=\b cm];
+    \draw[mainline] (K) -- (B);
+    \draw[mainline] (A) -- (G);
+    \draw[mainline] (B) -- (D);
+    \draw[mainline] (K) -- (D);
+    \draw[mainline, accentink] (Z) -- (E);
+    \draw[mainline, accentink] (Th) -- (Lam);
+    \draw[thinaux] (H) -- (M);
+    \draw[thinaux] (H) -- (E);
+    \draw[thinaux] (H) -- (Lam);
+    \draw[thinaux] (A) -- (Lam) -- (B);
+
+    \foreach \p/\pos/\lab in {
+      K/below/{$\mathrm{K}$}, A/below left/{$\mathrm{A}$},
+      Z/below/{$\mathrm{Z}$}, Th/below/{$\Theta$},
+      H/below/{$\mathrm{H}$}, B/below right/{$\mathrm{B}$},
+      G/above left/{$\Gamma$}, E/above left/{$\mathrm{E}$},
+      Lam/above left/{$\Lambda$}, M/above left/{$\mathrm{M}$},
+      D/above right/{$\Delta$}
+    } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-0.50, -2.08) {（二）椭圆（p.\,433 右）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.51：卷 III 命题 51 —— 双曲线焦半径之差等于主轴长（Heiberg I, p. 435）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFiftyOne}{%
+\begin{tikzpicture}[geom, scale=1.08]
+  \def\a{1.35} \def\b{1.15}
+  \pgfmathsetmacro{\c}{sqrt(\a*\a + \b*\b)}
+  \coordinate (G) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (E) at (-\c, 0);
+  \coordinate (D) at (\c, 0);
+  % 点 Z：cosh t = 1.25 => xZ = 1.6875, yZ = 0.8625
+  \pgfmathsetmacro{\ch}{1.28}
+  \pgfmathsetmacro{\sh}{sqrt(\ch*\ch - 1)}
+  \coordinate (Z) at ({\a*\ch}, {\b*\sh});
+  \coordinate (K) at ({\a/\ch}, 0);
+  % H 为 EZ 中点；过 Γ 平行于 ZΔ 的直线 HΓΘ 交切线于 Θ
+  \coordinate (H) at ({0.5*(\a*\ch - \c)}, {0.5*\b*\sh});
+  % 切线：x*ch/a - y*sh/b = 1；过 Γ(0,0) 平行于 ZΔ(xZ-c, yZ)：参数 s 使 s*(xZ-c)*ch/a - s*yZ*sh/b = 1
+  \pgfmathsetmacro{\dx}{\a*\ch - \c}
+  \pgfmathsetmacro{\dy}{\b*\sh}
+  \pgfmathsetmacro{\sTh}{1.0/((\dx*\ch/\a) - (\dy*\sh/\b))}
+  \coordinate (Th) at ({\sTh*\dx}, {\sTh*\dy});
+
+  \draw[conic, domain=-0.95:1.00, samples=70, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-0.95:0.95, samples=70, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  % 主轴 E A Γ K B Δ
+  \draw[mainline] (E) -- (D);
+  % 焦半径 EZ, ZΔ（加色突出）
+  \draw[mainline, accentink] (E) -- (Z) -- (D);
+  % 切线 ZKΘ 与平行线 HΓΘ
+  \draw[mainline] (Z) -- (Th);
+  \draw[thinaux] (H) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    E/below left/{$\mathrm{E}$}, A/below right/{$\mathrm{A}$},
+    G/above right/{$\Gamma$}, K/above left/{$\mathrm{K}$},
+    B/below left/{$\mathrm{B}$}, D/below right/{$\Delta$},
+    H/above left/{$\mathrm{H}$}, Z/above right/{$\mathrm{Z}$},
+    Th/below left/{$\Theta$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.52：卷 III 命题 52 —— 椭圆焦半径之和等于长轴长（Heiberg I, p. 437）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropFiftyTwo}{%
+\begin{tikzpicture}[geom, scale=1.06]
+  \def\a{2.10} \def\b{1.42}
+  \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}
+  \coordinate (H) at (0, 0);
+  \coordinate (A) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (G) at (-\c, 0);
+  \coordinate (D) at (\c, 0);
+  % 点 E：varphi = 128 deg
+  \pgfmathsetmacro{\cp}{cos(128)}
+  \pgfmathsetmacro{\sp}{sin(128)}
+  \coordinate (E) at ({\a*\cp}, {\b*\sp});
+  \coordinate (Z) at ({\a/\cp}, 0);
+  % K 为 EΔ 中点；过 H(0,0) 平行于 ΓE 的直线 HKΘ 交切线于 Θ
+  \coordinate (K) at ({0.5*(\a*\cp + \c)}, {0.5*\b*\sp});
+  \pgfmathsetmacro{\dx}{\a*\cp + \c}
+  \pgfmathsetmacro{\dy}{\b*\sp}
+  \pgfmathsetmacro{\sTh}{1.0/((\dx*\cp/\a) + (\dy*\sp/\b))}
+  \coordinate (Th) at ({\sTh*\dx}, {\sTh*\dy});
+
+  \draw[conic] (0,0) ellipse [x radius=\a cm, y radius=\b cm];
+  \draw[mainline] (Z) -- (B);
+  % 焦半径 ΓE, EΔ（加色突出）
+  \draw[mainline, accentink] (G) -- (E) -- (D);
+  % 切线 ZEΘ 与平行线 HKΘ
+  \draw[mainline] (Z) -- (Th);
+  \draw[thinaux] (H) -- (Th);
+
+  \foreach \p/\pos/\lab in {
+    Z/below/{$\mathrm{Z}$}, A/below left/{$\mathrm{A}$},
+    G/below/{$\Gamma$}, H/below/{$\mathrm{H}$},
+    D/below/{$\Delta$}, B/right/{$\mathrm{B}$},
+    E/above left/{$\mathrm{E}$}, K/above right/{$\mathrm{K}$},
+    Th/above right/{$\Theta$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}

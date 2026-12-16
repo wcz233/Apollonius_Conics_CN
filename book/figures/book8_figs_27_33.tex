@@ -1,0 +1,545 @@
+% =============================================================================
+% book/figures/book8_figs_27_33.tex
+% 第八卷（哈雷 1710 重构本）命题 27–33（特征图形面积与边长平方和差之逆作图）
+% 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Halley (1710) Liber Octavus Restitutus, pp. 163–171
+% 注意：所有宏名与 PGF 变量名严禁含阿拉伯数字，含括号表达式均用花括号包裹
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 8.27：卷 VIII 命题 27 —— 双曲线已知特征图形面积（Halley p. 163）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropTwentySeven}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  \pgfmathsetmacro{\aa}{1.15}
+  \pgfmathsetmacro{\bb}{0.80}
+  \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+  \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+  \pgfmathsetmacro{\xN}{-\aa+\hh}
+  \pgfmathsetmacro{\xXi}{\aa-\hh}
+  % 给定特征图形面积 > d*p = 2.56，取 F = 4.65 -> NM = F / (d+p)
+  \pgfmathsetmacro{\figArea}{4.65}
+  \pgfmathsetmacro{\nmLen}{\figArea/(2*\aa+\pp)}
+  \pgfmathsetmacro{\xM}{\xN-\nmLen}
+  \pgfmathsetmacro{\yL}{\bb*sqrt((\xM/\aa)*(\xM/\aa)-1)}
+  \pgfmathsetmacro{\tt}{0.5*ln(-\xM/\aa + sqrt((\xM/\aa)*(\xM/\aa)-1))}
+
+  \coordinate (Th) at (0, 0);
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (D) at ({-\aa-\pp}, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (Xi) at (\xXi, 0);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (L) at (\xM, \yL);
+  \coordinate (B) at ({-\aa*cosh(\tt)}, {\bb*sinh(\tt)});
+  \coordinate (K) at ({\aa*cosh(\tt)}, {-\bb*sinh(\tt)});
+
+  \draw[conic, dashed, domain=-0.82:1.38, samples=60, smooth, variable=\u]
+    plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+  \draw[conic, dashed, domain=-0.75:0.48, samples=45, smooth, variable=\u]
+    plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+  \draw[mainline] ({-\aa-\pp-0.25}, 0) -- ({\aa+0.55}, 0);
+  \draw[mainline] (M) -- (L) -- (G);
+  \draw[mainline] (B) -- (K);
+
+  \foreach \ptname/\pos/\lab in {
+    D/below/{$\Delta$}, M/below/{$\mathrm{M}$}, A/above left/{$\mathrm{A}$},
+    N/below/{$\mathrm{N}$}, Th/above right/{$\Theta$}, Xi/above/{$\Xi$},
+    G/above right/{$\Gamma$}, L/above/{$\Lambda$},
+    B/left/{$\mathrm{B}$}, K/right/{$\mathrm{K}$}
+  } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.28：卷 VIII 命题 28 —— 椭圆已知特征图形面积（Halley p. 164）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropTwentyEight}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  \pgfmathsetmacro{\aa}{1.52}
+  \pgfmathsetmacro{\bb}{0.96}
+  \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+  \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)}
+  \pgfmathsetmacro{\xN}{-\aa-\hh}
+  \pgfmathsetmacro{\xXi}{\aa+\hh}
+  % c^2 = 3.686 < F < d^2 = 9.242，取 F = 5.40 -> NM = F / (d-p)
+  \pgfmathsetmacro{\figArea}{5.40}
+  \pgfmathsetmacro{\nmLen}{\figArea/(2*\aa-\pp)}
+  \pgfmathsetmacro{\xM}{\xN+\nmLen}
+  \pgfmathsetmacro{\yL}{\bb*sqrt(1-(\xM/\aa)*(\xM/\aa))}
+  \pgfmathsetmacro{\angL}{atan2(\yL/\bb, \xM/\aa)}
+  \pgfmathsetmacro{\angB}{0.5*\angL+90}
+
+  \coordinate (Th) at (0, 0);
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (Xi) at (\xXi, 0);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (L) at (\xM, \yL);
+  \coordinate (B) at ({\aa*cos(\angB)}, {\bb*sin(\angB)});
+  \coordinate (K) at ({-\aa*cos(\angB)}, {-\bb*sin(\angB)});
+
+  \draw[conic] (0,0) ellipse [x radius=\aa, y radius=\bb];
+  \draw[mainline] ({\xN-0.28}, 0) -- ({\xXi+0.28}, 0);
+  \draw[mainline] (M) -- (L) -- (G);
+  \draw[mainline] (B) -- (K);
+
+  \foreach \ptname/\pos/\lab in {
+    N/below/{$\mathrm{N}$}, A/below left/{$\mathrm{A}$}, M/below/{$\mathrm{M}$},
+    Th/below/{$\Theta$}, G/below right/{$\Gamma$}, Xi/below/{$\Xi$},
+    L/above/{$\Lambda$}, B/above left/{$\mathrm{B}$}, K/below right/{$\mathrm{K}$}
+  } { \fill[pt] (\ptname) circle (0.74pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.29：卷 VIII 命题 29 —— 双曲线（d > p）已知直径与直边平方和（Halley p. 165）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropTwentyNine}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  \pgfmathsetmacro{\aa}{1.15}
+  \pgfmathsetmacro{\bb}{0.78}
+  \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+  \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+  \pgfmathsetmacro{\xN}{-\aa+\hh}
+  \pgfmathsetmacro{\xXi}{\aa-\hh}
+  \pgfmathsetmacro{\thXi}{\xXi}
+  % d^2+p^2 = 5.29 + 1.119 = 6.409，取 Q = 12.60 使 M 显著在 Δ 左侧
+  \pgfmathsetmacro{\qSum}{12.60}
+  \pgfmathsetmacro{\phiVal}{\qSum/(4*(2*\aa+\pp))}
+  \pgfmathsetmacro{\xE}{-\phiVal}
+  \pgfmathsetmacro{\xiE}{\xXi-\xE}
+  \pgfmathsetmacro{\exLen}{sqrt(2)*\thXi}
+  \pgfmathsetmacro{\dxR}{sqrt(\xiE*\xiE - \exLen*\exLen)}
+  \pgfmathsetmacro{\xM}{\xE-\dxR}
+  \pgfmathsetmacro{\yL}{\bb*sqrt((\xM/\aa)*(\xM/\aa)-1)}
+  \pgfmathsetmacro{\tt}{0.5*ln(-\xM/\aa + sqrt((\xM/\aa)*(\xM/\aa)-1))}
+
+  \coordinate (Th) at (0, 0);
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (D) at ({-\aa-\pp}, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (Xi) at (\xXi, 0);
+  \coordinate (Pi) at (0, \thXi);
+  \coordinate (E) at (\xE, 0);
+  \coordinate (X) at (\xE, \exLen);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (L) at (\xM, \yL);
+  \coordinate (B) at ({-\aa*cosh(\tt)}, {\bb*sinh(\tt)});
+  \coordinate (K) at ({\aa*cosh(\tt)}, {-\bb*sinh(\tt)});
+
+  \draw[conic, dashed, domain=-0.82:1.40, samples=60, smooth, variable=\u]
+    plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+  \draw[conic, dashed, domain=-0.68:0.45, samples=42, smooth, variable=\u]
+    plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+  \draw[mainline] ({-\aa-\pp-0.20}, 0) -- ({\aa+0.55}, 0);
+  \draw[mainline] (M) -- (L) -- (G);
+  \draw[mainline] (B) -- (K);
+  % 构造 NΠ = sqrt(2)*ΘN 与垂线 EX = NΠ 及圆弧
+  \draw[auxline] (Th) -- (Pi) -- (N);
+  \draw[auxline] (E) -- (X);
+  \draw[auxline, dashed] (X) -- (M);
+  \pgfmathsetmacro{\angM}{atan2(-\exLen, -\dxR)}
+  \draw[auxline] (X) ++({\angM-18}:\xiE) arc ({\angM-18}:{\angM+22}:\xiE);
+
+  \foreach \ptname/\pos/\lab in {
+    D/below/{$\Delta$}, M/below/{$\mathrm{M}$}, A/above left/{$\mathrm{A}$},
+    E/below/{$\mathrm{E}$}, N/below/{$\mathrm{N}$}, Th/below/{$\Theta$},
+    Xi/below/{$\Xi$}, G/above right/{$\Gamma$},
+    Pi/above right/{$\Pi$}, X/above/{$\mathrm{X}$},
+    L/above/{$\Lambda$}, B/left/{$\mathrm{B}$}, K/right/{$\mathrm{K}$}
+  } { \fill[pt] (\ptname) circle (0.72pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.30：卷 VIII 命题 30 —— 双曲线（d < p）已知平方和：双解与最小相切情形（Halley p. 166）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropThirty}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左图：双解情形（p > (sqrt(2)+1)d 且 Q_min < Q < d^2 + p^2；A 在右、Γ 在左）
+  \begin{scope}[shift={(-3.55, 0)}]
+    \pgfmathsetmacro{\aa}{0.46}
+    \pgfmathsetmacro{\bb}{1.12}
+    \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\xN}{\aa-\hh}
+    \pgfmathsetmacro{\xXi}{\hh-\aa}
+    \pgfmathsetmacro{\exLen}{sqrt(2)*\xXi}
+    % Q_min = (2*sqrt(2)+2)*d*(p-d) = 20.145, d^2+p^2 = 30.678，取 Q = 22.80
+    \pgfmathsetmacro{\qSum}{22.80}
+    \pgfmathsetmacro{\xE}{\qSum/(4*(2*\aa+\pp))}
+    \pgfmathsetmacro{\xiE}{\xE-\xXi}
+    \pgfmathsetmacro{\dxR}{sqrt(\xiE*\xiE - \exLen*\exLen)}
+    \pgfmathsetmacro{\xMu}{\xE-\dxR}
+    \pgfmathsetmacro{\xM}{\xE+\dxR}
+    \pgfmathsetmacro{\yLM}{\bb*sqrt((\xM/\aa)*(\xM/\aa)-1)}
+    \pgfmathsetmacro{\yLMu}{\bb*sqrt((\xMu/\aa)*(\xMu/\aa)-1)}
+    \pgfmathsetmacro{\tM}{0.5*ln(\xM/\aa + sqrt((\xM/\aa)*(\xM/\aa)-1))}
+    \pgfmathsetmacro{\tMu}{0.5*ln(\xMu/\aa + sqrt((\xMu/\aa)*(\xMu/\aa)-1))}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (G) at (-\aa, 0);
+    \coordinate (A) at (\aa, 0);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (Xi) at (\xXi, 0);
+    \coordinate (Pi) at (0, \xXi);
+    \coordinate (Mu) at (\xMu, 0);
+    \coordinate (E) at (\xE, 0);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (X) at (\xE, \exLen);
+    \coordinate (LM) at (\xM, \yLM);
+    \coordinate (LMu) at (\xMu, \yLMu);
+    \coordinate (B) at ({\aa*cosh(\tM)}, {\bb*sinh(\tM)});
+    \coordinate (K) at ({-\aa*cosh(\tM)}, {-\bb*sinh(\tM)});
+    \coordinate (Z) at ({\aa*cosh(\tMu)}, {\bb*sinh(\tMu)});
+    \coordinate (H) at ({-\aa*cosh(\tMu)}, {-\bb*sinh(\tMu)});
+
+    \draw[conic, dashed, domain=-0.62:1.68, samples=60, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-1.00:0.42, samples=45, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[mainline] ({-\aa-0.65}, 0) -- ({\xM+0.42}, 0);
+    \draw[mainline] (M) -- (LM) -- (G);
+    \draw[auxline] (Mu) -- (LMu) -- (G);
+    \draw[mainline] (B) -- (K);
+    \draw[auxline] (Z) -- (H);
+    \draw[auxline] (Th) -- (Pi) -- (N);
+    \draw[auxline] (E) -- (X);
+    \pgfmathsetmacro{\angOne}{atan2(-\exLen, -\dxR)}
+    \pgfmathsetmacro{\angTwo}{atan2(-\exLen, \dxR)}
+    \draw[auxline] (X) ++({\angOne-14}:\xiE) arc ({\angOne-14}:{\angTwo+14}:\xiE);
+
+    \foreach \ptname/\pos/\lab in {
+      G/above left/{$\Gamma$}, N/below/{$\mathrm{N}$}, Th/above left/{$\Theta$},
+      Xi/above/{$\Xi$}, A/above left/{$\mathrm{A}$}, Mu/below/{$\mu$},
+      E/above right/{$\mathrm{E}$}, M/below/{$\mathrm{M}$},
+      Pi/above/{$\Pi$}, X/above right/{$\mathrm{X}$},
+      LM/above/{$\Lambda$}, B/above left/{$\mathrm{B}$}, K/below left/{$\mathrm{K}$},
+      Z/above left/{$\mathrm{Z}$}, H/left/{$\mathrm{H}$}
+    } { \fill[pt] (\ptname) circle (0.68pt); \node[\pos=0.7pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0.35, -1.65) {\footnotesize （a）双解：双垂足 $\mathrm{M},\mu$};
+  \end{scope}
+
+  % 右图：最小平方和相切情形（M = μ = E，圆心 X 半径 ΞE = EX = sqrt(2)*ΘΞ 与轴相切于 E）
+  \begin{scope}[shift={(3.25, 0)}]
+    \pgfmathsetmacro{\aa}{0.46}
+    \pgfmathsetmacro{\bb}{1.12}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\xN}{\aa-\hh}
+    \pgfmathsetmacro{\xXi}{\hh-\aa}
+    \pgfmathsetmacro{\exLen}{sqrt(2)*\xXi}
+    \pgfmathsetmacro{\xE}{\xXi + \exLen}
+    \pgfmathsetmacro{\yLE}{\bb*sqrt((\xE/\aa)*(\xE/\aa)-1)}
+    \pgfmathsetmacro{\tE}{0.5*ln(\xE/\aa + sqrt((\xE/\aa)*(\xE/\aa)-1))}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (G) at (-\aa, 0);
+    \coordinate (A) at (\aa, 0);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (Xi) at (\xXi, 0);
+    \coordinate (E) at (\xE, 0);
+    \coordinate (X) at (\xE, \exLen);
+    \coordinate (L) at (\xE, \yLE);
+    \coordinate (B) at ({\aa*cosh(\tE)}, {\bb*sinh(\tE)});
+    \coordinate (K) at ({-\aa*cosh(\tE)}, {-\bb*sinh(\tE)});
+
+    \draw[conic, dashed, domain=-0.60:1.45, samples=60, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-0.95:0.40, samples=42, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[mainline] ({-\aa-0.65}, 0) -- ({\xE+0.68}, 0);
+    \draw[mainline] (E) -- (L) -- (G);
+    \draw[mainline] (B) -- (K);
+    \draw[auxline] (E) -- (X);
+    % 与横轴相切于 E 之圆弧
+    \draw[auxline] (X) ++(-142:\exLen) arc (-142:-38:\exLen);
+
+    \foreach \ptname/\pos/\lab in {
+      G/above left/{$\Gamma$}, N/below/{$\mathrm{N}$}, Th/above left/{$\Theta$},
+      Xi/above/{$\Xi$}, A/above right/{$\mathrm{A}$}, E/below right/{$\mathrm{E}\,(\mathrm{M})$},
+      X/right/{$\mathrm{X}$}, L/above/{$\Lambda$},
+      B/above left/{$\mathrm{B}$}, K/below left/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.68pt); \node[\pos=0.7pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0.35, -1.65) {\footnotesize （b）最小平方和：圆弧切轴于 $\mathrm{E}=\mathrm{M}$};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.31：卷 VIII 命题 31 —— 椭圆已知平方和：双解与最小相切情形（Halley pp. 167–168）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropThirtyOne}{%
+\begin{tikzpicture}[geom, scale=0.74]
+  % 左图：双解情形（d/c > 1/0.6436 且 Q_min < Q < d^2+p^2，双垂足 M, μ 均落于 AΘ 内）
+  \begin{scope}[shift={(-3.75, 0)}]
+    \pgfmathsetmacro{\aa}{1.35}
+    \pgfmathsetmacro{\bb}{0.58}
+    \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)}
+    \pgfmathsetmacro{\xN}{-\aa-\hh}
+    \pgfmathsetmacro{\xXi}{\aa+\hh}
+    \pgfmathsetmacro{\exLen}{sqrt(2)*\xXi}
+    \pgfmathsetmacro{\qSum}{7.38}
+    \pgfmathsetmacro{\xE}{-\qSum/(4*(2*\aa-\pp))}
+    \pgfmathsetmacro{\xiE}{\xXi-\xE}
+    \pgfmathsetmacro{\dxR}{sqrt(\xiE*\xiE - \exLen*\exLen)}
+    \pgfmathsetmacro{\xM}{\xE-\dxR}
+    \pgfmathsetmacro{\xMu}{\xE+\dxR}
+    \pgfmathsetmacro{\yLM}{\bb*sqrt(1-(\xM/\aa)*(\xM/\aa))}
+    \pgfmathsetmacro{\yLMu}{\bb*sqrt(1-(\xMu/\aa)*(\xMu/\aa))}
+    \pgfmathsetmacro{\angLM}{atan2(\yLM/\bb, \xM/\aa)}
+    \pgfmathsetmacro{\angB}{0.5*\angLM+90}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (Xi) at (\xXi, 0);
+    \coordinate (Pi) at (0, \xXi);
+    \coordinate (E) at (\xE, 0);
+    \coordinate (X) at (\xE, \exLen);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (Mu) at (\xMu, 0);
+    \coordinate (LM) at (\xM, \yLM);
+    \coordinate (LMu) at (\xMu, \yLMu);
+    \coordinate (B) at ({\aa*cos(\angB)}, {\bb*sin(\angB)});
+    \coordinate (K) at ({-\aa*cos(\angB)}, {-\bb*sin(\angB)});
+
+    \draw[conic] (0,0) ellipse [x radius=\aa, y radius=\bb];
+    \draw[mainline] ({\xN-0.20}, 0) -- ({\xXi+0.20}, 0);
+    \draw[mainline] (M) -- (LM) -- (G);
+    \draw[auxline] (Mu) -- (LMu) -- (G);
+    \draw[mainline] (B) -- (K);
+    \draw[auxline] (Th) -- (Pi) -- (Xi);
+    \draw[auxline] (E) -- (X);
+    \pgfmathsetmacro{\angOne}{atan2(-\exLen, -\dxR)}
+    \pgfmathsetmacro{\angTwo}{atan2(-\exLen, \dxR)}
+    \draw[auxline] (X) ++({\angOne-8}:\xiE) arc ({\angOne-8}:{\angTwo+8}:\xiE);
+
+    \foreach \ptname/\pos/\lab in {
+      N/below/{$\mathrm{N}$}, A/above left/{$\mathrm{A}$}, M/below/{$\mathrm{M}$},
+      E/above/{$\mathrm{E}$}, Mu/below/{$\mu$}, Th/below right/{$\Theta$},
+      G/above right/{$\Gamma$}, Xi/below/{$\Xi$},
+      Pi/above right/{$\Pi$}, X/above/{$\mathrm{X}$},
+      LM/above/{$\Lambda$}, B/left/{$\mathrm{B}$}, K/below/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.68pt); \node[\pos=0.7pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -1.12) {\footnotesize （a）双解：$\mathrm{M},\mu\in\mathrm{A}\Theta$};
+  \end{scope}
+
+  % 右图：最小平方和相切情形（M = E，ΘE = (sqrt(2)-1)*ΘN，标出象限弦 AO）
+  \begin{scope}[shift={(3.75, 0)}]
+    \pgfmathsetmacro{\aa}{1.35}
+    \pgfmathsetmacro{\bb}{0.58}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)}
+    \pgfmathsetmacro{\xN}{-\aa-\hh}
+    \pgfmathsetmacro{\xXi}{\aa+\hh}
+    \pgfmathsetmacro{\exLen}{sqrt(2)*\xXi}
+    \pgfmathsetmacro{\xE}{-(sqrt(2)-1)*\xXi}
+    \pgfmathsetmacro{\yLE}{\bb*sqrt(1-(\xE/\aa)*(\xE/\aa))}
+    \pgfmathsetmacro{\angLE}{atan2(\yLE/\bb, \xE/\aa)}
+    \pgfmathsetmacro{\angB}{0.5*\angLE+90}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (O) at (0, \bb);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (Xi) at (\xXi, 0);
+    \coordinate (E) at (\xE, 0);
+    \coordinate (X) at (\xE, \exLen);
+    \coordinate (L) at (\xE, \yLE);
+    \coordinate (B) at ({\aa*cos(\angB)}, {\bb*sin(\angB)});
+    \coordinate (K) at ({-\aa*cos(\angB)}, {-\bb*sin(\angB)});
+
+    \draw[conic] (0,0) ellipse [x radius=\aa, y radius=\bb];
+    \draw[mainline] ({\xN-0.20}, 0) -- ({\xXi+0.20}, 0);
+    \draw[auxline] (0, -\bb) -- (0, \bb);
+    \draw[auxline, dashed] (A) -- (O);
+    \draw[mainline] (E) -- (L) -- (G);
+    \draw[mainline] (B) -- (K);
+    \draw[auxline] (E) -- (X);
+    \draw[auxline] (X) ++(-106:\exLen) arc (-106:-74:\exLen);
+
+    \foreach \ptname/\pos/\lab in {
+      N/below left/{$\mathrm{N}$}, A/above left/{$\mathrm{A}$}, E/below/{$\mathrm{E}$},
+      Th/below right/{$\Theta$}, G/above right/{$\Gamma$}, Xi/below/{$\Xi$},
+      O/above right/{$\mathrm{O}$}, X/above/{$\mathrm{X}$}, L/above left/{$\Lambda$},
+      B/left/{$\mathrm{B}$}, K/below/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.68pt); \node[\pos=0.7pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0, -1.12) {\footnotesize （b）最小平方和：相切于 $\mathrm{E}$，附象限弦 $\mathrm{AO}$};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.32：卷 VIII 命题 32 —— 双曲线已知平方差（d > p 与 d < p 两情形，Halley pp. 169–170）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropThirtyTwo}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 左图：d > p（ΘE = ψ < ΘΞ，E 落于 ΘΞ 之间，ΞE : ΘΞ = ΘΞ : ΞM）
+  \begin{scope}[shift={(-3.15, 0)}]
+    \pgfmathsetmacro{\aa}{1.15}
+    \pgfmathsetmacro{\bb}{0.78}
+    \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\xN}{-\aa+\hh}
+    \pgfmathsetmacro{\xXi}{\aa-\hh}
+    % d^2 - p^2 = 4.171 < Δ < 2(d^2-dp) = 5.458，取 Δ = 4.95 使 M 显著在 Δ 左侧
+    \pgfmathsetmacro{\deltaSq}{4.95}
+    \pgfmathsetmacro{\psiVal}{\deltaSq/(4*(2*\aa+\pp))}
+    \pgfmathsetmacro{\xE}{\psiVal}
+    \pgfmathsetmacro{\xiM}{\xXi*\xXi/(\xXi-\psiVal)}
+    \pgfmathsetmacro{\xM}{\xXi-\xiM}
+    \pgfmathsetmacro{\yL}{\bb*sqrt((\xM/\aa)*(\xM/\aa)-1)}
+    \pgfmathsetmacro{\tt}{0.5*ln(-\xM/\aa + sqrt((\xM/\aa)*(\xM/\aa)-1))}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (A) at (-\aa, 0);
+    \coordinate (G) at (\aa, 0);
+    \coordinate (D) at ({-\aa-\pp}, 0);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (E) at (\xE, 0);
+    \coordinate (Xi) at (\xXi, 0);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (L) at (\xM, \yL);
+    \coordinate (B) at ({-\aa*cosh(\tt)}, {\bb*sinh(\tt)});
+    \coordinate (K) at ({\aa*cosh(\tt)}, {-\bb*sinh(\tt)});
+
+    \draw[conic, dashed, domain=-0.80:1.45, samples=60, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-0.70:0.45, samples=42, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[mainline] ({\xM-0.38}, 0) -- ({\aa+0.55}, 0);
+    \draw[mainline] (M) -- (L) -- (G);
+    \draw[mainline] (B) -- (K);
+
+    \draw[mainline] (-0.30, -1.20) -- ({-0.30+\psiVal}, -1.20)
+      node[midway, above=0.5pt, lbl] {$\psi$};
+
+    \foreach \ptname/\pos/\lab in {
+      M/below/{$\mathrm{M}$}, D/below/{$\Delta$}, A/above left/{$\mathrm{A}$},
+      N/below/{$\mathrm{N}$}, Th/below/{$\Theta$}, E/above/{$\mathrm{E}$},
+      Xi/below/{$\Xi$}, G/above right/{$\Gamma$},
+      L/above/{$\Lambda$}, B/left/{$\mathrm{B}$}, K/right/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.70pt); \node[\pos=0.7pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (-0.45, -1.55) {\footnotesize （a）$d > p$：$\mathrm{E}\in\Theta\Xi$（$\psi<\Theta\Xi$）};
+  \end{scope}
+
+  % 右图：d < p（A 在右、Γ 在左；ΘE = ψ > ΘΞ，E 越过 Ξ，ΞE : ΘΞ = ΘΞ : ΞM）
+  \begin{scope}[shift={(2.95, 0)}]
+    \pgfmathsetmacro{\aa}{0.75}
+    \pgfmathsetmacro{\bb}{1.12}
+    \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+    \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa+\bb*\bb)}
+    \pgfmathsetmacro{\xN}{\aa-\hh}
+    \pgfmathsetmacro{\xXi}{\hh-\aa}
+    % 2(dp-d^2) = 5.532 < Δ < p^2 - d^2 = 8.938，取 Δ = 7.05 -> ψ = Δ/(4(d+p))
+    \pgfmathsetmacro{\deltaSq}{7.05}
+    \pgfmathsetmacro{\psiVal}{\deltaSq/(4*(2*\aa+\pp))}
+    \pgfmathsetmacro{\xE}{\psiVal}
+    \pgfmathsetmacro{\xiM}{\xXi*\xXi/(\psiVal-\xXi)}
+    \pgfmathsetmacro{\xM}{\xXi+\xiM}
+    \pgfmathsetmacro{\yL}{\bb*sqrt((\xM/\aa)*(\xM/\aa)-1)}
+    \pgfmathsetmacro{\tt}{0.5*ln(\xM/\aa + sqrt((\xM/\aa)*(\xM/\aa)-1))}
+
+    \coordinate (Th) at (0, 0);
+    \coordinate (G) at (-\aa, 0);
+    \coordinate (A) at (\aa, 0);
+    \coordinate (N) at (\xN, 0);
+    \coordinate (Xi) at (\xXi, 0);
+    \coordinate (E) at (\xE, 0);
+    \coordinate (M) at (\xM, 0);
+    \coordinate (L) at (\xM, \yL);
+    \coordinate (B) at ({\aa*cosh(\tt)}, {\bb*sinh(\tt)});
+    \coordinate (K) at ({-\aa*cosh(\tt)}, {-\bb*sinh(\tt)});
+
+    \draw[conic, dashed, domain=-0.62:1.25, samples=60, smooth, variable=\u]
+      plot ({\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[conic, dashed, domain=-0.95:0.45, samples=42, smooth, variable=\u]
+      plot ({-\aa*cosh(\u)}, {\bb*sinh(\u)});
+    \draw[mainline] ({-\aa-0.65}, 0) -- ({\xM+0.45}, 0);
+    \draw[mainline] (M) -- (L) -- (G);
+    \draw[mainline] (B) -- (K);
+
+    \draw[mainline] (-0.15, -1.20) -- ({-0.15+\psiVal}, -1.20)
+      node[midway, above=0.5pt, lbl] {$\psi$};
+
+    \foreach \ptname/\pos/\lab in {
+      G/above left/{$\Gamma$}, N/below/{$\mathrm{N}$}, Th/above left/{$\Theta$},
+      Xi/below/{$\Xi$}, E/above/{$\mathrm{E}$}, A/above right/{$\mathrm{A}$},
+      M/below/{$\mathrm{M}$}, L/above/{$\Lambda$},
+      B/above left/{$\mathrm{B}$}, K/below left/{$\mathrm{K}$}
+    } { \fill[pt] (\ptname) circle (0.70pt); \node[\pos=0.7pt, lbl] at (\ptname) {\lab}; }
+    \node[lbl, below] at (0.35, -1.55) {\footnotesize （b）$d < p$：$\mathrm{E}$ 越出 $\Xi$（$\psi>\Theta\Xi$）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 8.33：卷 VIII 命题 33 —— 椭圆已知平方差与调和分割（Ξ, Θ; M, μ）（Halley p. 170）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookEightPropThirtyThree}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \pgfmathsetmacro{\aa}{1.65}
+  \pgfmathsetmacro{\bb}{1.02}
+  \pgfmathsetmacro{\pp}{2*\bb*\bb/\aa}
+  \pgfmathsetmacro{\hh}{2*\aa*\bb*\bb/(\aa*\aa-\bb*\bb)}
+  \pgfmathsetmacro{\xN}{-\aa-\hh}
+  \pgfmathsetmacro{\xXi}{\aa+\hh}
+  % d^2 - p^2 = 10.89 - 1.590 = 9.30，取 Δ = 6.20 -> ψ = Δ / (4(d-p))
+  \pgfmathsetmacro{\deltaSq}{6.20}
+  \pgfmathsetmacro{\psiVal}{\deltaSq/(4*(2*\aa-\pp))}
+  \pgfmathsetmacro{\xIo}{-\psiVal}
+  \pgfmathsetmacro{\xLa}{\psiVal}
+  % Ξλ : ΞΘ = ΘΞ : ΞM（d' > p'，M 在 Θ 左侧）；Ξι : ΞΘ = ΘΞ : Ξμ（p' > d'，μ 在 Θ 右侧）
+  \pgfmathsetmacro{\xiM}{\xXi*\xXi/(\xXi-\psiVal)}
+  \pgfmathsetmacro{\xM}{\xXi-\xiM}
+  \pgfmathsetmacro{\xiMu}{\xXi*\xXi/(\xXi+\psiVal)}
+  \pgfmathsetmacro{\xMu}{\xXi-\xiMu}
+  \pgfmathsetmacro{\yLM}{\bb*sqrt(1-(\xM/\aa)*(\xM/\aa))}
+  \pgfmathsetmacro{\yLMu}{\bb*sqrt(1-(\xMu/\aa)*(\xMu/\aa))}
+  \pgfmathsetmacro{\angLM}{atan2(\yLM/\bb, \xM/\aa)}
+  \pgfmathsetmacro{\angB}{0.5*\angLM+90}
+  \pgfmathsetmacro{\angLMu}{atan2(\yLMu/\bb, \xMu/\aa)}
+  \pgfmathsetmacro{\angZ}{0.5*\angLMu+90}
+
+  \coordinate (Th) at (0, 0);
+  \coordinate (A) at (-\aa, 0);
+  \coordinate (G) at (\aa, 0);
+  \coordinate (N) at (\xN, 0);
+  \coordinate (Xi) at (\xXi, 0);
+  \coordinate (Io) at (\xIo, 0);
+  \coordinate (La) at (\xLa, 0);
+  \coordinate (M) at (\xM, 0);
+  \coordinate (Mu) at (\xMu, 0);
+  \coordinate (LM) at (\xM, \yLM);
+  \coordinate (LMu) at (\xMu, \yLMu);
+  \coordinate (B) at ({\aa*cos(\angB)}, {\bb*sin(\angB)});
+  \coordinate (K) at ({-\aa*cos(\angB)}, {-\bb*sin(\angB)});
+  \coordinate (Z) at ({\aa*cos(\angZ)}, {\bb*sin(\angZ)});
+  \coordinate (H) at ({-\aa*cos(\angZ)}, {-\bb*sin(\angZ)});
+
+  \draw[conic] (0,0) ellipse [x radius=\aa, y radius=\bb];
+  \draw[mainline] ({\xN-0.25}, 0) -- ({\xXi+0.25}, 0);
+  \draw[mainline] (M) -- (LM) -- (G);
+  \draw[auxline] (Mu) -- (LMu) -- (G);
+  \draw[mainline] (B) -- (K);
+  \draw[auxline] (Z) -- (H);
+
+  % 标出给定宽度 ψ
+  \draw[mainline] ({-0.5*\psiVal}, -1.55) -- ({0.5*\psiVal}, -1.55)
+    node[midway, above=0.6pt, lbl] {$\psi$};
+
+  \foreach \ptname/\pos/\lab in {
+    N/below/{$\mathrm{N}$}, A/below left/{$\mathrm{A}$}, M/below/{$\mathrm{M}$},
+    Io/above/{$\iota$}, Th/below/{$\Theta$}, Mu/below/{$\mu$}, La/above/{$\lambda$},
+    G/below right/{$\Gamma$}, Xi/below/{$\Xi$},
+    LM/above left/{$\Lambda$}, B/left/{$\mathrm{B}$}, K/below right/{$\mathrm{K}$},
+    Z/above right/{$\mathrm{Z}$}, H/below/{$\mathrm{H}$}
+  } { \fill[pt] (\ptname) circle (0.72pt); \node[\pos=0.8pt, lbl] at (\ptname) {\lab}; }
+\end{tikzpicture}%
+}

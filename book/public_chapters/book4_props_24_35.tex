@@ -1,0 +1,477 @@
+% =============================================================================
+% book/public_chapters/book4_props_24_35.tex
+% 第四卷：命题 24--35（两条单支圆锥截线或圆周的交点与切点上界，含欧托基奥斯古注 Eut.IV.24）
+% 100% 纯公有领域直译（主据 Heiberg 1893, Vol. II, pp. 38--55, 356--359）
+% 现代学术书面汉语风格
+% =============================================================================
+
+\section{两条单支圆锥截线或圆周的交点与切点上界（命题 24--35）}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.24
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.24}{两条圆锥截线或圆周不能部分重合而部分分离}{Heiberg II, 38--39}
+\heibergpage{II, 38--39}%
+
+\begin{protasis}
+一条圆锥截线与另一条圆锥截线或圆周，不可能以这样的方式相交：其中某一部分重合为同一曲线，而另一部分不重合。
+\end{protasis}
+
+\begin{geomobjects}
+反证法所设部分重合的两条曲线 $\gseg{\Delta AB\Gamma}$ 与 $\gseg{EAB\Gamma}$（公共部分 $\gseg{AB\Gamma}$，非公共部分 $\gseg{A\Delta},\gseg{AE}$）；公共弧上一点 $\Theta$；弦 $\gseg{A\Theta}$ 及其中点 $\mathrm{H}$；直径 $\gseg{BHZ}$；过 $\mathrm{E}$ 平行于 $\gseg{A\Theta}$ 的弦 $\gseg{\Delta E\Gamma}$（交直径于 $\mathrm{Z}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwentyFour
+  \caption{卷 IV 命题 24：两圆锥截线不能部分重合而部分分离（Heiberg II, p.\,39 点标）}
+  \label{fig:IV.24}
+\end{figure}
+
+\begin{apollproof}
+如果可能，设圆锥截线 $\gseg{\Delta AB\Gamma}$ 与圆周（或另一圆锥截线）$\gseg{EAB\Gamma}$ 相交，使它们的公共重合部分为 $\gseg{AB\Gamma}$，而非公共部分为 $\gseg{A\Delta}$ 与 $\gseg{AE}$。在公共弧上取一点 $\Theta$，连接 $\gseg{\Theta A}$；过 $\gseg{AE}$ 上任一点 $\mathrm{E}$ 作直线 $\gseg{\Delta E\Gamma}$ 平行于 $\gseg{A\Theta}$；将 $\gseg{A\Theta}$ 二等分于 $\mathrm{H}$，并过 $\mathrm{H}$ 作直径 $\gseg{BHZ}$。
+
+于是，过 $\mathrm{B}$ 平行于 $\gseg{A\Theta}$ 所作的直线必同时切于两条截线\apollref{I.32}，且平行于 $\gseg{\Delta E\Gamma}$\euclidref{I.30}。因此根据卷 I 命题 46--47\apollref{I.46, I.47}，在一条截线中有 $\gseg{\Delta Z} = \gseg{Z\Gamma}$，在另一条截线中有 $\gseg{EZ} = \gseg{Z\Gamma}$。由此推得 $\gseg{\Delta Z} = \gseg{ZE}$，这是不可能的。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop24}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 命题 24 的两种别证（{\sffamily Heib.\,II,\,356--359}）\boxid{Eut.IV.24}]
+\heibtag{II, 356--359}\textbf{【命题 IV.24 别证一（\greek{Ἄλλως τὸ κδ΄}）】}设 $\gseg{EAB\Gamma}$ 与 $\gseg{\Delta AB\Gamma}$ 为如前所述的两条截线，任作一条割线 $\gseg{\Delta E\Gamma}$，并过 $\mathrm{A}$ 作直线 $\gseg{A\Theta}$ 平行于 $\gseg{\Delta E\Gamma}$。
+
+那么，如果 $\gseg{A\Theta}$ 落入截线内部，阿波罗尼奥斯正文中的证明直接适用；如果 $\gseg{A\Theta}$ 在 $\mathrm{A}$ 点与截线相切，那么它同时切于两条截线，因此过 $\mathrm{A}$ 所作其中一条截线的直径也必为另一条截线的直径。于是该直径必在同一点 $\mathrm{Z}$ 处同时将 $\gseg{\Gamma\Delta}$ 与 $\gseg{E\Gamma}$ 二等分\apollref{I.Def4}，这是不可能的。
+
+\begin{center}
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \figBookFourEutTwentyFourA
+    \captionof{figure}{欧托基奥斯古注 Eut.IV.24（别证一，Heiberg II, p.\,356）}
+    \label{fig:Eut.IV.24A}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}
+    \centering
+    \figBookFourEutTwentyFourB
+    \captionof{figure}{欧托基奥斯古注 Eut.IV.24（别证二，Heiberg II, p.\,357）}
+    \label{fig:Eut.IV.24B}
+  \end{minipage}
+\end{center}
+
+\textbf{【同命题别证二（\greek{Ἄλλως τὸ αὐτό}）】}设 $\gseg{EAB\Gamma}$ 与 $\gseg{\Delta AB\Gamma}$ 为如前所述的两条截线，在它们的公共部分 $\gseg{AB\Gamma}$ 上任取一点 $\mathrm{B}$；连接 $\gseg{AB}$ 并二等分于 $\mathrm{Z}$，过 $\mathrm{Z}$ 作直径 $\gseg{HZ\Theta}$，再过 $\Gamma$ 作 $\gseg{\Gamma\Delta E}$ 平行于 $\gseg{AB}$。
+
+因为 $\gseg{Z\Theta}$ 是直径且二等分 $\gseg{AB}$，所以 $\gseg{AB}$ 为纵坐标线\apollref{I.Def4}；而 $\gseg{\Gamma\Delta E}$ 平行于 $\gseg{AB}$，所以在截线 $\gseg{EAB\Gamma}$ 中 $\gseg{E\Gamma}$ 被 $\Theta$ 二等分，在截线 $\gseg{\Delta AB\Gamma}$ 中 $\gseg{\Delta\Gamma}$ 也被 $\Theta$ 二等分\apollref{I.Def4}。由此得 $\gseg{E\Theta} = \gseg{\Theta\Delta}$，这是不可能的。\transnote{由 $\gseg{E\Theta}=\gseg{\Theta\Gamma}$ 与 $\gseg{\Delta\Theta}=\gseg{\Theta\Gamma}$ 可得 $\gseg{E\Theta}=\gseg{\Delta\Theta}$，而 $\mathrm{E},\Delta$ 为位于 $\Theta$ 同侧的共线相异两点，矛盾。欧托基奥斯古注手抄本 W、p 此处都没有附图，现图系 Halley 与 Heiberg 据文意补绘。}
+\end{eutociuscomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.25
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.25}{两条圆锥截线或圆周至多相交于四点}{Heiberg II, 38--43}
+\heibergpage{II, 38--43}%
+
+\begin{protasis}
+一条圆锥截线与另一条圆锥截线或圆周相交，交点不多于四个。
+\end{protasis}
+
+\begin{geomobjects}
+反证法所设五个依次相邻交点 $\mathrm{A},\mathrm{B},\Gamma,\Delta,\mathrm{E}$；情形一：割线 $\gseg{AB},\gseg{\Gamma\Delta}$ 交于 $\Lambda$，调和内分点 $\mathrm{O},\Pi$，公共极线 $\gseg{PO\Pi\Theta}$（切点 $\mathrm{P},\Theta$），割线 $\gseg{E\Lambda}$ 交两曲线于 $\mathrm{M},\mathrm{H}$ 并交极线于 $\mathrm{N}$；情形二：平行弦 $\gseg{AB}\parallel\gseg{\Gamma\Delta}$ 的中点 $\mathrm{O},\Pi$，公共直径 $\gseg{P\Theta}$，过 $\mathrm{E}$ 平行弦 $\gseg{ENMH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \figBookFourPropTwentyFiveA
+    \caption{卷 IV 命题 25 情形一（割线相交，Heiberg II, p.\,41 上）}
+    \label{fig:IV.25A}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \figBookFourPropTwentyFiveB
+    \caption{卷 IV 命题 25 情形二（割线平行，Heiberg II, p.\,41 下）}
+    \label{fig:IV.25B}
+  \end{minipage}
+\end{figure}
+
+\begin{apollproof}
+如果可能，设两曲线相交于五个点 $\mathrm{A},\mathrm{B},\Gamma,\Delta,\mathrm{E}$，且各交点 $\mathrm{A},\mathrm{B},\Gamma,\Delta,\mathrm{E}$ 依次排列，其间不再夹有任何其他交点。连接 $\gseg{AB}$ 与 $\gseg{\Gamma\Delta}$ 并延长。在抛物线与双曲线的情形中，这两条直线必在截线外部相交\apollref{II.24, II.25}。设它们交于 $\Lambda$，并取点 $\mathrm{O},\Pi$ 使
+\[
+  \gseg{A\Lambda} : \gseg{\Lambda B} = \gseg{AO} : \gseg{OB}, \qquad
+  \gseg{\Delta\Lambda} : \gseg{\Lambda\Gamma} = \gseg{\Delta\Pi} : \gseg{\Pi\Gamma}.
+\]
+于是，连接 $\Pi$ 与 $\mathrm{O}$ 并向两端延长的直线必与两条截线相交，且从各交点连向 $\Lambda$ 的直线都切于两条截线\apollref{IV.9}。设它交两截线于 $\Theta,\mathrm{P}$，连接 $\gseg{\Theta\Lambda},\gseg{\Lambda P}$，那么这两条直线都是两截线的公切线。由此，直线 $\gseg{E\Lambda}$ 必分别截割两条截线（因为根据假设 $\mathrm{B}$ 与 $\Gamma$ 之间没有交点）。设 $\gseg{E\Lambda}$ 截两截线于 $\mathrm{M},\mathrm{H}$，并交 $\gseg{P\Theta}$ 于 $\mathrm{N}$。于是根据卷 III 命题 37\apollref{III.37}，由其中一条截线得
+\[
+  \gseg{E\Lambda} : \gseg{\Lambda H} = \gseg{EN} : \gseg{NH},
+\]
+而由另一条截线得
+\[
+  \gseg{E\Lambda} : \gseg{\Lambda M} = \gseg{EN} : \gseg{NM}.
+\]
+这是不可能的；从而最初的假设也不能成立。
+
+如果 $\gseg{AB}$ 与 $\gseg{\Delta\Gamma}$ 互相平行，那么两截线必为椭圆，或者其中之一为圆周。将 $\gseg{AB},\gseg{\Gamma\Delta}$ 分别二等分于 $\mathrm{O},\Pi$，连接 $\gseg{\Pi O}$ 并向两端延长，那么它必与两截线相交；设交于 $\Theta,\mathrm{P}$。于是 $\gseg{\Theta P}$ 为两条截线的公共直径\apollref{II.28}，而 $\gseg{AB},\gseg{\Gamma\Delta}$ 都是它的纵坐标线。现在过 $\mathrm{E}$ 作直线 $\gseg{ENMH}$ 平行于 $\gseg{AB},\gseg{\Gamma\Delta}$，那么 $\gseg{EMH}$ 必截直径 $\gseg{\Theta P}$ 以及两条曲线（因为除 $\mathrm{A},\mathrm{B},\Gamma,\Delta$ 之外已无其他交点）。由此根据卷 I 定义 4\apollref{I.Def4}，在一条截线中有 $\gseg{NM} = \gseg{EN}$，在另一条截线中有 $\gseg{NE} = \gseg{NH}$，从而 $\gseg{NM} = \gseg{NH}$，这是不可能的。因此两条曲线的交点不可能多于四个。
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 圆锥曲线的贝祖定理（$2\times 2 = 4$）]
+命题 \apollref{IV.25} 是古典几何中最早的代数曲线相交数精确上界定理。在解析几何中，两条二次曲线的方程联立消元后至多得到四次方程，所以实交点至多 4 个。阿波罗尼奥斯完全不借助坐标方程，仅用前 23 个命题建立的极点-极线调和不变性（\apollref{IV.9} 与 \apollref{III.37}），就以极高的简洁度证明：如果两条曲线已有 4 个公共点 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，那么弦 $\gseg{AB}$ 与 $\gseg{\Gamma\Delta}$ 的交点 $\Lambda$ 对两条曲线具有\textbf{同一条极线} $\gseg{P\Theta}$（平行情形下退化为公共直径）；于是任何第 5 个公共点 $\mathrm{E}$ 与 $\Lambda$ 的连线所截出的调和共轭点必唯一确定，从而排除了第 5 个相异交点的存在。
+\end{modernnote}
+
+\leanref{Apollonius.Book4.Prop25}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.26
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.26}{两条圆锥截线相切于一点时至多另交于两点}{Heiberg II, 42--45}
+\heibergpage{II, 42--45}%
+
+\begin{protasis}
+如果前述曲线中有两条在一点处彼此相切，那么它们在其他点处相交不多于两个。
+\end{protasis}
+
+\begin{geomobjects}
+在 $\mathrm{A}$ 处相切的两条曲线（公切线 $\gseg{A\Lambda}$）；反证法所设另外三个相邻交点 $\mathrm{B},\Gamma,\Delta$；割线 $\gseg{\Gamma B}$ 与 $\gseg{A\Lambda}$ 的交点 $\Lambda$；调和分点 $\Pi$；直线 $\gseg{A\Pi}$ 分别交两曲线于 $\Theta,\mathrm{P}$；切线 $\gseg{\Lambda\Theta},\gseg{\Lambda P}$ 及割线 $\gseg{\Delta\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwentySix
+  \caption{卷 IV 命题 26：两圆锥截线相切于一点时至多另交于两点（Heiberg II, p.\,42 点标）}
+  \label{fig:IV.26}
+\end{figure}
+
+\begin{apollproof}
+设前述曲线中有两条在点 $\mathrm{A}$ 处彼此相切。我断言：它们在其他点处相交不多于两个。
+
+如果可能，设它们另交于 $\mathrm{B},\Gamma,\Delta$ 三点，且各交点依次排列，其间不再夹有其他交点。连接 $\gseg{B\Gamma}$ 并延长，又过 $\mathrm{A}$ 作切线 $\gseg{A\Lambda}$；那么 $\gseg{A\Lambda}$ 同时切于两条截线，且与 $\gseg{\Gamma B}$ 相交。设交于 $\Lambda$，并取点 $\Pi$ 使
+\[
+  \gseg{\Gamma\Lambda} : \gseg{\Lambda B} = \gseg{\Gamma\Pi} : \gseg{\Pi B}.
+\]
+连接 $\gseg{A\Pi}$ 并延长。根据卷 IV 命题 1\apollref{IV.1}，该直线必与两截线相交，且从各交点连向 $\Lambda$ 的直线必分别切于两条截线。设它延长后分别交两截线于 $\Theta,\mathrm{P}$，连接 $\gseg{\Theta\Lambda},\gseg{\Lambda P}$，那么这两条直线分别切于两条截线。由此，连接 $\Delta$ 与 $\Lambda$ 的直线必分别截割两条截线，从而根据卷 III 命题 37\apollref{III.37} 推出与前题（\apollref{IV.25}）相同的矛盾。因此两曲线另交不多于两点。
+
+如果在椭圆或圆周的情形中，$\gseg{\Gamma B}$ 平行于切线 $\gseg{A\Lambda}$，那么只需先证 $\gseg{A\Theta}$ 为两条截线的公共直径，即可仿照前一命题（\apollref{IV.25} 平行情形）的方法完成证明。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop26}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.27
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.27}{两曲线相切于两点且切线相交时不能另交于两切点之外}{Heiberg II, 44--45}
+\heibergpage{II, 44--45}%
+
+\begin{protasis}
+如果前述曲线中有两条在两点处彼此相切，那么它们不在任何其他点处相交。\heibnote{Heiberg II, p.\,45 脚注 1：手抄本原将命题 IV.27--29 合为一题，Heiberg 将其分立为三题（XXVII、XXVIII、XXIX），以便与欧托基奥斯古注中的命题编号（如“命题 XLIII”）一一吻合；而不可改为将 XXV 与 XXVI 各拆为二题，因为 XXVI 末尾（Heiberg II, p.\,44 第 2 行）明确以单数称前题为“前一命题（\greek{τῷ προειρημένῳ}）”。}
+\end{protasis}
+
+\begin{geomobjects}
+在 $\mathrm{A},\mathrm{B}$ 处相切的两条曲线；相交于 $\Lambda$ 的两公切线 $\gseg{A\Lambda},\gseg{B\Lambda}$；反证法所设切点之外的第三交点 $\Gamma$；割线 $\gseg{\Gamma\Lambda}$ 交两曲线于 $\mathrm{H},\mathrm{M}$ 并交切点弦 $\gseg{AB}$ 于 $\mathrm{N}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwentySeven
+  \caption{卷 IV 命题 27：两曲线相切于两点且切线相交，不能另交于切点之外（Heiberg II, p.\,45 上）}
+  \label{fig:IV.27}
+\end{figure}
+
+\begin{apollproof}
+设前述曲线中有两条在两点 $\mathrm{A},\mathrm{B}$ 处彼此相切。我断言：它们不在任何其他点处相交。
+
+如果可能，设它们另在点 $\Gamma$ 处相交；先设 $\Gamma$ 位于两切点 $\mathrm{A},\mathrm{B}$ 之外。过 $\mathrm{A},\mathrm{B}$ 分别作切线，那么它们必同时切于两条曲线。设这两条公切线相交于 $\Lambda$（如第一图所示），连接 $\gseg{\Gamma\Lambda}$，那么 $\gseg{\Gamma\Lambda}$ 必分别截割两条截线。设交于 $\mathrm{H},\mathrm{M}$，并连接 $\gseg{ANB}$。于是根据卷 III 命题 37\apollref{III.37}，在其中一条截线中有
+\[
+  \gseg{\Gamma\Lambda} : \gseg{\Lambda H} = \gseg{\Gamma N} : \gseg{NH},
+\]
+而在另一条截线中有
+\[
+  \gseg{\Gamma\Lambda} : \gseg{\Lambda M} = \gseg{\Gamma N} : \gseg{NM},
+\]
+这是荒谬的。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop27}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.28
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.28}{两椭圆相切于两点且切线平行时不能另交于其他点}{Heiberg II, 44--45}
+\heibergpage{II, 44--45}%
+
+\begin{protasis}
+如果直线 $\gseg{\Gamma H}$ 平行于 $\mathrm{A},\mathrm{B}$ 两点处的公切线（如椭圆的第二图所示），那么两曲线同样不在任何其他点处相交。
+\end{protasis}
+
+\begin{geomobjects}
+在 $\mathrm{A},\mathrm{B}$ 处公切线互相平行的两条椭圆（或椭圆与圆）；公共直径 $\gseg{AB}$；反证交点 $\Gamma$；过 $\Gamma$ 平行于公切线的弦 $\gseg{\Gamma NMH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwentyEight
+  \caption{卷 IV 命题 28：两椭圆相切于两点且切线平行，不能另交于其他点（Heiberg II, p.\,45 下）}
+  \label{fig:IV.28}
+\end{figure}
+
+\begin{apollproof}
+连接 $\gseg{AB}$，根据卷 II 命题 27\apollref{II.27} 可知 $\gseg{AB}$ 为两条截线的公共直径。因此根据卷 I 定义 4\apollref{I.Def4}，$\gseg{\Gamma H}$ 与 $\gseg{\Gamma M}$ 都在 $\mathrm{N}$ 点被二等分，这是荒谬的。因此两曲线不在其他任何点处相交，而仅在 $\mathrm{A},\mathrm{B}$ 两点相切。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop28}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.29
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.29}{两曲线相切于两点时也不能另交于两切点之间}{Heiberg II, 46--47}
+\heibergpage{II, 46--47}%
+
+\begin{protasis}
+现在设点 $\Gamma$ 位于两切点 $\mathrm{A},\mathrm{B}$ 之间（如第三图所示），两曲线同样不可能在 $\Gamma$ 处相交。
+\end{protasis}
+
+\begin{geomobjects}
+在 $\mathrm{A},\mathrm{B}$ 处相切的两条曲线；公切线 $\gseg{A\Lambda},\gseg{\Lambda B}$；切点弦 $\gseg{AB}$ 的中点 $\mathrm{Z}$ 与公共直径 $\gseg{\Lambda Z}$；两切点间反证交点 $\Gamma$；过 $\Gamma$ 平行于 $\gseg{AB}$ 的直线 $\gseg{\Gamma KHM}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwentyNine
+  \caption{卷 IV 命题 29：两曲线相切于两点时，也不能另交于切点之间（Heiberg II, p.\,46 点标）}
+  \label{fig:IV.29}
+\end{figure}
+
+\begin{apollproof}
+显然，两曲线不可能在 $\Gamma$ 处相切，因为根据假设它们仅在两点处相切。因此设它们在 $\Gamma$ 处相交。过 $\mathrm{A},\mathrm{B}$ 作切线 $\gseg{A\Lambda},\gseg{\Lambda B}$，连接 $\gseg{AB}$ 并二等分于 $\mathrm{Z}$；于是过 $\Lambda$ 与 $\mathrm{Z}$ 的直线必为两条截线的公共直径\apollref{II.29}。该直径必不经过 $\Gamma$；因为如果经过 $\Gamma$，那么过 $\Gamma$ 平行于 $\gseg{AB}$ 的直线将同时切于两条截线\apollref{II.5, II.6}，这是不可能的。
+
+因此，过 $\Gamma$ 作直线 $\gseg{\Gamma KHM}$ 平行于 $\gseg{AB}$（交 $\gseg{\Lambda Z}$ 于 $\mathrm{K}$，交两曲线于 $\mathrm{H},\mathrm{M}$）。于是根据卷 I 定义 4\apollref{I.Def4}，在一条截线中有 $\gseg{\Gamma K} = \gseg{KH}$，在另一条截线中有 $\gseg{KM} = \gseg{K\Gamma}$，从而 $\gseg{KM} = \gseg{KH}$，这是不可能的。
+
+同样地，当两条公切线互相平行时，也可以按照上述方法证明它不可能成立。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop29}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.30
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.30}{两条抛物线不能在多于一点处相切}{Heiberg II, 46--49}
+\heibergpage{II, 46--49}%
+
+\begin{protasis}
+一条抛物线与另一条抛物线相切，切点不多于一个。
+\end{protasis}
+
+\begin{geomobjects}
+反证法所设在 $\mathrm{A},\mathrm{B}$ 两点相切的抛物线 $\gseg{AHB},\gseg{AMB}$；公切线 $\gseg{A\Lambda},\gseg{\Lambda B}$；切点弦 $\gseg{AB}$ 中点 $\mathrm{Z}$；直径 $\gseg{\Lambda Z}$ 交两抛物线于 $\mathrm{H},\mathrm{M}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirty
+  \caption{卷 IV 命题 30：两条抛物线不能在多于一点处相切（Heiberg II, p.\,48 点标）}
+  \label{fig:IV.30}
+\end{figure}
+
+\begin{apollproof}
+如果可能，设抛物线 $\gseg{AHB}$ 与 $\gseg{AMB}$ 在 $\mathrm{A},\mathrm{B}$ 两点彼此相切，过 $\mathrm{A},\mathrm{B}$ 作切线 $\gseg{A\Lambda},\gseg{\Lambda B}$；那么它们必同时切于两条截线，并相交于 $\Lambda$。连接 $\gseg{AB}$ 并二等分于 $\mathrm{Z}$，作直线 $\gseg{\Lambda Z}$。
+
+因为两条曲线 $\gseg{AHB},\gseg{AMB}$ 在两点 $\mathrm{A},\mathrm{B}$ 处彼此相切，所以它们不在任何其他点处相交（\apollref{IV.27}--\apollref{IV.29}）。因此直线 $\gseg{\Lambda Z}$ 必在不同点处分别截割两条截线。设它交于 $\mathrm{H},\mathrm{M}$。于是根据卷 I 命题 35\apollref{I.35}，由其中一条抛物线得 $\gseg{\Lambda H} = \gseg{HZ}$，而由另一条抛物线得 $\gseg{\Lambda M} = \gseg{MZ}$，这是不可能的。因此一条抛物线不可能在多于一点处切于另一条抛物线。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop30}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.31
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.31}{抛物线不能落在双曲线外侧而与其相切于两点}{Heiberg II, 48--51}
+\heibergpage{II, 48--51}%
+
+\begin{protasis}
+一条抛物线落在一条双曲线外部时，不可能与该双曲线在两点处相切。
+\end{protasis}
+
+\begin{geomobjects}
+外侧抛物线 $\gseg{AHB}$ 与内侧双曲线 $\gseg{AMB}$（设切于 $\mathrm{A},\mathrm{B}$）；公切线交点 $\Lambda$；切点弦 $\gseg{AB}$ 中点 $\mathrm{Z}$；直径 $\gseg{\Lambda Z}$ 交两曲线于 $\mathrm{H},\mathrm{M}$，延长线过双曲线中心 $\Delta$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirtyOne
+  \caption{卷 IV 命题 31：抛物线不能落在双曲线外侧而与其相切于两点（Heiberg II, p.\,49 点标）}
+  \label{fig:IV.31}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AHB}$ 为抛物线，$\gseg{AMB}$ 为双曲线。如果可能，设它们在 $\mathrm{A},\mathrm{B}$ 两点相切。过 $\mathrm{A},\mathrm{B}$ 作同时切于两截线的切线，设它们相交于 $\Lambda$；连接 $\gseg{AB}$ 并二等分于 $\mathrm{Z}$，连接 $\gseg{\Lambda Z}$。
+
+因为两截线 $\gseg{AHB},\gseg{AMB}$ 在 $\mathrm{A},\mathrm{B}$ 处相切，所以不在其他任何点处相交（\apollref{IV.27}--\apollref{IV.29}）；因此 $\gseg{\Lambda Z}$ 必在不同点处截割两条截线。设交于 $\mathrm{H},\mathrm{M}$，并延长 $\gseg{\Lambda Z}$，那么它必经过双曲线的中心\apollref{II.29}。设中心为 $\Delta$。于是根据双曲线的性质\apollref{I.37}，并结合 \euclidref{VI.17} 与 \euclidref{V.17, V.16}，有
+\[
+  \gseg{Z\Delta} : \gseg{\Delta M} = \gseg{\Delta M} : \gseg{\Delta\Lambda} = \gseg{ZM} : \gseg{M\Lambda}.
+\]
+而 $\gseg{Z\Delta} > \gseg{\Delta M}$，所以 $\gseg{ZM} > \gseg{M\Lambda}$\euclidref{V.14}。但由抛物线的性质\apollref{I.35}，又有 $\gseg{ZH} = \gseg{H\Lambda}$；因为点 $\mathrm{H}$ 位于 $\Lambda$ 与 $\mathrm{M}$ 之间，所以 $\gseg{ZM} < \gseg{ZH} = \gseg{H\Lambda} < \gseg{M\Lambda}$，这与 $\gseg{ZM} > \gseg{M\Lambda}$ 矛盾。因此原假设不可能成立。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop31}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.32
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.32}{抛物线不能落在椭圆或圆周内侧而与其相切于两点}{Heiberg II, 50--51}
+\heibergpage{II, 50--51}%
+
+\begin{protasis}
+一条抛物线落在一条椭圆或圆周内部时，不可能与该椭圆或圆周在两点处相切。
+\end{protasis}
+
+\begin{geomobjects}
+外侧椭圆或圆周 $\gseg{AHB}$ 与内侧抛物线 $\gseg{AMB}$（设切于 $\mathrm{A},\mathrm{B}$）；公切线交点 $\Lambda$；弦 $\gseg{AB}$ 中点 $\mathrm{Z}$；直径 $\gseg{\Lambda Z}$ 交两曲线于 $\mathrm{H},\mathrm{M}$，延长线过椭圆或圆的中心 $\Delta$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirtyTwo
+  \caption{卷 IV 命题 32：抛物线不能落在椭圆或圆周内侧而与其相切于两点（Heiberg II, p.\,51 点标）}
+  \label{fig:IV.32}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AHB}$ 为椭圆或圆周，$\gseg{AMB}$ 为抛物线。如果可能，设它们在 $\mathrm{A},\mathrm{B}$ 两点相切。过 $\mathrm{A},\mathrm{B}$ 作两截线的公切线相交于 $\Lambda$；连接 $\gseg{AB}$ 并二等分于 $\mathrm{Z}$，连接 $\gseg{\Lambda Z}$，那么如前所述（\apollref{IV.31}），$\gseg{\Lambda Z}$ 必在不同点处分别截割两条截线。设交于 $\mathrm{H},\mathrm{M}$，并延长 $\gseg{\Lambda Z}$ 至 $\Delta$，使 $\Delta$ 为椭圆或圆的中心\apollref{II.29}。
+
+于是根据椭圆与圆的性质\apollref{I.37}，并由 \euclidref{VI.17} 与 \euclidref{V.17, V.16}，得
+\[
+  \gseg{\Lambda\Delta} : \gseg{\Delta H} = \gseg{\Delta H} : \gseg{\Delta Z} = \gseg{\Lambda H} : \gseg{HZ}.
+\]
+而 $\gseg{\Lambda\Delta} > \gseg{\Delta H}$，所以 $\gseg{\Lambda H} > \gseg{HZ}$\euclidref{V.14}。但由抛物线的性质\apollref{I.35}，有 $\gseg{\Lambda M} = \gseg{MZ}$；因为 $\mathrm{H}$ 位于 $\Lambda$ 与 $\mathrm{M}$ 之间，所以 $\gseg{\Lambda H} < \gseg{\Lambda M} = \gseg{MZ} < \gseg{HZ}$，矛盾。因此原假设不可能成立。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop32}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.33
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.33}{两条同心双曲线不能相切于两点}{Heiberg II, 50--53}
+\heibergpage{II, 50--53}%
+
+\begin{protasis}
+一条双曲线不可能与另一条具有同一中心的双曲线在两点处相切。
+\end{protasis}
+
+\begin{geomobjects}
+同心双曲线 $\gseg{AHB},\gseg{AMB}$（公共中心 $\Delta$）；设切于 $\mathrm{A},\mathrm{B}$ 的公切线 $\gseg{A\Lambda},\gseg{\Lambda B}$；切点弦 $\gseg{AB}$ 中点 $\mathrm{Z}$；直径 $\gseg{\Delta\Lambda Z}$ 交两双曲线于 $\mathrm{H},\mathrm{M}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirtyThree
+  \caption{卷 IV 命题 33：两条同心双曲线不能相切于两点（Heiberg II, p.\,52 点标）}
+  \label{fig:IV.33}
+\end{figure}
+
+\begin{apollproof}
+设双曲线 $\gseg{AHB}$ 与 $\gseg{AMB}$ 具有同一中心 $\Delta$；如果可能，设它们在 $\mathrm{A},\mathrm{B}$ 两点彼此相切。过 $\mathrm{A},\mathrm{B}$ 作它们的公切线 $\gseg{A\Lambda},\gseg{\Lambda B}$ 相交于 $\Lambda$，并连接 $\gseg{\Delta\Lambda}$ 且延长。再连接 $\gseg{AB}$，那么 $\gseg{\Delta Z}$ 必将 $\gseg{AB}$ 二等分于 $\mathrm{Z}$\apollref{II.30}。于是 $\gseg{\Delta Z}$ 必在不同点处分别截割两条截线（\apollref{IV.27}--\apollref{IV.29}）；设交于 $\mathrm{H},\mathrm{M}$。
+
+由此根据卷 I 命题 37\apollref{I.37}，由双曲线 $\gseg{AHB}$ 得 $\grect{Z\Delta}{\Delta\Lambda} = \gsq{\Delta H}$，而由双曲线 $\gseg{AMB}$ 得 $\grect{Z\Delta}{\Delta\Lambda} = \gsq{\Delta M}$。因此 $\gsq{M\Delta} = \gsq{\Delta H}$，这是不可能的。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop33}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.34
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.34}{两条同心椭圆或圆相切于两点时切点连线必过中心}{Heiberg II, 52--55}
+\heibergpage{II, 52--55}%
+
+\begin{protasis}
+如果一条椭圆与另一条椭圆或圆周具有同一中心并在两点处彼此相切，那么连接两切点的直线必经过中心。
+\end{protasis}
+
+\begin{geomobjects}
+同心椭圆（或椭圆与圆），在 $\mathrm{A},\mathrm{B}$ 处相切；反证法所设相交于 $\Lambda$ 的公切线 $\gseg{A\Lambda},\gseg{B\Lambda}$；弦 $\gseg{AB}$ 中点 $\mathrm{Z}$；直径 $\gseg{\Lambda Z}$ 交两曲线于 $\mathrm{H},\mathrm{M}$ 并过公共中心 $\Delta$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirtyFour
+  \caption{卷 IV 命题 34：两条同心椭圆或圆相切于两点时切点连线必过中心（Heiberg II, p.\,53 点标）}
+  \label{fig:IV.34}
+\end{figure}
+
+\begin{apollproof}
+设上述曲线在两点 $\mathrm{A},\mathrm{B}$ 处彼此相切。连接 $\gseg{AB}$，并过 $\mathrm{A},\mathrm{B}$ 作两截线的公切线；如果可能，设两切线相交于 $\Lambda$。将 $\gseg{AB}$ 二等分于 $\mathrm{Z}$，连接 $\gseg{\Lambda Z}$，那么 $\gseg{\Lambda Z}$ 为两条截线的公共直径\apollref{II.29}。
+
+如果可能，设公共中心为 $\Delta$。于是根据卷 I 命题 37\apollref{I.37}，由其中一条截线得 $\grect{\Lambda\Delta}{\Delta Z} = \gsq{\Delta H}$，由另一条截线得 $\grect{\Lambda\Delta}{\Delta Z} = \gsq{M\Delta}$，从而 $\gsq{H\Delta} = \gsq{\Delta M}$，这是不可能的。因此过 $\mathrm{A},\mathrm{B}$ 的两条公切线不相交，从而互相平行；由此 $\gseg{AB}$ 必为直径\apollref{II.27}，所以必经过中心。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop34}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.35
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.35}{凸向不相同的两条圆锥截线或圆周至多相交于两点}{Heiberg II, 54--55}
+\heibergpage{II, 54--55}%
+
+\begin{protasis}
+一条圆锥截线或圆周与另一条圆锥截线或圆周，如果它们的凸侧不朝向同一方向，那么它们相交不多于两点。
+\end{protasis}
+
+\begin{geomobjects}
+凸向不相同的两条圆锥截线或圆周 $\gseg{AB\Gamma}$ 与 $\gseg{A\Delta BE\Gamma}$；反证法所设三个交点 $\mathrm{A},\mathrm{B},\Gamma$；弦 $\gseg{AB},\gseg{B\Gamma}$ 所夹的角 $\gang{AB\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropThirtyFive
+  \caption{卷 IV 命题 35：凸向不相同的两条圆锥截线至多交于两点（Heiberg II, p.\,55 点标）}
+  \label{fig:IV.35}
+\end{figure}
+
+\begin{apollproof}
+如果可能，设圆锥截线或圆周 $\gseg{AB\Gamma}$ 与凸侧不朝向同一方向的圆锥截线或圆周 $\gseg{A\Delta BE\Gamma}$ 相交于多于两个点，即交于 $\mathrm{A},\mathrm{B},\Gamma$ 三点。
+
+因为在曲线 $\gseg{AB\Gamma}$ 上取了三点 $\mathrm{A},\mathrm{B},\Gamma$ 并连接 $\gseg{AB},\gseg{B\Gamma}$，所以 $\gseg{AB},\gseg{B\Gamma}$ 所围成的角朝向曲线 $\gseg{AB\Gamma}$ 的凹侧。\heibnote{Heiberg II, p.\,54 校勘注：梵蒂冈手抄本 V 脱漏了从“因为在曲线 $\gseg{AB\Gamma}$ 上”至“凹侧”之间的字句，Heiberg 依据 Commandino 与其余抄本将其补全。}同理，$\gseg{AB},\gseg{B\Gamma}$ 所围成的同一角也朝向曲线 $\gseg{A\Delta BE\Gamma}$ 的凹侧。由此得出，上述两条曲线的凹侧朝向同一方向，从而它们的凸侧也朝向同一方向，这是不可能的。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop35}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

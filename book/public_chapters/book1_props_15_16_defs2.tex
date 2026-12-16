@@ -1,0 +1,218 @@
+% =============================================================================
+% book/public_chapters/book1_props_15_16_defs2.tex
+% 第一卷：命题 15（椭圆共轭直径）、命题 16（对置截线共轭直径）与第二组定义（3 条）
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 58-67 & 1893 Vol. 2 pp. 224-227）
+% 现代学术书面汉语风格，遵循 grc-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{椭圆与对置截线的共轭直径及第二组定义（命题 15--16、第二组定义）}
+
+% =============================================================================
+% 命题 I.15 —— 椭圆的第二（共轭）直径及其特征关系
+% =============================================================================
+\begin{apollprop}{I.15}{椭圆的共轭直径及其特征关系与平分性}{Heath Prop.\,6 $\cdot$ Heiberg I, 58--65}
+\heibergpage{I, 58--59}%
+
+\begin{protasis}
+如果在椭圆中，过直径的中点作一条纵坐标线并向两端延长直至与截线相交，再作一直线段作为第三比例项，使“这条延长后的线段与原直径之比，等于原直径与该第三比例项之比”；那么，从截线上任一点平行于原直径引向这条延长线段的任意线段，以它为边的正方形，等于贴合在该第三比例项上的一个面积，该面积以这条线段在延长线段上从截线端点起截下的线段为宽，且亏缺一个相似于“由延长线段与第三比例项围成的矩形”的图形；同时，这条线段延长至截线的另一侧时，也会被所引向的那条延长线段平分。
+\end{protasis}
+
+\begin{diorismos}
+椭圆直径 $\gseg{AB}$ 平分于中点 $\Gamma$；过 $\Gamma$ 按纵坐标方向作全弦 $\gseg{\Delta\Gamma E}$；直边 $\gseg{\Delta Z} \perp \gseg{\Delta E}$ 满足 $\gseg{\Delta E} : \gseg{AB} = \gseg{AB} : \gseg{\Delta Z}$。
+\end{diorismos}
+
+\begin{geomobjects}
+椭圆直径 $\gseg{AB}$ 及其中点 $\Gamma$；过 $\Gamma$ 的纵坐标全弦 $\gseg{\Delta\Gamma E}$；第三比例项直边 $\gseg{\Delta Z} \perp \gseg{\Delta E}$；截线上任一点 $\mathrm{H}$；$\gseg{H\Theta} \parallel \gseg{AB}$ 交 $\gseg{\Delta E}$ 于 $\Theta$（延长交椭圆另一侧于 $\Phi$）；$\gseg{\Delta Z}$ 上的亏缺贴合框架 $\mathrm{E}\mathrm{Z},\ \gseg{\Theta\Lambda},\ \gseg{ZK},\ \gseg{\Lambda M}$；原直径 $\gseg{AB}$ 的直边 $\gseg{AN}$ 与斜线 $\gseg{BN}$；纵坐标线 $\gseg{H\Xi},\ \gseg{\Phi X} \parallel \gseg{\Delta E}$；辅助矩形阵点 $\mathrm{O},\Pi,\mathrm{P},\Sigma,\mathrm{T},\Upsilon,\Psi$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropFifteen
+  \caption{卷 I 命题 15：椭圆共轭直径 $\gseg{\Delta\Gamma E}$ 的对称特征关系与弦平分证明（Heiberg I, p.\,59 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一椭圆，其直径为 $\gseg{AB}$。平分 $\gseg{AB}$ 于点 $\Gamma$，过 $\Gamma$ 按纵坐标方向作直线并向两端延长至与截线相交，得全弦 $\gseg{\Delta\Gamma E}$。从点 $\Delta$ 作 $\gseg{\Delta Z} \perp \gseg{\Delta E}$，并取 $\gseg{\Delta Z}$ 满足比例
+\begin{equation*}
+  \gseg{\Delta E} : \gseg{AB} = \gseg{AB} : \gseg{\Delta Z}.
+\end{equation*}
+在截线上任取一点 $\mathrm{H}$，过 $\mathrm{H}$ 作 $\gseg{H\Theta} \parallel \gseg{AB}$；连接 $\gseg{EZ}$，\heibergpage{I, 60--61}过 $\Theta$ 作 $\gseg{\Theta\Lambda} \parallel \gseg{\Delta Z}$（交 $\gseg{EZ}$ 于 $\Lambda$），过 $\mathrm{Z},\Lambda$ 分别作 $\gseg{ZK},\gseg{\Lambda M} \parallel \gseg{\Theta\Delta}$。我要证明：以 $\gseg{H\Theta}$ 为边的正方形等于矩形 $\Delta\Lambda$，即贴合在线段 $\gseg{\Delta Z}$ 上、宽为 $\gseg{\Delta\Theta}$、且亏缺一个相似于矩形 $\grect{E\Delta}{\Delta Z}$ 的图形 $\Lambda\mathrm{Z}$ 的面积。
+
+设按序引至直径 $\gseg{AB}$ 的各纵坐标线平方所贴合的直边为 $\gseg{AN}$，连接 $\gseg{BN}$。过 $\mathrm{H}$ 作 $\gseg{H\Xi} \parallel \gseg{\Delta E}$；过 $\Xi,\Gamma$ 分别作 $\gseg{\Xi O},\gseg{\Gamma\Pi} \parallel \gseg{AN}$（交 $\gseg{BN}$ 于 $\mathrm{O},\Pi$）；过 $\mathrm{N},\mathrm{O},\Pi$ 分别作 $\gseg{N\Upsilon},\gseg{O\Sigma},\gseg{T\Pi} \parallel \gseg{AB}$\heibnote{Heiberg I, p.\,60 校勘注：手稿 V 第 10 行作 $\mathrm{N}\Upsilon$（Commandino 与 Halley 补写为 $\mathrm{N}\Upsilon\mathrm{P}$），第 13 行将 $\Gamma\Pi=\mathrm{TA}$ 误抄作 $\mathrm{B}\Pi$ 与 $\Pi\mathrm{N}$，Heiberg 依几何关系校改复原。}。由椭圆特征关系\apollref{I.13}，有
+\begin{equation*}
+  \gsq{\Delta\Gamma} = \text{矩形 }\mathrm{A}\Pi, \qquad \gsq{H\Xi} = \text{矩形 }\mathrm{AO}.
+\end{equation*}
+又由相似三角形\euclidref{VI.4}得
+\begin{equation*}
+  \gseg{BA} : \gseg{AN} = \gseg{B\Gamma} : \gseg{\Gamma\Pi} = \gseg{\Pi T} : \gseg{TN},
+\end{equation*}
+且 $\gseg{B\Gamma} = \gseg{\Gamma A} = \gseg{T\Pi}$、$\gseg{\Gamma\Pi} = \gseg{TA}$，所以矩形 $\mathrm{A}\Pi = \mathrm{TP}$（即矩形 $\mathrm{T}\Pi\mathrm{PN}$），且矩形 $\Xi\mathrm{T} = \mathrm{T}\Upsilon$\euclidref{VI.1}。在平行四边形 $\mathrm{T}\Pi\mathrm{PN}$ 中，关于对角线 $\gseg{\Pi N}$ 的两块补形相等\euclidref{I.43}，即矩形 $\mathrm{OT} = \mathrm{OP}$；两边同加公共矩形 $\mathrm{NO}$，得矩形 $\mathrm{T}\Upsilon = \mathrm{N}\Sigma$。但矩形 $\mathrm{T}\Upsilon = \mathrm{T}\Xi$，再两边同加公共矩形 $\mathrm{T}\Sigma$，于是整个矩形 $\mathrm{N}\Pi$（即矩形 $\Pi\mathrm{A}$）等于矩形 $\mathrm{AO}$ 与矩形 $\Pi\mathrm{O}$ 之和：
+\begin{equation*}
+  \text{矩形 }\Pi\mathrm{A} = \text{矩形 }\mathrm{AO} + \text{矩形 }\Pi\mathrm{O},
+\end{equation*}
+也就是说，矩形 $\Pi\mathrm{A}$ 比矩形 $\mathrm{AO}$ 多出矩形 $\mathrm{O}\Pi$。而矩形 $\mathrm{A}\Pi = \gsq{\Gamma\Delta}$，矩形 $\mathrm{AO} = \gsq{\Xi H}$，矩形 $\mathrm{O}\Pi = \grect{O\Sigma}{\Sigma\Pi}$，因此
+\begin{equation*}
+  \gsq{\Gamma\Delta} - \gsq{H\Xi} = \grect{O\Sigma}{\Sigma\Pi}.
+\end{equation*}
+
+另一方面，线段 $\gseg{\Delta E}$ 在 $\Gamma$ 处平分，在 $\Theta$ 处分成不等的两段，由欧几里得\euclidref{II.5}可得
+\begin{equation*}
+  \grect{E\Theta}{\Theta\Delta} + \gsq{\Gamma\Theta} = \gsq{\Gamma\Delta}.
+\end{equation*}
+因为 $\gseg{\Gamma\Theta} = \gseg{\Xi H}$，所以 $\gsq{\Gamma\Delta}$ 比 $\gsq{\Xi H}$ 多出 $\grect{E\Theta}{\Theta\Delta}$。结合前式就得到
+\begin{equation*}
+  \grect{E\Theta}{\Theta\Delta} = \grect{O\Sigma}{\Sigma\Pi}.
+\end{equation*}
+
+\heibergpage{I, 62--63}%
+又因为 $\gseg{\Delta E} : \gseg{AB} = \gseg{AB} : \gseg{\Delta Z}$，由复比定义\euclidref{V.Def9, V.15}有
+\begin{equation*}
+  \gseg{\Delta E} : \gseg{\Delta Z} = \gsq{\Delta E} : \gsq{AB} = \gsq{\Gamma\Delta} : \gsq{\Gamma B}.
+\end{equation*}
+而 $\gsq{\Gamma\Delta} = \grect{\Pi\Gamma}{\Gamma A} = \grect{\Pi\Gamma}{\Gamma B}$。再结合相似三角形 $\gtri{E\Delta Z}\sim\gtri{E\Theta\Lambda}$ 与 $\gtri{\Pi\Gamma B}\sim\gtri{\Pi\Sigma O}$\euclidref{VI.4, VI.1}，可得
+\begin{align*}
+  \gseg{E\Delta} : \gseg{\Delta Z}
+  &= \gseg{E\Theta} : \gseg{\Theta\Lambda}
+   = \grect{E\Theta}{\Theta\Delta} : \grect{\Delta\Theta}{\Theta\Lambda}, \\
+  \gseg{E\Delta} : \gseg{\Delta Z}
+  &= \grect{\Pi\Gamma}{\Gamma B} : \gsq{\Gamma B}
+   = \grect{\Pi\Sigma}{\Sigma O} : \gsq{O\Sigma}.
+\end{align*}
+于是
+\begin{equation*}
+  \grect{E\Theta}{\Theta\Delta} : \grect{\Delta\Theta}{\Theta\Lambda}
+  = \grect{\Pi\Sigma}{\Sigma O} : \gsq{O\Sigma}.
+\end{equation*}
+既然前文已证 $\grect{E\Theta}{\Theta\Delta} = \grect{\Pi\Sigma}{\Sigma O}$，因此必有\euclidref{V.9}
+\begin{equation*}
+  \grect{\Delta\Theta}{\Theta\Lambda} = \gsq{O\Sigma} = \gsq{H\Theta}.
+\end{equation*}
+可见，以 $\gseg{H\Theta}$ 为边的正方形等于矩形 $\Delta\Lambda$，它贴合在线段 $\gseg{\Delta Z}$ 上，且亏缺一个与矩形 $\grect{E\Delta}{\Delta Z}$ 相似的图形 $\mathrm{Z}\Lambda$。
+
+接下来我还要证明：$\gseg{\Theta H}$ 延长至截线的另一侧时，会被 $\gseg{\Delta E}$ 平分。
+
+把 $\gseg{\Theta H}$ 延长，设它与截线相交于点 $\Phi$；过 $\Phi$ 作 $\gseg{\Phi X} \parallel \gseg{H\Xi}$，过 $\mathrm{X}$ 作 $\gseg{X\Psi} \parallel \gseg{AN}$（交 $\gseg{BN}$ 于 $\Psi$）。因为 $\gseg{H\Xi} = \gseg{\Phi X}$\euclidref{I.34}，所以 $\gsq{H\Xi} = \gsq{\Phi X}$。但由椭圆特征关系\apollref{I.13}，$\gsq{H\Xi} = \grect{A\Xi}{\Xi O}$，$\gsq{\Phi X} = \grect{AX}{X\Psi}$，因而由比例与等积矩形的关系\euclidref{VI.16}可得
+\begin{equation*}
+  \gseg{O\Xi} : \gseg{\Psi X} = \gseg{XA} : \gseg{A\Xi}.
+\end{equation*}
+另一方面，由相似三角形\euclidref{VI.4}有 $\gseg{O\Xi} : \gseg{\Psi X} = \gseg{\Xi B} : \gseg{BX}$，于是
+\begin{equation*}
+  \gseg{XA} : \gseg{A\Xi} = \gseg{\Xi B} : \gseg{BX}.
+\end{equation*}
+由分比性质\euclidref{V.17}得 $\gseg{X\Xi} : \gseg{\Xi A} = \gseg{X\Xi} : \gseg{XB}$，从而 $\gseg{A\Xi} = \gseg{XB}$\euclidref{V.9}。又已知 $\gseg{A\Gamma} = \gseg{\Gamma B}$，\heibergpage{I, 64--65}相减就得到余段 $\gseg{\Xi\Gamma} = \gseg{\Gamma X}$，所以 $\gseg{H\Theta} = \gseg{\Theta\Phi}$\euclidref{I.34}。因此，$\gseg{\Theta H}$ 延长至截线另一侧时被 $\gseg{\Delta\Theta}$ 平分。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop15}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何与解析旁注 · 椭圆共轭直径的完全对称性]
+设原直径 $\gseg{AB} = 2a$，过中点 $\Gamma$ 的纵坐标全弦 $\gseg{\Delta E} = 2b$（斜坐标系下的共轭径）。在原坐标 $(x,y)$（以 $\Gamma$ 为原点，$x$ 沿 $\gseg{AB}$，$y$ 沿 $\gseg{\Delta E}$）下，椭圆方程为 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$。命题 I.15 令人惊叹地完全不用代数就证明了：如果互换角色，以 $\gseg{\Delta E} = 2b$ 为新直径，令其直边为第三比例项 $p' = \gseg{\Delta Z} = \dfrac{(2a)^2}{2b} = \dfrac{2a^2}{b}$，那么平行于 $\gseg{AB}$ 的弦全被 $\gseg{\Delta E}$ 平分，且满足完全对称的椭圆特征关系
+\[
+  x^2 = \frac{a^2}{b^2}(b^2 - y^2) = p'(b - y) - \frac{p'}{2b}(b - y)^2.
+\]
+由此不仅证明了 $\gseg{AB}$ 与 $\gseg{\Delta E}$ 是一对\textbf{共轭直径}（定义 I.6），更确立了椭圆方程在交换共轭坐标轴下的完全对称性！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 命题 I.16 —— 对置截线的共轭直径
+% =============================================================================
+\begin{apollprop}{I.16}{对置截线的共轭直径}{Heath Prop.\,6 附 $\cdot$ Heiberg I, 64--67}
+\heibergpage{I, 64--65}%
+
+\begin{protasis}
+如果过对置截线横边的中点作一条直线，平行于一条纵坐标线，那么这条直线是对置截线的一条直径，并且与原来的直径共轭。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线及其横边（直径）$\gseg{AB}$；$\gseg{AB}$ 的中点 $\Gamma$；过 $\Gamma$ 平行于纵坐标线的直线 $\gseg{\Xi\Gamma\Delta}$；两支的相等直边 $\gseg{AE}=\gseg{BZ}$；连线延长的 $\gseg{AZ},\gseg{BE}$；一支上任一点 $\mathrm{H}$；$\gseg{H\Theta} \parallel \gseg{AB}$ 交另一支于 $\Theta$、交 $\gseg{\Gamma\Delta}$ 于 $\Xi$；纵坐标线 $\gseg{HK},\gseg{\Theta\Lambda}$；$\gseg{KM} \parallel \gseg{AE}$、$\gseg{\Lambda N} \parallel \gseg{BZ}$ 分别交 $\gseg{BE},\gseg{AZ}$ 延长线于 $\mathrm{M},\mathrm{N}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookOnePropSixteen
+  \caption{卷 I 命题 16：对置截线的共轭直径 $\gseg{\Xi\Gamma\Delta}$ 平分两支之间的平行弦 $\gseg{H\Theta}$（依欧托基奥斯古注以锐角斜绘纵坐标线，Heiberg I, p.\,65 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有对置截线，其直径为 $\gseg{AB}$。平分 $\gseg{AB}$ 于点 $\Gamma$，过 $\Gamma$ 平行于纵坐标线作直线 $\gseg{\Gamma\Delta}$。我要证明：$\gseg{\Gamma\Delta}$ 是一条与直径 $\gseg{AB}$ 共轭的直径。
+
+设两支各自的直边为 $\gseg{AE},\gseg{BZ}$，连接 $\gseg{AZ},\gseg{BE}$ 并延长。在其中一支截线上任取一点 $\mathrm{H}$，过 $\mathrm{H}$ 作 $\gseg{H\Theta} \parallel \gseg{AB}$（交另一支于 $\Theta$，交 $\gseg{\Gamma\Delta}$ 于 $\Xi$）；从 $\mathrm{H},\Theta$ 按序引纵坐标线 $\gseg{HK},\gseg{\Theta\Lambda}$；过 $\mathrm{K},\Lambda$ 分别作 $\gseg{KM} \parallel \gseg{AE}$、$\gseg{\Lambda N} \parallel \gseg{BZ}$（分别交 $\gseg{BE},\gseg{AZ}$ 的延长线于 $\mathrm{M},\mathrm{N}$）。因为 $\gseg{HK} = \gseg{\Theta\Lambda}$\euclidref{I.34}，所以 $\gsq{HK} = \gsq{\Theta\Lambda}$。然而，由双曲线的特征关系\apollref{I.12}有 $\gsq{HK} = \grect{AK}{KM}$ 与 $\gsq{\Theta\Lambda} = \grect{B\Lambda}{\Lambda N}$，因此\heibnote{Heiberg I, p.\,64 校勘注：手稿 V 第 21--22 行脱漏 \greek{ἴσον} 及“$\mathrm{AKM}$ 至 \greek{τῶν}”，Heiberg 据 p 本及 Memus 校补。}
+\begin{equation*}
+  \grect{AK}{KM} = \grect{B\Lambda}{\Lambda N}.
+\end{equation*}
+
+又由命题 I.14 已知两支直边相等\apollref{I.14}，即 $\gseg{AE} = \gseg{BZ}$，所以 $\gseg{AE} : \gseg{AB} = \gseg{BZ} : \gseg{BA}$。但由相似三角形\euclidref{VI.4}有
+\begin{equation*}
+  \gseg{AE} : \gseg{AB} = \gseg{MK} : \gseg{KB}, \qquad
+  \gseg{ZB} : \gseg{BA} = \gseg{N\Lambda} : \gseg{\Lambda A},
+\end{equation*}
+\heibergpage{I, 66--67}%
+因此 $\gseg{MK} : \gseg{KB} = \gseg{N\Lambda} : \gseg{\Lambda A}$。分别以 $\gseg{KA}$ 和 $\gseg{B\Lambda}$ 为公共的高\euclidref{VI.1}，得
+\begin{align*}
+  \gseg{MK} : \gseg{KB} &= \grect{MK}{KA} : \grect{BK}{KA}, \\
+  \gseg{N\Lambda} : \gseg{\Lambda A} &= \grect{N\Lambda}{\Lambda B} : \grect{A\Lambda}{\Lambda B},
+\end{align*}
+从而
+\begin{equation*}
+  \grect{MK}{KA} : \grect{BK}{KA} = \grect{N\Lambda}{\Lambda B} : \grect{A\Lambda}{\Lambda B}.
+\end{equation*}
+更比可得\euclidref{V.16}
+\begin{equation*}
+  \grect{MK}{KA} : \grect{N\Lambda}{\Lambda B} = \grect{BK}{KA} : \grect{A\Lambda}{\Lambda B}.
+\end{equation*}
+既然前文已证 $\grect{MK}{KA} = \grect{N\Lambda}{\Lambda B}$，因此必有 $\grect{BK}{KA} = \grect{A\Lambda}{\Lambda B}$，由此推出 $\gseg{AK} = \gseg{\Lambda B}$。又已知 $\gseg{A\Gamma} = \gseg{\Gamma B}$，相加就得到全段 $\gseg{K\Gamma} = \gseg{\Gamma\Lambda}$，从而 $\gseg{H\Xi} = \gseg{\Xi\Theta}$\euclidref{I.34}。因此，平行于 $\gseg{AB}$ 的弦 $\gseg{H\Theta}$ 被 $\gseg{\Xi\Gamma\Delta}$ 平分；于是 $\gseg{\Xi\Gamma\Delta}$ 也是一条直径，且与直径 $\gseg{AB}$ 共轭\apollref{I.Def5, I.Def6}。
+\end{apollproof}
+
+\leanref{Apollonius.Book1.Prop16}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 16 的比例补证与作图体例（{\sffamily Heib.\,II,\,224--225}）\boxid{Eut.I.16}]
+\heibtag{II, 224--225}\textbf{一、由 $\grect{BK}{KA} = \grect{A\Lambda}{\Lambda B}$ 推出 $\gseg{KA} = \gseg{B\Lambda}$}\quad 由两矩形相等化为比例\euclidref{VI.16}得 $\gseg{KB} : \gseg{A\Lambda} = \gseg{\Lambda B} : \gseg{AK}$；更比\euclidref{V.16}得 $\gseg{KB} : \gseg{B\Lambda} = \gseg{\Lambda A} : \gseg{AK}$；再合比\euclidref{V.18}得
+\[
+  \gseg{K\Lambda} : \gseg{\Lambda B} = \gseg{\Lambda K} : \gseg{KA},
+\]
+两比的前项相同（都是线段 $\gseg{K\Lambda}$），因此后项相等，即 $\gseg{KA} = \gseg{B\Lambda}$\euclidref{V.9}。
+
+\textbf{二、命题 15--16 的宗旨与绘图体例}\quad 应当注意，阿波罗尼奥斯在第十五、十六两道命题中的宗旨，是确定椭圆以及双曲线（即对置截线）的所谓“第二直径”或“共轭直径”——抛物线没有这样的直径。同时应留意：椭圆的直径被截在曲线内部，而双曲线与对置截线的共轭直径位于两支外部。在作图时，务必将直边以及平行于直边的各线段画成垂直于直径，而纵坐标线与第二直径则未必垂直，最好特意以\textbf{锐角斜绘}，使读者一眼就能区分它们不同于平行于直边的线段。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 欧托基奥斯的“合比妙步”]
+从现代代数看，$\grect{BK}{KA} = \grect{A\Lambda}{\Lambda B}$ 即 $(d + x_1)x_1 = (d + x_2)x_2$，因 $x_1,x_2 > 0$ 单调递增，立即得到 $x_1 = x_2$。而欧托基奥斯纯用古希腊比例论（更比 $+$ 合比，得到公共总线段 $\gseg{K\Lambda} = \gseg{KB} + \gseg{B\Lambda} = \gseg{\Lambda A} + \gseg{AK}$）在一行内完成严谨证明，堪称《几何原本》第五卷比例理论的教科书级范例！
+\end{modernnote}
+\end{apollprop}
+
+% =============================================================================
+% 第二组定义（Ὅροι β′, 3 条——严格置于原书命题 16 与命题 17 之间）
+% =============================================================================
+\subsection*{第二组定义（\texorpdfstring{\greek{Ὅροι β'}}{Ὅροι β'}）}
+\addcontentsline{toc}{subsection}{第二组定义（中心、半径与第二直径）}
+
+\heibergpage{I, 66--67}%
+\begin{enumerate}[label=\textbf{定义 II.\arabic*}., leftmargin=*, align=left]
+  \item \apollid{I.Def2.1} 对于双曲线和椭圆，各自把直径的中点称为截线的\textbf{中心}（\greek{κέντρον}），把从中心引向截线的直线段称为截线的\textbf{半径}（\greek{ἐκ τοῦ κέντρου}）。
+  \item \apollid{I.Def2.2} 同样地，对于对置截线，把横边的中点称为\textbf{中心}。
+  \item \apollid{I.Def2.3} 把从中心平行于纵坐标线所作、长度等于特征图形两边的比例中项、且被中心平分的直线段称为\textbf{第二直径}（\greek{δευτέρα διάμετρος}）。
+\end{enumerate}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 第二组定义图解（{\sffamily Heib.\,II,\,224--227}）\boxid{Eut.I.Def2}]
+\heibtag{II, 224--227}在第十六道定理之后，阿波罗尼奥斯给出了关于双曲线和椭圆所谓“第二直径”的一组定义，下面借助图形加以说明。
+
+设双曲线为 $\gseg{AB}$，其直径为 $\gseg{\Gamma B\Delta}$，直边为 $\gseg{BE}$。直径沿曲线的一端 $\gseg{B\Gamma}$ 随截线无限延伸\apollref{I.8}，而张于轴三角形外角的横边 $\gseg{B\Delta}$ 是有限的。平分 $\gseg{B\Delta}$ 于点 $\mathrm{Z}$，从 $\mathrm{A}$ 作纵坐标线 $\gseg{AH}$，过 $\mathrm{Z}$ 作 $\gseg{\Theta ZK} \parallel \gseg{AH}$，取 $\gseg{\Theta Z} = \gseg{ZK}$ 并使 $\gsq{\Theta K} = \grect{\Delta B}{BE}$，就得到\textbf{第二直径} $\gseg{\Theta K}$。这一作图必定可行，因为 $\gseg{\Theta K}$ 落在双曲线之外，可以无限延长，从而能够截取任意给定的长度。称点 $\mathrm{Z}$ 为中心，称 $\gseg{ZB}$ 及类似从 $\mathrm{Z}$ 引向截线的线段为半径。至于椭圆，由于它像圆一样首尾闭合，把一切直径都截在自身内部，因此过中心且长度等于横、直两边比例中项的线段是否恰好被椭圆本身所截，须另行证明（这正是前文命题 15 已经奠定的基础\apollref{I.15}）。
+
+\begin{center}
+  \figEutociusSecondDef
+\end{center}
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 第二直径与共轭轴长 $2b$]
+记横边（实径）为 $d = 2a$，直边（通径）为 $p$（在主轴情形下也称正焦弦，$p = 2b^2/a$），那么定义 II.3 所定义的“第二直径”长 $d'$ 满足比例中项关系
+\[
+  d'^2 = d \cdot p = (2a)\cdot\frac{2b^2}{a} = (2b)^2 \implies d' = 2b.
+\]
+在椭圆中，第二直径就是共轭直径在曲线内截出的全弦（命题 I.15 已证明 $\gseg{\Delta E}$ 的确恰满足 $\gsq{\Delta E} = \grect{AB}{\text{直边}}$！）；而在双曲线中，第二直径虽不与本支相交，阿波罗尼奥斯仍借助“比例中项”给出了完全无坐标、纯几何的有限长度定义（对应现代解析几何中的虚轴/共轭径长 $2b$）。
+\end{modernnote}

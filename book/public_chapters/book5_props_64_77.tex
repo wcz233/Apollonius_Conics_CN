@@ -1,0 +1,576 @@
+% =============================================================================
+% book/public_chapters/book5_props_64_77.tex
+% 第五卷 命题 64--77（平面任意点至圆锥曲线线段的长度单调性与全局极值总论）
+% 本节底本：Halley (1710) Book V, pp. 46--58（直译自牛津 Bodleian MS. Marsh 667 阿拉伯文抄本）
+% 现代学术书面汉语译本（100% 公有领域源头）
+% =============================================================================
+
+\section[任意点至曲线的单调性与全局极值（命题 64--77）]{平面任意点至圆锥曲线线段的长度单调性与全局极值总论（命题 64--77）}
+
+本卷最后的十四个命题（命题 64--77）完成了全卷理论的最高综合。此前，阿波罗尼奥斯已在命题 49--54 中借渐屈线完全刻画了“从轴下一点向曲线对侧可引几条法线”，又在命题 55--63 中给出了从平面任意点作出法线的统一等轴双曲线算法；现在他回到“极值几何”的核心问题：给定不在轴上的任意一点 $\mathrm{Z}$（或 $\Delta,\mathrm{E}$），当动点沿圆锥曲线的另一半支连续移动时，连接定点与动点的线段长度究竟如何单调增减？全局极小值、局部极大值、局部极小值以及全局极大值分别落在何处？为此，他在命题 64--67 先处理抛物线、双曲线与椭圆渐屈线外部及边界（拐点法线）情形；在命题 68--71 插入四条精妙的“两相交切线段长度不等式”引理；最后在命题 72--77 彻底给出渐屈线内部双法线（抛物线、双曲线）与单/双/三法线（椭圆，含短轴延长线情形）的全局极值完备图景。
+
+% -----------------------------------------------------------------------------
+% 命题 V.64
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.64}{抛物线渐屈线外一点以顶点连线为最短且沿曲线单调递增}{Halley 1710, pp.\,46--48}
+\halleypage{46--48}%
+
+\begin{protasis}
+如果在抛物线或双曲线主轴下方给定一点，从该点连向截线顶点的直线与主轴成锐角，且无法从该点向截线作出任何一条其夹在主轴与截线之间部分为极小线段的直线；或在椭圆中，从所给点向与该点异侧的截线部分仅能作出一条被主轴截出极小线段的直线：那么从该点连向截线顶点的直线，是所有从该点引向该侧截线的直线中最短的一条，而且越靠近这条直线的线段短于越远离它的线段。（本命题先证明抛物线情形。）
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB\Gamma}$，主轴 $\gseg{AE}$；轴下方给定一点 $\mathrm{Z}$，使 $\angle\mathrm{ZAE}$ 为锐角，且向曲线 $\gseg{AB\Gamma}$ 不能引任何极小线段；垂线 $\gseg{ZE}\perp\gseg{AE}$；当 $\gseg{AE}>\frac{1}{2}p$ 时，截取 $\gseg{E\Theta}=\frac{1}{2}p$、取 $\gseg{\Theta H}=2\gseg{AH}$、作纵坐标线 $\gseg{HB}$、作临界高 $\gseg{E\Lambda}$ 使 $\gseg{E\Lambda}:\gseg{HB}=\gseg{\Theta H}:\gseg{\Theta E}$；连线 $\gseg{ZA},\gseg{ZB},\gseg{Z\Gamma}$；顶点切线 $\gseg{AK}$ 与垂线 $\gseg{AN}\perp\gseg{AZ}$；$\mathrm{B}$ 处切线 $\gseg{\Sigma B\Xi}$ 与垂线 $\gseg{BM}\perp\gseg{BZ}$；$\Gamma$ 处切线 $\gseg{\Gamma S}$；以 $\mathrm{Z}$ 为圆心的反证圆弧 $\mathrm{B\Xi OA}$、$\mathrm{B\gamma P}$ 及其与抛物线的交点 $\mathrm{O},\gamma$ 和切线 $\gseg{O\Pi},\gseg{\gamma P}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSixtyFour
+  \caption{卷 V 命题 64：抛物线渐屈线外一点 $\mathrm{Z}$ 至对侧曲线以顶点连线 $\gseg{ZA}$ 为全局极小（同心圆反证法，Halley p.\,47 点标）}
+  \label{fig:V.64}
+\end{figure}
+
+\begin{apollproof}
+先设截线 $\gseg{AB\Gamma}$ 是抛物线，其主轴为 $\gseg{AE}$，并在轴下方给定点 $\mathrm{Z}$，使连线 $\gseg{ZA}$ 与主轴 $\gseg{AE}$ 所成的角 $\angle\mathrm{ZAE}$ 为锐角；假定不可能从 $\mathrm{Z}$ 向截线 $\gseg{AB\Gamma}$ 引出任何夹在曲线与主轴之间部分为极小线段的直线。我断言：在所有从 $\mathrm{Z}$ 引向截线 $\gseg{A\Gamma}$ 的直线中，$\gseg{AZ}$ 最短，而且越靠近 $\gseg{AZ}$ 的直线短于越远离它的直线。这一点将由如下事实清楚表明：从 $\mathrm{Z}$ 引向截线的任意一条直线，从其曲线端点所作的极小线段交主轴的位置，都比从 $\mathrm{Z}$ 引出的相应直线更远离顶点 $\mathrm{A}$。
+
+证明如下。从 $\mathrm{Z}$ 向主轴作垂线 $\gseg{ZE}$，则 $\gseg{AE}$ 要么等于直边的一半，要么大于它，要么小于它。如果 $\gseg{AE}\le\frac{1}{2}p$，那么按本卷命题 49\apollref{V.49}，从 $\mathrm{Z}$ 引向截线的任意直线都不包含极小线段，而且从其曲线端点所作的极小线段交主轴的位置都比从 $\mathrm{Z}$ 引出的直线更远离 $\mathrm{A}$。
+
+如果 $\gseg{AE}$ 大于直边的一半，截取 $\gseg{E\Theta}$ 等于直边的一半，分 $\gseg{A\Theta}$ 于 $\mathrm{H}$ 使 $\gseg{\Theta H}=2\gseg{AH}$，在 $\mathrm{H}$ 处作 $\gseg{HB}\perp\gseg{AE}$，并令 $\gseg{E\Lambda}:\gseg{HB}=\gseg{\Theta H}:\gseg{\Theta E}$。那么 $\gseg{ZE}$ 要么等于 $\gseg{E\Lambda}$，要么小于它，要么大于它。按本卷命题 51\apollref{V.51}，如果 $\gseg{ZE}=\gseg{E\Lambda}$，就可以从 $\mathrm{Z}$ 引出一条截出极小线段的直线；如果 $\gseg{ZE}<\gseg{E\Lambda}$，则可以引出两条这样的直线；两者都违背题设。因此必有 $\gseg{ZE}>\gseg{E\Lambda}$。仍按命题 51\apollref{V.51}，当 $\gseg{ZE}>\gseg{E\Lambda}$ 时，从 $\mathrm{Z}$ 引向截线的任意直线，其端点处的极小线段交主轴的位置，都比从 $\mathrm{Z}$ 引出的直线更远离顶点 $\mathrm{A}$。综上所述，无论哪种情形，从 $\mathrm{Z}$ 引向截线的一切直线，其交主轴的位置都比对应端点的极小线段更靠近顶点 $\mathrm{A}$。
+
+由此我断言：$\gseg{ZA}$ 最短，而且越靠近 $\gseg{ZA}$ 的直线短于越远离它的直线。引直线 $\gseg{ZB},\gseg{Z\Gamma}$。首先，如果可能，设 $\gseg{AZ}=\gseg{BZ}$。在 $\mathrm{A}$ 点作截线的切线 $\gseg{AK}$，由卷 I 命题 17\apollref{I.17} 可知 $\gseg{AK}\perp\gseg{AE}$，所以 $\angle\mathrm{ZAK}$ 为钝角。又作 $\gseg{AN}\perp\gseg{AZ}$，由卷 I 命题 32\apollref{I.32}（切线与曲线之间不能插入直线）可知 $\gseg{AN}$ 必然落入截线内部。再过 $\mathrm{B}$ 作截线的切线 $\gseg{B\Xi}$。因为 $\mathrm{B}$ 处的极小线段交主轴的位置比 $\gseg{BZ}$ 更远离 $\mathrm{A}$，且按本卷命题 27\apollref{V.27} 该极小线段与切线 $\gseg{B\Xi}$ 成直角，所以 $\angle\mathrm{ZB\Xi}$ 为锐角。于是以 $\mathrm{Z}$ 为圆心、$\gseg{BZ}$ 为半径作圆弧，因为 $\angle\mathrm{ZB\Xi}$ 为锐角，此圆弧必与切线 $\gseg{B\Xi}$ 相交（切线 $\gseg{B\Xi}$ 在 $\mathrm{B}$ 附近进入圆内），而因为 $\angle\mathrm{ZAN}$ 为直角，直线 $\gseg{NA}$ 全部落在圆外；所以此圆弧 $\mathrm{B\Xi OA}$ 必在 $\mathrm{A},\mathrm{B}$ 之间交截线于一点 $\mathrm{O}$。连接 $\gseg{OZ}$，过 $\mathrm{O}$ 作截线切线 $\gseg{O\Pi}$，则 $\gseg{O\Pi}$ 必落在圆外。但 $\mathrm{O}$ 处的极小线段交主轴的位置比 $\gseg{OZ}$ 更远离 $\mathrm{A}$，且按命题 27\apollref{V.27} 与切线 $\gseg{O\Pi}$ 成直角，所以 $\angle\mathrm{ZO\Pi}$ 为锐角，从而 $\gseg{O\Pi}$ 必与圆相交，与它全部落在圆外矛盾。因此 $\gseg{AZ}\neq\gseg{BZ}$。
+
+其次，如果可能，设 $\gseg{AZ}>\gseg{ZB}$。以 $\mathrm{Z}$ 为圆心、$\gseg{ZB}$ 为半径作圆，它必与线段 $\gseg{AZ}$ 相交；又如前已证，切线 $\gseg{B\Xi}$ 有一段落在圆内，所以此圆必交截线于 $\mathrm{A},\mathrm{B}$ 之间某点 $\gamma$（圆弧 $\mathrm{B\gamma P}$）。连接 $\gseg{Z\gamma}$，过 $\gamma$ 作截线切线 $\gseg{\gamma P}$。因为 $\gamma$ 处极小线段比 $\gseg{\gamma Z}$ 更远离 $\mathrm{A}$，所以 $\angle\mathrm{Z\gamma P}$ 为锐角，从而 $\gseg{\gamma P}$ 应当进入圆内；然而 $\gseg{\gamma P}$ 实际上必然全部落在圆外，矛盾。因此 $\gseg{AZ}$ 既不大于也不等于 $\gseg{BZ}$，必然有 $\gseg{AZ}<\gseg{BZ}$。
+
+我再断言：越靠近 $\gseg{AZ}$ 的直线短于越远离它的直线。延长切线 $\gseg{\Xi B}$ 至 $\Sigma$。因为 $\gseg{B\Xi}$ 切截线于 $\mathrm{B}$ 且 $\angle\mathrm{ZB\Xi}$ 为锐角，其邻补角 $\angle\mathrm{ZB\Sigma}$ 为钝角；过 $\mathrm{B}$ 作 $\gseg{BM}\perp\gseg{BZ}$，则 $\gseg{BM}$ 必落入截线内部。又过 $\Gamma$ 作截线切线 $\gseg{\Gamma S}$。首先，如果可能，设 $\gseg{BZ}=\gseg{\Gamma Z}$。以 $\mathrm{Z}$ 为圆心、$\gseg{Z\Gamma}$ 为半径作圆，因为 $\angle\mathrm{Z\Gamma S}$ 为锐角，圆弧在 $\Gamma$ 附近偏在切线 $\gseg{\Gamma S}$ 外侧（切线入圆），而因为 $\gseg{BM}\perp\gseg{BZ}$，圆弧又落在 $\gseg{BM}$ 内侧，所以此圆必在 $\mathrm{B},\Gamma$ 之间交截线于一点。连接该交点与 $\mathrm{Z}$，依刚才证明 $\gseg{AZ}\neq\gseg{ZB}$ 的同一方法立即得出矛盾。同理，如果设 $\gseg{ZB}>\gseg{Z\Gamma}$，也像刚才否证 $\gseg{AZ}>\gseg{ZB}$ 一样归于矛盾。因此 $\gseg{AZ}$ 是从 $\mathrm{Z}$ 引向截线 $\gseg{AB\Gamma}$ 的最短线段，而且越靠近它的直线短于越远离它的直线。
+
+由此可见，当点 $\mathrm{Z}$ 满足 $\angle\mathrm{ZAE}$ 为锐角且不能从 $\mathrm{Z}$ 引出截出极小线段的直线时，$\gseg{AZ}$ 最短且沿曲线单调递增。此外，即使从 $\mathrm{Z}$ 恰好能引出一条截出极小线段的直线（且 $\angle\mathrm{ZAE}$ 为锐角），下文命题 67\apollref{V.67} 还将证明 $\gseg{AZ}$ 依然最短且单调递增。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop64}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.65
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.65}{双曲线渐屈线外一点以顶点连线为最短且沿曲线单调递增}{Halley 1710, p.\,48}
+\halleypage{48}%
+
+\begin{protasis}
+如果截线 $\gseg{AB\Gamma}$ 是双曲线（主轴为 $\gseg{AE}$、中心为 $\Delta$），在主轴下方取点 $\mathrm{Z}$ 使 $\angle\mathrm{ZAE}$ 为锐角，且无法从 $\mathrm{Z}$ 引出任何夹在截线与主轴之间部分为极小线段的直线，那么 $\gseg{AZ}$ 短于从 $\mathrm{Z}$ 引向截线 $\gseg{AB\Gamma}$ 的任何其他直线，而且越靠近 $\gseg{AZ}$ 的直线短于越远离它的直线。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB\Gamma}$，主轴 $\gseg{AE}$、中心 $\Delta$；轴下方点 $\mathrm{Z}$ 及垂线 $\gseg{ZE}\perp\gseg{AE}$；当 $\gseg{AE}>\frac{1}{2}p$ 时，分点 $\Theta$ 满足 $\gseg{\Delta\Theta}:\gseg{\Theta E}=d:p$；两个比例中项 $\gseg{\Delta H},\gseg{\Delta K}$ 介于 $\gseg{\Delta\Theta}$ 与 $\gseg{\Delta A}$ 之间；纵坐标线 $\gseg{KB}$；临界高 $\gseg{E\Lambda}$ 满足 $\gseg{E\Lambda}:\gseg{KB}=\grect{\Delta E}{\Theta K}:\grect{\Delta K}{\Theta E}$；连线 $\gseg{ZA},\gseg{ZB}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSixtyFive
+  \caption{卷 V 命题 65：双曲线渐屈线外一点 $\mathrm{Z}$ 至对侧曲线以顶点连线 $\gseg{ZA}$ 为全局极小（Halley p.\,48 点标）}
+  \label{fig:V.65}
+\end{figure}
+
+\begin{apollproof}
+只要证得从截线 $\gseg{AB\Gamma}$ 任一点所作的极小线段，交主轴 $\gseg{AE}$ 的位置都比连接该点与 $\mathrm{Z}$ 的直线更远离顶点 $\mathrm{A}$，本命题就显而易见。
+
+从 $\mathrm{Z}$ 向主轴作垂线 $\gseg{ZE}$，则 $\gseg{AE}$ 要么等于、要么大于、要么小于直边的一半。如果 $\gseg{AE}\le\frac{1}{2}p$，按本卷命题 50\apollref{V.50}\halleynote{Halley 1710 p.\,48 行 11 此处误印作“per 49\textsuperscript{am} hujus”（命题 49 为抛物线情形），依几何内容实应援引双曲线与椭圆的命题 50。}，从 $\mathrm{Z}$ 引向截线的一切直线，其曲线端点所作的极小线段都比它们更远离顶点 $\mathrm{A}$。
+
+如果 $\gseg{AE}$ 大于直边的一半，取点 $\Theta$ 使 $\gseg{\Delta\Theta}:\gseg{\Theta E}=\text{横直径}:\text{直边}$，在 $\gseg{\Delta\Theta}$ 与 $\gseg{\Delta A}$ 之间取两个比例中项 $\gseg{\Delta H},\gseg{\Delta K}$，从 $\mathrm{K}$ 作 $\gseg{KB}\perp\gseg{AE}$，并令
+\[
+\gseg{E\Lambda}:\gseg{KB}=\grect{\Delta E}{\Theta K}:\grect{\Delta K}{\Theta E}.
+\]
+我断言必有 $\gseg{ZE}>\gseg{E\Lambda}$。否则，如果 $\gseg{ZE}=\gseg{E\Lambda}$，按本卷命题 52\apollref{V.52} 将可从 $\mathrm{Z}$ 引出一条被主轴截出极小线段的直线；如果 $\gseg{ZE}<\gseg{E\Lambda}$，那么按同一命题 52 可引出两条此类直线，都与题设相悖。因此必有 $\gseg{ZE}>\gseg{E\Lambda}$。再由命题 52\apollref{V.52} 可知：此时不仅无法从 $\mathrm{Z}$ 引出截出极小线段的直线，而且从 $\mathrm{Z}$ 引向截线的任意直线，其端点处的极小线段交主轴的位置都比该直线更远离顶点 $\mathrm{A}$。
+
+于是，完全沿用前条命题 64\apollref{V.64} 对抛物线所作的同心圆反证论证，即可证得 $\gseg{AZ}$ 短于从 $\mathrm{Z}$ 引向双曲线 $\gseg{AB\Gamma}$ 的一切其他直线，而且越靠近 $\gseg{AZ}$ 的直线短于越远离它的直线。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop65}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.66
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.66}{椭圆渐屈线外一点至同侧象限以顶点连线为最短且单调递增}{Halley 1710, p.\,49}
+\halleypage{49}%
+
+\begin{protasis}
+如果截线 $\gseg{AB\Gamma}$ 是椭圆，其长轴为 $\gseg{A\Gamma}$、中心为 $\Delta$，从中心 $\Delta$ 作短半轴 $\gseg{\Delta\Sigma}\perp\gseg{A\Gamma}$；在长轴下方取点 $\mathrm{Z}$ 使 $\angle\mathrm{ZA\Gamma}$ 为锐角，且无法从 $\mathrm{Z}$ 向象限 $\gseg{A\Sigma}$ 引出任何夹在截线与主轴之间部分为极小线段的直线：那么 $\gseg{AZ}$ 短于从 $\mathrm{Z}$ 引向象限 $\gseg{A\Sigma}$ 的任何其他直线，而且越靠近 $\gseg{AZ}$ 的直线短于越远离它的直线。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、中心 $\Delta$、短半轴 $\gseg{\Delta\Sigma}$；长轴下方点 $\mathrm{Z}$ 及垂线 $\gseg{ZE}\perp\gseg{A\Gamma}$（垂足 $\mathrm{E}$ 必落在 $\mathrm{A},\Delta$ 之间）；当 $\gseg{AE}>\frac{1}{2}p$ 时，分点 $\Theta$ 满足 $\gseg{\Delta\Theta}:\gseg{\Theta E}=d:p$，两个比例中项 $\gseg{H\Delta},\gseg{\Delta K}$ 介于 $\gseg{\Delta A},\gseg{\Delta\Theta}$ 之间，纵坐标线 $\gseg{HB}$，临界高 $\gseg{E\Lambda}$ 满足 $\gseg{E\Lambda}:\gseg{HB}=\grect{\Delta E}{\Theta H}:\grect{\Delta H}{\Theta E}$；连线 $\gseg{ZA},\gseg{ZB}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSixtySix
+  \caption{卷 V 命题 66：椭圆渐屈线外一点 $\mathrm{Z}$ 至同侧象限 $\gseg{A\Sigma}$ 以顶点连线 $\gseg{ZA}$ 为极小（Halley p.\,49 点标）}
+  \label{fig:V.66}
+\end{figure}
+
+\begin{apollproof}
+首先，从 $\mathrm{Z}$ 向长轴所作垂线的垂足必然落在 $\mathrm{A},\Delta$ 之间。因为按本卷命题 55\apollref{V.55}，如果垂足落在 $\Delta,\Gamma$ 之间，那么必可从 $\mathrm{Z}$ 向截线 $\gseg{A\Sigma}$ 引出一条截出极小线段的直线，违背题设；它也不能落在中心 $\Delta$ 上，否则将其延长至截线 $\Sigma$，按本卷命题 11\apollref{V.11} 其夹在截线与主轴之间的部分 $\gseg{\Sigma\Delta}$ 就是极小线段。所以该垂线 $\gseg{ZE}$ 必交于线段 $\gseg{A\Delta}$ 内部，从而 $\gseg{AE}$ 要么小于、要么等于、要么大于直边的一半。
+
+如果 $\gseg{AE}\le\frac{1}{2}p$，按本卷命题 50\apollref{V.50}\halleynote{Halley 1710 p.\,49 行 19 此处误印作“per 52\textsuperscript{dam} hujus”，实应援引关于 $\gseg{AE}\le\frac{1}{2}p$ 的命题 50。}，从 $\mathrm{Z}$ 引向象限 $\gseg{A\Sigma}$ 的任意直线都不截出极小线段，而且从其端点向主轴所作的极小线段都比该直线更远离顶点 $\mathrm{A}$。如果 $\gseg{AE}>\frac{1}{2}p$，取点 $\Theta$ 使 $\gseg{\Delta\Theta}:\gseg{\Theta E}=\text{横直径}:\text{直边}$，在 $\gseg{\Delta A}$ 与 $\gseg{\Delta\Theta}$ 之间取两个比例中项 $\gseg{H\Delta},\gseg{\Delta K}$，过 $\mathrm{H}$ 作纵坐标线 $\gseg{HB}\perp\gseg{A\Gamma}$，并令
+\[
+\gseg{E\Lambda}:\gseg{HB}=\grect{\Delta E}{\Theta H}:\grect{\Delta H}{\Theta E}.
+\]
+依本卷命题 52\apollref{V.52}，如果 $\gseg{EZ}=\gseg{E\Lambda}$，就可以向象限 $\gseg{A\Sigma}$ 引出一条截出极小线段的直线；如果 $\gseg{EZ}<\gseg{E\Lambda}$，就可以引出两条；均违背题设。因此必有 $\gseg{EZ}>\gseg{E\Lambda}$。再根据命题 52\apollref{V.52}，凡是从 $\mathrm{Z}$ 引向象限 $\gseg{A\Sigma}$ 的直线，其曲线端点所作的极小线段交主轴的位置都比该直线更远离顶点 $\mathrm{A}$。
+
+由此可见，无论哪种情形，凡是象限 $\gseg{A\Sigma}$ 上各点的极小线段都比连向 $\mathrm{Z}$ 的直线更远离顶点 $\mathrm{A}$；所以用与抛物线命题 64\apollref{V.64} 完全相同的论证，即可证明 $\gseg{AZ}$ 短于从 $\mathrm{Z}$ 引向象限 $\gseg{A\Sigma}$ 的任何其他直线，而且越靠近它的直线短于越远离它的直线。事实上，只要在给定曲线弧上各点的极小线段都交主轴于比连向 $\mathrm{Z}$ 的直线更远离顶点的位置，三类圆锥截线的证明便完全一致。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop66}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.67
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.67}{抛物线或双曲线渐屈线上一点虽恰有一条法线仍以顶点连线为最短且严格递增}{Halley 1710, pp.\,49--51}
+\halleypage{49--51}%
+
+\begin{protasis}
+设截线 $\gseg{AB\Gamma}$ 是抛物线或双曲线，其主轴为 $\gseg{AE}$，在主轴下方给定一点 $\mathrm{Z}$ 使 $\angle\mathrm{ZAE}$ 为锐角，且从 $\mathrm{Z}$ 恰好只能引出唯一一条夹在截线与主轴之间部分为极小线段的直线：那么在此情形下，$\gseg{AZ}$ 依然短于从 $\mathrm{Z}$ 引向截线 $\gseg{AB\Gamma}$ 的任何其他直线，而且越靠近它的直线短于越远离它的直线。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线或双曲线 $\gseg{AB\Gamma}$，主轴 $\gseg{AE}$；渐屈线上一点 $\mathrm{Z}$ 及垂线 $\gseg{ZE}\perp\gseg{AE}$（满足 $\gseg{ZE}=\gseg{E\Lambda}$）；唯一截出极小线段的直线 $\gseg{ZB}$；$\mathrm{A},\mathrm{B}$ 之间的连线 $\gseg{ZO},\gseg{ZN},\gseg{ZK}$ 及反证圆弧 $\mathrm{H\Upsilon},\mathrm{\Upsilon I\Delta}$；$\mathrm{B},\Gamma$ 之间的连线 $\gseg{ZX},\gseg{Z\Theta},\gseg{Z\sigma}$、切线 $\gseg{\Theta\iota},\gseg{\sigma\gamma}$、垂线 $\gseg{\Theta\tau}\perp\gseg{Z\Theta}$ 及反证圆弧 $\mathrm{M\xi X},\zeta\mathrm{T}\Theta$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSixtySeven
+  \caption{卷 V 命题 67：抛物线/双曲线渐屈线上一点 $\mathrm{Z}$（曲率中心，唯一法线 $\gseg{ZB}$ 为三阶密切圆的水平拐点）仍以 $\gseg{ZA}$ 为全局极小且全程严格递增（Halley p.\,50 点标）}
+  \label{fig:V.67}
+\end{figure}
+
+\begin{apollproof}
+从 $\mathrm{Z}$ 向主轴作垂线 $\gseg{ZE}$。我首先断言：除那唯一一条直线外，从 $\mathrm{Z}$ 引向截线 $\gseg{AB\Gamma}$ 的任何其他直线，其曲线端点所作的极小线段都比该直线更远离顶点 $\mathrm{A}$。因为按本卷命题 49 与命题 50\apollref{V.49, V.50}，如果 $\gseg{AE}\le\frac{1}{2}p$ 就不能引出任何截出极小线段的直线，所以必有 $\gseg{AE}>\frac{1}{2}p$。
+
+在抛物线中，依命题 64\apollref{V.64} 与命题 51\apollref{V.51} 的作法作出与 $\gseg{EZ}$ 比较的临界高 $\gseg{E\Lambda}$；按命题 51\apollref{V.51}，如果 $\gseg{EZ}<\gseg{E\Lambda}$ 就可以引出两条截出极小线段的直线，如果 $\gseg{EZ}>\gseg{E\Lambda}$ 就一条也引不出，两者都违背题设，所以必有 $\gseg{EZ}=\gseg{E\Lambda}$。由此根据命题 51\apollref{V.51} 立即推知：恰好有一条直线 $\gseg{ZB}$ 截出极小线段，而截线上其余一切点处的极小线段都交主轴于比连向 $\mathrm{Z}$ 的直线更远离顶点 $\mathrm{A}$ 的位置。在中心为 $\Delta$ 的双曲线中，依命题 65\apollref{V.65} 与命题 52\apollref{V.52} 作出相应的临界高 $\gseg{E\Lambda}$，同理可得 $\gseg{ZE}=\gseg{E\Lambda}$，其余一切极小线段也都更远离顶点 $\mathrm{A}$。
+
+现在设 $\gseg{ZB}$ 就是这唯一截出极小线段的直线。先在弧 $\mathrm{AB}$ 之间任引两条直线 $\gseg{ZO},\gseg{ZN}$；用与命题 64\apollref{V.64} 完全相同的论证可知：$\gseg{AZ}$ 最短，而且弧 $\mathrm{AB}$ 内任意射线越靠近 $\gseg{AZ}$ 的短于越远离它的（所以 $\gseg{AZ}<\gseg{ZO}<\gseg{ZN}$）。
+
+我再证明 $\gseg{ZN}<\gseg{ZB}$。否则，先设 $\gseg{ZN}=\gseg{ZB}$，在二者之间再引一条直线 $\gseg{ZK}$，由刚才所证必有 $\gseg{ZK}>\gseg{ZN}=\gseg{ZB}$。在线段 $\gseg{ZK}$ 上截取 $\gseg{Z\Upsilon}$ 使 $\gseg{ZB}<\gseg{Z\Upsilon}<\gseg{ZK}$，以 $\mathrm{Z}$ 为圆心、$\gseg{Z\Upsilon}$ 为半径作圆弧 $\mathrm{H\Upsilon}$，它必交截线于 $\mathrm{K},\mathrm{B}$ 之间的某点 $\mathrm{H}$。连接 $\gseg{ZH}$；因为 $\gseg{ZK}$ 比 $\gseg{ZH}$ 更靠近 $\gseg{AZ}$，由已证单调性得 $\gseg{ZK}<\gseg{ZH}=\gseg{Z\Upsilon}$，与所取 $\gseg{Z\Upsilon}<\gseg{ZK}$ 矛盾。因此 $\gseg{ZN}\neq\gseg{ZB}$。其次，如果设 $\gseg{ZN}>\gseg{ZB}$，那么在线段 $\gseg{ZN}$ 上取 $\gseg{Z\Upsilon}$ 使 $\gseg{ZB}<\gseg{Z\Upsilon}<\gseg{ZN}$，以 $\mathrm{Z}$ 为圆心、$\gseg{Z\Upsilon}$ 为半径作圆弧 $\mathrm{\Upsilon I\Delta}$，它必交截线于 $\mathrm{N},\mathrm{B}$ 之间的某点 $\mathrm{I}$。连接 $\gseg{ZI}$，因为 $\gseg{ZN}$ 比 $\gseg{ZI}$ 更靠近 $\gseg{AZ}$，必有 $\gseg{ZN}<\gseg{ZI}=\gseg{Z\Upsilon}$，也与 $\gseg{Z\Upsilon}<\gseg{ZN}$ 矛盾。因此 $\gseg{ZN}<\gseg{ZB}$，即所有引向弧 $\mathrm{AB}$ 的直线都短于 $\gseg{ZB}$。
+
+再向 $\gseg{ZB}$ 另一侧的其余截线 $\gseg{B\Gamma}$ 任引两条直线 $\gseg{Z\Theta},\gseg{Z\sigma}$。我断言 $\gseg{ZB}<\gseg{Z\Theta}<\gseg{Z\sigma}$。过 $\Theta,\sigma$ 分别作截线的切线 $\gseg{\Theta\iota},\gseg{\sigma\gamma}$，因为 $\Theta,\sigma$ 处的极小线段都比 $\gseg{Z\Theta},\gseg{Z\sigma}$ 更远离顶点 $\mathrm{A}$，所以 $\angle\mathrm{Z\Theta\iota},\angle\mathrm{Z\sigma\gamma}$ 均为钝角；过 $\Theta$ 作 $\gseg{\Theta\tau}\perp\gseg{Z\Theta}$，它必落入截线内部。仿照命题 64\apollref{V.64} 的论证，立即得到 $\gseg{Z\Theta}<\gseg{Z\sigma}$，即在 $\gseg{ZB}$ 另一侧越靠近顶点 $\mathrm{A}$ 的直线也短于越远离它的直线。
+
+最后证明 $\gseg{ZB}<\gseg{Z\Theta}$。因为 $\gseg{ZB}$ 截出极小线段，它与 $\mathrm{B}$ 处切线成直角。否则，先设 $\gseg{ZB}=\gseg{Z\Theta}$，在二者之间引一条直线 $\gseg{ZX}$，那么由已证单调性可知 $\gseg{ZX}<\gseg{Z\Theta}=\gseg{ZB}$。取 $\gseg{ZM}$ 使 $\gseg{ZX}<\gseg{ZM}<\gseg{ZB}$，以 $\mathrm{Z}$ 为圆心、$\gseg{ZM}$ 为半径作圆弧 $\mathrm{M\xi X}$，它必交截线于 $\mathrm{B},\mathrm{X}$ 之间的某点 $\xi$。连接 $\gseg{Z\xi}$，因为 $\gseg{Z\xi}$ 比 $\gseg{ZX}$ 更靠近 $\gseg{AZ}$，必有 $\gseg{ZM}=\gseg{Z\xi}<\gseg{ZX}$，与 $\gseg{ZM}>\gseg{ZX}$ 矛盾。其次，如果设 $\gseg{Z\Theta}<\gseg{ZB}$，取 $\gseg{Z\zeta}$ 使 $\gseg{Z\Theta}<\gseg{Z\zeta}<\gseg{ZB}$，以 $\mathrm{Z}$ 为圆心、$\gseg{Z\zeta}$ 为半径作圆弧 $\zeta\mathrm{T}\Theta$，它必交截线于 $\mathrm{B},\Theta$ 之间的某点 $\mathrm{T}$。连接 $\gseg{TZ}$，因为 $\gseg{TZ}$ 比 $\gseg{Z\Theta}$ 更靠近 $\gseg{AZ}$，必有 $\gseg{Z\zeta}=\gseg{TZ}<\gseg{Z\Theta}$，与 $\gseg{Z\zeta}>\gseg{Z\Theta}$ 矛盾。因此必有 $\gseg{ZB}<\gseg{Z\Theta}$。综合前后两段就证得：$\gseg{AZ}$ 短于从 $\mathrm{Z}$ 引向截线 $\gseg{AB\Gamma}$ 的一切直线，并且沿整条半支严格单调递增。
+\end{apollproof}
+
+\begin{modernnote}[现代微积分解读 · 曲率中心的水平拐点与连续夹逼]
+命题 67 是古典极值分析的一块瑰宝：当点 $\mathrm{Z}$ 恰好落在渐屈线上（即 $\mathrm{B}$ 处的曲率中心）时，距离平方函数 $f(t)=\|\mathrm{Z}-\gamma(t)\|^2$ 在 $\mathrm{B}$ 处满足一阶与二阶导数同时为零（$f'(t_0)=f''(t_0)=0$），而三阶导数 $f'''(t_0)>0$，因此 $\mathrm{B}$ 点虽然满足法线正交条件，却\textbf{既非极大也非极小}，而是一个严格递增的水平拐点。阿波罗尼奥斯完全不借助导数，而是用左右两侧的同心圆连续夹逼（介值论证）严格证明了跨越拐点 $\mathrm{B}$ 后距离仍保持严格单调递增。
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop67}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.68
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.68}{抛物线两相交切线段：近顶点切点的切线段较短}{Halley 1710, p.\,51}
+\halleypage{51}%
+
+\begin{protasis}
+如果两条直线相切于同一圆锥截线，那么切点更靠近截线顶点的那条切线上、夹在两切线交点与切点之间的线段，短于切点更远离顶点的那条切线上的相应线段。（本命题先证明抛物线情形。）
+\end{protasis}
+
+\begin{geomobjects}
+抛物线 $\gseg{AB}$，主轴 $\gseg{B\Gamma}$（顶点 $\mathrm{B}$）；两条相交切线 $\gseg{A\Delta},\gseg{AE}$（切点 $\mathrm{E}$ 比 $\Delta$ 更靠近顶点 $\mathrm{B}$）；切点弦 $\gseg{\Delta E}$；平行于主轴的直径 $\gseg{AH\Theta}$（交 $\gseg{\Delta E}$ 于 $\mathrm{H}$）；纵坐标线 $\gseg{\Delta\Gamma}\perp\gseg{B\Gamma}$（交 $\gseg{AH}$ 延长线于 $\Theta$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSixtyEight
+  \caption{卷 V 命题 68：抛物线两相交切线段 $\gseg{AE}<\gseg{A\Delta}$（Halley p.\,51 点标）}
+  \label{fig:V.68}
+\end{figure}
+
+\begin{apollproof}
+先设截线 $\gseg{AB}$ 是抛物线，其主轴为 $\gseg{B\Gamma}$，两条直线 $\gseg{A\Delta},\gseg{AE}$ 切截线于 $\Delta,\mathrm{E}$（$\mathrm{E}$ 更靠近顶点 $\mathrm{B}$）。我断言 $\gseg{AE}<\gseg{A\Delta}$。
+
+连接 $\gseg{\Delta E}$，过 $\mathrm{A}$ 作直线 $\gseg{AH}\parallel\gseg{B\Gamma}$ 交 $\gseg{\Delta E}$ 于 $\mathrm{H}$，按卷 II 命题 30\apollref{II.30}，$\gseg{\Delta H}=\gseg{EH}$。从 $\Delta$ 向主轴作垂线 $\gseg{\Delta\Gamma}$，与 $\gseg{AH}$ 延长线交于 $\Theta$，则 $\angle\Delta\Theta\mathrm{H}$ 为直角，所以其外角 $\angle\Delta\mathrm{HA}$ 为钝角。又在三角形 $\triangle\mathrm{A\Delta H}$ 与 $\triangle\mathrm{EAH}$ 中，$\gseg{AH}$ 是公共边，$\gseg{\Delta H}=\gseg{EH}$，而夹角 $\angle\mathrm{EHA}<\angle\Delta\mathrm{HA}$；因此对边 $\gseg{AE}<\gseg{A\Delta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop68}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.69
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.69}{双曲线两相交切线段：近顶点切点的切线段较短}{Halley 1710, p.\,51}
+\halleypage{51}%
+
+\begin{protasis}
+如果截线 $\gseg{AB}$ 是双曲线（主轴为 $\gseg{\Delta E}$、中心为 $\mathrm{E}$），两条切线 $\gseg{ZH},\gseg{HA}$ 切曲线于 $\mathrm{Z},\mathrm{A}$（$\mathrm{Z}$ 更靠近顶点 $\mathrm{B}$），那么 $\gseg{ZH}<\gseg{HA}$。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线 $\gseg{AB}$，主轴 $\gseg{\Delta E}$、中心 $\mathrm{E}$、顶点 $\mathrm{B}$；两条切线 $\gseg{ZH},\gseg{HA}$；切点弦 $\gseg{A\Gamma Z}$；过中心连线 $\gseg{EH\Gamma}$ 延长交纵坐标线 $\gseg{A\Delta}\perp\gseg{\Delta E}$ 于 $\Theta$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSixtyNine
+  \caption{卷 V 命题 69：双曲线两相交切线段 $\gseg{ZH}<\gseg{HA}$（Halley p.\,51 点标）}
+  \label{fig:V.69}
+\end{figure}
+
+\begin{apollproof}
+连接 $\gseg{EH}$ 并向前延长，再连接切点弦 $\gseg{AZ}$ 交 $\gseg{EH}$ 延长线于 $\Gamma$；由卷 II 命题 30\apollref{II.30} 可知 $\gseg{A\Gamma}=\gseg{\Gamma Z}$。从 $\mathrm{A}$ 向主轴作垂线 $\gseg{A\Delta}$，延长 $\gseg{E\Gamma}$ 交 $\gseg{A\Delta}$ 于 $\Theta$。因为 $\angle\mathrm{A\Delta E}$ 为直角，所以在 $\triangle\mathrm{E\Delta\Theta}$ 中外角 $\angle\mathrm{A\Theta E}$ 为钝角；从而在 $\triangle\mathrm{A\Gamma\Theta}$ 中外角 $\angle\mathrm{A\Gamma H}$ 也为钝角，其邻补角 $\angle\mathrm{H\Gamma Z}$ 为锐角，所以 $\angle\mathrm{H\Gamma Z}<\angle\mathrm{A\Gamma H}$。又 $\gseg{A\Gamma}=\gseg{\Gamma Z}$，$\gseg{H\Gamma}$ 是两个三角形 $\triangle\mathrm{A\Gamma H},\triangle\mathrm{H\Gamma Z}$ 的公共边，因此底边 $\gseg{ZH}<\gseg{HA}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop69}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.70
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.70}{椭圆同象限两相交切线段：近长轴切点的切线段较短}{Halley 1710, p.\,52}
+\halleypage{52}%
+
+\begin{protasis}
+如果截线 $\gseg{AB\Gamma\Delta}$ 是椭圆，其长轴为 $\gseg{A\Gamma}$、短轴为 $\gseg{B\Delta}$、中心为 $\mathrm{Z}$，而在同一象限 $\gseg{B\Gamma}$ 内引出两条切线 $\gseg{XH},\gseg{H\Theta}$，那么切点更靠近长轴者的切线段（$\gseg{\Theta H}$）短于更远离长轴者（$\gseg{XH}$）。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma\Delta}$，长轴 $\gseg{A\Gamma}$、短轴 $\gseg{B\Delta}$、中心 $\mathrm{Z}$；同象限 $\gseg{B\Gamma}$ 上两个切点 $\mathrm{X},\Theta$（$\Theta$ 更靠近长轴顶点 $\Gamma$）及其切线 $\gseg{XH},\gseg{H\Theta}$；切点弦 $\gseg{\Theta X}$ 及中心射线 $\gseg{ZEH}$（交 $\gseg{\Theta X}$ 于中点 $\mathrm{E}$）；中心半径 $\gseg{Z\Theta},\gseg{ZX}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeventy
+  \caption{卷 V 命题 70：椭圆同象限两相交切线段 $\gseg{\Theta H}<\gseg{XH}$（Halley p.\,52 点标）}
+  \label{fig:V.70}
+\end{figure}
+
+\begin{apollproof}
+连接 $\gseg{\Theta X}$ 与 $\gseg{HEZ}$，按卷 II 命题 30\apollref{II.30} 可知 $\gseg{XE}=\gseg{E\Theta}$。因为 $\gseg{ZX}$ 比 $\gseg{Z\Theta}$ 更靠近短半轴 $\gseg{ZB}$，而 $\gseg{Z\Theta}$ 比 $\gseg{ZX}$ 更靠近长半轴，所以根据本卷命题 11\apollref{V.11} 有 $\gseg{Z\Theta}>\gseg{ZX}$。又在 $\triangle\mathrm{ZE\Theta}$ 与 $\triangle\mathrm{ZEX}$ 中，两边 $\gseg{ZE},\gseg{E\Theta}$ 分别等于两边 $\gseg{ZE},\gseg{EX}$，所以 $\angle\Theta\mathrm{EZ}>\angle\mathrm{XEZ}$；取邻补角立即得到 $\angle\mathrm{XEH}>\angle\mathrm{HE\Theta}$。再在 $\triangle\mathrm{XEH}$ 与 $\triangle\mathrm{\Theta EH}$ 中，$\gseg{XE}=\gseg{\Theta E}$ 且 $\gseg{EH}$ 共用，所以底边 $\gseg{XH}>\gseg{\Theta H}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop70}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.71
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.71}{椭圆跨短轴两相交切线段：纵坐标较大者的切线段较长}{Halley 1710, p.\,52}
+\halleypage{52}%
+
+\begin{protasis}
+设 $\gseg{AB\Gamma}$ 是椭圆，其长轴为 $\gseg{A\Gamma}$、短轴为 $\gseg{B\gamma}$、中心为 $\Delta$；过分居短轴两侧的两点 $\mathrm{H},\Theta$ 向长轴作垂线 $\gseg{HE},\gseg{\Theta\tau}$ 使 $\gseg{HE}>\gseg{\Theta\tau}$，并作两条切线 $\gseg{HT},\gseg{T\Theta}$（由卷 II 命题 27\apollref{II.27}，两切线相交于中心同侧）：那么 $\gseg{HT}>\gseg{\Theta T}$。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、短轴 $\gseg{B\gamma}$、中心 $\Delta$；两个切点 $\mathrm{H},\Theta$ 及其纵坐标线 $\gseg{HE}>\gseg{\Theta\tau}$；两条切线 $\gseg{HT},\gseg{T\Theta}$；切点弦 $\gseg{HK\Theta}$ 与中心连线 $\gseg{\Delta KT}$；延长 $\gseg{HE}$ 交椭圆于 $\Lambda$，连接 $\gseg{\Lambda\Delta}$ 延长交椭圆于 $\mathrm{O}$；辅助线 $\gseg{HO}\parallel\gseg{E\Gamma}$ 及纵坐标线 $\gseg{O\Pi}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeventyOne
+  \caption{卷 V 命题 71：椭圆跨短轴两相交切线段 $\gseg{HT}>\gseg{\Theta T}$（Halley p.\,52 点标）}
+  \label{fig:V.71}
+\end{figure}
+
+\begin{apollproof}
+连接 $\gseg{HK\Theta}$ 与 $\gseg{\Delta KT}$；延长 $\gseg{HE}$ 交椭圆于 $\Lambda$，连接 $\gseg{\Lambda\Delta}$ 并延长交椭圆于 $\mathrm{O}$。按卷 I 命题 30\apollref{I.30}，$\gseg{\Lambda\Delta}=\gseg{\Delta O}$。又因为 $\gseg{\Lambda E}=\gseg{EH}$ 且 $\gseg{\Delta E}\perp\gseg{\Lambda H}$，所以 $\gseg{\Delta\Lambda}=\gseg{\Delta H}$，从而 $\gseg{H\Delta}=\gseg{\Delta O}$，连接 $\gseg{HO}$ 必平行于 $\gseg{E\Gamma}$。从 $\mathrm{O}$ 向长轴作垂线 $\gseg{O\Pi}$，则 $\gseg{O\Pi}$ 平行且等于 $\gseg{HE}$。
+
+因为 $\gseg{HE}>\gseg{\Theta\tau}$，所以 $\gseg{O\Pi}>\gseg{\Theta\tau}$，由此可知半径 $\gseg{\Delta\Theta}$ 比 $\gseg{\Delta O}$ 更靠近长轴 $\gseg{A\Gamma}$；根据本卷命题 11\apollref{V.11}，就有 $\gseg{\Delta\Theta}>\gseg{\Delta O}=\gseg{\Delta H}$。又按卷 II 命题 30\apollref{II.30}，$\gseg{\Theta K}=\gseg{KH}$；在 $\triangle\Delta\mathrm{K\Theta}$ 与 $\triangle\mathrm{HK\Delta}$ 中，因为 $\gseg{\Delta K}$ 共用且 $\gseg{\Delta\Theta}>\gseg{\Delta H}$，所以 $\angle\Delta\mathrm{K\Theta}>\angle\mathrm{HK\Delta}$，取邻补角得 $\angle\mathrm{TKH}>\angle\mathrm{TK\Theta}$。再在 $\triangle\mathrm{TKH}$ 与 $\triangle\mathrm{TK\Theta}$ 中，$\gseg{HK}=\gseg{K\Theta}$ 且 $\gseg{TK}$ 共用，因此底边 $\gseg{HT}>\gseg{T\Theta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop71}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.72
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.72}{抛物线或双曲线渐屈线内一点（双法线）：近顶点法线为局部极大、远顶点法线为局部极小}{Halley 1710, pp.\,52--53}
+\halleypage{52--53}%
+
+\begin{protasis}
+如果在抛物线或双曲线主轴下方取一点，从该点可向截线引出两条夹在截线与主轴之间部分均为极小线段的直线，那么在这两条直线中，较靠近截线顶点的那一条，是从所给点引向夹在顶点与另一条直线之间的截线部分的所有直线中最长的一条，而且在它两侧越靠近这条极大直线的线段长于越远离它的线段；而另一条直线，则短于从所给点引向该侧其余截线部分（即同侧补弧）的所有直线，而且在引向其余截线部分的直线中，越靠近它的线段短于越远离它的线段。
+\end{protasis}
+
+\begin{geomobjects}
+抛物线或双曲线 $\gseg{AB\Gamma}$，主轴 $\gseg{\Gamma E}$（顶点 $\Gamma$）；渐屈线内部一点 $\Delta$ 及垂线 $\gseg{\Delta E}\perp\gseg{\Gamma E}$（满足 $\gseg{\Delta E}<\gseg{E\Lambda}$）；两条截出极小线段的直线 $\gseg{\Delta B}$（交轴于 $\Pi$，较靠近顶点 $\Gamma$）与 $\gseg{\Delta A}$（较远离顶点 $\Gamma$）；弧 $\mathrm{BA}$ 上两点 $\mathrm{M},\mathrm{N}$ 及连线 $\gseg{\Delta M},\gseg{\Delta N}$；切线 $\gseg{BZ}$、$\gseg{ZM\Theta}$、$\gseg{N\Theta}$；弧 $\mathrm{A}$ 外侧延续部分 $\gseg{AX}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeventyTwo
+  \caption{卷 V 命题 72：抛物线/双曲线渐屈线内一点 $\Delta$ 的双法线极值结构——近顶点法线 $\gseg{\Delta B}$ 为弧 $\Gamma\mathrm{BA}$ 上局部极大，远顶点法线 $\gseg{\Delta A}$ 为弧 $\mathrm{BAX}$ 上局部极小（Halley p.\,53 点标）}
+  \label{fig:V.72}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 是抛物线或双曲线，其主轴为 $\gseg{\Gamma E}$，在轴下方取点 $\Delta$，从 $\Delta$ 引出两条截出极小线段的直线 $\gseg{\Delta A},\gseg{\Delta B}$（$\mathrm{B}$ 较靠近顶点 $\Gamma$）。我断言：$\gseg{\Delta B}$ 大于从 $\Delta$ 引向弧 $\gseg{AB\Gamma}$ 的一切直线，而且在其两侧越靠近 $\gseg{B\Delta}$ 的直线长于越远离它的直线；同时 $\gseg{\Delta A}$ 短于从 $\Delta$ 引向其余部分 $\gseg{AX}$ 的一切直线，而且越靠近 $\gseg{\Delta A}$ 的直线短于越远离它的直线。
+
+从 $\Delta$ 向主轴 $\gseg{\Gamma E}$ 作垂线 $\gseg{\Delta E}$，并仿照命题 64 与命题 65\apollref{V.64, V.65} 作出与 $\gseg{\Delta E}$ 比较的临界高 $\gseg{E\Lambda}$。必有 $\gseg{\Delta E}<\gseg{E\Lambda}$：因为如果 $\gseg{\Delta E}>\gseg{E\Lambda}$ 就一条截出极小线段的直线也引不出，如果 $\gseg{\Delta E}=\gseg{E\Lambda}$ 那么按命题 51 与命题 52\apollref{V.51, V.52} 只有一条。既然已经得出 $\gseg{\Delta E}<\gseg{E\Lambda}$，按同一命题 51 与命题 52\apollref{V.51, V.52} 可知：从夹在 $\gseg{\Delta A},\gseg{\Delta B}$ 之间的弧段 $\mathrm{BA}$ 上各点所作的极小线段，交主轴的位置都比连向 $\Delta$ 的直线\emph{更靠近}顶点 $\Gamma$；而从其余两部分弧（即 $\mathrm{B\Gamma}$ 与 $\mathrm{AX}$）上各点所作的极小线段，都比连向 $\Delta$ 的直线\emph{更远离}顶点 $\Gamma$。
+
+据此，先看弧 $\gseg{B\Gamma}$：用与命题 64\apollref{V.64} 相同的论证（以及命题 67 对边界点 $\mathrm{B}$ 的论证）立刻可知，$\gseg{\Delta B}$ 大于从 $\Delta$ 引向弧 $\gseg{B\Gamma}$ 的任何其他直线，而且在顶点 $\Gamma$ 一侧越靠近 $\gseg{\Delta B}$ 的直线长于越远离它的直线。
+
+其次证明在弧 $\gseg{BA}$ 上 $\gseg{\Delta B}$ 也大于任何其他直线，而且越靠近它的直线长于越远离它的直线。在弧 $\gseg{BA}$ 上任取两点 $\mathrm{M},\mathrm{N}$，连接 $\gseg{\Delta M},\gseg{\Delta N}$；分别在 $\mathrm{B},\mathrm{M}$ 处作截线切线 $\gseg{BZ},\gseg{ZM\Theta}$（交于 $\mathrm{Z}$）。因为 $\gseg{B\Pi}$ 是极小线段而 $\gseg{BZ}$ 是切线，按本卷命题 27 与命题 28\apollref{V.27, V.28}，$\angle\mathrm{ZB\Delta}$ 为直角；另一方面，因为 $\mathrm{M}$ 处极小线段比 $\gseg{M\Delta}$ 更靠近顶点 $\Gamma$（据命题 51 与命题 52\apollref{V.51, V.52}），所以 $\angle\mathrm{ZM\Delta}$ 为钝角。既然 $\angle\mathrm{ZB\Delta}$ 为直角而 $\angle\mathrm{ZM\Delta}$ 为钝角，两直角边平方和就大于钝角两边平方和：
+\[
+\gsq{ZB}+\gsq{B\Delta}>\gsq{ZM}+\gsq{M\Delta}.
+\]
+但根据命题 68 与命题 69\apollref{V.68, V.69}，切线段 $\gseg{BZ}<\gseg{ZM}$；因此必然有 $\gseg{B\Delta}>\gseg{\Delta M}$。又因为 $\angle\mathrm{ZM\Delta}$ 为钝角，其邻补角 $\angle\Theta\mathrm{M\Delta}$ 为锐角；过 $\mathrm{N}$ 作切线 $\gseg{N\Theta}$ 交 $\gseg{ZM}$ 延长线于 $\Theta$，同理可知 $\angle\Theta\mathrm{N\Delta}$ 为钝角，从而
+\[
+\gsq{\Theta M}+\gsq{M\Delta}>\gsq{\Theta N}+\gsq{N\Delta},
+\]
+而由命题 68--69\apollref{V.68, V.69} 可知 $\gseg{\Theta M}<\gseg{\Theta N}$，所以 $\gseg{M\Delta}>\gseg{\Delta N}$。完全同理可得 $\gseg{N\Delta}>\gseg{\Delta A}$。因此 $\gseg{B\Delta}$ 是从 $\Delta$ 引向弧 $\gseg{A\Gamma}$ 的极大直线，而且在它两侧越靠近它的直线长于越远离它的直线。
+
+最后，至于 $\gseg{\Delta A}$ 短于从 $\Delta$ 引向其余截线 $\gseg{AX}$ 的任何其他直线，而且在引向 $\gseg{AX}$ 的直线中越靠近 $\gseg{\Delta A}$ 的直线短于越远离它的直线\halleynote{Halley 1710 p.\,53 最末句误印作“majorem esse remotiore ab eadem”（越靠近它的越长于越远离它的），与他自己在该命题题述（p.\,52）中正确写出的“minor erit remotiore”（越靠近它的短于越远离它的）以及命题 64 的论证直接矛盾；显然是排印笔误，这里直接校正译作“越靠近 $\gseg{\Delta A}$ 的直线短于越远离它的直线”。}，则完全由命题 64\apollref{V.64} 的论证立即得到。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop72}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.73
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.73}{椭圆渐屈线外一点（仅一条跨短轴法线）：该法线为全局极大，近顶点连线为全局极小}{Halley 1710, pp.\,53--55}
+\halleypage{53--55}%
+
+\begin{protasis}
+如果在椭圆长轴下方取一点，该点不在短轴延长线上，且在从该点引向截线对侧半椭圆的一切直线中，只有一条被主轴截出极小线段，那么这条唯一法线长于从该点引向该半椭圆的任何其他直线，而且在它两侧越靠近它的直线长于越远离它的直线；而从所给点引向同一半椭圆的最短直线，则是连接所给点与较靠近它的截线顶点的直线。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、中心 $\Delta$、短轴 $\gseg{B\Delta E}$；长轴下方偏向 $\mathrm{A}$ 侧（不在短轴延长线上）的点 $\mathrm{Z}$；唯一截出极小线段的跨短轴法线 $\gseg{ZH\Theta}$（交另一长半轴 $\Gamma\Delta$ 于 $\mathrm{H}$）；顶点连线 $\gseg{ZA},\gseg{Z\Gamma}$；象限 $\gseg{AB}$ 上各点 $\mathrm{K},\Lambda$ 及切线 $\gseg{A\Xi},\gseg{\Pi KX},\gseg{\xi\Lambda\tau},\gseg{\gamma B\delta}$；弧 $\gseg{B\Theta}$ 上各点 $\mathrm{M},\mathrm{N}$ 及切线 $\gseg{\delta M\tau},\gseg{\nu N\iota},\gseg{\Theta\iota}$；弧 $\gseg{\Theta\Gamma}$ 上各点 $\zeta,o$ 及切线 $\gseg{\Gamma\Sigma},\gseg{\zeta\tau}$ 与反证圆弧 $\rho\alpha\beta,\iota\kappa\nu$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeventyThree
+  \caption{卷 V 命题 73：椭圆渐屈线外一点 $\mathrm{Z}$（仅有一条跨短轴法线 $\gseg{ZH\Theta}$）以 $\gseg{Z\Theta}$ 为整个上半椭圆的全局极大、以近顶点连线 $\gseg{ZA}$ 为全局极小（Halley p.\,54 点标）}
+  \label{fig:V.73}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 是椭圆，其长轴为 $\gseg{A\Gamma}$、中心为 $\Delta$，过 $\Delta$ 作短轴 $\gseg{B\Delta E}\perp\gseg{A\Gamma}$；在长轴下方取点 $\mathrm{Z}$（垂足落在 $\gseg{A\Delta}$ 内），假定从 $\mathrm{Z}$ 仅能向半椭圆 $\gseg{AB\Gamma}$ 引出唯一一条截出极小线段的直线。按本卷命题 55\apollref{V.55}，从 $\mathrm{Z}$ 总能引出一条截出极小线段且交于另一长半轴（即不含 $\mathrm{Z}$ 的垂足的半轴 $\Gamma\Delta$）的直线；因此这唯一的一条必然交于 $\Gamma\Delta$。设它为 $\gseg{ZH\Theta}$，并连接 $\gseg{ZA}$。我断言：$\gseg{Z\Theta}$ 是从 $\mathrm{Z}$ 引向半椭圆 $\gseg{AB\Gamma}$ 的全局极大线段，在它两侧越靠近它的直线长于越远离它的直线；而 $\gseg{AZ}$ 是全局极小线段。
+
+因为从 $\mathrm{Z}$ 向截线仅能引出这一条截出极小线段的直线，根据本卷命题 52\apollref{V.52}（及命题 55）可知，从半椭圆其余各点向长轴所作的极小线段，都比连接该点与 $\mathrm{Z}$ 的直线更远离相应顶点 $\mathrm{A}$ 或 $\Gamma$。\halleynote{Halley 1710（p.\,54）此处泛称“都更远离顶点 $\mathrm{A}$ 或 $\Gamma$”，这一性质对近侧象限 $\gseg{AB}$（由命题 52，更远离 $\mathrm{A}$）与外侧弧 $\gseg{\Theta\Gamma}$（由命题 46 与命题 57，更远离 $\Gamma$）确实都成立；而对介于短轴端点 $\mathrm{B}$ 与法线足点 $\Theta$ 之间的弧 $\gseg{B\Theta}$，按命题 46 与命题 57，其上各点所作极小线段实际上比连向 $\mathrm{Z}$ 的直线更靠近顶点 $\Gamma$，这正是下文 $\angle\delta\mathrm{MZ}$ 为锐角、$\angle\iota\mathrm{NZ}$ 为钝角的几何根源。}
+
+先看近侧象限 $\gseg{AB}$：引直线 $\gseg{ZK},\gseg{Z\Lambda},\gseg{ZB}$。作 $\mathrm{A}$ 处切线 $\gseg{A\Xi}$，因为 $\angle\mathrm{ZA\Xi}$ 为钝角，作 $\gseg{AO}\perp\gseg{AZ}$，由卷 I 命题 32\apollref{I.32} 可知 $\gseg{AO}$ 落入截线内部。又过 $\mathrm{K}$ 作切线 $\gseg{\Pi KX}$，因为 $\mathrm{K}$ 处极小线段比 $\gseg{KZ}$ 更远离 $\mathrm{A}$ 且按本卷命题 28\apollref{V.28}\halleynote{Halley 1710 p.\,54 行 10 此处印作“per 27\textsuperscript{mam} hujus”（或 OCR 误识作 57\textsuperscript{mam}），实应依椭圆情形援引命题 28（正如 p.\,55 行 8 正确援引“per 28\textsuperscript{vam} hujus”）。}与切线成直角，所以 $\angle\mathrm{\Pi KZ}$ 为锐角，而 $\angle\mathrm{OAZ}$ 为直角；仿照命题 64\apollref{V.64} 的论证立即得到 $\gseg{AZ}<\gseg{ZK}$。同理，因为 $\angle\mathrm{XKZ}$ 为钝角，作 $\gseg{K\Upsilon}\perp\gseg{KZ}$ 必进入截线内，再过 $\Lambda$ 作切线 $\gseg{\xi\Lambda\tau}$，按命题 64\apollref{V.64} 得 $\gseg{ZK}<\gseg{Z\Lambda}$。连接 $\gseg{ZB}$ 并过 $\mathrm{B}$ 作切线 $\gseg{\gamma B\delta}$，因为 $\angle\gamma\mathrm{B\Delta}$ 为直角，所以 $\angle\gamma\mathrm{BZ}$ 为锐角，同理得 $\gseg{Z\Lambda}<\gseg{ZB}$。
+
+其次看弧段 $\gseg{B\Theta}$：引直线 $\gseg{ZM},\gseg{ZN}$。过 $\mathrm{M}$ 作切线 $\gseg{\delta M\tau}$ 与 $\mathrm{B}$ 处切线 $\gseg{\gamma B\delta}$ 交于 $\delta$。因为 $\gseg{B\Delta E}$ 过中心 $\Delta$ 且 $\gseg{B\delta},\gseg{\delta M}$ 是同一象限 $\gseg{B\Gamma}$ 的两条切线，根据命题 70\apollref{V.70} 有 $\gseg{B\delta}>\gseg{\delta M}$。另一方面，$\angle\delta\mathrm{BZ}$ 为钝角而 $\angle\delta\mathrm{MZ}$ 为锐角（因为按本卷命题 46 与命题 57，弧 $\gseg{B\Theta}$ 上 $\mathrm{M}$ 处的极小线段比 $\gseg{MZ}$ 更靠近顶点 $\Gamma$，所以 $\gseg{MZ}$ 偏向 $\delta$ 一侧），所以两个三角形中
+\[
+\gsq{\delta B}+\gsq{BZ}<\gsq{\delta M}+\gsq{MZ}.
+\]
+由 $\gseg{\delta B}>\gseg{\delta M}$ 立即推知 $\gseg{ZB}<\gseg{ZM}$。同理，作 $\mathrm{N}$ 处切线 $\gseg{\nu N\iota}$ 可证 $\gseg{ZM}<\gseg{ZN}$。再过 $\Theta$ 作切线 $\gseg{\Theta\iota}$ 交 $\gseg{\nu N\iota}$ 于 $\iota$：按本卷命题 28\apollref{V.28}，$\angle\iota\Theta\mathrm{Z}$ 为直角，而 $\angle\iota\mathrm{NZ}$ 为钝角，且根据命题 70\apollref{V.70} 有 $\gseg{N\iota}>\gseg{\iota\Theta}$，所以
+\[
+\gsq{\iota\Theta}+\gsq{\Theta Z}>\gsq{\iota N}+\gsq{NZ}\implies\gseg{\Theta Z}>\gseg{ZN}.
+\]
+由此证得：$\gseg{\Theta Z}$ 大于从 $\mathrm{Z}$ 引向弧 $\gseg{A\Theta}$ 的一切直线，而且越靠近它的直线长于越远离它的直线。
+
+再看另一侧弧段 $\gseg{\Theta\Gamma}$：引直线 $\gseg{Z\zeta},\gseg{Zo}$。在 $\Gamma$ 处作切线 $\gseg{\Gamma\Sigma}$，作 $\gseg{\Gamma\theta}\perp\gseg{\Gamma Z}$（进入截线内），过 $\zeta$ 作切线 $\gseg{\zeta\tau}$；因为 $\zeta$ 处极小线段比 $\gseg{Z\zeta}$ 更远离 $\Gamma$，所以 $\angle\tau\zeta\mathrm{Z}$ 为锐角，按命题 64\apollref{V.64} 立即得到 $\gseg{Z\Gamma}<\gseg{Z\zeta}$，而且弧 $\gseg{\Theta\Gamma}$ 上越靠近 $\gseg{Z\Gamma}$ 的直线短于越远离它的直线（所以 $\gseg{Z\zeta}<\gseg{Zo}$）。
+
+最后证明 $\gseg{Zo}<\gseg{Z\Theta}$。如果可能，先设 $\gseg{Zo}>\gseg{Z\Theta}$，在 $\gseg{Zo}$ 上截取 $\gseg{Z\rho}$ 使 $\gseg{Z\Theta}<\gseg{Z\rho}<\gseg{Zo}$，以 $\mathrm{Z}$ 为圆心、$\gseg{Z\rho}$ 为半径作圆弧 $\rho\alpha\beta$，它必交截线于 $\Theta,o$ 之间某点 $\alpha$。连接 $\gseg{Z\alpha}$，因为 $\gseg{Z\alpha}$ 比 $\gseg{Zo}$ 更远离 $\gseg{Z\Gamma}$，由刚才所证应有 $\gseg{Z\alpha}>\gseg{Zo}$；但 $\gseg{Z\alpha}=\gseg{Z\rho}<\gseg{Zo}$，矛盾。其次，如果设 $\gseg{Zo}=\gseg{Z\Theta}$，在二者之间引一条直线 $\gseg{Z\eta}$，则 $\gseg{Z\eta}>\gseg{Zo}=\gseg{Z\Theta}$；取 $\gseg{Z\iota}$ 使 $\gseg{Z\Theta}<\gseg{Z\iota}<\gseg{Z\eta}$，以 $\mathrm{Z}$ 为圆心、$\gseg{Z\iota}$ 为半径作圆弧 $\iota\kappa\nu$ 交截线于 $\Theta,\eta$ 之间某点 $\kappa$，连接 $\gseg{Z\kappa}$ 就得到 $\gseg{Z\iota}=\gseg{Z\kappa}>\gseg{Z\eta}$，同样矛盾。因此 $\gseg{Zo}<\gseg{Z\Theta}$。
+
+综上所述，$\gseg{Z\Theta}$ 大于从 $\mathrm{Z}$ 引向整个半椭圆 $\gseg{AB\Gamma}$ 的任何其他直线，而且在它两侧越靠近它的直线长于越远离它的直线。又 $\gseg{Z\Gamma}$ 是引向弧 $\gseg{\Gamma\Theta}$ 的最短直线，正如 $\gseg{ZA}$ 是引向弧 $\gseg{A\Theta}$ 的最短直线；而因为 $\mathrm{Z}$ 偏向 $\mathrm{A}$ 侧，$\gseg{Z\Gamma}>\gseg{ZA}$，所以 $\gseg{ZA}$ 是从 $\mathrm{Z}$ 引向整个半椭圆 $\gseg{AB\Gamma}$ 的全局最短直线，正如 $\gseg{Z\Theta}$ 是其全局最长直线。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop73}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.74
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.74}{椭圆渐屈线上一点（双法线）：跨短轴法线为全局极大，近顶点连线为全局极小}{Halley 1710, pp.\,55--57}
+\halleypage{55--57}%
+
+\begin{protasis}
+如果在椭圆长轴下方给定一点，从该点向对侧半椭圆恰好只能引出两条被主轴截出极小线段的直线，那么在这两条直线中，与短轴相交的那一条，是从该点引向该半椭圆的一切直线中最长的一条，而且在它两侧越靠近它的直线长于越远离它的直线；而其中最短的一条，则是从所给点连向较近顶点的直线。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、中心 $\Delta$、短轴 $\gseg{B\Delta E}$；椭圆渐屈线上一点 $\mathrm{Z}$ 及向长轴所作的垂线 $\gseg{ZN}\perp\gseg{A\Gamma}$（垂足 $\mathrm{N}$ 在 $\mathrm{A},\Delta$ 之间）；两条截出极小线段的直线：同侧象限 $\gseg{AB}$ 的拐点法线 $\gseg{ZH}$ 与跨短轴法线 $\gseg{Z\Theta}$；弧 $\gseg{AH}$ 上连线 $\gseg{ZA},\gseg{ZO},\gseg{Z\Pi},\gseg{ZT}$ 及反证圆弧 $\mathrm{I\Lambda M}$；弧 $\gseg{HB}$ 上连线 $\gseg{ZP},\gseg{Z\Xi}$ 及反证圆弧 $\mathrm{\Sigma X\Upsilon}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeventyFour
+  \caption{卷 V 命题 74：椭圆渐屈线上一点 $\mathrm{Z}$（两条法线：同侧拐点法线 $\gseg{ZH}$ 与跨短轴全局极大法线 $\gseg{Z\Theta}$），$\gseg{ZA}$ 仍为全局极小（Halley p.\,56 点标）}
+  \label{fig:V.74}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 是椭圆，其长轴为 $\gseg{A\Gamma}$、中心为 $\Delta$，作短轴 $\gseg{B\Delta E}\perp\gseg{A\Gamma}$；在长轴下方给定点 $\mathrm{Z}$，使从 $\mathrm{Z}$ 向半椭圆 $\gseg{AB\Gamma}$ 恰好只能引出两条截出极小线段的直线 $\gseg{ZH},\gseg{Z\Theta}$（其中 $\gseg{Z\Theta}$ 交于短轴 $\gseg{B\Delta E}$）。我断言：$\gseg{Z\Theta}$ 长于从 $\mathrm{Z}$ 引向半椭圆 $\gseg{AB\Gamma}$ 的任何其他直线，而且在它两侧越靠近它的直线长于越远离它的直线；而 $\gseg{ZA}$ 最短。
+
+从 $\mathrm{Z}$ 向长轴作垂线 $\gseg{ZN}$。显然 $\mathrm{N}$ 不能落在中心 $\Delta$ 上，因为按命题 53 与命题 54\apollref{V.53, V.54}，如果垂足落在中心上，那么除 $\gseg{ZN}$ 延长线本身外，要么不能再引其他法线（共 1 条），要么能对称引出另外两条等长法线（共 3 条），都与“恰有 2 条”矛盾。所以 $\mathrm{N}$ 落在 $\mathrm{A},\Delta$ 之间。进而必有 $\gseg{AN}>\frac{1}{2}p$，否则按本卷命题 50\apollref{V.50} 无法向象限 $\gseg{AB}$ 引出任何截出极小线段的直线。于是取点 $\mathrm{K}$ 使 $\gseg{\Delta K}:\gseg{KN}=\text{横直径}:\text{直边}$，在 $\gseg{\Delta A},\gseg{\Delta K}$ 之间作两个比例中项，仿照命题 66\apollref{V.66}\halleynote{Halley 1710 p.\,56 行 11 此处写作“in Prop.\,64\textsuperscript{ta} hujus”，实指该系列命题中的椭圆情形（命题 66）及命题 52。}与命题 52\apollref{V.52} 作出与 $\gseg{ZN}$ 比较的临界高。那么 $\gseg{ZN}$ 必等于该临界高：因为如果大于它，向 $\gseg{AB}$ 就引不出任何法线；如果小于它，按命题 52 可向 $\gseg{AB}$ 引出两条法线，再加命题 55 向 $\gseg{B\Gamma}$ 引出的第三条法线，共得三条，违背题设。
+
+既然向象限 $\gseg{AB}$ 恰好只能引出唯一一条截出极小线段的直线 $\gseg{ZH}$，那么从象限 $\gseg{AB}$ 其余各点向主轴所作的极小线段，都比连向 $\mathrm{Z}$ 的直线更远离顶点 $\mathrm{A}$。现在从 $\mathrm{Z}$ 引直线 $\gseg{ZA},\gseg{ZO},\gseg{Z\Pi}$ 至弧 $\gseg{AH}$，依命题 64 与命题 73\apollref{V.64, V.73} 的论证立刻可知 $\gseg{ZA}<\gseg{ZO}<\gseg{Z\Pi}$。
+
+再证明 $\gseg{Z\Pi}<\gseg{ZH}$。否则，先设 $\gseg{Z\Pi}=\gseg{ZH}$，在二者间引直线 $\gseg{ZT}$，那么由已证单调性得 $\gseg{ZT}>\gseg{Z\Pi}=\gseg{ZH}$。在 $\gseg{ZT}$ 上取 $\gseg{ZI}$ 使 $\gseg{ZH}<\gseg{ZI}<\gseg{ZT}$，以 $\mathrm{Z}$ 为圆心、$\gseg{ZI}$ 为半径作圆弧 $\mathrm{I\Lambda M}$，它必交弧 $\mathrm{TH}$ 于某点 $\Lambda$。连接 $\gseg{Z\Lambda}$，因为 $\gseg{Z\Lambda}$ 比 $\gseg{ZT}$ 更远离 $\gseg{AZ}$，必有 $\gseg{ZI}=\gseg{Z\Lambda}>\gseg{ZT}$，矛盾。同理可否证 $\gseg{ZH}<\gseg{Z\Pi}$。因此 $\gseg{ZH}$ 大于引向弧 $\gseg{AH}$ 的一切直线，而且越靠近 $\gseg{ZH}$ 的直线长于越远离它的直线，而 $\gseg{ZA}$ 最短。
+
+用完全相同的方法（仿照命题 67\apollref{V.67}）也可以证得：在弧 $\gseg{HB}$ 上，$\gseg{ZB}$ 大于从 $\mathrm{Z}$ 引向弧 $\gseg{HB}$ 的任何其他直线，越靠近 $\gseg{ZB}$ 的直线长于越远离它的直线；而且 $\gseg{ZH}$ 短于引向弧 $\gseg{HB}$ 的任何直线。确实，任引一条 $\gseg{ZP}$ 至弧 $\gseg{HB}$：如果设 $\gseg{ZP}=\gseg{ZH}$，在其间引 $\gseg{Z\Xi}$，则 $\gseg{Z\Xi}<\gseg{ZP}=\gseg{ZH}$；取 $\gseg{Z\Sigma}$ 使 $\gseg{Z\Xi}<\gseg{Z\Sigma}<\gseg{ZH}$，以 $\mathrm{Z}$ 为圆心、$\gseg{Z\Sigma}$ 为半径作圆弧 $\mathrm{\Sigma X\Upsilon}$ 交弧 $\mathrm{\Xi H}$ 于 $\mathrm{X}$，连接 $\gseg{ZX}$ 就得到 $\gseg{Z\Sigma}=\gseg{ZX}<\gseg{Z\Xi}$，矛盾。同理可否证 $\gseg{ZP}<\gseg{ZH}$。所以 $\gseg{ZB}$ 是象限 $\gseg{AB}$ 上的极大直线，并且沿整条象限 $\gseg{AHB}$ 严格递增。
+
+最后，因为点 $\mathrm{Z}$ 位于 $\angle\mathrm{A\Delta E}$ 内，且向另一象限 $\gseg{B\Gamma}$ 引出了被主轴截出极小线段的直线 $\gseg{Z\Theta}$\halleynote{Halley 1710（p.\,57）此处将 $\gseg{Z\Theta}$ 被长轴截出的极小线段误印作 $\gseg{\Theta\Delta}$，与椭圆中心字母 $\Delta$ 重名，本译文不另增未定义符号，直接译明其义。}，所以依前条命题 73\apollref{V.73} 的论证，$\gseg{Z\Theta}$ 是从 $\mathrm{Z}$ 引向象限 $\gseg{B\Gamma}$ 的一切直线中的极大者，在它两侧越靠近它的直线长于越远离它的直线。再结合前述 $\gseg{ZB}$ 是象限 $\gseg{AB}$ 的极大直线并沿 $\gseg{AB}$ 单调递增，可知 $\gseg{Z\Theta}$ 长于从 $\mathrm{Z}$ 引向整个半椭圆 $\gseg{AB\Gamma}$ 的任何其他直线，而且在它两侧越靠近它的直线长于越远离它的直线；而全局最短直线仍为 $\gseg{ZA}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop74}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.75
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.75}{椭圆渐屈线内一点（三条法线）：跨短轴极大法线严格大于同侧极大法线}{Halley 1710, pp.\,57--58}
+\halleypage{57--58}%
+
+\begin{protasis}
+如果在椭圆长轴下方给定一点，从该点可向对侧半椭圆引出三条被主轴截出极小线段的直线，其中两条落在短轴与该点同侧的象限，第三条落在短轴异侧的象限，那么落在异侧的第三条直线，大于夹在三条直线中间那条与较远顶点之间的所有其他直线，而且越靠近它的直线长于越远离它的直线；而在夹在中间那条与较近顶点之间的所有直线中，最靠近较近顶点的那一条最大，而且在它两侧越靠近它的直线长于越远离它的直线；并且在这两条极大直线之中，引向与所给点异侧的那一条严格大于另一条。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、中心 $\Xi$、短半轴 $\gseg{B\Xi}$；长轴下方渐屈线内部一点 $\mathrm{E}$（偏向 $\Gamma$ 侧）及垂线 $\gseg{EO}\perp\gseg{A\Gamma}$；三条截出极小线段的直线：同侧近顶点极大法线 $\gseg{EZ}$（交长轴于 $\Theta$）、同侧中间极小法线 $\gseg{E\Delta}$（交长轴于 $\Lambda$）、异侧全局极大法线 $\gseg{EH}$（交长轴于 $\mathrm{K}$）；纵坐标线 $\gseg{ZM},\gseg{HN}$；过 $\mathrm{Z}$ 平行于长轴的弦 $\gseg{ZXP\Pi}$（交 $\gseg{EO}$ 延长线于 $\mathrm{X}$、交短轴于 $\mathrm{P}$、再交椭圆于 $\Pi$）；辅助连线 $\gseg{E\Pi}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeventyFive
+  \caption{卷 V 命题 75：椭圆渐屈线内一点 $\mathrm{E}$ 的三条上弧法线——跨短轴全局极大 $\gseg{EH}$ 严格大于同侧局部极大 $\gseg{EZ}$，二者之间为局部极小 $\gseg{E\Delta}$（Halley p.\,57 点标）}
+  \label{fig:V.75}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 是椭圆，其长轴为 $\gseg{A\Gamma}$、中心为 $\Xi$，作短半轴 $\gseg{B\Xi}\perp\gseg{A\Gamma}$；在长轴下方偏向 $\Gamma$ 侧给定点 $\mathrm{E}$，从 $\mathrm{E}$ 向半椭圆 $\gseg{AB\Gamma}$ 引出三条截出极小线段的直线 $\gseg{EH},\gseg{EZ},\gseg{E\Delta}$，其中 $\gseg{EZ},\gseg{E\Delta}$ 在短轴与 $\mathrm{E}$ 同侧（交轴于 $\Theta,\Lambda$），$\gseg{EH}$ 在短轴异侧（交轴于 $\mathrm{K}$）。我断言：$\gseg{EH}$ 是从 $\mathrm{E}$ 引向整个半椭圆 $\gseg{AB\Gamma}$ 的全局极大直线，而且在弧 $\gseg{A\Delta}$ 内在它两侧越靠近它的直线长于越远离它的直线。
+
+先看各局部弧段：因为 $\gseg{\Delta\Lambda}$ 与 $\gseg{Z\Theta}$ 均为极小线段，所以用我们在命题 72\apollref{V.72}（对抛物线与双曲线）中所用的方法（结合命题 70）可知，$\gseg{EZ}$ 是从 $\mathrm{E}$ 引向弧 $\gseg{\Gamma\Delta}$ 的一切直线中的极大者，而且在它两侧越靠近它的直线长于越远离它的直线。同样，因为 $\gseg{\Delta\Lambda}$ 与 $\gseg{HK}$ 均为极小线段，用前条命题 73--74\apollref{V.73, V.74}（及命题 70--71）的方法可知，$\gseg{EH}$ 长于从 $\mathrm{E}$ 引向弧 $\gseg{A\Delta}$ 的一切直线，而且在它两侧越靠近它的直线长于越远离它的直线。
+
+下面证明两条极大直线的大小关系：$\gseg{EH}>\gseg{EZ}$。从三点 $\mathrm{Z}$、$\mathrm{H}$、$\mathrm{E}$ 分别向长轴作垂线 $\gseg{ZM}$、$\gseg{HN}$、$\gseg{EO}$。根据本卷命题 15\apollref{V.15}（及命题 10），因为 $\gseg{Z\Theta}$、$\gseg{HK}$ 均为极小线段，所以
+\[
+\gseg{M\Xi}:\gseg{M\Theta}=\text{横直径}:\text{直边}=\gseg{N\Xi}:\gseg{NK}.
+\]
+又因为点 $\mathrm{O}$ 落在 $\Theta$ 与 $\Xi$ 之间，所以 $\gseg{OM}<\gseg{\Xi M}$ 且 $\gseg{ON}>\gseg{\Xi N}$，由此得严格不等比链：
+\[
+\gseg{OM}:\gseg{M\Theta}<\gseg{\Xi M}:\gseg{M\Theta}=\gseg{\Xi N}:\gseg{NK}<\gseg{ON}:\gseg{NK}.
+\]
+两边取分比（由 $\gseg{OM}=\gseg{O\Theta}+\gseg{\Theta M}$ 与 $\gseg{ON}=\gseg{OK}+\gseg{KN}$），立即得到
+\[
+\gseg{O\Theta}:\gseg{\Theta M}<\gseg{OK}:\gseg{KN}.
+\]
+然而由相似直角三角形可知 $\gseg{O\Theta}:\gseg{\Theta M}=\gseg{EO}:\gseg{ZM}$ 且 $\gseg{OK}:\gseg{KN}=\gseg{EO}:\gseg{HN}$，所以
+\[
+\gseg{EO}:\gseg{ZM}<\gseg{EO}:\gseg{HN}\implies\gseg{ZM}>\gseg{HN}.
+\]
+这就表明：过 $\mathrm{Z}$ 作平行于长轴 $\gseg{A\Gamma}$ 的水平弦 $\gseg{ZP\Pi}$（交椭圆另一象限于 $\Pi$，交短轴于 $\mathrm{P}$），其高度高于点 $\mathrm{H}$，所以点 $\Pi$ 比点 $\mathrm{H}$ 更远离顶点 $\mathrm{A}$（即 $\Pi$ 落在弧 $\gseg{BH}$ 内部，在 $\Delta$ 与 $\mathrm{H}$ 之间）。
+
+延长垂线 $\gseg{EO}$ 交弦 $\gseg{Z\Pi}$ 于 $\mathrm{X}$。因为 $\gseg{ZP}=\gseg{P\Pi}$ 且 $\mathrm{X}$ 在 $\mathrm{Z},\mathrm{P}$ 之间，必有 $\gseg{\Pi X}>\gseg{XZ}$。又 $\gseg{EX}$ 是两个直角三角形 $\triangle\mathrm{EXZ}$ 与 $\triangle\mathrm{EX\Pi}$ 的公共直角边（$\gseg{EX}\perp\gseg{Z\Pi}$），所以斜边 $\gseg{E\Pi}>\gseg{EZ}$。另一方面，$\Pi$ 落在弧 $\gseg{A\Delta}$ 内，而已经证得 $\gseg{EH}$ 是弧 $\gseg{A\Delta}$ 上的极大直线，因此 $\gseg{EH}>\gseg{E\Pi}>\gseg{EZ}$。由此彻底证得：$\gseg{EH}$ 是从 $\mathrm{E}$ 引向整个半椭圆 $\gseg{AB\Gamma}$ 的全局极大线段，而且各弧段上的单调性恰如命题所述。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop75}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.76
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.76}{椭圆短轴延长线上无斜法线时，短轴连线为全局极大}{Halley 1710, p.\,58}
+\halleypage{58}%
+
+\begin{protasis}
+如果从给定点向椭圆长轴所作的垂线恰好落在截线中心上，而且除该垂线延长线外，无法从该点向对侧椭圆两个象限引出任何其他被主轴截出极小线段的直线，那么在从所给点引向截线的一切直线中，该垂线的延长线（沿短轴）最长，而且越靠近它的直线长于越远离它的直线。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、中心 $\Delta$；短轴延长线上给定一点 $\mathrm{E}$，其向长轴所作的垂线 $\gseg{E\Delta}$ 延长至对侧短轴顶点 $\mathrm{B}$（且根据命题 53 不能另作斜法线）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeventySix
+  \caption{卷 V 命题 76：椭圆短轴延长线上无斜法线时（命题 53），短轴连线 $\gseg{EB}$ 为全局极大（Halley p.\,58 点标）}
+  \label{fig:V.76}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 是椭圆，其长轴为 $\gseg{A\Gamma}$、中心为 $\Delta$，给定点 $\mathrm{E}$ 在短轴延长线上，从 $\mathrm{E}$ 向中心所作的垂线 $\gseg{E\Delta}$ 延长交椭圆于 $\mathrm{B}$，且除 $\gseg{B\Delta}$ 外，不可能从 $\mathrm{E}$ 向象限 $\gseg{B\Gamma}$ 引出任何截出极小线段的直线。我断言：$\gseg{EB}$ 是从 $\mathrm{E}$ 引向截线的最长直线，而且越靠近它的直线长于越远离它的直线。
+
+因为无法从 $\mathrm{E}$ 向象限 $\gseg{B\Gamma}$ 引出任何截出极小线段的直线，按本卷命题 53\apollref{V.53}，从 $\mathrm{E}$ 引向象限 $\gseg{B\Gamma}$ 的任意直线，其曲线端点所作的极小线段都比该直线更远离顶点 $\Gamma$。于是依次作切线，完全沿用命题 72\apollref{V.72} 的切线不等式论证（结合命题 70），立刻可证得 $\gseg{EB}$ 大于从 $\mathrm{E}$ 引向截线的任何其他直线，而且越靠近它的直线长于越远离它的直线。
+\end{apollproof}
+
+\leanref{Apollonius.Book5.Prop76}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 V.77
+% -----------------------------------------------------------------------------
+\begin{apollprop}{V.77}{椭圆短轴上存在斜法线时，该斜法线为所在象限的全局极大}{Halley 1710, p.\,58}
+\halleypage{58}%
+
+\begin{protasis}
+如果从给定点向椭圆长轴所作的垂线落在截线中心上，而且可以从该点向对侧椭圆的任一象限引出另一条被主轴截出极小线段的直线，那么这条斜法线是从所给点引向该象限的一切直线中最长的一条，而且在它两侧越靠近它的直线长于越远离它的直线。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆 $\gseg{AB\Gamma}$，长轴 $\gseg{A\Gamma}$、中心 $\Delta$；长轴下方且在短轴延长线上的给定点 $\mathrm{E}$（垂线 $\gseg{E\Delta}$ 过中心 $\Delta$）；向象限 $\gseg{\Gamma B}$ 引出的斜法线 $\gseg{EHZ}$（交长轴于 $\mathrm{H}$，且按对称性向另一象限 $\gseg{AB}$ 也有等长的对称斜法线）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFivePropSeventySeven
+  \caption{卷 V 命题 77：椭圆短轴上存在斜法线 $\gseg{EHZ}$ 时（命题 54），$\gseg{EZ}$ 为象限 $\gseg{\Gamma B}$ 的全局极大（Halley p.\,58 点标）}
+  \label{fig:V.77}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB\Gamma}$ 是椭圆，其长轴为 $\gseg{A\Gamma}$、中心为 $\Delta$；在长轴下方给定点 $\mathrm{E}$，其向长轴所作的垂线 $\gseg{E\Delta}$ 落在中心上，并可从 $\mathrm{E}$ 向象限 $\gseg{\Gamma B}$ 引出另一条截出极小线段的直线 $\gseg{EHZ}$。我断言：$\gseg{EZ}$ 大于从 $\mathrm{E}$ 引向象限 $\gseg{\Gamma B}$ 的任何其他直线，而且在它两侧越靠近它的直线长于越远离它的直线。
+
+因为 $\gseg{B\Delta}$ 与 $\gseg{ZH}$ 是两条延长后交于点 $\mathrm{E}$ 的极小线段，所以根据本卷命题 46\apollref{V.46}：从弧 $\gseg{\Gamma Z}$ 上各点所作的极小线段，交主轴的位置都比连接该点与 $\mathrm{E}$ 的直线更远离顶点 $\Gamma$；而从弧 $\gseg{BZ}$ 上各点所作的极小线段，交主轴的位置都比连接该点与 $\mathrm{E}$ 的直线更靠近顶点 $\Gamma$。既然已经得出这一两侧极小线段的分布规律，就可以完全仿照命题 72\apollref{V.72} 借助切线（并配合命题 70）的论证，立刻证得 $\gseg{EZ}$ 大于从 $\mathrm{E}$ 引向象限 $\gseg{\Gamma B}$ 的任何其他直线，而且在它两侧越靠近它的直线长于越远离它的直线。
+\end{apollproof}
+
+\begin{modernnote}[第五卷全卷收束 · 极大极小、法线与渐屈线的古典巅峰]
+至此，阿波罗尼奥斯以 77 条环环相扣、密不透风的几何命题，在没有坐标解析几何与微积分的时代，独自建起了一座完整的\textbf{平面曲率与极值理论大厦}：
+\begin{enumerate}[itemsep=1pt, topsep=3pt, parsep=0pt]
+  \item \textbf{二次距离差公式与轴上极值（命题 1--26）}：通过“距顶点距离与半直边（现代称半通径或半正焦弦）之比”精确写出轴上任意点至曲线动点的距离平方差，从而在不求导的情况下，纯几何地界定了极小线段与极大线段，并发现主轴上离顶点 $p/2$ 处（曲率中心首点）的临界分岔；
+  \item \textbf{法线正交性、法线角单调性与多法线相交结构（命题 27--48）}：证明极小/极大线段必与切线正交（即现代意义下的\emph{法线}），揭示法线与主轴夹角的单调律，并分析曲线上两到三条法线交点的分布区域；
+  \item \textbf{渐屈线分界方程（命题 49--54）}：给出平面上决定“向对侧可引 $0,1,2$（椭圆 $1,2,3$）条法线”的精确临界曲线——即圆锥曲线的\textbf{渐屈线（曲率中心轨迹）}，并附阿拉伯译者关于“求两比例中项”的立体几何旁注；
+  \item \textbf{阿波罗尼奥斯等轴双曲线作图法（命题 55--63）}：针对平面所有区域给出统一的高次作图算法，证明过任意点的法线足点均由原曲线与一条唯一确定的等轴双曲线求交得到；
+  \item \textbf{全局极值与距离函数单调图景（命题 64--77）}：以同心圆夹逼（处理曲率中心水平拐点）与相交切线段不等式（命题 68--71）收官，彻底分类了平面上一切点至圆锥曲线的最短距离、局部极值与全局最长距离。
+\end{enumerate}
+这套内蕴于综合几何的极值与曲率理论，近两千年后才由惠更斯（1673 年《摆钟论》）及牛顿、莱布尼茨以微积分重获；本卷借萨比特阿拉伯译本与埃德蒙·哈雷 1710 年校本完整传世，堪称古代数学分析精神的最高典范。
+\end{modernnote}
+
+\leanref{Apollonius.Book5.Prop77}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

@@ -1,0 +1,319 @@
+% =============================================================================
+% book/public_chapters/book8_props_11_18_scholion.tex
+% 第八卷（已佚 · 哈雷 1710 重构本）：命题 11--18 与平面二次面积贴合附注（Scholion）
+% 100% 纯公有领域直译（主据 Halley 1710 Liber Octavus Restitutus, pp. 145--154）
+% =============================================================================
+
+\section{共轭直径差、积、平方和差与夹角作图（命题 11--18）}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.11
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.11}{作图题：已知双曲线横轴与直边，求作差等于给定线段的一对共轭直径}{Halley 1710, pp.\,145--146}
+\halleypage{145--146}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作一对共轭直径的位置与长度，使其长度之差等于给定的线段。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$、延长段 $\gseg{\Gamma\Delta}=d+p$；轴点 $\mathrm{P}$（满足 $\gseg{\Gamma\Delta}:\text{差}=\tfrac{1}{2}\text{差}:\gseg{\Theta P}$）及垂足 $\mathrm{M}$（满足 $2\gseg{\Theta P}:\gseg{P\Xi}=\gseg{P\Xi}:\gseg{\Xi M}$）。图（b）为命题 9 与命题 11 的垂直平分线统一求长捷法（$\gseg{T\Upsilon}=\sqrt{|d^2-c^2|}$，$\gseg{TP}$ 为给定差，$\gseg{\Pi T}$ 为给定和）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropEleven
+  \caption{卷 VIII 命题 11：双曲线由给定共轭直径之差经点 $\mathrm{P}$ 定位点 $\mathrm{M}$（a）及垂直平分线统一求长捷法（b）（Halley p.\,146 点标）}
+  \label{fig:VIII.11}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析}：沿用双曲线前图，由卷 VII 命题 9\apollref{VII.9} 与 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\Delta}$ 可知，
+\[
+\gseg{\Gamma\Delta} : \gseg{M\Xi} = (\text{差})^2 : \bigl(\gseg{M\Xi} - \sqrt{\grect{NM}{M\Xi}}\bigr)^2.
+\]
+展开右端后项并提取公因子 $\gseg{M\Xi}$，注意到 $\gseg{M\Xi}+\gseg{MN}=2\gseg{\Theta M}$，消去 $\gseg{M\Xi}$ 并取半就得到
+\[
+\gseg{\Gamma\Delta} : (\text{差}) = \tfrac{1}{2}(\text{差}) : \bigl(\gseg{\Theta M} - \sqrt{\grect{NM}{M\Xi}}\bigr).
+\]
+记此第四比例项为 $\gseg{\Theta P}$（点 $\mathrm{P}$ 落在 $\Theta$ 与 $\mathrm{M}$ 之间），那么点 $\mathrm{P}$ 唯一已知，且 $\gseg{MP}=\sqrt{\grect{NM}{M\Xi}}$，也就是 $\gseg{MN}:\gseg{MP}=\gseg{MP}:\gseg{M\Xi}$。两次应用分比与更比（注意到 $\gseg{P\Xi}-\gseg{PN}=2\gseg{\Theta P}$），就得到
+\[
+2\gseg{\Theta P} : \gseg{P\Xi} = \gseg{P\Xi} : \gseg{\Xi M},
+\]
+从而 $\gseg{\Xi M}$ 与垂足 $\mathrm{M}$ 唯一确定。
+
+\textbf{综合（作图）}：作第四比例项 $\gseg{\Theta P}$ 满足 $\gseg{\Gamma\Delta}:\text{差}=\tfrac{1}{2}\text{差}:\gseg{\Theta P}$，从中心 $\Theta$ 截取在横轴上；再作第三比例项 $\gseg{\Xi M}$ 满足 $2\gseg{\Theta P}:\gseg{P\Xi}=\gseg{P\Xi}:\gseg{\Xi M}$，由此定出垂足 $\mathrm{M}$，在 $\mathrm{M}$ 处作垂线 $\gseg{M\Lambda}$ 并依照命题 5 完成其余作图。
+
+\textbf{兼解命题 9（和）与命题 11（差）的垂直平分线捷法（图（b））}：另据命题 9 所证，“共轭直径之和与差之积”等于 $\grect{A\Gamma}{\Gamma\delta}$，因此可由差直接求出其和，反之亦然。更简捷的做法是：在任意直线 $\gseg{\Pi P}$ 上作垂线 $\gseg{T\Upsilon}=\sqrt{|d^2-c^2|}$；如果给定差，就在 $\mathrm{T}$ 右侧截取 $\gseg{TP}=\text{差}$，连接 $\gseg{P\Upsilon}$ 并作其垂直平分线 $\gseg{\Phi\Sigma}$ 交直线于 $\Sigma$，那么 $\gseg{\Sigma P},\gseg{\Sigma T}$ 就等于所求两共轭直径（因为 $\gseg{\Sigma P}=\gseg{\Sigma\Upsilon}$，所以 $\gsq{\Sigma P}-\gsq{\Sigma T}=\gsq{T\Upsilon}=|d^2-c^2|$ 且 $\gseg{\Sigma P}-\gseg{\Sigma T}=\gseg{TP}$）。如果给定和，就在 $\mathrm{T}$ 左侧截取 $\gseg{\Pi T}=\text{和}$，连接 $\gseg{\Pi\Upsilon}$ 并作其垂直平分线 $\gseg{X\Sigma}$ 交直线于 $\Sigma$，那么 $\gseg{\Pi\Sigma},\gseg{\Sigma T}$ 就是所求两共轭直径。
+
+\textbf{限定条件}：根据卷 VII 命题 27\apollref{VII.27}，给定的共轭直径之差必须小于两主轴之差。
+
+\textbf{推论}：由此显然可见，如果多条形状各异的双曲线，它们的“横轴平方与特征图形之差”（即两主轴平方差）彼此相等，那么凡是取长度相等的直径，它们各自的共轭直径也必然彼此相等。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.12
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.12}{作图题：已知椭圆主轴与直边，求作差等于给定线段的一对共轭直径}{Halley 1710, pp.\,147--148}
+\halleypage{147--148}%
+
+\begin{protasis}
+已知椭圆的长轴及其直边，求作一对共轭直径的位置与长度，使其长度之差等于给定的线段。
+\end{protasis}
+
+\begin{geomobjects}
+图（a）：椭圆同源线端点 $\mathrm{N},\Xi$、轴点 $\mathrm{O}$（满足 $\gseg{\Gamma\delta}:\text{差}=\tfrac{1}{2}\text{差}:\gseg{\Theta O}$），短轴延长线点 $\mathrm{X}$（$\gseg{\Theta X}=\gseg{O\Xi}$），圆弧交长轴于 $\mathrm{M},\mu$。图（b）：兼解命题 10（和 $\gseg{B\Theta}$）与命题 12（差 $\gseg{ZB}$）的双圆捷法构图 $\mathrm{A\Gamma B\Delta}$ 及希波克拉底月牙 $\mathrm{A\Delta B\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropTwelve
+  \caption{卷 VIII 命题 12：椭圆由给定共轭直径之差定位垂足 $\mathrm{M},\mu$（a）及双圆与希波克拉底月牙统一捷法（b）（Halley pp.\,147--148 点标）}
+  \label{fig:VIII.12}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析与综合（图（a））}：沿用椭圆前图，由卷 VII 命题 9\apollref{VII.9} 与 $\gsq{A\Gamma}=\grect{\Gamma N}{\Gamma\delta}$ 可推得
+\[
+\gseg{\Gamma\delta} : (\text{差}) = \tfrac{1}{2}(\text{差}) : \bigl(\gseg{\Theta\Xi} - \sqrt{\grect{NM}{M\Xi}}\bigr).
+\]
+记此第四比例项为 $\gseg{\Theta O}$（从中心 $\Theta$ 朝 $\Xi$ 方向截取），那么残段 $\gseg{\Xi O}=\sqrt{\grect{NM}{M\Xi}}=\sqrt{\gsq{\Theta\Xi}-\gsq{\Theta M}}$（《几何原本》卷 II 命题 5\euclidref{II.5}），即 $\gsq{\Theta M}=\gsq{\Theta\Xi}-\gsq{O\Xi}$。
+
+\textbf{作图}：按 $\gseg{\Gamma\delta}:\text{差}=\tfrac{1}{2}\text{差}:\gseg{\Theta O}$ 定出点 $\mathrm{O}$；在短轴延长线上截取 $\gseg{\Theta X}=\gseg{O\Xi}$；以 $\mathrm{X}$ 为圆心、$\gseg{\Theta\Xi}$ 为半径作圆弧，交长轴于距中心等距的两点 $\mathrm{M},\mu$；在 $\mathrm{M}$ 或 $\mu$ 处作纵坐标垂线 $\gseg{M\Lambda}$，即可依前法求得所求共轭直径（其合理性由上述分析及《几何原本》卷 I 命题 47\euclidref{I.47} 显然成立）。
+
+\textbf{限定条件}：根据卷 VII 命题 27\apollref{VII.27}，给定差值不得大于椭圆长短两轴之差，否则点 $\mathrm{M}$ 落在长轴之外，问题无解。
+
+\textbf{兼解命题 10（和）与命题 12（差）的双圆优雅捷法（图（b））}：取 $\gseg{AP}=\tfrac{1}{2}\sqrt{d^2+c^2}$（于是直径 $\gseg{AB}=\sqrt{d^2+c^2}$），以 $\mathrm{P}$ 为圆心、$\gseg{AP}$ 为半径作圆 $\mathrm{A\Gamma B\Delta}$，作垂直直径 $\gseg{\Gamma P\Delta}\perp\gseg{AB}$：
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item \textbf{已知差（命题 12）}：以 $\Delta$ 为圆心、$\gseg{\Delta A}$ 为半径作象限弧 $\mathrm{AZB}$（其圆周角始终等于 $135^\circ$，根据《几何原本》卷 III 命题 20\euclidref{III.20}）；在此弧内作弦 $\gseg{ZB}$ 等于给定差值，延长 $\gseg{BZ}$ 交半圆 $\mathrm{A\Gamma B}$ 于 $\mathrm{H}$。因为 $\angle\mathrm{AHB}=90^\circ$（《几何原本》卷 III 命题 31\euclidref{III.31}）且 $\angle\mathrm{HZA}=180^\circ-135^\circ=45^\circ$，所以 $\gseg{AH}=\gseg{HZ}$，从而 $\gseg{BH},\gseg{HZ}$ 之差恰好为 $\gseg{ZB}$，且 $\gsq{BH}+\gsq{HZ}=\gsq{BH}+\gsq{AH}=\gsq{AB}=d^2+c^2$，因此 $\gseg{BH},\gseg{HZ}$ 就是所求两共轭直径；
+  \item \textbf{已知和（命题 10）}：以 $\Gamma$ 为圆心、$\gseg{\Gamma A}$ 为半径作圆弧 $\mathrm{A\Theta B}$（其圆周角始终等于 $45^\circ$，根据《几何原本》卷 III 命题 20\euclidref{III.20}）；作弦 $\gseg{B\Theta}$ 等于给定和值，交圆 $\mathrm{A\Gamma B}$ 于 $\mathrm{H}$。因为 $\angle\mathrm{AHB}=90^\circ$ 且 $\angle\mathrm{A\Theta H}=45^\circ$，所以 $\gseg{\Theta H}=\gseg{HA}$，从而 $\gseg{\Theta H},\gseg{HB}$ 之和恰好为 $\gseg{B\Theta}$，且 $\gsq{\Theta H}+\gsq{HB}=\gsq{AB}=d^2+c^2$，因此 $\gseg{\Theta H},\gseg{HB}$ 就是所求两共轭直径。
+\end{itemize}
+
+\textbf{推论与哈雷附记（希波克拉底月牙）}：凡是两主轴平方和相等的不同椭圆，等长直径必配有等长的共轭直径。顺带指出：正如希波克拉底月牙 $\mathrm{A\Delta B\Gamma}$ 的面积等于正方形 $\gsq{AP}$，如果作直径 $\gseg{E\Gamma K}\parallel\gseg{AB}$，那么曲边图形 $\mathrm{AEKBA}$ 等于正方形 $\gsq{E\Gamma}$，也就是等于希波克拉底月牙 $\mathrm{A\Delta B\Gamma}$ 的两倍，从而曲边图形 $\mathrm{E\Gamma HA}$ 恰好等于半月牙 $\mathrm{AH\Gamma A}$。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.13
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.13}{作图题：已知双曲线横轴与直边，求作所围矩形等于给定矩形的一对共轭直径}{Halley 1710, pp.\,148--149}
+\halleypage{148--149}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作一对共轭直径的长度与位置，使二者所围成的矩形等于给定的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线同源线端点 $\mathrm{N},\Xi$、延长段 $\gseg{\Gamma\Delta}=d+p$；在共轭轴（竖轴）上从中心 $\Theta$ 截取宽度 $\gseg{\Theta O}$（使 $\grect{\Gamma\Delta}{\Theta O}$ 等于给定矩形）；连接 $\gseg{O\Xi}$，在横轴延长线上截取 $\gseg{\Theta M}=\gseg{O\Xi}$；纵坐标线 $\gseg{M\Lambda}$ 及所求共轭直径 $\gseg{BK},\gseg{ZH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropThirteen
+  \caption{卷 VIII 命题 13：双曲线由给定共轭直径乘积矩形经直角三角形 $\triangle\Theta\mathrm{O\Xi}$ 定位 $\gseg{\Theta M}=\gseg{O\Xi}$（Halley p.\,148 点标）}
+  \label{fig:VIII.13}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析}：沿用双曲线前图，由卷 VII 命题 10\apollref{VII.10} 与 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\Delta}$ 并消去公因子 $\gseg{N\Gamma}$，立即得到
+\[
+\grect{\Gamma\Delta}{\sqrt{\grect{NM}{M\Xi}}} = \grect{BK}{ZH} = \text{给定矩形}.
+\]
+将给定矩形贴合到已知线段 $\gseg{\Gamma\Delta}=d+p$ 上，所得宽度 $\gseg{\Theta O}$ 唯一已知，且满足 $\gsq{\Theta O}=\grect{NM}{M\Xi}$。根据《几何原本》卷 II 命题 6\euclidref{II.6}，$\grect{NM}{M\Xi}=\gsq{\Theta M}-\gsq{\Theta\Xi}$，所以
+\[
+\gsq{\Theta M} = \gsq{\Theta O} + \gsq{\Theta\Xi},
+\]
+从而 $\gseg{\Theta M}$ 与垂足 $\mathrm{M}$ 唯一确定。
+
+\textbf{综合（作图）}：将给定矩形贴合到 $\gseg{\Gamma\Delta}=d+p$ 上得到宽度 $\gseg{\Theta O}$，截取在共轭轴（过 $\Theta$ 垂直于横轴）上；连接斜边 $\gseg{O\Xi}$；在横轴延长线上截取 $\gseg{\Theta M}=\gseg{O\Xi}$；在 $\mathrm{M}$ 处作垂线 $\gseg{M\Lambda}$ 并依照前法完成作图，就得到所求共轭直径（由上述分析及《几何原本》卷 I 命题 47\euclidref{I.47} 显然成立）。根据卷 VII 命题 28\apollref{VII.28}，给定矩形不得小于两主轴所围成的矩形。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.14
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.14}{作图题：已知椭圆主轴与直边，求作所围矩形等于给定矩形的一对共轭直径}{Halley 1710, pp.\,149--150}
+\halleypage{149--150}%
+
+\begin{protasis}
+同理，已知椭圆的主轴及其直边，求作一对共轭直径的长度与位置，使二者所围成的矩形等于给定的矩形。
+\end{protasis}
+
+\begin{geomobjects}
+图（a）：椭圆同源线端点 $\mathrm{N},\Xi$、短轴延长线上截取宽度 $\gseg{\Theta\Pi}$（使 $\grect{\Gamma\delta}{\Theta\Pi}$ 等于给定矩形），以 $\Pi$ 为圆心、$\gseg{\Theta\Xi}$ 为半径作圆弧交长轴于 $\mathrm{M},\mu$。图（b）：由乘积矩形直接求长的直角三角形与半圆捷法构图 $\mathrm{AB\Gamma\Delta EZH}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropFourteen
+  \caption{卷 VIII 命题 14：椭圆由给定共轭直径乘积矩形定位垂足 $\mathrm{M},\mu$（a）及和差求长捷法（b）（Halley pp.\,149--150 点标）}
+  \label{fig:VIII.14}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析与综合（图（a））}：同理根据卷 VII 命题 10\apollref{VII.10} 与 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\delta}$，得到 $\grect{\Gamma\delta}{\sqrt{\grect{NM}{M\Xi}}}=\text{给定矩形}$。将给定矩形贴合到已知差段 $\gseg{\Gamma\delta}=d-p$ 上得到宽度 $\gseg{\Theta\Pi}$，于是 $\gsq{\Theta\Pi}=\grect{NM}{M\Xi}=\gsq{\Theta\Xi}-\gsq{\Theta M}$（《几何原本》卷 II 命题 5\euclidref{II.5}），即 $\gsq{\Theta M}=\gsq{\Theta\Xi}-\gsq{\Theta\Pi}$。
+
+\textbf{作图}：将宽度 $\gseg{\Theta\Pi}$ 截取在短轴延长线上；以 $\Pi$ 为圆心、$\gseg{\Theta\Xi}$ 为半径作圆弧，交长轴于两点 $\mathrm{M},\mu$；在 $\mathrm{M}$ 或 $\mu$ 处作纵坐标垂线 $\gseg{M\Lambda}$，即可依前法求得所求共轭直径。
+
+\textbf{限定条件}：根据卷 VII 命题 28 与命题 12\apollref{VII.28}\apollref{VII.12}，给定矩形不得小于两主轴所围成的矩形，也不得大于等共轭直径所围成的正方形（即两主轴平方和的一半 $\tfrac{1}{2}(d^2+c^2)$）。
+
+\textbf{另法（图（b）和差捷法）}：设 $\gseg{AB}=\sqrt{d^2+c^2}$，过 $\mathrm{B}$ 作垂线 $\gseg{B\Gamma}=\sqrt{2\cdot\text{给定矩形}}$；以 $\mathrm{B}$ 为圆心、$\gseg{B\Gamma}$ 为半径作弧 $\Gamma\mathrm{E}$，与以 $\gseg{AB}$ 为直径（圆心为 $\Delta$）的半圆弧交于 $\mathrm{E}$，连接 $\gseg{A\Gamma},\gseg{AE}$。根据《几何原本》卷 II 命题 4 与命题 7\euclidref{II.4}\euclidref{II.7}，$\gseg{A\Gamma}=\sqrt{d^2+c^2+2\text{矩形}}=d'+c'$ 且 $\gseg{AE}=\sqrt{d^2+c^2-2\text{矩形}}=|d'-c'|$。在 $\gseg{A\Gamma}$ 上截取 $\gseg{AZ}=\gseg{AE}$，平分 $\gseg{Z\Gamma}$ 于 $\mathrm{H}$，那么 $\gseg{AH}$ 为较长共轭直径，$\gseg{H\Gamma}$ 为较短共轭直径。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.15
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.15}{作图题：已知双曲线横轴与直边，求作平方和等于给定面积的一对共轭直径}{Halley 1710, p.\,150}
+\halleypage{150}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作一对共轭直径的位置与长度，使其两正方形之和等于给定的面积。
+\end{protasis}
+
+\begin{geomobjects}
+图（a）：双曲线同源线端点 $\mathrm{N},\Xi$、和段 $\gseg{\Gamma\Delta}=d+p$、由贴合直接所得的 $\gseg{\Theta M}$ 及平行共轭直径 $\gseg{BK},\gseg{ZH}$；图（b）：命题 16 的椭圆对应构图。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropFifteenSixteen
+  \caption{卷 VIII 命题 15 与 16：双曲线给定平方和（a）与椭圆给定平方差（b）直接面积贴合定位 $\gseg{\Theta M}$（Halley pp.\,150--151 点标）}
+  \label{fig:VIII.15}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{分析与综合（图（a））}：根据卷 VII 命题 11\apollref{VII.11}，有 $\gsq{A\Gamma}:(\gsq{BK}+\gsq{ZH})=\gseg{N\Gamma}:(\gseg{NM}+\gseg{M\Xi})=\gseg{N\Gamma}:2\gseg{\Theta M}$。代入 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\Delta}$ 并消去 $\gseg{N\Gamma}$，立刻得到
+\[
+\grect{\Gamma\Delta}{2\gseg{\Theta M}} = \gsq{BK} + \gsq{ZH} = \text{给定平方和}.
+\]
+因此，只需将\textbf{给定平方和的一半}贴合到已知线段 $\gseg{\Gamma\Delta}=d+p$ 上，所得的宽度就等于 $\gseg{\Theta M}$。从中心 $\Theta$ 将该宽度截取在横轴延长线上以定出点 $\mathrm{M}$，再依照前法在 $\mathrm{M}$ 处作垂线 $\gseg{M\Lambda}$，即可求得所求共轭直径。
+
+\textbf{限定条件}：给定平方和不得小于双曲线两主轴的平方和（即 $\gsq{A\Gamma}+\text{特征图形}(\gseg{A\Gamma})=\grect{A\Gamma}{\Gamma\Delta}$）。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.16
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.16}{作图题：已知椭圆主轴与直边，求作平方差等于给定面积的一对共轭直径}{Halley 1710, pp.\,150--151}
+\halleypage{150--151}%
+
+\begin{protasis}
+已知椭圆的主轴及其直边，求作一对共轭直径的长度与位置，使其两正方形之差等于给定的面积。
+\end{protasis}
+
+\begin{apollproof}[作毕]
+\textbf{分析与综合（见图~\ref{fig:VIII.15}（b））}：根据卷 VII 命题 14\apollref{VII.14} 与 $\gsq{A\Gamma}=\grect{N\Gamma}{\Gamma\delta}$，立刻得到
+\[
+\grect{\Gamma\delta}{2\gseg{\Theta M}} = |\gsq{BK} - \gsq{ZH}| = \text{给定平方差}.
+\]
+只需将\textbf{给定平方差的一半}贴合到已知差段 $\gseg{\Gamma\delta}=d-p$ 上，所得的宽度就等于 $\gseg{\Theta M}$，定出垂足 $\mathrm{M}$ 后即可依前法完成作图。
+
+\textbf{限定条件}：给定平方差不得大于椭圆两主轴的平方差（即 $\gsq{A\Gamma}-\text{特征图形}(\gseg{A\Gamma})=\grect{A\Gamma}{\Gamma\delta}$）。
+
+\textbf{命题 15 与命题 16 的另法}：在双曲线中两共轭直径的平方差始终等于已知的两主轴平方差（卷 VII 命题 13\apollref{VII.13}），在椭圆中两共轭直径的平方和始终等于已知的两主轴平方和（卷 VII 命题 12\apollref{VII.12}）；因此，一旦另外给定它们的和或差，立即就可以由和差分别求出各直径的平方，开方后依照命题 5 或命题 6 定位即可。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.17
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.17}{作图题：已知双曲线横轴与直边，求作夹角等于给定角的一对共轭直径}{Halley 1710, pp.\,151--152}
+\halleypage{151--152}%
+
+\begin{protasis}
+已知双曲线的横轴及其直边，求作夹角等于给定角的一对共轭直径的长度与位置。
+\end{protasis}
+
+\begin{geomobjects}
+图（a）：双曲线同源线端点 $\mathrm{N},\Xi$，作角 $\angle\mathrm{A\Theta\Pi}$ 等于给定角，截取 $\gseg{\Theta P}$ 使 $\grect{\Gamma\Delta}{\Theta P}=dc$，作垂线 $\gseg{PX}\perp\gseg{\Theta P}$ 交共轭轴延长线于 $\mathrm{X}$，连接 $\gseg{X\Xi}$ 并截取 $\gseg{\Theta M}=\gseg{X\Xi}$；图（b）：命题 18 的椭圆对应构图。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookEightPropSeventeenEighteen
+  \caption{卷 VIII 命题 17 与 18：借阿波罗尼奥斯第二定理（卷 VII 命题 31）由给定夹角直接定位双曲线（a）与椭圆（b）的共轭直径（Halley pp.\,151--152 点标）}
+  \label{fig:VIII.17}
+\end{figure}
+
+\begin{apollproof}[作毕]
+\textbf{哈雷按语}：本题及下一题，阿波罗尼奥斯虽然已在卷 II 末尾（卷 II 命题 51--53\apollref{II.51}\apollref{II.52}\apollref{II.53}）给出解法，但彼处预设曲线本身已经画出。阿波罗尼奥斯之所以将卷 VII 命题 31\apollref{VII.31} 编入“限定条件各定理”之中，正是为了给\textbf{尚未画出曲线时}直接求解这两道夹角作图问题铺平道路。
+
+\textbf{分析}：根据卷 VII 命题 31\apollref{VII.31}，两主轴所围成的矩形等于任意一对共轭直径所围斜平行四边形的面积；因此，如果从 $\mathrm{B}$ 向共轭直径 $\gseg{ZH}$ 作垂线 $\gseg{BT}$，就有 $2\grect{BT}{ZH}=\text{两主轴矩形}$。于是
+\[
+\text{两主轴矩形} : \grect{BK}{ZH} = \gseg{BT} : \gseg{B\Theta}.
+\]
+由于给定了夹角 $\angle\mathrm{B\Theta Z}$，所以比值 $\gseg{BT}:\gseg{B\Theta}$ 已知，从而乘积矩形 $\grect{BK}{ZH}$ 唯一已知，由此立刻化归为本卷命题 13\apollref{VIII.13}。
+
+\textbf{综合（作图，图（a））}：作角 $\angle\mathrm{A\Theta\Pi}$ 等于给定角；在射线 $\gseg{\Theta\Pi}$ 上截取 $\gseg{\Theta P}$，使 $\gseg{\Theta P}:\gseg{A\Gamma}=c:\gseg{\Gamma\Delta}$（即 $\grect{\Gamma\Delta}{\Theta P}=dc$）；过 $\mathrm{P}$ 作 $\gseg{PX}\perp\gseg{\Theta P}$ 交共轭轴延长线于 $\mathrm{X}$；那么 $\gseg{\Theta M}=\gseg{X\Xi}$ 就定出了垂足 $\mathrm{M}$。事实上，因为 $\angle\mathrm{\Theta XP}=\angle\mathrm{A\Theta\Pi}=\angle\mathrm{B\Theta Z}$，所以 $\gseg{\Theta P}:\gseg{\Theta X}=\gseg{BT}:\gseg{B\Theta}=dc:\grect{BK}{ZH}$，从而 $\grect{\Gamma\Delta}{\Theta X}=\grect{BK}{ZH}$；再由命题 13 就可知 $\gseg{\Theta M}=\gseg{X\Xi}$ 精确给出所求共轭直径。
+
+\textbf{限定条件}：双曲线共轭直径的夹角没有下界——越逼近渐近线，该锐角就越趋近于零。
+\end{apollproof}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 VIII.18
+% -----------------------------------------------------------------------------
+\begin{apollprop}{VIII.18}{作图题：已知椭圆主轴与直边，求作夹角等于给定角的一对共轭直径}{Halley 1710, pp.\,152--153}
+\halleypage{152--153}%
+
+\begin{protasis}
+同理，已知椭圆的主轴及其直边，求作夹角等于给定角的一对共轭直径的长度与位置。
+\end{protasis}
+
+\begin{apollproof}[作毕]
+\textbf{分析与综合（见图~\ref{fig:VIII.17}（b））}：与前题完全平行，由卷 VII 命题 31\apollref{VII.31} 及给定夹角，两共轭直径所围成的矩形 $\grect{BK}{ZH}$ 唯一确定，由此化归为本卷命题 14\apollref{VIII.14}。
+
+\textbf{作图}：作角 $\angle\mathrm{A\Theta P}$ 等于给定夹角；在射线 $\gseg{\Theta P}$ 上截取 $\gseg{\Theta P}$ 使 $\grect{\Gamma\delta}{\Theta P}=dc$（椭圆外切主轴矩形）；过 $\mathrm{P}$ 作垂线 $\gseg{P\Pi}\perp\gseg{\Theta P}$ 交短轴延长线于 $\Pi$（因为 $\angle\mathrm{\Theta\Pi P}=\angle\mathrm{A\Theta P}$，所以 $\grect{\Gamma\delta}{\Theta\Pi}=\grect{BK}{ZH}$）；以 $\Pi$ 为圆心、$\gseg{\Theta\Xi}$ 为半径作圆弧交长轴于 $\mathrm{M},\mu$，再作纵坐标垂线 $\gseg{M\Lambda}$ 即可完成作图。
+
+\textbf{限定条件}：根据阿波罗尼奥斯卷 II 倒数第二题（卷 II 命题 52\apollref{II.52}），两共轭直径所夹的锐角不得小于等共轭直径的夹角（即连接长轴端点 $\mathrm{A},\Gamma$ 与短轴端点 $\mathrm{O}$ 所成角 $\angle\mathrm{AO\Gamma}$ 的补角）；如果给定角小于该界限，那么 $\gseg{\Theta\Pi}>\gseg{\Theta\Xi}$，圆弧不能与长轴相交，问题无解。
+
+\textbf{另法（直接求长）}：将给定的两主轴平方和 $d^2+c^2$ 分别加上与减去两倍共轭直径乘积矩形（该矩形与主轴矩形之比等于“半径与给定角正弦之比”，即 $1/\sin\omega$），由《几何原本》卷 II 命题 4 与命题 7\euclidref{II.4}\euclidref{II.7} 立即得到所求两共轭直径之和与差的平方。
+
+\textbf{哈雷总注}：须留意两点：（1）在上述全部共轭直径作图题中，我们虽然仅绘出一对解 $\gseg{BK},\gseg{ZH}$，但实际上关于主轴对称的另一侧必然存在另一对完全满足条件的共轭直径；（2）上文图示与证明虽然都设为横轴大于直边（$d>p$），但即便横轴小于直边（$d<p$），所有分析与综合步骤也都没有任何障碍或实质差异。
+\end{apollproof}
+\end{apollprop}
+
+% =============================================================================
+\section{哈雷附注：四大平面二次面积贴合引理（Scholion）}
+\halleypage{153--154}%
+% =============================================================================
+\apollid{VIII.Schol}\quad 古代几何学家，尤其是我们的阿波罗尼奥斯，向来习惯认为：只要把一道平面作图问题归结为“求两线段，使其所围成的矩形等于给定矩形，且两线段之和或差等于给定线段”，该问题就已经彻底解决。其一般解法已载于欧几里得《几何原本》卷 VI 命题 28 与命题 29\euclidref{VI.28}\euclidref{VI.29}——即如何将给定平行四边形贴合到给定线段上，使其超出或亏缺一个相似于任意给定平行四边形的平行四边形。该一般命题的特例，就是将给定矩形或正方形贴合到给定线段上，使其\textbf{超出或亏缺一个正方形}；欧几里得之后的几何学家都将其视为已知的基本作图。由于下文几乎每一道命题都将频繁运用这四种贴合术，因此在此以引理形式先行列出其最简尺规作图捷法，十分妥当。
+
+\begin{figure}[H]
+  \centering
+  \figBookEightScholion
+  \caption{卷 VIII 哈雷附注（Scholion）：四大平面二次面积贴合引理（Halley pp.\,153--154 点标）}
+  \label{fig:VIII.Schol}
+\end{figure}
+
+\begin{enumerate}[label=\textbf{附注引理 \arabic*}., leftmargin=*, align=left, itemsep=4pt]
+  \item \textbf{将给定正方形贴合到给定线段上而超出一个正方形}（图（1））：即在给定线段 $\gseg{AB}$ 的延长线上求作点 $\Gamma,\mathrm{Z}$，使 $\grect{A\Gamma}{\Gamma B}=\grect{AZ}{ZB}=\gsq{\Delta E}$（代数等价于求 $x(x+a)=b^2$）。
+
+  \textbf{作图与证明}：平分 $\gseg{AB}$ 于 $\Delta$，在 $\Delta$ 处作垂线 $\gseg{\Delta E}$ 等于给定正方形的边；连接 $\gseg{AE}$ 并截取 $\gseg{\Delta\Gamma}=\gseg{\Delta Z}=\gseg{AE}$。由于 $\triangle\mathrm{A\Delta E}$ 为直角三角形，由《几何原本》卷 I 命题 47\euclidref{I.47} 与卷 II 命题 6\euclidref{II.6}，有
+  \[
+  \gsq{\Delta A} + \gsq{\Delta E} = \gsq{AE} = \gsq{\Gamma\Delta} = \gsq{\Delta A} + \grect{A\Gamma}{\Gamma B},
+  \]
+  消去 $\gsq{\Delta A}$ 就得到 $\grect{A\Gamma}{\Gamma B}=\gsq{\Delta E}$；同理 $\grect{AZ}{ZB}=\gsq{\Delta E}$，且 $\gseg{A\Gamma}=\gseg{BZ}$。
+
+  \item \textbf{将给定正方形贴合到给定线段上而亏缺一个正方形}（图（2））：即在给定线段 $\gseg{AB}$ 内部求作点 $\Gamma,\mathrm{Z}$，使 $\grect{A\Gamma}{\Gamma B}=\grect{AZ}{ZB}=\gsq{\Delta E}$（代数等价于求 $x(a-x)=b^2$）。
+
+  \textbf{作图与证明}：平分 $\gseg{AB}$ 于 $\Delta$，在 $\Delta$ 处作垂线 $\gseg{\Delta E}$ 等于给定正方形的边；以 $\mathrm{E}$ 为圆心、$\gseg{\Delta A}$ 为半径作圆弧，交 $\gseg{AB}$ 于 $\Gamma,\mathrm{Z}$。由于 $\triangle\mathrm{E\Delta\Gamma}$ 为直角三角形，由《几何原本》卷 I 命题 47\euclidref{I.47} 与卷 II 命题 5\euclidref{II.5}，有
+  \[
+  \gsq{\Delta E} + \gsq{\Gamma\Delta} = \gsq{E\Gamma} = \gsq{\Delta A} = \grect{A\Gamma}{\Gamma B} + \gsq{\Gamma\Delta},
+  \]
+  消去 $\gsq{\Gamma\Delta}$ 就得到 $\grect{A\Gamma}{\Gamma B}=\gsq{\Delta E}=\grect{AZ}{ZB}$，且 $\gseg{A\Gamma}=\gseg{ZB}$、$\gseg{AZ}=\gseg{\Gamma B}$。\textbf{限定条件}：$\gseg{\Delta E}\le\tfrac{1}{2}\gseg{AB}$，否则圆弧与 $\gseg{AB}$ 不相交，问题无解。
+
+  \item \textbf{将给定两边所围矩形贴合到给定线段上而超出一个正方形}（图（3））：即在给定线段 $\gseg{AB}$ 的延长线上求作点 $\mathrm{H},\Theta$，使 $\grect{AH}{HB}=\grect{A\Theta}{\Theta B}=\grect{A\Gamma}{BE}$（代数等价于求 $x(x+a)=bc$）。
+
+  \textbf{作图与证明}：在 $\gseg{AB}$ 两端点向\textbf{相反两侧}作垂线 $\gseg{A\Gamma},\gseg{BE}$ 分别等于给定矩形的两边；连接 $\gseg{\Gamma E}$ 并平分于 $\mathrm{Z}$；以 $\mathrm{Z}$ 为圆心、$\gseg{Z\Gamma}$ 为半径作圆，交 $\gseg{AB}$ 延长线于 $\mathrm{H},\Theta$。过 $\mathrm{Z}$ 作 $\gseg{Z\Delta}\perp\gseg{AB}$ 且延长 $\gseg{\Gamma A}$ 交圆于 $\Lambda$：由对称性可知 $\gseg{A\Delta}=\gseg{\Delta B}$、$\gseg{A\Lambda}=\gseg{BE}$、$\gseg{AH}=\gseg{B\Theta}$，由该圆的性质（《几何原本》卷 III 命题 35\euclidref{III.35}），有
+  \[
+  \grect{A\Gamma}{BE} = \grect{\Gamma A}{A\Lambda} = \grect{HA}{A\Theta} = \grect{AH}{HB} = \grect{A\Theta}{\Theta B}.
+  \]
+
+  \item \textbf{将给定两边所围矩形贴合到给定线段上而亏缺一个正方形}（图（4））：即在给定线段 $\gseg{AB}$ 内部求作点 $\mathrm{H},\Theta$，使 $\grect{AH}{HB}=\grect{A\Theta}{\Theta B}=\grect{A\Gamma}{BE}$（代数等价于求 $x(a-x)=bc$）。
+
+  \textbf{作图与证明}：在 $\gseg{AB}$ 两端点向\textbf{同一侧}作垂线 $\gseg{A\Gamma},\gseg{BE}$；连接 $\gseg{\Gamma E}$ 并平分于 $\mathrm{Z}$；以 $\mathrm{Z}$ 为圆心、$\gseg{Z\Gamma}$ 为半径作圆，当问题可解时必交 $\gseg{AB}$ 于 $\mathrm{H},\Theta$。过 $\mathrm{Z}$ 作 $\gseg{Z\Delta}\perp\gseg{AB}$，并记线段 $\gseg{A\Gamma}$ 与圆的另一交点为 $\Lambda$（由对称性可知 $\gseg{A\Delta}=\gseg{\Delta B}$、$\gseg{A\Lambda}=\gseg{BE}$、$\gseg{AH}=\gseg{\Theta B}$），同理根据《几何原本》卷 III 命题 36\euclidref{III.36} 得到 $\grect{A\Gamma}{BE}=\grect{A\Gamma}{A\Lambda}=\grect{AH}{A\Theta}=\grect{AH}{HB}$。\textbf{限定条件}：$\grect{A\Gamma}{BE}\le\gsq{A\Delta}=\tfrac{1}{4}\gsq{AB}$，否则该圆与 $\gseg{AB}$ 不相交，贴合不可能。
+\end{enumerate}

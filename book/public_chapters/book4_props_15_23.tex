@@ -1,0 +1,332 @@
+% =============================================================================
+% book/public_chapters/book4_props_15_23.tex
+% 第四卷：命题 15--23（对置截线的调和分割逆定理组）
+% 100% 纯公有领域直译（主据 Heiberg 1893, Vol. II, pp. 24--37）
+% 现代学术书面汉语风格
+% =============================================================================
+
+\section{对置截线的调和分割逆定理（命题 15--23）}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.15
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.15}{对置截线渐近线夹角内一点一切线与一割线的调和分割逆定理}{Heiberg II, 24--27}
+\heibergpage{II, 24--27}%
+
+\begin{protasis}
+如果在对置截线的两支截线之间任取一点，从该点引两条直线，其中一条切于其中一支截线，另一条截割两支截线，且未相切的截线与所取点之间的线段对该点与另一支截线之间线段之比，等于某条大于两支截线间所截线段的直线对其超出部分之比（该超出部分位于同一直线的延长线上，并与对应线段处于同一端点一侧），那么从该较长直线端点连向切点的直线延长后必与截线相交，且从该交点连向所取点的直线必切于该截线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；位于两支之间且在两条渐近线所围角内的点 $\Delta$；切线 $\gseg{\Delta Z}$；割线 $\gseg{A\Delta B}$；延长线上的外分点 $\Gamma$（满足 $\gseg{A\Gamma}:\gseg{\Gamma B}=\gseg{A\Delta}:\gseg{\Delta B}$）；第二切线 $\gseg{\Delta E}$ 及切点弦 $\gseg{ZE}$（反证法设其交割线于 $\mathrm{H}\neq\Gamma$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropFifteen
+  \caption{卷 IV 命题 15：对置截线渐近线夹角内一点一切线与一割线的调和分割逆定理（Heiberg II, p.\,25 点标）}
+  \label{fig:IV.15}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B}$ 为对置截线，在两支截线之间、两条渐近线所围成的角内取一点 $\Delta$；从 $\Delta$ 作切线 $\gseg{\Delta Z}$，并作截割两支截线的直线 $\gseg{A\Delta B}$；又设
+\[
+  \gseg{A\Gamma} : \gseg{\Gamma B} = \gseg{A\Delta} : \gseg{\Delta B}.
+\]
+需要证明：从 $\mathrm{Z}$ 连向 $\Gamma$ 的直线延长后必与截线相交，且从该交点连向 $\Delta$ 的直线必切于截线。
+
+因为点 $\Delta$ 位于围成截线的渐近线夹角内部，所以可以从 $\Delta$ 再作另一条切线\apollref{II.49}。作切线 $\gseg{\Delta E}$，并连接 $\gseg{ZE}$。如果可能，设 $\gseg{ZE}$ 不经过 $\Gamma$，而经过 $\mathrm{H}$。于是根据卷 III 命题 37\apollref{III.37} 必有\heibnote{Heiberg II, p.\,27 脚注 1：\apollref{III.37} 在两个切点落在对置截线的同一支上时同样成立，尽管现存手抄本（包括 Heiberg 第一卷第 403 页附注所提及的抄本）的插图都没有绘出这一情形。}
+\[
+  \gseg{A\Delta} : \gseg{\Delta B} = \gseg{AH} : \gseg{HB}.
+\]
+这与假设矛盾，因为根据假设 $\gseg{A\Delta} : \gseg{\Delta B} = \gseg{A\Gamma} : \gseg{\Gamma B}$。因此直线 $\gseg{ZE}$ 必经过 $\Gamma$，从而 $\gseg{Z\Gamma}$ 延长后与截线交于 $\mathrm{E}$，且 $\gseg{\Delta E}$ 切于截线。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop15}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.16
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.16}{对置截线相邻渐近线角内一点一切线与一割线的调和分割逆定理}{Heiberg II, 26--27}
+\heibergpage{II, 26--27}%
+
+\begin{protasis}
+条件与前题相同，设点 $\Delta$ 位于两条渐近线所围成的角的邻角内部，其余作图相同。我断言：连接 $\mathrm{Z}$ 与 $\Gamma$ 的直线延长后必与另一支截线相交，且从该交点连向 $\Delta$ 的直线必切于该另一支截线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；位于渐近线邻角内的点 $\Delta$；切于 $\mathrm{B}$ 支的切线 $\gseg{\Delta Z}$ 与割线 $\gseg{A\Delta B}$；外分点 $\Gamma$；切于 $\mathrm{A}$ 支的切线 $\gseg{\Delta E}$ 与切点弦 $\gseg{EZ}$（反证交点 $\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropSixteen
+  \caption{卷 IV 命题 16：对置截线相邻渐近线角内一点一切线与一割线的调和分割逆定理（Heiberg II, p.\,26 点标）}
+  \label{fig:IV.16}
+\end{figure}
+
+\begin{apollproof}
+设其余条件相同，点 $\Delta$ 位于两条渐近线所围成的角的邻角内部。从 $\Delta$ 作截线 $\mathrm{A}$ 的切线 $\gseg{\Delta E}$，连接 $\gseg{EZ}$ 并延长。如果可能，设它不落在 $\Gamma$ 上，而落在 $\mathrm{H}$ 上。于是根据卷 III 命题 39\apollref{III.39} 必有
+\[
+  \gseg{AH} : \gseg{HB} = \gseg{A\Delta} : \gseg{\Delta B}.
+\]
+这是荒谬的，因为根据假设 $\gseg{A\Delta} : \gseg{\Delta B} = \gseg{A\Gamma} : \gseg{\Gamma B}$。因此 $\gseg{EZ}$ 延长后必过 $\Gamma$，即连接 $\mathrm{Z},\Gamma$ 的直线反向延长后与另一支截线 $\mathrm{A}$ 交于 $\mathrm{E}$，且 $\gseg{\Delta E}$ 切于该截线。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop16}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.17
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.17}{对置截线渐近线上一点一切线与一割线的调和分割逆定理}{Heiberg II, 26--29}
+\heibergpage{II, 26--29}%
+
+\begin{protasis}
+条件与前题相同，设点 $\Delta$ 位于其中一条渐近线上。我断言：从 $\mathrm{Z}$ 连向 $\Gamma$ 的直线必平行于点 $\Delta$ 所在的那条渐近线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；位于其中一条渐近线上的点 $\Delta$；切线 $\gseg{\Delta Z}$ 与割线 $\gseg{A\Delta B}$；外分点 $\Gamma$；过 $\mathrm{Z}$ 平行于点 $\Delta$ 所在渐近线的直线（反证交点 $\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropSeventeen
+  \caption{卷 IV 命题 17：对置截线渐近线上一点一切线与一割线的调和分割逆定理（Heiberg II, p.\,28 点标）}
+  \label{fig:IV.17}
+\end{figure}
+
+\begin{apollproof}
+设其余条件都与前题相同，点 $\Delta$ 位于其中一条渐近线上。过 $\mathrm{Z}$ 作平行于该渐近线的直线；如果可能，设它不落在 $\Gamma$ 上，而落在 $\mathrm{H}$ 上。于是根据卷 III 命题 36\apollref{III.36} 必有
+\[
+  \gseg{A\Delta} : \gseg{\Delta B} = \gseg{AH} : \gseg{HB}.
+\]
+这是荒谬的。因此，过 $\mathrm{Z}$ 平行于该渐近线所作的直线必落在 $\Gamma$ 上。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop17}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.18
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.18}{对置截线渐近线夹角内一点两割线的调和分割逆定理}{Heiberg II, 28--31}
+\heibergpage{II, 28--31}%
+
+\begin{protasis}
+如果在对置截线的两支截线之间任取一点，从该点引两条直线都截割两支截线，且两直线位于一支截线与该点之间的线段对位于另一支截线与同一点之间线段之比，分别等于两条大于对置截线间所截线段的直线对各自超出部分之比，那么经过这两条较长直线端点所作的直线必与截线相交，且从各交点连向所取点的直线都切于曲线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；位于渐近线夹角内的点 $\Delta$；两条割线 $\gseg{A\Delta B}$（交两渐近线于 $\mathrm{M},\mathrm{N}$）与 $\gseg{\Gamma\Delta\Theta}$；外分点 $\mathrm{K},\mathrm{H}$；两条切线 $\gseg{\Delta E},\gseg{\Delta Z}$ 及切点弦 $\gseg{EZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropEighteen
+  \caption{卷 IV 命题 18：对置截线渐近线夹角内一点两割线的调和分割逆定理（Heiberg II, p.\,29 点标）}
+  \label{fig:IV.18}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B}$ 为对置截线，点 $\Delta$ 位于两支截线之间。首先设 $\Delta$ 位于两条渐近线所围成的角内，过 $\Delta$ 作割线 $\gseg{A\Delta B}$ 与 $\gseg{\Gamma\Delta\Theta}$。于是 $\gseg{A\Delta} > \gseg{\Delta B}$，且 $\gseg{\Gamma\Delta} > \gseg{\Delta\Theta}$，因为 $\gseg{BN} = \gseg{AM}$\apollref{II.8}。\transnote{割线 $\gseg{A\Delta B}$ 交两条渐近线于 $\mathrm{M},\mathrm{N}$，根据 \apollref{II.8} 总有 $\gseg{AM}=\gseg{BN}$；因为点 $\Delta$ 位于包含截线 $\mathrm{B}$ 的渐近线夹角内，所以 $\mathrm{N}$ 位于 $\mathrm{A}$ 与 $\Delta$ 之间，从而 $\gseg{A\Delta}>\gseg{AM}=\gseg{BN}>\gseg{\Delta B}$。割线 $\gseg{\Gamma\Delta\Theta}$ 同理。}又设
+\[
+  \gseg{A\Delta} : \gseg{\Delta B} = \gseg{AK} : \gseg{KB}, \qquad
+  \gseg{\Gamma\Delta} : \gseg{\Delta\Theta} = \gseg{\Gamma H} : \gseg{H\Theta}.
+\]
+我断言：过 $\mathrm{K},\mathrm{H}$ 的直线必与截线相交，且从 $\Delta$ 连向两交点的直线必切于截线。
+
+因为点 $\Delta$ 位于两条渐近线所围成的角内部，所以可以从 $\Delta$ 作截线的两条切线\apollref{II.49}。作切线 $\gseg{\Delta E},\gseg{\Delta Z}$，并连接 $\gseg{EZ}$。那么 $\gseg{EZ}$ 必经过点 $\mathrm{K},\mathrm{H}$。\heibnote{Heiberg II, pp.\,30--31 脚注 1：手抄本在此句后有“否则，它或者只经过其中一点，或者两点都不经过（\greek{εἰ γὰρ μή, ἢ διὰ τοῦ ἑνὸς αὐτῶν ἐλεύσεται μόνου ἢ δι᾽ οὐδετέρου}）”，Heiberg 将其加方括号括删，指出该句既冗余又与紧随其后的 \greek{γάρ}（“因为”）抵牾。}因为，如果它只经过其中一点，那么另一条割线将在另一点处按同一比例被分割\apollref{III.37}，这是不可能的；如果它两点都不经过，那么两条割线上都将出现这一不可能的情形。因此 $\gseg{EZ}$ 必同时经过 $\mathrm{K},\mathrm{H}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop18}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.19
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.19}{对置截线相邻渐近线角内一点两割线的调和分割逆定理}{Heiberg II, 30--33}
+\heibergpage{II, 30--33}%
+
+\begin{protasis}
+现在设点 $\Delta$ 取在两条渐近线所围成的角的邻角内部，过 $\Delta$ 作截割两支截线的两条直线并如前所述加以分割。我断言：经过 $\mathrm{K},\mathrm{H}$ 的直线延长后必与两支截线分别相交，且从各交点连向 $\Delta$ 的直线必切于两支截线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；位于渐近线邻角内的点 $\Delta$；割线 $\gseg{A\Delta B},\gseg{\Gamma\Delta\Theta}$ 及外分点 $\mathrm{K},\mathrm{H}$；分切两支的切线 $\gseg{\Delta E},\gseg{\Delta Z}$ 及切点弦 $\gseg{EZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropNineteen
+  \caption{卷 IV 命题 19：对置截线相邻渐近线角内一点两割线的调和分割逆定理（Heiberg II, p.\,31 点标）}
+  \label{fig:IV.19}
+\end{figure}
+
+\begin{apollproof}
+从 $\Delta$ 作分别切于两支截线的切线 $\gseg{\Delta E},\gseg{\Delta Z}$。于是经过 $\mathrm{E},\mathrm{Z}$ 的直线必经过 $\mathrm{K},\mathrm{H}$。因为否则，它或者只经过其中一点，或者两点都不经过；无论哪一种情形，都将根据卷 III 命题 39\apollref{III.39} 同样推出矛盾。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop19}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.20
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.20}{对置截线渐近线上一点两割线的调和分割逆定理}{Heiberg II, 32--33}
+\heibergpage{II, 32--33}%
+
+\begin{protasis}
+如果所取点位于其中一条渐近线上，且其余条件相同，那么经过两超出部分端点所作的直线必平行于该点所在的那条渐近线，且从所取点连向该直线与截线交点的直线必切于截线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；位于其中一条渐近线上的点 $\Delta$；两条割线 $\gseg{A\Delta B},\gseg{\Gamma\Delta\Theta}$ 及外分点 $\mathrm{K},\mathrm{H}$；切线 $\gseg{\Delta Z}$ 及过 $\mathrm{Z}$ 平行于点 $\Delta$ 所在渐近线的直线。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwenty
+  \caption{卷 IV 命题 20：对置截线渐近线上一点两割线的调和分割逆定理（Heiberg II, p.\,32 点标）}
+  \label{fig:IV.20}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B}$ 为对置截线，点 $\Delta$ 位于其中一条渐近线上，其余作图都与前题相同。我断言：经过 $\mathrm{K},\mathrm{H}$ 的直线必与截线相交，且从交点连向 $\Delta$ 的直线必切于截线。
+
+从 $\Delta$ 作切线 $\gseg{\Delta Z}$，并过 $\mathrm{Z}$ 作直线平行于点 $\Delta$ 所在的那条渐近线。该直线必经过 $\mathrm{K},\mathrm{H}$。因为否则，它或者只经过其中一点，或者两点都不经过，于是都将根据卷 III 命题 36\apollref{III.36} 推出与前题相同的矛盾。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop20}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.21
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.21}{渐近线上一点一渐近线平行线与一割线的调和分割逆定理}{Heiberg II, 32--35}
+\heibergpage{II, 32--35}%
+
+\begin{protasis}
+再设 $\mathrm{A},\mathrm{B}$ 为对置截线，点 $\Delta$ 位于其中一条渐近线上；直线 $\gseg{\Delta BK}$ 平行于另一条渐近线，仅在一点 $\mathrm{B}$ 与截线相交；直线 $\gseg{\Gamma\Delta\Theta}$ 与两支截线都相交；且
+\[
+  \gseg{\Gamma\Delta} : \gseg{\Delta\Theta} = \gseg{\Gamma H} : \gseg{H\Theta}, \qquad
+  \gseg{BK} = \gseg{\Delta B}.
+\]
+我断言：经过 $\mathrm{K},\mathrm{H}$ 两点的直线必与截线相交，且平行于点 $\Delta$ 所在的那条渐近线，而从该交点连向 $\Delta$ 的直线必切于截线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；渐近线上一点 $\Delta$；平行于另一渐近线的直线 $\gseg{\Delta BK}$（$\gseg{\Delta B}=\gseg{BK}$）；割线 $\gseg{\Gamma\Delta\Theta}$ 及外分点 $\mathrm{H}$；切线 $\gseg{\Delta Z}$ 及过 $\mathrm{Z}$ 的渐近线平行线。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwentyOne
+  \caption{卷 IV 命题 21：渐近线上一点一渐近线平行线与一割线的调和分割逆定理（Heiberg II, p.\,34 点标）}
+  \label{fig:IV.21}
+\end{figure}
+
+\begin{apollproof}
+从 $\Delta$ 作切线 $\gseg{\Delta Z}$，并过 $\mathrm{Z}$ 作直线平行于点 $\Delta$ 所在的那条渐近线。该直线必经过 $\mathrm{K},\mathrm{H}$。因为否则，将根据卷 III 命题 34 与命题 36\apollref{III.34, III.36} 推出前文已经指明的各种矛盾。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop21}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.22
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.22}{相邻渐近线角内一点一渐近线平行线与一割线的调和分割逆定理}{Heiberg II, 34--37}
+\heibergpage{II, 34--37}%
+
+\begin{protasis}
+仍设给定对置截线及其渐近线，点 $\Delta$ 位于两条渐近线所围成的角的邻角内部；\heibnote{Heiberg II, p.\,35 脚注 1：此处现存希腊抄本文字有脱讹，未写明“在邻角内”，而仅作“同样取点 $\Delta$”（\greek{τὸ Δ σημεῖον ὁμοίως εἰλήφθω}）。然而点 $\Delta$ 必然位于邻角之中，且梵蒂冈手抄本 V 的原图确将 $\Delta$ 绘于邻角内。因此 Memus、Halley 等校勘者都据文义在此补入“在两条渐近线所围成的角的邻角内”。}直线 $\gseg{\Gamma\Delta\Theta}$ 截割两支截线，直线 $\gseg{\Delta B}$ 平行于其中一条渐近线，且
+\[
+  \gseg{\Gamma\Delta} : \gseg{\Delta\Theta} = \gseg{\Gamma H} : \gseg{H\Theta}, \qquad
+  \gseg{BK} = \gseg{\Delta B}.
+\]
+我断言：经过 $\mathrm{K},\mathrm{H}$ 的直线必与两支截线分别相交，且从各交点连向 $\Delta$ 的直线必切于两支截线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线及其渐近线；位于邻角内的点 $\Delta$；渐近线平行线 $\gseg{\Delta BK}$（$\gseg{\Delta B}=\gseg{BK}$）；割线 $\gseg{\Gamma\Delta\Theta}$ 及外分点 $\mathrm{H}$；分切两支的切线 $\gseg{\Delta E},\gseg{\Delta Z}$ 及切点弦 $\gseg{EZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwentyTwo
+  \caption{卷 IV 命题 22：相邻渐近线角内一点一渐近线平行线与一割线的调和分割逆定理（Heiberg II, p.\,35 点标）}
+  \label{fig:IV.22}
+\end{figure}
+
+\begin{apollproof}
+从 $\Delta$ 作切线 $\gseg{\Delta E},\gseg{\Delta Z}$，并连接 $\gseg{EZ}$。如果可能，设 $\gseg{EZ}$ 不经过 $\mathrm{K},\mathrm{H}$，而只经过其中一点或两点都不经过。如果只经过 $\mathrm{H}$，那么根据卷 III 命题 31\apollref{III.31}，线段 $\gseg{\Delta B}$ 将不等于 $\gseg{BK}$，而等于另一条线段，这是荒谬的；如果只经过 $\mathrm{K}$，那么根据卷 III 命题 39\apollref{III.39}，不再有 $\gseg{\Gamma\Delta}:\gseg{\Delta\Theta}=\gseg{\Gamma H}:\gseg{H\Theta}$，而是另两条线段之比，同样是荒谬的；如果 $\mathrm{K},\mathrm{H}$ 两点都不经过，那么上述两项不可能的情形将同时发生。因此 $\gseg{EZ}$ 必同时经过 $\mathrm{K},\mathrm{H}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book4.Prop22}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 IV.23
+% -----------------------------------------------------------------------------
+\begin{apollprop}{IV.23}{相邻渐近线角内一点两渐近线平行线的调和分割逆定理}{Heiberg II, 36--37}
+\heibergpage{II, 36--37}%
+
+\begin{protasis}
+再设 $\mathrm{A},\mathrm{B}$ 为对置截线，点 $\Delta$ 位于两条渐近线所围成的角的邻角内部；作直线 $\gseg{B\Delta}$ 仅在一点截割截线 $\mathrm{B}$ 且平行于其中一条渐近线，又作直线 $\gseg{\Delta A}$ 同样仅在一点截割截线 $\mathrm{A}$（且平行于另一条渐近线）；设
+\[
+  \gseg{\Delta B} = \gseg{BH}, \qquad \gseg{\Delta A} = \gseg{AK}.
+\]
+我断言：经过 $\mathrm{K},\mathrm{H}$ 的直线必与两支截线相交，且从各交点连向 $\Delta$ 的直线必切于两支截线。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；邻角内一点 $\Delta$；分别平行于两渐近线的直线 $\gseg{\Delta BH}$（$\gseg{\Delta B}=\gseg{BH}$）与 $\gseg{\Delta AK}$（$\gseg{\Delta A}=\gseg{AK}$）；切线 $\gseg{\Delta E},\gseg{\Delta Z}$ 及切点弦 $\gseg{EZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookFourPropTwentyThree
+  \caption{卷 IV 命题 23：相邻渐近线角内一点两渐近线平行线的调和分割逆定理（Heiberg II, p.\,36 点标）}
+  \label{fig:IV.23}
+\end{figure}
+
+\begin{apollproof}
+从 $\Delta$ 作切线 $\gseg{\Delta E},\gseg{\Delta Z}$，并连接 $\gseg{EZ}$。如果可能，设 $\gseg{EZ}$ 不经过 $\mathrm{K},\mathrm{H}$。那么它或者只经过其中一点，或者两点都不经过：于是根据卷 III 命题 31\apollref{III.31}，或者 $\gseg{\Delta A}$ 不等于 $\gseg{AK}$ 而等于另一线段，这是荒谬的；或者 $\gseg{\Delta B}$ 不等于 $\gseg{BH}$；或者两者都不相等，从而在两条直线上同时产生同样的荒谬。因此 $\gseg{EZ}$ 必经过 $\mathrm{K},\mathrm{H}$。
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 第一部分极点-极线逆定理组完结]
+至此，阿波罗尼奥斯完成了第四卷第一部分（\apollref{IV.1}--\apollref{IV.23}）的全部调和分割逆定理：无论是单支圆锥截线或圆周（\apollref{IV.1}--\apollref{IV.14}），还是对置截线及其渐近线划分出的全部区域（\apollref{IV.15}--\apollref{IV.23}），极点 $\Delta$ 的极线都由两条割线（或渐近线平行线）上的调和共轭点唯一确定。从下一命题（\apollref{IV.24}）起，全卷正式进入核心主题——利用这一完备的极点-极线判定工具，系统证明任意两条圆锥截线（含圆周与对置截线）交点与切点个数的精确上界。
+\end{modernnote}
+
+\leanref{Apollonius.Book4.Prop23}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

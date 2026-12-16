@@ -1,0 +1,336 @@
+% =============================================================================
+% book/public_chapters/book3_props_45_52.tex
+% 第三卷：命题 45--52（中心圆锥曲线焦点理论、光学反射定律、辅助圆及焦半径和差定值）
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 422--437）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{中心圆锥曲线的焦点、光学反射与焦半径定理（命题 45--52）}
+
+% -----------------------------------------------------------------------------
+% 命题 III.45
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.45}{任意切线在主轴两端垂线上所截点与两焦点连成直角}{Heiberg I, 422--427}
+\heibergpage{I, 422--427}%
+
+\begin{protasis}
+如果在双曲线、椭圆、圆周或对置截线中，从主轴的两端点分别作垂直于主轴的直线，并将等于特征图形四分之一的面积沿主轴向两端贴合——在双曲线与对置截线中溢出一个正方形，在椭圆中亏缺一个正方形\transnote{希腊原文 \greek{τὰ ἐκ τῆς παραβολῆς γενηθέντα σημεῖα}，直译为“由面积贴合生成的点”，即现代所称中心圆锥曲线的两个\textbf{焦点}（foci，该拉丁词由开普勒于 1604 年《威特罗光学补遗》首创）。如果主轴长为 $2a$、共轭轴长为 $2b$，那么特征图形的四分之一等于 $b^2$：在椭圆中，在长为 $2a$ 的线段 $\gseg{AB}$ 上内分亏缺一个正方形，即求点 $\mathrm{Z},\mathrm{H}$ 使 $\grect{AZ}{ZB}=b^2$，解得距中心距离 $c=\sqrt{a^2-b^2}$；在双曲线中，在 $\gseg{AB}$ 的延长线上外分溢出一个正方形，同样使 $\grect{AZ}{ZB}=b^2$，解得 $c=\sqrt{a^2+b^2}$。至于题述同时提及的“圆周”，此时 $a=b$，两焦点重合于圆心，本命题与命题 46 的结论依然退化成立。}——再作曲线的任一条切线与上述两垂线相交，那么从这两处交点分别连向由贴合生成的两点的直线，将在上述两点处各自构成直角。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线、椭圆、圆周或对置截线；主轴 $\gseg{AB}$；主轴两端点的垂直切线 $\gseg{A\Gamma},\gseg{B\Delta}$；曲线上任一切线 $\gseg{\Gamma E\Delta}$（切于 $\mathrm{E}$，交 $\gseg{A\Gamma},\gseg{B\Delta}$ 于 $\Gamma,\Delta$）；由面积贴合生成的两个焦点 $\mathrm{Z},\mathrm{H}$（满足 $\grect{AZ}{ZB}=\grect{AH}{HB}=\frac{1}{4}\text{特征图形}(\gseg{AB})$）；焦点连线 $\gseg{\Gamma Z},\gseg{\Gamma H},\gseg{\Delta Z},\gseg{\Delta H}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFortyFive
+  \caption{卷 III 命题 45：端点切线截点 $\Gamma,\Delta$ 对两焦点 $\mathrm{Z},\mathrm{H}$ 所张的角都是直角 $\gang{\Gamma Z\Delta}=\gang{\Gamma H\Delta}=90^{\circ}$（Heiberg I, pp.\,424--425 点标）}
+\end{figure}
+
+\begin{apollproof}
+设上述各截线之一有主轴 $\gseg{AB}$，两端垂线为 $\gseg{A\Gamma},\gseg{B\Delta}$，任一切线为 $\gseg{\Gamma E\Delta}$；如题述所示，沿主轴向两端贴合等于特征图形四分之一的面积，得到 $\grect{AZ}{ZB}$ 与 $\grect{AH}{HB}$，并连接 $\gseg{\Gamma Z},\gseg{\Gamma H},\gseg{\Delta Z},\gseg{\Delta H}$。我断言：
+\[
+\gang{\Gamma Z\Delta}=\text{直角},\qquad \gang{\Gamma H\Delta}=\text{直角}.
+\]
+
+根据命题 42\apollref{III.42}，$\grect{A\Gamma}{B\Delta}$ 等于建在 $\gseg{AB}$ 上的特征图形的四分之一；又由作法，$\grect{AZ}{ZB}$ 也等于该特征图形的四分之一；所以 $\grect{A\Gamma}{\Delta B}=\grect{AZ}{ZB}$。化为比例\euclidref{VI.16}，得到
+\[
+\gseg{\Gamma A}:\gseg{AZ}=\gseg{ZB}:\gseg{B\Delta}.
+\]
+又因为点 $\mathrm{A},\mathrm{B}$ 处的角均为直角，由两边成比例且夹角相等\euclidref{VI.6}，直角三角形 $\gtri{\Gamma AZ}\sim\gtri{ZB\Delta}$，从而
+\[
+\gang{A\Gamma Z}=\gang{BZ\Delta},\qquad \gang{AZ\Gamma}=\gang{Z\Delta B}.
+\]
+由于 $\gang{\Gamma AZ}$ 是直角，所以 $\gang{A\Gamma Z}+\gang{AZ\Gamma}$ 等于一直角\euclidref{I.32}。以等角 $\gang{\Delta ZB}=\gang{A\Gamma Z}$ 代换，得到 $\gang{\Gamma ZA}+\gang{\Delta ZB}$ 等于一直角；因此余角 $\gang{\Delta Z\Gamma}$ 必为直角\euclidref{I.13}。完全同理可证 $\gang{\Gamma H\Delta}$ 也是直角。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop45}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.46
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.46}{端点切线截点连向两焦点的直线与两端切线成等角}{Heiberg I, 426--427}
+\heibergpage{I, 426--427}%
+
+\begin{protasis}
+沿用前题条件，上述连线与两切线（即端点切线与动切线）构成相等的角。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 45（主轴 $\gseg{AB}$、焦点 $\mathrm{Z},\mathrm{H}$、端点垂线 $\gseg{A\Gamma},\gseg{B\Delta}$、切线 $\gseg{\Gamma E\Delta}$）；以 $\gseg{\Gamma\Delta}$ 为直径、过 $\mathrm{Z},\mathrm{H}$ 的外接圆（图中以虚线标示）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFortySix
+  \caption{卷 III 命题 46：四点 $\Gamma,\Delta,\mathrm{Z},\mathrm{H}$ 共圆，因此 $\gang{A\Gamma Z}=\gang{\Delta\Gamma H}$ 且 $\gang{\Gamma\Delta Z}=\gang{B\Delta H}$（Heiberg I, pp.\,426--427 点标）}
+\end{figure}
+
+\begin{apollproof}
+沿用前题假设。我断言：
+\[
+\gang{A\Gamma Z}=\gang{\Delta\Gamma H},\qquad \gang{\Gamma\Delta Z}=\gang{B\Delta H}.
+\]
+
+因为由命题 45\apollref{III.45} 已经证明 $\gang{\Gamma Z\Delta}$ 与 $\gang{\Gamma H\Delta}$ 都是直角，所以以 $\gseg{\Gamma\Delta}$ 为直径所作的圆必经过点 $\mathrm{Z},\mathrm{H}$\euclidref{III.31}。由此，$\gang{\Delta\Gamma H}=\gang{\Delta ZH}$\euclidref{III.21}，因为它们位于同一圆弓形内（同弧所对圆周角相等）。但命题 45 又已证得 $\gang{\Delta ZH}=\gang{A\Gamma Z}$；因此 $\gang{\Delta\Gamma H}=\gang{A\Gamma Z}$。完全同理可证 $\gang{\Gamma\Delta Z}=\gang{B\Delta H}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop46}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.47
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.47}{交叉焦点连线交点至切点的连线垂直于切线}{Heiberg I, 426--431}
+\heibergpage{I, 426--431}%
+
+\begin{protasis}
+沿用前题条件，从上述连线（即 $\gseg{\Gamma H}$ 与 $\gseg{Z\Delta}$）的交点连向切点的直线，将垂直于该切线。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 45；$\gseg{\Gamma H}$ 与 $\gseg{Z\Delta}$ 的交点 $\Theta$；$\gseg{\Gamma\Delta}$ 与 $\gseg{BA}$ 延长线的交点 $\mathrm{K}$；切点法线 $\gseg{E\Theta}$；反证法中从 $\Theta$ 向 $\gseg{\Gamma\Delta}$ 所引垂线 $\gseg{\Theta\Lambda}$；纵坐标线 $\gseg{EM}\parallel\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFortySeven
+  \caption{卷 III 命题 47：焦点交叉连线交点 $\Theta=\gseg{\Gamma H}\cap\gseg{Z\Delta}$ 与切点 $\mathrm{E}$ 的连线 $\gseg{E\Theta}\perp\gseg{\Gamma\Delta}$（Heiberg I, pp.\,428--429 点标）}
+\end{figure}
+
+\begin{apollproof}
+沿用前题假设，设 $\gseg{\Gamma H}$ 与 $\gseg{Z\Delta}$ 相交于 $\Theta$，延长 $\gseg{\Gamma\Delta}$ 与 $\gseg{BA}$ 相交于 $\mathrm{K}$，连接 $\gseg{E\Theta}$。我断言：$\gseg{E\Theta}$ 垂直于 $\gseg{\Gamma\Delta}$。
+
+否则，从 $\Theta$ 向 $\gseg{\Gamma\Delta}$ 引垂线 $\gseg{\Theta\Lambda}$（$\Lambda\neq\mathrm{E}$）。由于 $\gang{\Gamma\Delta Z}=\gang{H\Delta B}$\apollref{III.46}，且直角 $\gang{\Delta BH}=\gang{\Delta\Lambda\Theta}$，所以三角形 $\gtri{\Delta HB}\sim\gtri{\Lambda\Theta\Delta}$，从而
+\[
+\gseg{H\Delta}:\gseg{\Delta\Theta}=\gseg{B\Delta}:\gseg{\Delta\Lambda}\quad\euclidref{VI.4}.
+\]
+又因为 $\mathrm{Z},\mathrm{H}$ 处两角为直角\apollref{III.45}，而 $\Theta$ 处的角相等（椭圆中为对顶角，双曲线中为公共角），所以 $\gtri{\Delta H\Theta}\sim\gtri{\Gamma Z\Theta}$，有 $\gseg{H\Delta}:\gseg{\Delta\Theta}=\gseg{Z\Gamma}:\gseg{\Gamma\Theta}$\euclidref{VI.4}；进而由 $\gtri{AZ\Gamma}\sim\gtri{\Lambda\Gamma\Theta}$\apollref{III.46}\euclidref{VI.4}，得到 $\gseg{\Gamma Z}:\gseg{\Gamma\Theta}=\gseg{A\Gamma}:\gseg{\Gamma\Lambda}$。联立以上三比，就有
+\[
+\gseg{B\Delta}:\gseg{\Delta\Lambda}=\gseg{A\Gamma}:\gseg{\Gamma\Lambda}.
+\]
+取更比\euclidref{V.16}，得到 $\gseg{\Delta B}:\gseg{\Gamma A}=\gseg{\Delta\Lambda}:\gseg{\Lambda\Gamma}$；而由相似三角形\euclidref{VI.4}，$\gseg{\Delta B}:\gseg{\Gamma A}=\gseg{BK}:\gseg{KA}$，所以 $\gseg{\Delta\Lambda}:\gseg{\Gamma\Lambda}=\gseg{BK}:\gseg{KA}$。
+
+另一方面，从 $\mathrm{E}$ 平行于 $\gseg{A\Gamma}$ 作 $\gseg{EM}$，它就是轴 $\gseg{AB}$ 的纵坐标线\apollref{I.Def4}，因此由卷 I 命题 36\apollref{I.36} 有 $\gseg{BK}:\gseg{KA}=\gseg{BM}:\gseg{MA}$。但由平行线分线段成比例\euclidref{VI.2}，$\gseg{BM}:\gseg{MA}=\gseg{\Delta E}:\gseg{E\Gamma}$；由此导出
+\[
+\gseg{\Delta\Lambda}:\gseg{\Lambda\Gamma}=\gseg{\Delta E}:\gseg{E\Gamma},
+\]
+这是荒谬的（因为 $\Lambda$ 与 $\mathrm{E}$ 是直线 $\gseg{\Gamma\Delta}$ 上不同的两点）。因此 $\gseg{\Theta\Lambda}$ 不可能是垂线，除 $\gseg{\Theta E}$ 外也没有其他垂线；所以 $\gseg{E\Theta}\perp\gseg{\Gamma\Delta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop47}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.48
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.48}{椭圆与双曲线的光学反射定律：两焦半径与切线成等角}{Heiberg I, 430--431}
+\heibergpage{I, 430--431}%
+
+\begin{protasis}
+沿用前题条件，需要证明：从切点连向由贴合生成的两点的直线，与切线构成相等的角。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 47；两条焦半径 $\gseg{EZ},\gseg{EH}$（从切点 $\mathrm{E}$ 连向两焦点 $\mathrm{Z},\mathrm{H}$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFortyEight
+  \caption{卷 III 命题 48：中心圆锥曲线光学反射定律 $\gang{\Gamma EZ}=\gang{HE\Delta}$（Heiberg I, p.\,431 点标）}
+\end{figure}
+
+\begin{apollproof}
+沿用前题假设，连接 $\gseg{EZ},\gseg{EH}$。我断言：
+\[
+\gang{\Gamma EZ}=\gang{HE\Delta}.
+\]
+
+因为由命题 45 与命题 47\apollref{III.45, III.47} 已经证明 $\gang{\Delta H\Theta}$ 与 $\gang{\Delta E\Theta}$ 都是直角，所以以 $\gseg{\Delta\Theta}$ 为直径所作的圆必经过点 $\mathrm{E},\mathrm{H}$\euclidref{III.31}。由此 $\gang{\Delta\Theta H}=\gang{\Delta EH}$\euclidref{III.21}，因为两角位于同一圆弓形内。同理（以 $\gseg{\Gamma\Theta}$ 为直径的圆经过 $\mathrm{E},\mathrm{Z}$），有 $\gang{\Gamma EZ}=\gang{\Gamma\Theta Z}$。但 $\gang{\Gamma\Theta Z}$ 与 $\gang{\Delta\Theta H}$ 互为对顶角（双曲线中则为公共角）而相等\euclidref{I.15}；因此证得 $\gang{\Gamma EZ}=\gang{\Delta EH}$。
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 椭圆与双曲线的光学反射性质]
+命题 48 在短短四行内证明了物理学与光学史上著名的圆锥曲线反射定律：
+\begin{itemize}
+  \item 在\textbf{椭圆}中，两焦半径位于切线同侧且与切线夹角相等（$\gang{\Gamma EZ}=\gang{HE\Delta}$），从而与法线 $\gseg{E\Theta}$ 的夹角也相等——从一焦点发出的光线经椭球面镜反射后必精确汇聚于另一焦点（“回音壁”与椭圆反射镜原理）。
+  \item 在\textbf{双曲线}中，两焦点 $\mathrm{Z},\mathrm{H}$ 位于切线两侧，两条焦半径分居切线异侧且与切线的同一射线成等角（$\gang{\Gamma EZ}=\gang{\Delta EH}$，其中 $\Delta$ 位于射线 $\gseg{E\Gamma}$ 上），因此切线恰好是 $\gang{ZEH}$ 的内角平分线——从一焦点发出的光线经双曲面镜反射后，其反向延长线必通过另一焦点（卡塞格林望远镜副镜原理）。
+\end{itemize}
+\end{modernnote}
+
+\leanref{Apollonius.Book3.Prop48}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.49
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.49}{焦点至任一切线的垂足对主轴两端点张直角（辅助圆定理）}{Heiberg I, 430--433}
+\heibergpage{I, 430--433}%
+
+\begin{protasis}
+沿用前题条件，如果从两焦点之一向切线引垂线，那么从所得垂足连向主轴两端点的两条直线将构成直角。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 45；从焦点 $\mathrm{H}$ 向切线 $\gseg{\Gamma\Delta}$ 所引垂线 $\gseg{H\Theta}$（垂足为 $\Theta$）；连线 $\gseg{A\Theta},\gseg{B\Theta}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFortyNine
+  \caption{卷 III 命题 49：从焦点 $\mathrm{H}$ 向切线作垂线 $\gseg{H\Theta}\perp\gseg{\Gamma\Delta}$，有 $\gang{A\Theta B}=90^{\circ}$，即垂足 $\Theta$ 落在以主轴 $\gseg{AB}$ 为直径的辅助圆上（Heiberg I, p.\,432 点标）}
+\end{figure}
+
+\begin{apollproof}
+沿用前题假设，从 $\mathrm{H}$ 向 $\gseg{\Gamma\Delta}$ 引垂线 $\gseg{H\Theta}$，连接 $\gseg{A\Theta},\gseg{B\Theta}$。我断言：$\gang{A\Theta B}$ 是直角。
+
+因为 $\gang{\Delta BH}$ 与 $\gang{\Delta\Theta H}$ 都是直角，所以以 $\gseg{\Delta H}$ 为直径所作的圆必经过点 $\Theta,\mathrm{B}$\euclidref{III.31}，从而同弧所对圆周角 $\gang{H\Theta B}=\gang{B\Delta H}$\euclidref{III.21}。又由命题 45\apollref{III.45} 已经证明 $\gang{AH\Gamma}=\gang{B\Delta H}$（因为 $\gtri{\Gamma AH}\sim\gtri{HB\Delta}$）；而以 $\gseg{\Gamma H}$ 为直径的圆经过 $\mathrm{A},\Theta$\euclidref{III.31}，所以 $\gang{AH\Gamma}=\gang{A\Theta\Gamma}$\euclidref{III.21}。于是
+\[
+\gang{B\Theta H}=\gang{AH\Gamma}=\gang{A\Theta\Gamma}.
+\]
+由此（在椭圆中两边同加 $\gang{A\Theta H}$，在双曲线中两边同加 $\gang{\Gamma\Theta B}$）得到 $\gang{\Gamma\Theta H}=\gang{A\Theta B}$。但 $\gang{\Gamma\Theta H}$ 是直角；所以 $\gang{A\Theta B}$ 也是直角。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop49}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.50
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.50}{从中心平行于焦半径引至切线的线段等于半主轴}{Heiberg I, 432--435}
+\heibergpage{I, 432--435}%
+
+\begin{protasis}
+沿用前题条件，如果从截线的中心向切线引一条直线，使其平行于过切点及两焦点之一的直线，那么该线段将等于主轴的一半。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 45（中心记为 $\Theta$）；焦半径 $\gseg{EZ},\gseg{EH}$；切线与主轴交点 $\mathrm{K}$；过中心 $\Theta$ 平行于 $\gseg{EZ}$ 交切线于 $\Lambda$ 的直线 $\gseg{\Theta\Lambda}$；过焦点 $\mathrm{H}$ 平行于 $\gseg{EZ}$ 交切线于 $\mathrm{M}$ 的直线 $\gseg{HM}$；连线 $\gseg{A\Lambda},\gseg{\Lambda H},\gseg{\Lambda B}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFifty
+  \caption{卷 III 命题 50：过中心 $\Theta$ 作 $\gseg{\Theta\Lambda}\parallel\gseg{EZ}$ 交切线于 $\Lambda$，有 $\gseg{\Theta\Lambda}=\gseg{\Theta B}=a$（Heiberg I, p.\,433 点标）}
+\end{figure}
+
+\begin{apollproof}
+沿用前题假设，设截线中心为 $\Theta$；连接 $\gseg{EZ}$，令 $\gseg{\Delta\Gamma},\gseg{BA}$ 交于 $\mathrm{K}$，过 $\Theta$ 平行于 $\gseg{EZ}$ 作 $\gseg{\Theta\Lambda}$ 交切线于 $\Lambda$。我断言：
+\[
+\gseg{\Theta\Lambda}=\gseg{\Theta B}.
+\]
+
+连接 $\gseg{EH},\gseg{A\Lambda},\gseg{\Lambda H},\gseg{\Lambda B}$，并过 $\mathrm{H}$ 平行于 $\gseg{EZ}$ 作 $\gseg{HM}$ 交切线于 $\mathrm{M}$。由于按贴合条件有 $\grect{AZ}{ZB}=\grect{AH}{HB}$\apollref{III.45}，所以 $\gseg{AZ}=\gseg{HB}$；又因为 $\gseg{A\Theta}=\gseg{\Theta B}$，于是 $\gseg{Z\Theta}=\gseg{\Theta H}$。既然 $\gseg{EZ}\parallel\gseg{\Theta\Lambda}\parallel\gseg{HM}$，由平行线截等分线段\euclidref{VI.2}，得到 $\gseg{E\Lambda}=\gseg{\Lambda M}$。
+
+另一方面，由命题 48\apollref{III.48} 得到 $\gang{\Gamma EZ}=\gang{\Delta EH}$，而因为 $\gseg{EZ}\parallel\gseg{HM}$ 有 $\gang{\Gamma EZ}=\gang{EMH}$\euclidref{I.29}，因此 $\gang{EMH}=\gang{MEH}$，从而 $\gseg{EH}=\gseg{HM}$\euclidref{I.6}。又已知 $\gseg{E\Lambda}=\gseg{\Lambda M}$，所以等腰三角形底边中线 $\gseg{H\Lambda}\perp\gseg{EM}$\euclidref{I.8}。根据前一命题\apollref{III.49}，垂足 $\Lambda$ 满足 $\gang{A\Lambda B}$ 为直角，因此以 $\gseg{AB}$ 为直径所作的圆必经过 $\Lambda$\euclidref{III.31}。既然 $\gseg{\Theta A}=\gseg{\Theta B}$，作为该半圆的半径，就有 $\gseg{\Theta\Lambda}=\gseg{\Theta B}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop50}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.51
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.51}{双曲线上任一点到两焦点的距离之差等于主轴长}{Heiberg I, 434--437}
+\heibergpage{I, 434--437}%
+
+\begin{protasis}
+如果在双曲线或对置截线中，沿主轴向两端贴合等于特征图形四分之一且溢出一个正方形的面积，并从贴合所得的两焦点向任一支截线折连两条直线，那么较长者比较短者恰好长出一条主轴。
+\end{protasis}
+
+\begin{geomobjects}
+双曲线或对置截线；主轴 $\gseg{AB}$（中心为 $\Gamma$）；由溢出贴合生成的两焦点 $\mathrm{E},\Delta$（满足 $\grect{A\Delta}{\Delta B}=\grect{AE}{EB}=\frac{1}{4}\text{特征图形}(\gseg{AB})$）；曲线上任一点 $\mathrm{Z}$；两条焦半径 $\gseg{EZ},\gseg{Z\Delta}$；过 $\mathrm{Z}$ 的切线 $\gseg{ZK\Theta}$；过中心 $\Gamma$ 平行于 $\gseg{Z\Delta}$ 的直线 $\gseg{H\Gamma\Theta}$（交 $\gseg{EZ}$ 于 $\mathrm{H}$、交切线于 $\Theta$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFiftyOne
+  \caption{卷 III 命题 51：双曲线焦半径差定值定理 $\gseg{EZ}-\gseg{Z\Delta}=\gseg{AB}=2a$（Heiberg I, p.\,435 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一双曲线或对置截线，主轴为 $\gseg{AB}$，中心为 $\Gamma$；令 $\grect{A\Delta}{\Delta B}$ 与 $\grect{AE}{EB}$ 各自等于特征图形的四分之一，从两焦点 $\mathrm{E},\Delta$ 向曲线上任一点 $\mathrm{Z}$ 折连直线 $\gseg{EZ},\gseg{Z\Delta}$。我断言：
+\[
+\gseg{EZ}=\gseg{Z\Delta}+\gseg{AB}.
+\]
+
+过 $\mathrm{Z}$ 作切线 $\gseg{ZK\Theta}$，再过中心 $\Gamma$ 平行于 $\gseg{Z\Delta}$ 作直线 $\gseg{H\Gamma\Theta}$。因为内错角相等\euclidref{I.29}，$\gang{K\Theta H}=\gang{KZ\Delta}$；而由命题 48\apollref{III.48} 有 $\gang{KZ\Delta}=\gang{HZ\Theta}$；所以 $\gang{HZ\Theta}=\gang{H\Theta Z}$，从而 $\gseg{HZ}=\gseg{H\Theta}$\euclidref{I.6}。
+
+另一方面，因为 $\gseg{AE}=\gseg{B\Delta}$ 且 $\gseg{A\Gamma}=\gseg{\Gamma B}$，所以 $\gseg{E\Gamma}=\gseg{\Gamma\Delta}$；由 $\gseg{H\Gamma}\parallel\gseg{Z\Delta}$ 及平行线分线段成比例\euclidref{VI.2}，得到 $\gseg{ZH}=\gseg{HE}$。结合 $\gseg{HZ}=\gseg{H\Theta}$，有 $\gseg{H\Theta}=\gseg{EH}$，从而 $\gseg{ZE}=2\gseg{H\Theta}$。然而由命题 50\apollref{III.50} 已经证明 $\gseg{\Gamma\Theta}=\gseg{\Gamma B}$，因此
+\[
+\gseg{EZ}=2(\gseg{H\Gamma}+\gseg{\Gamma B}).
+\]
+但由相似三角形\euclidref{VI.4}，$\gseg{Z\Delta}=2\gseg{H\Gamma}$，且 $\gseg{AB}=2\gseg{\Gamma B}$；因此证得 $\gseg{EZ}=\gseg{Z\Delta}+\gseg{AB}$，即 $\gseg{EZ}$ 超出 $\gseg{Z\Delta}$ 恰等于主轴 $\gseg{AB}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop51}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.52
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.52}{椭圆上任一点到两焦点的距离之和等于长轴长}{Heiberg I, 436--437}
+\heibergpage{I, 436--437}%
+
+\begin{protasis}
+如果在椭圆中，沿长轴向两端贴合等于特征图形四分之一且亏缺一个正方形的面积，并从贴合所得的两焦点向椭圆折连两条直线，那么这两条直线之和将等于长轴。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆；长轴 $\gseg{AB}$（中心为 $\mathrm{H}$）；由亏缺贴合生成的两焦点 $\Gamma,\Delta$（满足 $\grect{A\Gamma}{\Gamma B}=\grect{A\Delta}{\Delta B}=\frac{1}{4}\text{特征图形}(\gseg{AB})$）；椭圆上任一点 $\mathrm{E}$；两条焦半径 $\gseg{\Gamma E},\gseg{E\Delta}$；过 $\mathrm{E}$ 的切线 $\gseg{ZE\Theta}$；过中心 $\mathrm{H}$ 平行于 $\gseg{\Gamma E}$ 的直线 $\gseg{HK\Theta}$（交 $\gseg{E\Delta}$ 于 $\mathrm{K}$、交切线于 $\Theta$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropFiftyTwo
+  \caption{卷 III 命题 52：椭圆焦半径和定值定理 $\gseg{\Gamma E}+\gseg{E\Delta}=\gseg{AB}=2a$（Heiberg I, p.\,437 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一椭圆，长轴为 $\gseg{AB}$；令 $\grect{A\Gamma}{\Gamma B}$ 与 $\grect{A\Delta}{\Delta B}$ 各自等于特征图形的四分之一，从两焦点 $\Gamma,\Delta$ 向椭圆上任一点 $\mathrm{E}$ 折连直线 $\gseg{\Gamma E},\gseg{E\Delta}$。我断言：
+\[
+\gseg{\Gamma E}+\gseg{E\Delta}=\gseg{AB}.
+\]
+
+过 $\mathrm{E}$ 作切线 $\gseg{ZE\Theta}$，设中心为 $\mathrm{H}$，过 $\mathrm{H}$ 平行于 $\gseg{\Gamma E}$ 作直线 $\gseg{HK\Theta}$。因为由命题 48\apollref{III.48} 有 $\gang{\Gamma EZ}=\gang{\Theta EK}$，又由平行线同位角相等\euclidref{I.29} 有 $\gang{ZE\Gamma}=\gang{E\Theta K}$，所以 $\gang{E\Theta K}=\gang{\Theta EK}$，从而 $\gseg{\Theta K}=\gseg{KE}$\euclidref{I.6}。
+
+又因为 $\gseg{AH}=\gseg{HB}$ 且 $\gseg{A\Gamma}=\gseg{\Delta B}$，所以 $\gseg{\Gamma H}=\gseg{H\Delta}$；由 $\gseg{HK}\parallel\gseg{\Gamma E}$ 及平行线分线段成比例\euclidref{VI.2}，得到 $\gseg{EK}=\gseg{K\Delta}$。由此可见 $\gseg{E\Delta}=2\gseg{EK}=2\gseg{\Theta K}$，且由中位线相似\euclidref{VI.4} 有 $\gseg{E\Gamma}=2\gseg{KH}$。两式相加，得到
+\[
+\gseg{\Gamma E}+\gseg{E\Delta}=2(\gseg{KH}+\gseg{\Theta K})=2\gseg{H\Theta}.
+\]
+然而由命题 50\apollref{III.50} 已经证明 $\gseg{H\Theta}=\gseg{HB}$，从而 $\gseg{AB}=2\gseg{H\Theta}$；因此证得 $\gseg{\Gamma E}+\gseg{E\Delta}=\gseg{AB}$。
+\end{apollproof}
+
+\begin{modernnote}[现代几何与解析旁注 · 椭圆与双曲线的焦点定义及抛物线为何缺席]
+现代解析几何教材常直接以“到两定点距离之和（或差）为定值 $2a$”作为椭圆与双曲线的\emph{定义}；而在阿波罗尼奥斯的《圆锥曲线论》中，圆锥曲线源出三维斜圆锥的平面截线（卷 I 命题 11--13），焦点性质则是经过卷 I--III 层层演绎后在命题 51--52 登顶的辉煌定理！
+
+一个广受数学史家关注的谜题是：\textbf{为何阿波罗尼奥斯在命题 45--52 中未提及抛物线的焦点？}答案植根于他定义焦点的方法——“沿主轴向两端贴合等于特征图形四分之一的面积”强依赖于\emph{有界主轴} $\gseg{AB}$ 及中心的存在，而抛物线只有一个顶点，没有第二端点和中心，这一贴合公式无法直接套用（抛物线的焦点反射性质则已由迪奥克勒斯《论焦镜》及阿基米德学派另途证得，而准线概念直到约六百年后的帕普斯《数学汇编》卷 VII 才首次见诸现存文献）。
+\end{modernnote}
+
+\leanref{Apollonius.Book3.Prop52}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}

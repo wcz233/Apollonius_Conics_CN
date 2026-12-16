@@ -1,0 +1,892 @@
+% =============================================================================
+% book/figures/book1_figs_01_10.tex
+% 卷 I 命题 1--10 及欧托基奥斯古注参数化矢量几何图库
+% 100% 自主 TikZ 源码重绘，点标严格遵循 Heiberg 1891/1893 希腊标准本
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 1.1：卷 I 命题 1 —— 顶点至圆锥面上任一点的直线全在曲面上（Heiberg I, p. 9 三情形）
+% 点标：A(顶点), B(曲面上任一点), Γ(反证假想弧上一点), ΔE(生成直线), EZ(底圆)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropOne}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  % ---- 情形一：B 位于底圆 EZ 下方 ----
+  \begin{scope}[xshift=0cm]
+    \coordinate (A) at (0.0, 0.0);
+    \coordinate (Z) at (-0.95, -1.75);
+    \coordinate (E) at (0.95, -1.75);
+    \coordinate (Delta) at (-0.82, 1.50);
+    \coordinate (B) at (-1.35, -2.50);
+    \coordinate (TopR) at (0.82, 1.50);
+
+    \draw[conebase] (Z) arc[start angle=180, end angle=360, x radius=0.95, y radius=0.25];
+    \draw[coneback] (E) arc[start angle=0, end angle=180, x radius=0.95, y radius=0.25];
+    \draw[coneedge] (Delta) -- (E);
+    \draw[coneedge] (B) -- (TopR);
+    % 反证假想不落在曲面上的曲线 AΓB
+    \draw[conic] (A) .. controls (-0.18, -1.05) and (-0.72, -1.95) .. (B);
+    \coordinate (G) at (-0.54, -1.42);
+
+    \foreach \p/\pos/\lab in {
+      A/right/{$\mathrm{A}$},
+      Delta/above left/{$\Delta$},
+      Z/left/{$\mathrm{Z}$},
+      E/right/{$\mathrm{E}$},
+      B/below left/{$\mathrm{B}$},
+      G/right/{$\Gamma$}
+    } {
+      \fill[pt] (\p) circle (1.05pt);
+      \node[\pos=1.2pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.0, -2.85) {（一）$\mathrm{B}$ 在底圆下方};
+  \end{scope}
+
+  % ---- 情形二：B 位于顶点 A 与底圆 EZ 之间 ----
+  \begin{scope}[xshift=4.6cm]
+    \coordinate (A) at (0.0, 0.0);
+    \coordinate (Z) at (-0.95, -1.85);
+    \coordinate (E) at (0.95, -1.85);
+    \coordinate (Delta) at (-0.78, 1.50);
+    \coordinate (TopR) at (0.78, 1.50);
+    \coordinate (B) at ($(A)!0.66!(Z)$);
+
+    \draw[conebase] (Z) arc[start angle=180, end angle=360, x radius=0.95, y radius=0.25];
+    \draw[coneback] (E) arc[start angle=0, end angle=180, x radius=0.95, y radius=0.25];
+    \draw[coneedge] (Delta) -- (E);
+    \draw[coneedge] (Z) -- (TopR);
+    \draw[conic] (A) .. controls (-0.06, -0.58) and (-0.30, -1.02) .. (B);
+    \coordinate (G) at (-0.19, -0.72);
+
+    \foreach \p/\pos/\lab in {
+      A/right/{$\mathrm{A}$},
+      Delta/above left/{$\Delta$},
+      Z/left/{$\mathrm{Z}$},
+      E/right/{$\mathrm{E}$},
+      B/left/{$\mathrm{B}$},
+      G/right/{$\Gamma$}
+    } {
+      \fill[pt] (\p) circle (1.05pt);
+      \node[\pos=1.2pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.0, -2.85) {（二）$\mathrm{B}$ 在顶底之间};
+  \end{scope}
+
+  % ---- 情形三：B 位于对顶上叶圆锥面上 ----
+  \begin{scope}[xshift=9.2cm]
+    \coordinate (A) at (0.0, 0.0);
+    \coordinate (Z) at (-0.95, -1.85);
+    \coordinate (E) at (0.95, -1.85);
+    \coordinate (Delta) at (-0.78, 1.50);
+    \coordinate (TopR) at (0.78, 1.50);
+    \coordinate (B) at ($(A)!0.82!(TopR)$);
+
+    \draw[conebase] (Z) arc[start angle=180, end angle=360, x radius=0.95, y radius=0.25];
+    \draw[coneback] (E) arc[start angle=0, end angle=180, x radius=0.95, y radius=0.25];
+    \draw[coneedge] (Delta) -- (E);
+    \draw[coneedge] (Z) -- (TopR);
+    \draw[conic] (A) .. controls (0.04, 0.56) and (0.28, 1.00) .. (B);
+    \coordinate (G) at (0.18, 0.72);
+
+    \foreach \p/\pos/\lab in {
+      A/right/{$\mathrm{A}$},
+      Delta/above left/{$\Delta$},
+      Z/left/{$\mathrm{Z}$},
+      E/right/{$\mathrm{E}$},
+      B/right/{$\mathrm{B}$},
+      G/left/{$\Gamma$}
+    } {
+      \fill[pt] (\p) circle (1.05pt);
+      \node[\pos=1.2pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.0, -2.85) {（三）$\mathrm{B}$ 在对顶上叶};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.2：卷 I 命题 2 —— 同叶曲面上不指向顶点的两点的连线落在曲面内，延长线落在外
+% （Heiberg I, p. 13 三情形）
+% 点标：A(顶点), BΓ(底圆及弦), Δ, E(同叶两点), Z(ΔE上任一点), H(AZ延线交BΓ),
+%       Θ(ΔE延长线上一点), K(AΘ延线交BΓ延线)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropTwo}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  % ---- 情形一：Δ, E 在顶点与底圆之间 ----
+  \begin{scope}[xshift=0cm]
+    \coordinate (A) at (0.0, 2.35);
+    \coordinate (B) at (-1.35, 0.0);
+    \coordinate (G) at (1.35, 0.0);
+    \coordinate (BaseR) at (1.35, 0.0);
+    \coordinate (GC) at ({1.35*cos(-62)}, {0.35*sin(-62)});
+    \coordinate (Delta) at ($(A)!0.58!(B)$);
+    \coordinate (E) at ($(A)!0.54!(GC)$);
+    \coordinate (K) at ($(B)!1.55!(GC)$);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lDE] (Delta) -- ($(Delta)!2.6!(E)$);
+      \path[name path=lAK] (A) -- (K);
+      \path[name intersections={of=lDE and lAK, by=Theta}];
+      \coordinate (Z) at ($(Delta)!0.48!(E)$);
+      \path[name path=lAZ] (A) -- ($(A)!3.0!(Z)$);
+      \path[name path=lBG] (B) -- (GC);
+      \path[name intersections={of=lAZ and lBG, by=H}];
+    \end{pgfinterruptboundingbox}
+
+    \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.35, y radius=0.35];
+    \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.35, y radius=0.35];
+    \draw[coneedge] (B) -- (A) -- (G);
+    \draw[thinaux] (A) -- (GC);
+    \draw[thinaux] (A) -- (H);
+    \draw[thinaux] (A) -- (K);
+    \draw[mainline] (B) -- (K);
+    \draw[conic] (Delta) -- (Theta);
+
+    \foreach \p/\pos/\lab in {
+      A/above/{$\mathrm{A}$},
+      B/left/{$\mathrm{B}$},
+      GC/below/{$\Gamma$},
+      Delta/left/{$\Delta$},
+      Z/below left/{$\mathrm{Z}$},
+      E/above/{$\mathrm{E}$},
+      Theta/above right/{$\Theta$},
+      H/below/{$\mathrm{H}$},
+      K/below right/{$\mathrm{K}$}
+    } {
+      \fill[pt] (\p) circle (1.0pt);
+      \node[\pos=1.2pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.2, -0.82) {（一）$\Delta,\mathrm{E}$ 在底圆内部};
+  \end{scope}
+
+  % ---- 情形二：Δ, E 在对顶上叶 ----
+  \begin{scope}[xshift=5.1cm]
+    \coordinate (A) at (0.0, 0.95);
+    \coordinate (B) at (-0.75, 0.0);
+    \coordinate (G) at (1.05, 0.0);
+    \coordinate (Delta) at (-1.05, 2.25);
+    \coordinate (E) at (0.72, 2.25);
+    \coordinate (Theta) at (1.42, 2.25);
+    \coordinate (Z) at (-0.18, 2.25);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lDA] (Delta) -- ($(Delta)!2.6!(A)$);
+      \path[name path=lEA] (E) -- ($(E)!2.6!(A)$);
+      \path[name path=lZA] (Z) -- ($(Z)!2.6!(A)$);
+      \path[name path=lTA] (Theta) -- ($(Theta)!2.6!(A)$);
+      \path[name path=lBase] (-2.2, 0.0) -- (2.2, 0.0);
+      \path[name intersections={of=lEA and lBase, by=Bpt}];
+      \path[name intersections={of=lDA and lBase, by=Gpt}];
+      \path[name intersections={of=lZA and lBase, by=H}];
+      \path[name intersections={of=lTA and lBase, by=K}];
+    \end{pgfinterruptboundingbox}
+
+    \draw[conebase] let \p1=($(Gpt)-(Bpt)$) in (Bpt) arc[start angle=180, end angle=360, x radius=0.5*\x1, y radius=0.19cm];
+    \draw[coneback] let \p1=($(Gpt)-(Bpt)$) in (Gpt) arc[start angle=0, end angle=180, x radius=0.5*\x1, y radius=0.19cm];
+    \draw[coneedge] (Delta) -- (Gpt);
+    \draw[coneedge] (E) -- (Bpt);
+    \draw[thinaux] (Z) -- (H);
+    \draw[thinaux] (Theta) -- (K);
+    \draw[mainline] (K) -- (Gpt);
+    \draw[conic] (Delta) -- (Theta);
+
+    \foreach \p/\pos/\lab in {
+      A/right/{$\mathrm{A}$},
+      Delta/above/{$\Delta$},
+      Z/above/{$\mathrm{Z}$},
+      E/above/{$\mathrm{E}$},
+      Theta/above/{$\Theta$},
+      K/below left/{$\mathrm{K}$},
+      Bpt/below/{$\mathrm{B}$},
+      H/below/{$\mathrm{H}$},
+      Gpt/below right/{$\Gamma$}
+    } {
+      \fill[pt] (\p) circle (1.0pt);
+      \node[\pos=1.2pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.0, -0.82) {（二）$\Delta,\mathrm{E}$ 在对顶上叶};
+  \end{scope}
+
+  % ---- 情形三：Δ, E 在底圆下方 ----
+  \begin{scope}[xshift=10.3cm]
+    \coordinate (A) at (0.0, 2.35);
+    \coordinate (B) at (-0.95, 0.90);
+    \coordinate (G) at (0.62, 0.90);
+    \coordinate (Delta) at ($(A)!1.62!(B)$);
+    \coordinate (E) at ($(A)!1.62!(G)$);
+    \coordinate (Theta) at (1.58, 0.0);
+    \coordinate (Z) at ($(Delta)!0.48!(E)$);
+
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lAZ] (A) -- (Z);
+      \path[name path=lAT] (A) -- (Theta);
+      \path[name path=lBG] (-1.5, 0.90) -- (2.0, 0.90);
+      \path[name intersections={of=lAZ and lBG, by=H}];
+      \path[name intersections={of=lAT and lBG, by=K}];
+    \end{pgfinterruptboundingbox}
+
+    \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=0.785, y radius=0.22];
+    \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=0.785, y radius=0.22];
+    \draw[coneedge] (A) -- (Delta);
+    \draw[coneedge] (A) -- (E);
+    \draw[thinaux] (A) -- (Z);
+    \draw[thinaux] (A) -- (Theta);
+    \draw[mainline] (B) -- (K);
+    \draw[conic] (Delta) -- (Theta);
+
+    \foreach \p/\pos/\lab in {
+      A/above/{$\mathrm{A}$},
+      B/left/{$\mathrm{B}$},
+      H/below left/{$\mathrm{H}$},
+      G/above right/{$\Gamma$},
+      K/right/{$\mathrm{K}$},
+      Delta/below left/{$\Delta$},
+      Z/below/{$\mathrm{Z}$},
+      E/below/{$\mathrm{E}$},
+      Theta/below right/{$\Theta$}
+    } {
+      \fill[pt] (\p) circle (1.0pt);
+      \node[\pos=1.2pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.0, -0.82) {（三）$\Delta,\mathrm{E}$ 在底圆下方};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.3：卷 I 命题 3 —— 过顶点的平面截圆锥得三角形（Heiberg I, p. 15）
+% 点标：A(顶点), B, Γ(截面底弦)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropThree}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \coordinate (A) at (0.25, 2.75);
+  \coordinate (B) at (-1.55, 0.0);
+  \coordinate (G) at (1.55, 0.0);
+
+  \fill[rectfill, opacity=0.45] (A) -- (B) -- (G) -- cycle;
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.55, y radius=0.42];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.55, y radius=0.42];
+  \draw[coneedge] (A) -- (B) -- (G) -- cycle;
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    G/right/{$\Gamma$}
+  } {
+    \fill[pt] (\p) circle (1.1pt);
+    \node[\pos=1.5pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.4：卷 I 命题 4 —— 平行于底面的平面截圆锥面得圆，圆心在轴上（Heiberg I, p. 15 三情形）
+% 点标：A(顶点), BΓ(底圆), Z(BΓ圆心), ΔE(平行截圆), H(截圆圆心), Θ(截圆上一点), K(AΘ交底圆)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFour}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  % ---- 情形一：截平面在顶底之间 ----
+  \begin{scope}[xshift=0cm]
+    \coordinate (A) at (0.18, 2.70);
+    \coordinate (B) at (-1.35, 0.0);
+    \coordinate (G) at (1.35, 0.0);
+    \coordinate (Z) at (0.0, 0.0);
+    \coordinate (Delta) at ($(A)!0.48!(B)$);
+    \coordinate (E) at ($(A)!0.48!(G)$);
+    \coordinate (H) at ($(A)!0.48!(Z)$);
+    \coordinate (K) at ({1.35*cos(64)}, {0.36*sin(64)});
+    \coordinate (Theta) at ($(A)!0.48!(K)$);
+
+    \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.35, y radius=0.36];
+    \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.35, y radius=0.36];
+    \draw[conic] (H) ellipse [x radius=0.648, y radius=0.173];
+    \draw[coneedge] (B) -- (A) -- (G);
+    \draw[thinaux] (B) -- (G);
+    \draw[thinaux] (Delta) -- (E);
+    \draw[mainline] (A) -- (Z);
+    \draw[thinaux] (A) -- (K);
+    \draw[mainline] (Z) -- (K);
+    \draw[mainline] (H) -- (Theta);
+
+    \foreach \p/\pos/\lab in {
+      A/above/{$\mathrm{A}$},
+      B/left/{$\mathrm{B}$},
+      G/right/{$\Gamma$},
+      Z/below/{$\mathrm{Z}$},
+      Delta/left/{$\Delta$},
+      E/right/{$\mathrm{E}$},
+      H/below left/{$\mathrm{H}$},
+      Theta/above right/{$\Theta$},
+      K/below right/{$\mathrm{K}$}
+    } {
+      \fill[pt] (\p) circle (1.0pt);
+      \node[\pos=1.2pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.0, -0.78) {（一）截平面在顶底之间};
+  \end{scope}
+
+  % ---- 情形二：截平面在底圆之下 ----
+  \begin{scope}[xshift=4.7cm]
+    \coordinate (A) at (0.18, 2.70);
+    \coordinate (Delta) at (-1.35, 0.0);
+    \coordinate (E) at (1.35, 0.0);
+    \coordinate (H) at (0.0, 0.0);
+    \coordinate (B) at ($(A)!0.48!(Delta)$);
+    \coordinate (G) at ($(A)!0.48!(E)$);
+    \coordinate (Z) at ($(A)!0.48!(H)$);
+    \coordinate (Theta) at ({1.35*cos(64)}, {0.36*sin(64)});
+    \coordinate (K) at ($(A)!0.48!(Theta)$);
+
+    \draw[conic] (Delta) arc[start angle=180, end angle=360, x radius=1.35, y radius=0.36];
+    \draw[conic, dashed] (E) arc[start angle=0, end angle=180, x radius=1.35, y radius=0.36];
+    \draw[conebase] (Z) ellipse [x radius=0.648, y radius=0.173];
+    \draw[coneedge] (Delta) -- (A) -- (E);
+    \draw[thinaux] (Delta) -- (E);
+    \draw[thinaux] (B) -- (G);
+    \draw[mainline] (A) -- (H);
+    \draw[thinaux] (A) -- (Theta);
+    \draw[mainline] (H) -- (Theta);
+    \draw[mainline] (Z) -- (K);
+
+    \foreach \p/\pos/\lab in {
+      A/above/{$\mathrm{A}$},
+      Delta/left/{$\Delta$},
+      E/right/{$\mathrm{E}$},
+      H/below/{$\mathrm{H}$},
+      B/left/{$\mathrm{B}$},
+      G/right/{$\Gamma$},
+      Z/below left/{$\mathrm{Z}$},
+      K/above right/{$\mathrm{K}$},
+      Theta/below right/{$\Theta$}
+    } {
+      \fill[pt] (\p) circle (1.0pt);
+      \node[\pos=1.2pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.0, -0.78) {（二）截平面在底圆下方};
+  \end{scope}
+
+  % ---- 情形三：截平面在对顶上叶 ----
+  \begin{scope}[xshift=9.5cm]
+    \coordinate (A) at (0.0, 1.30);
+    \coordinate (B) at (-1.15, 0.0);
+    \coordinate (G) at (1.15, 0.0);
+    \coordinate (Z) at (0.0, 0.0);
+    \coordinate (Delta) at (-1.15, 2.60);
+    \coordinate (E) at (1.15, 2.60);
+    \coordinate (H) at (0.0, 2.60);
+    \coordinate (K) at (-0.52, 0.25);
+    \coordinate (Theta) at (0.52, 2.35);
+
+    \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.15, y radius=0.28];
+    \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.15, y radius=0.28];
+    \draw[conic] (H) ellipse [x radius=1.15, y radius=0.28];
+    \draw[coneedge] (B) -- (E);
+    \draw[coneedge] (G) -- (Delta);
+    \draw[thinaux] (B) -- (G);
+    \draw[thinaux] (Delta) -- (E);
+    \draw[mainline] (Z) -- (H);
+    \draw[thinaux] (K) -- (Theta);
+    \draw[mainline] (Z) -- (K);
+    \draw[mainline] (H) -- (Theta);
+
+    \foreach \p/\pos/\lab in {
+      A/right/{$\mathrm{A}$},
+      B/left/{$\mathrm{B}$},
+      G/right/{$\Gamma$},
+      Z/below/{$\mathrm{Z}$},
+      Delta/left/{$\Delta$},
+      E/right/{$\mathrm{E}$},
+      H/above/{$\mathrm{H}$},
+      K/above left/{$\mathrm{K}$},
+      Theta/below right/{$\Theta$}
+    } {
+      \fill[pt] (\p) circle (1.0pt);
+      \node[\pos=1.2pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.0, -0.78) {（三）截平面在对顶上叶};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.5：卷 I 命题 5 —— 斜圆锥的反平行（次对）截圆（Heiberg I, p. 19）
+% 点标：A, B, Γ(斜圆锥轴三角形), H, K(反平行截圆直径 ∠AKH=∠ABΓ),
+%       Δ, E(平行截圆直径), Z(HK∩ΔE), Θ(截圆上点, ZΘ⊥轴平面), Λ, M(底圆垂线 ΛM⊥BΓ)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFive}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  % 显著倾斜的斜圆锥（A 在右上方，B 在左下，Γ 在右下）
+  \coordinate (A) at (1.55, 4.05);
+  \coordinate (B) at (-2.05, 0.0);
+  \coordinate (G) at (1.55, 0.0);
+  \coordinate (O) at (-0.25, 0.0);
+
+  % 底圆 BΓ
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.80, y radius=0.48];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.80, y radius=0.48];
+  % 轴三角形 ABΓ（AΓ 垂直于 BΓ 便于清晰看出反平行倾角）
+  \draw[coneedge] (A) -- (B) -- (G) -- cycle;
+
+  % 反平行截圆直径 HK（H 在 AB 上较高，K 在 AΓ 上较低，使 ∠AKH = ∠ABΓ ≈ 48°）
+  \coordinate (H) at ($(A)!0.42!(B)$);
+  \coordinate (K) at ($(A)!0.66!(G)$);
+  % 平行截圆直径 ΔE（过 HK 与 ΔE 的交点 Z，水平平行于 BΓ）
+  \coordinate (Z) at ($(H)!0.46!(K)$);
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lHoriz] ($(Z)+(-4,0)$) -- ($(Z)+(4,0)$);
+    \path[name path=lAB] (A) -- (B);
+    \path[name path=lAG] (A) -- (G);
+    \path[name intersections={of=lHoriz and lAB, by=Delta}];
+    \path[name intersections={of=lHoriz and lAG, by=E}];
+  \end{pgfinterruptboundingbox}
+
+  % 平行圆截面 ΔE（以 ΔE 中点为心，精确通过 Δ, E）
+  \coordinate (MidDE) at ($(Delta)!0.5!(E)$);
+  \draw[thinaux] (Delta) -- (E);
+  \draw[conebase, thin] let \p1=($(E)-(MidDE)$) in (MidDE) ellipse [x radius=\x1, y radius=0.26cm];
+
+  % 反平行截圆 HΘK（光滑过 H, Θ, K）
+  \coordinate (Theta) at ($(Z) + (0.08, 0.25)$);
+  \draw[mainline] (H) -- (K);
+  \draw[conic] (H) .. controls ($(H)+(0.32,0.22)$) and ($(Theta)+(-0.18,0.06)$) .. (Theta)
+               .. controls ($(Theta)+(0.40,-0.12)$) and ($(K)+(-0.08,0.20)$) .. (K)
+               .. controls ($(K)+(-0.35,-0.22)$) and ($(H)+(0.08,-0.25)$) .. (H);
+
+  % 垂线 ZΘ 与底圆垂线 ΛM（两者互相平行）
+  \draw[mainline] (Z) -- (Theta);
+  \coordinate (M) at (-0.15, 0.0);
+  \coordinate (Lam) at ($(M) + (0.15, 0.47)$);
+  \draw[mainline] (M) -- (Lam);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    G/right/{$\Gamma$},
+    H/above left/{$\mathrm{H}$},
+    K/right/{$\mathrm{K}$},
+    Delta/left/{$\Delta$},
+    E/right/{$\mathrm{E}$},
+    Z/below/{$\mathrm{Z}$},
+    Theta/above right/{$\Theta$},
+    M/below/{$\mathrm{M}$},
+    Lam/above/{$\Lambda$}
+  } {
+    \fill[pt] (\p) circle (1.1pt);
+    \node[\pos=1.3pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 E.5：欧托基奥斯对卷 I 命题 5“垂直平方等于截段矩形即为圆”的直接证明图（Heiberg II, p. 209）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusPropFive}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  \coordinate (N) at (0, 0);
+  \coordinate (H) at (-2.0, 0);
+  \coordinate (K) at (2.0, 0);
+  \coordinate (Theta) at (66:2.0);
+  \coordinate (O) at (32:2.0);
+  \coordinate (Z) at ({2.0*cos(66)}, 0);
+  \coordinate (Pi) at ({2.0*cos(32)}, 0);
+
+  \draw[conic] (K) arc[start angle=0, end angle=180, radius=2.0];
+  \draw[mainline] (H) -- (K);
+  \draw[mainline] (N) -- (Theta) -- (Z);
+  \draw[mainline] (N) -- (O) -- (Pi);
+
+  \foreach \p/\pos/\lab in {
+    H/left/{$\mathrm{H}$},
+    K/right/{$\mathrm{K}$},
+    N/below/{$\mathrm{N}$},
+    Z/below/{$\mathrm{Z}$},
+    Pi/below/{$\Pi$},
+    Theta/above/{$\Theta$},
+    O/above right/{$\mathrm{O}$}
+  } {
+    \fill[pt] (\p) circle (1.05pt);
+    \node[\pos=1.4pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.6：卷 I 命题 6 —— 平行于底圆垂弦的弦必交轴三角形并被其平分（Heiberg I, p. 21）
+% 点标：A(顶点), BΓ(底圆及直径), M, N(底圆垂线MN⊥BΓ), Δ(锥面点), ΔE(∥MN),
+%       K(AΔ延线交底圆), KΘΛ(过K垂于BΓ的底圆弦), Z(ΔE交AΘ), H(ΔZ延线交锥面另一侧)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropSix}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  \coordinate (A) at (0.15, 4.05);
+  \coordinate (B) at (-2.10, 0.0);
+  \coordinate (G) at (2.10, 0.0);
+
+  % 底圆 BΓ
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=2.10, y radius=0.62];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=2.10, y radius=0.62];
+  \draw[coneedge] (B) -- (A) -- (G) -- cycle;
+
+  % 底圆垂弦 KΘΛ ⊥ BΓ（在透视下沿倾斜的短轴方向对称取点 K, Λ）
+  \coordinate (Theta) at (0.15, 0.0);
+  \coordinate (K) at (0.72, 0.56);
+  \coordinate (Lam) at (-0.42, -0.56);
+  \draw[mainline] (K) -- (Lam);
+
+  % 另一条垂线 MN ⊥ BΓ（在右侧，平行于 KΘΛ）
+  \coordinate (N) at (1.05, 0.0);
+  \coordinate (M) at (1.36, 0.36);
+  \draw[mainline] (M) -- (N);
+
+  % 过顶点的截面三角形 AΛK 与中线 AΘ
+  \draw[thinaux] (A) -- (K);
+  \draw[thinaux] (A) -- (Lam);
+  \draw[thinaux] (A) -- (Theta);
+
+  % 在 AK 上取 Δ，作 ΔZH ∥ KΘΛ（从而被 AΘ 平分于 Z，落于 AΛ 上于 H）
+  \coordinate (Delta) at ($(A)!0.54!(K)$);
+  \coordinate (Z) at ($(A)!0.54!(Theta)$);
+  \coordinate (H) at ($(A)!0.54!(Lam)$);
+  \coordinate (E) at ($(Delta)!0.42!(Z)$);
+  \draw[conic] (Delta) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    G/right/{$\Gamma$},
+    Theta/below right/{$\Theta$},
+    K/above right/{$\mathrm{K}$},
+    Lam/below left/{$\Lambda$},
+    N/below/{$\mathrm{N}$},
+    M/above right/{$\mathrm{M}$},
+    Delta/above right/{$\Delta$},
+    E/below right/{$\mathrm{E}$},
+    Z/below right/{$\mathrm{Z}$},
+    H/left/{$\mathrm{H}$}
+  } {
+    \fill[pt] (\p) circle (1.05pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.7：卷 I 命题 7 —— 一般截线直径的存在性与纵坐标线的平分性质（Heiberg I, pp. 24--25）
+% 展示两大代表情形：（甲）截平面截底圆于弦 ΔE ⊥ BΓ；（乙）截平面交 BΓ 延长线于 H，ΔE ⊥ BΓ 延线
+% 点标：A, B, Γ, Δ, E, Z, H, Θ, K, Λ, M
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropSeven}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  % ---- 甲：截平面沿底圆弦 ΔE ⊥ BΓ 截底圆（开截线） ----
+  \begin{scope}[xshift=0cm]
+    \coordinate (A) at (0.15, 3.65);
+    \coordinate (B) at (-1.85, 0.0);
+    \coordinate (G) at (1.85, 0.0);
+
+    \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.85, y radius=0.52];
+    \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.85, y radius=0.52];
+    \draw[coneedge] (B) -- (A) -- (G) -- cycle;
+
+    \coordinate (Z) at ($(A)!0.42!(B)$);
+    \coordinate (H) at (-0.25, 0.0);
+    \coordinate (Delta) at (0.18, 0.49);
+    \coordinate (E) at (-0.68, -0.49);
+    \draw[mainline] (Z) -- (H);
+    \draw[mainline] (Delta) -- (E);
+
+    % 弦 ΘΛM ∥ ΔE（被 ZH 平分于 Λ，K 位于 ΘΛ 之间标示射线方向）
+    \coordinate (Lam) at ($(Z)!0.46!(H)$);
+    \coordinate (Theta) at ($(Lam) + (0.31, 0.35)$);
+    \coordinate (M) at ($(Lam) + (-0.31, -0.35)$);
+    \coordinate (K) at ($(Theta)!0.45!(Lam)$);
+    \draw[mainline] (Theta) -- (M);
+
+    % 截线 ΔZE
+    \draw[conic] (E) .. controls (-0.82, 0.65) and (-0.85, 1.55) .. (Z)
+                 .. controls (-0.38, 2.08) and (-0.05, 1.80) .. (Theta)
+                 .. controls (0.12, 1.25) and (0.20, 0.85) .. (Delta);
+
+    \foreach \p/\pos/\lab in {
+      A/above/{$\mathrm{A}$},
+      B/left/{$\mathrm{B}$},
+      G/right/{$\Gamma$},
+      Z/above left/{$\mathrm{Z}$},
+      H/below right/{$\mathrm{H}$},
+      Delta/above right/{$\Delta$},
+      E/below/{$\mathrm{E}$},
+      Theta/above right/{$\Theta$},
+      K/above left/{$\mathrm{K}$},
+      Lam/below left/{$\Lambda$},
+      M/left/{$\mathrm{M}$}
+    } {
+      \fill[pt] (\p) circle (1.0pt);
+      \node[\pos=1.1pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.0, -0.90) {（甲）$\gseg{\Delta E}\perp\gseg{B\Gamma}$ 截在底圆内};
+  \end{scope}
+
+  % ---- 乙：截平面交 BΓ 延长线于 H，沿 ΔE ⊥ BΓ 延线（闭截线） ----
+  \begin{scope}[xshift=6.5cm]
+    \coordinate (A) at (0.10, 3.65);
+    \coordinate (B) at (-1.65, 0.0);
+    \coordinate (G) at (1.55, 0.0);
+
+    \coordinate (Z) at ($(A)!0.38!(B)$);
+    \coordinate (Q) at ($(A)!0.74!(G)$);
+    \begin{pgfinterruptboundingbox}
+      \path[name path=lZQ] (Z) -- ($(Z)!3.2!(Q)$);
+      \path[name path=lBG] (B) -- (5.0, 0.0);
+      \path[name intersections={of=lZQ and lBG, by=H}];
+    \end{pgfinterruptboundingbox}
+
+    \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.60, y radius=0.45];
+    \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.60, y radius=0.45];
+    \draw[coneedge] (B) -- (A) -- (G) -- cycle;
+    \draw[thinaux] (G) -- (H);
+    \draw[mainline] (Z) -- (H);
+
+    % 过 H 作底面交线 ΔE ⊥ BΓ 延线
+    \coordinate (Delta) at ($(H) + (0.38, 0.56)$);
+    \coordinate (E) at ($(H) + (-0.38, -0.56)$);
+    \draw[mainline] (Delta) -- (E);
+
+    % 弦 ΘΛM ∥ ΔE
+    \coordinate (Lam) at ($(Z)!0.48!(Q)$);
+    \coordinate (Theta) at ($(Lam) + (0.24, 0.35)$);
+    \coordinate (M) at ($(Lam) + (-0.24, -0.35)$);
+    \coordinate (K) at ($(Theta)!0.45!(Lam)$);
+    \draw[mainline] (Theta) -- (M);
+
+    % 椭圆截线
+    \draw[conic] (Z) .. controls ($(Z)+(0.32,0.34)$) and ($(Theta)+(-0.18,0.16)$) .. (Theta)
+                 .. controls ($(Theta)+(0.38,-0.12)$) and ($(Q)+(0.02,0.28)$) .. (Q)
+                 .. controls ($(Q)+(-0.34,-0.36)$) and ($(M)+(0.24,-0.20)$) .. (M)
+                 .. controls ($(M)+(-0.28,0.14)$) and ($(Z)+(-0.08,-0.22)$) .. (Z);
+
+    \foreach \p/\pos/\lab in {
+      A/above/{$\mathrm{A}$},
+      B/left/{$\mathrm{B}$},
+      G/below/{$\Gamma$},
+      Z/above left/{$\mathrm{Z}$},
+      H/right/{$\mathrm{H}$},
+      Delta/above right/{$\Delta$},
+      E/below/{$\mathrm{E}$},
+      Theta/above right/{$\Theta$},
+      K/above right/{$\mathrm{K}$},
+      Lam/below left/{$\Lambda$},
+      M/below left/{$\mathrm{M}$}
+    } {
+      \fill[pt] (\p) circle (1.0pt);
+      \node[\pos=1.1pt, lbl] at (\p) {\lab};
+    }
+    \node[lbl, below] at (0.35, -0.90) {（乙）$\gseg{\Delta E}\perp\gseg{B\Gamma}$ 的延长线};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.8：卷 I 命题 8 —— 抛物线与双曲线无限延伸及直径截取任意长度（Heiberg I, p. 31）
+% 点标：A, B, Γ, Δ, E, Z, H, Θ, K, Λ, M, N, Ξ, O, Π, P, Σ
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropEight}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  \coordinate (A) at (0.0, 4.45);
+  % 最下方大圆 OΠ（y=0），中层圆 KΛ（y=1.65），原底圆 BΓ（y=2.95）
+  \coordinate (O) at (-2.15, 0.0);
+  \coordinate (Pi) at (2.15, 0.0);
+  \coordinate (K) at ($(A)!0.63!(O)$);
+  \coordinate (Lam) at ($(A)!0.63!(Pi)$);
+  \coordinate (B) at ($(A)!0.34!(O)$);
+  \coordinate (G) at ($(A)!0.34!(Pi)$);
+
+  % 截线顶点 Z 在 AB 上，直径 ZHΘΞ 平行于 AΓ（略微偏左，留足右侧点标空间）
+  \coordinate (Z) at ($(A)!0.28!(O)$);
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lDiam] (Z) -- ($(Z) + 0.85*(Pi) - 0.85*(A)$);
+    \path[name path=lBG] (B) -- (G);
+    \path[name path=lKL] (K) -- (Lam);
+    \path[name path=lOP] (O) -- (Pi);
+    \path[name intersections={of=lDiam and lBG, by=H}];
+    \path[name intersections={of=lDiam and lKL, by=Theta}];
+    \path[name intersections={of=lDiam and lOP, by=Xi}];
+  \end{pgfinterruptboundingbox}
+
+  % 三层平行圆周与直径
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=0.731, y radius=0.20];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=0.731, y radius=0.20];
+  \draw[conebase] (K) arc[start angle=180, end angle=360, x radius=1.355, y radius=0.36];
+  \draw[coneback] (Lam) arc[start angle=0, end angle=180, x radius=1.355, y radius=0.36];
+  \draw[conebase] (O) arc[start angle=180, end angle=360, x radius=2.15, y radius=0.56];
+  \draw[coneback] (Pi) arc[start angle=0, end angle=180, x radius=2.15, y radius=0.56];
+
+  \draw[coneedge] (O) -- (A) -- (Pi);
+  \draw[thinaux] (B) -- (G);
+  \draw[thinaux] (K) -- (Lam);
+  \draw[thinaux] (O) -- (Pi);
+  \draw[mainline] (Z) -- (Xi);
+
+  % 三条平行垂弦 ΔHE, MΘN, PΞΣ
+  \coordinate (Delta) at ($(H) + (0.14, 0.17)$);
+  \coordinate (E) at ($(H) + (-0.14, -0.17)$);
+  \coordinate (M) at ($(Theta) + (0.31, 0.34)$);
+  \coordinate (N) at ($(Theta) + (-0.31, -0.34)$);
+  \coordinate (Rho) at ($(Xi) + (0.48, 0.50)$);
+  \coordinate (Sigma) at ($(Xi) + (-0.48, -0.50)$);
+  \draw[mainline] (Delta) -- (E);
+  \draw[mainline] (M) -- (N);
+  \draw[mainline] (Rho) -- (Sigma);
+
+  % 无限延展的截线（过 Σ, N, E, Z, Δ, M, P）
+  \draw[conic] (Sigma) .. controls ($(N)+(-0.08,-0.55)$) and ($(N)+(-0.04,-0.18)$) .. (N)
+               .. controls ($(E)+(-0.06,-0.55)$) and ($(E)+(-0.04,-0.15)$) .. (E)
+               .. controls ($(Z)+(-0.18,-0.25)$) and ($(Z)+(-0.08,-0.08)$) .. (Z)
+               .. controls ($(Delta)+(-0.20,0.22)$) and ($(Delta)+(-0.06,0.08)$) .. (Delta)
+               .. controls ($(M)+(-0.16,0.45)$) and ($(M)+(-0.05,0.14)$) .. (M)
+               .. controls ($(Rho)+(-0.18,0.55)$) and ($(Rho)+(-0.05,0.18)$) .. (Rho);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    Z/left/{$\mathrm{Z}$},
+    B/left/{$\mathrm{B}$},
+    G/right/{$\Gamma$},
+    Delta/above right/{$\Delta$},
+    E/below left/{$\mathrm{E}$},
+    H/below left/{$\mathrm{H}$},
+    K/left/{$\mathrm{K}$},
+    Lam/right/{$\Lambda$},
+    M/above right/{$\mathrm{M}$},
+    N/below left/{$\mathrm{N}$},
+    Theta/below left/{$\Theta$},
+    O/left/{$\mathrm{O}$},
+    Pi/right/{$\Pi$},
+    Rho/above right/{$\mathrm{P}$},
+    Sigma/below/{$\Sigma$},
+    Xi/below left/{$\Xi$}
+  } {
+    \fill[pt] (\p) circle (1.0pt);
+    \node[\pos=1.1pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.9：卷 I 命题 9 —— 既不平行底面也不反平行的闭截线不是圆（Heiberg I, p. 35）
+% 点标：A, B, Γ, Θ(底圆心), H(ΔE延线交BΓ延线), ZH(底面交线), Δ, E(截线直径),
+%       K, Λ(平行于ZH的弦), M(KΛ∩ΔE), N, Ξ(过M平行于BΓ的圆截面直径)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropNine}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  \coordinate (A) at (0.15, 4.10);
+  \coordinate (B) at (-1.70, 0.0);
+  \coordinate (G) at (1.70, 0.0);
+  \coordinate (Theta) at (0.0, 0.0);
+
+  \coordinate (Delta) at ($(A)!0.32!(B)$);
+  \coordinate (E) at ($(A)!0.66!(G)$);
+  \coordinate (M) at ($(Delta)!0.48!(E)$);
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lDE] (Delta) -- ($(Delta)!3.5!(E)$);
+    \path[name path=lBG] (B) -- (6.0, 0.0);
+    \path[name intersections={of=lDE and lBG, by=H}];
+
+    \path[name path=lNM] ($(M)+(-3,0)$) -- ($(M)+(3,0)$);
+    \path[name path=lAB] (A) -- (B);
+    \path[name path=lAG] (A) -- (G);
+    \path[name intersections={of=lNM and lAB, by=N}];
+    \path[name intersections={of=lNM and lAG, by=Xi}];
+  \end{pgfinterruptboundingbox}
+
+  % 底圆与轴三角形
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.70, y radius=0.45];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.70, y radius=0.45];
+  \draw[coneedge] (B) -- (A) -- (G) -- cycle;
+  \draw[thinaux] (G) -- (H);
+  \draw[mainline] (Delta) -- (H);
+
+  % 过 H 作底面交线 ZH ⊥ BΓ 延线
+  \coordinate (Z) at ($(H) + (0.45, 0.65)$);
+  \coordinate (Hbot) at ($(H) + (-0.36, -0.52)$);
+  \draw[mainline] (Hbot) -- (Z);
+
+  % 水平平行截圆 NKΞ（以 NΞ 中点为心，精确通过 N, Ξ）
+  \coordinate (MidNX) at ($(N)!0.5!(Xi)$);
+  \draw[thinaux] (N) -- (Xi);
+  \draw[conebase, thin] let \p1=($(Xi)-(MidNX)$) in (MidNX) ellipse [x radius=\x1, y radius=0.23cm];
+
+  % 弦 KΛ ∥ ZH（与水平圆交于 K, Λ）
+  \coordinate (K) at ($(M) + (0.20, 0.22)$);
+  \coordinate (Lam) at ($(M) + (-0.20, -0.22)$);
+  \draw[mainline] (K) -- (Lam);
+
+  % 椭圆截线 ΔKEΛ
+  \draw[conic] (Delta) .. controls ($(Delta)+(0.32,0.28)$) and ($(K)+(-0.18,0.12)$) .. (K)
+               .. controls ($(K)+(0.34,-0.12)$) and ($(E)+(-0.02,0.28)$) .. (E)
+               .. controls ($(E)+(-0.34,-0.32)$) and ($(Lam)+(0.24,-0.16)$) .. (Lam)
+               .. controls ($(Lam)+(-0.28,0.14)$) and ($(Delta)+(-0.06,-0.20)$) .. (Delta);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    G/below/{$\Gamma$},
+    Theta/above/{$\Theta$},
+    H/below right/{$\mathrm{H}$},
+    Z/above right/{$\mathrm{Z}$},
+    Delta/above left/{$\Delta$},
+    E/above right/{$\mathrm{E}$},
+    N/left/{$\mathrm{N}$},
+    Xi/right/{$\Xi$},
+    M/below/{$\mathrm{M}$},
+    K/above right/{$\mathrm{K}$},
+    Lam/below left/{$\Lambda$}
+  } {
+    \fill[pt] (\p) circle (1.05pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.10：卷 I 命题 10 —— 圆锥截线的凸性（弦落在内，延长线落在外）（Heiberg I, p. 37）
+% 点标：A(顶点), B, Γ(轴三角形底), ΔEZ(截线), H, Θ(截线上两点)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropTen}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  \coordinate (A) at (0.15, 3.85);
+  \coordinate (B) at (-1.85, 0.0);
+  \coordinate (G) at (1.85, 0.0);
+
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.85, y radius=0.48];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.85, y radius=0.48];
+  \draw[coneedge] (B) -- (A) -- (G) -- cycle;
+
+  % 截线 ΔEZ（E 为顶点在 AB 上，Δ, Z 在底圆上）
+  \coordinate (E) at ($(A)!0.42!(B)$);
+  \coordinate (Delta) at (0.55, 0.45);
+  \coordinate (Z) at (-0.45, -0.46);
+  \coordinate (H) at (-0.64, 0.92);
+  \coordinate (Theta) at (0.28, 1.50);
+
+  \draw[conic] (Z) .. controls (-0.65, 0.25) and (-0.70, 0.62) .. (H)
+               .. controls (-0.62, 1.48) and (-0.72, 2.00) .. (E)
+               .. controls (-0.32, 2.38) and (0.12, 1.98) .. (Theta)
+               .. controls (0.48, 1.05) and (0.56, 0.72) .. (Delta);
+
+  % 弦 HΘ（落在截线内部）及其向两端延长线（落在外部，以虚线示意）
+  \draw[mainline] (H) -- (Theta);
+  \draw[auxline] ($(H)!-0.42!(Theta)$) -- (H);
+  \draw[auxline] (Theta) -- ($(Theta)!-0.45!(H)$);
+
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    G/right/{$\Gamma$},
+    E/left/{$\mathrm{E}$},
+    Delta/above right/{$\Delta$},
+    Z/below/{$\mathrm{Z}$},
+    H/left/{$\mathrm{H}$},
+    Theta/above right/{$\Theta$}
+  } {
+    \fill[pt] (\p) circle (1.05pt);
+    \node[\pos=1.3pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}

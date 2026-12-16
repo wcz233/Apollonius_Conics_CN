@@ -1,0 +1,23 @@
+# 默认忽略全部文件，仅白名单跟踪人类公有版源码、自主矢量图与成书 PDF
+*
+
+# 严格隔离参考底本、受版权校勘笔记、个人合订本与构建缓存
+/references/
+/book/copyrighted_chapters/
+/book/build/
+
+# 允许进入公有源码目录
+!/book/
+!/book/macros/
+!/book/figures/
+!/book/public_chapters/
+
+# 白名单跟踪文件
+!.gitignore
+!README.md
+!ROADMAP.md
+!/Apollonius_Conics_PublicDomain.pdf
+!/book/main_public_domain.tex
+!/book/macros/*.tex
+!/book/figures/*.tex
+!/book/public_chapters/*.tex

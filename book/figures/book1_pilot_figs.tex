@@ -1,0 +1,551 @@
+% =============================================================================
+% book/figures/book1_pilot_figs.tex
+% 卷 I 样张参数化矢量几何图库（100% 自主 TikZ 源码重绘，点标严格遵循 Heiberg 1891/1893 希腊本）
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 1.0a：第一组定义 1--3 —— 对顶圆锥面、斜圆锥、顶点、轴与底圆
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOneDefCone}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 双锥顶点与底圆中心（故意画成斜圆锥，凸显阿波罗尼奥斯的普遍性）
+  \coordinate (V) at (0.35, 0.0);
+  \coordinate (O1) at (-0.35, -2.25);
+  \coordinate (O2) at (1.05, 2.25);
+  % 下圆锥底圆半径 rx=1.65, ry=0.42
+  \coordinate (B) at (-2.00, -2.25);
+  \coordinate (G) at (1.30, -2.25);
+  % 上圆锥对称圆周
+  \coordinate (B2) at (2.70, 2.25);
+  \coordinate (G2) at (-0.60, 2.25);
+
+  % 下圆锥底面（前半实线、后半虚线）
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.65, y radius=0.42];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.65, y radius=0.42];
+  % 上圆锥截圆
+  \draw[conebase] (O2) ellipse [x radius=1.65, y radius=0.42];
+
+  % 轮廓母线
+  \draw[coneedge] (B) -- (V) -- (B2);
+  \draw[coneedge] (G) -- (V) -- (G2);
+
+  % 一条一般生成直线（向两端无限延展示意）
+  \coordinate (P1) at ($(O1) + ({1.65*cos(-52)}, {0.42*sin(-52)})$);
+  \coordinate (P2) at ($(V)!-1.18!(P1)$);
+  \coordinate (P1ext) at ($(V)!1.18!(P1)$);
+  \draw[conic, ->] (V) -- (P1ext);
+  \draw[conic, ->] (V) -- (P2);
+
+  % 斜轴线
+  \draw[auxline] ($(O1)!-0.15!(O2)$) -- ($(O2)!-0.12!(O1)$);
+
+  % 标注（避免底圆圆心与底面文字重叠）
+  \fill[pt] (V) circle (1.3pt) node[right=4pt, lbl] {顶点};
+  \fill[pt] (O1) circle (1.1pt) node[above right=1pt, lbl] {底圆圆心};
+  \fill[pt] (P1) circle (1.1pt);
+  \node[lbl, color=accentink, right=2pt] at (1.15, -1.35) {生成直线};
+  \node[lbl, left=2pt] at (-0.25, -1.05) {轴（斜）};
+  \node[lbl] at (-0.35, -3.05) {圆锥底面（圆）};
+  \node[lbl, right=4pt] at (2.15, 1.35) {对顶圆锥面};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.0b：第一组定义 4--8 —— 直径、顶点、纵坐标线、共轭直径与轴
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOneDefDiam}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 椭圆（斜共轭直径示意）
+  \coordinate (C) at (0,0);
+  \def\a{2.3}
+  \def\b{1.35}
+  \draw[conic] (C) ellipse [x radius=\a, y radius=\b];
+
+  % 选定一条非轴直径：参数 t=26°
+  \pgfmathsetmacro{\ta}{26}
+  \coordinate (V1) at ({\a*cos(\ta)}, {\b*sin(\ta)});
+  \coordinate (V2) at ({-\a*cos(\ta)}, {-\b*sin(\ta)});
+  % 其共轭方向：t=26°+90°=116°
+  \coordinate (W1) at ({\a*cos(\ta+90)}, {\b*sin(\ta+90)});
+  \coordinate (W2) at ({-\a*cos(\ta+90)}, {-\b*sin(\ta+90)});
+
+  % 两条共轭直径
+  \draw[mainline] (V2) -- (V1);
+  \draw[mainline] (W2) -- (W1);
+
+  % 平行弦（纵坐标线，平行于 W1-W2，被 V1-V2 平分）
+  \foreach \k in {-0.55, 0.45, 0.78} {
+    \pgfmathsetmacro{\s}{sqrt(1-\k*\k)}
+    \coordinate (M) at ({\k*\a*cos(\ta)}, {\k*\b*sin(\ta)});
+    \coordinate (Q1) at ($(M) + ({\s*\a*cos(\ta+90)}, {\s*\b*sin(\ta+90)})$);
+    \coordinate (Q2) at ($(M) - ({\s*\a*cos(\ta+90)}, {\s*\b*sin(\ta+90)})$);
+    \draw[thinaux] (Q1) -- (Q2);
+    \fill[pt] (M) circle (0.9pt);
+  }
+
+  % 主轴（虚线对比）
+  \draw[auxline] (-\a-0.35, 0) -- (\a+0.35, 0) node[right, lbl, color=black!65] {主轴};
+  \draw[auxline] (0, -\b-0.3) -- (0, \b+0.3);
+
+  \fill[pt] (C) circle (1.2pt) node[below left=1pt, lbl] {中心};
+  \fill[pt] (V1) circle (1.2pt) node[above right=1pt, lbl] {顶点};
+  \fill[pt] (V2) circle (1.2pt);
+  \fill[pt] (W1) circle (1.1pt) node[above left=1pt, lbl] {共轭直径};
+  \node[lbl, below right=2pt] at (1.25, 0.45) {直径};
+  \node[lbl, above right=1pt] at (0.35, 1.35) {纵坐标线};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.11：卷 I 命题 11 —— 抛物线的生成与特征关系（Heiberg I, p. 39 点标）
+% 点标：A(锥顶), B, Γ(轴三角形底), Δ, E(底圆弦), Z(截线顶点), H(直径足),
+%       Θ(直边端点), K(截线上任一点), Λ(纵坐标足), M, N(平行圆截面直径)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropEleven}{%
+\begin{tikzpicture}[geom, scale=1.02]
+  % 斜圆锥顶点 A 与底圆（圆心在原点，rx=2.1, ry=0.58）
+  \coordinate (A) at (0.35, 4.15);
+  \coordinate (B) at (-2.10, 0.0);
+  \coordinate (G) at (2.10, 0.0);
+
+  % 底圆
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=2.10, y radius=0.58];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=2.10, y radius=0.58];
+
+  % 轴三角形 ABΓ
+  \draw[coneedge] (A) -- (B) -- (G) -- cycle;
+
+  % 截线顶点 Z 在 AB 上（从 A 向下约 0.35 处）
+  \coordinate (Z) at ($(A)!0.34!(B)$);
+  % 直径 ZH 平行于 AΓ，落于 BΓ 上点 H
+  \coordinate (H) at ($(B)!0.66!(G)$);
+  \draw[mainline] (Z) -- (H);
+
+  % 过 H 作垂直于 BΓ 的底圆弦 ΔE（透视下沿短轴方向倾斜呈现）
+  \coordinate (Delta) at (1.15, 0.47);
+  \coordinate (E) at (0.20, -0.57);
+  \draw[mainline] (Delta) -- (E);
+
+  % 水平圆截面 MN（在 Z 与 H 之间取 Λ，过 Λ 作 MN ∥ BΓ）
+  \coordinate (Lam) at ($(Z)!0.42!(H)$);
+  \coordinate (M) at ($(A)!0.618!(B)$);
+  \coordinate (N) at ($(A)!0.618!(G)$);
+  \draw[thinaux] (M) -- (N);
+  % 示意水平截面半圆弧（轻淡虚线）
+  \draw[coneback] (M) to[out=25, in=155] (N);
+
+  % 截线上点 K，纵坐标 KΛ ∥ ΔE
+  \coordinate (K) at ($(Lam) + (0.48, 0.36)$);
+  \draw[mainline] (K) -- (Lam);
+
+  % 抛物线 ΔZE（平滑过 Δ, K, Z, E）
+  \draw[conic] (E) .. controls (-0.45, 1.35) and (-0.65, 2.45) .. (Z)
+               .. controls (-0.15, 2.72) and (0.42, 2.22) .. (K)
+               .. controls (0.95, 1.55) and (1.18, 0.90) .. (Delta);
+
+  % 直边 ZΘ 垂直于 ZH（图面中引向左侧水平方向，标示直角）
+  \coordinate (Theta) at ($(Z) + (-1.75, 0.0)$);
+  \draw[mainline] (Z) -- (Theta);
+  % 标示面积矩形 ΘZΛ（以 ZΘ 与 ZΛ 为邻边，示意于左上方或用极淡虚线框出，不干扰圆锥）
+  \coordinate (Zperp) at ($(Z)!0.22!(H)$);
+  \draw[thinaux] ($(Z)!0.13!(Theta)$) -- ++($(Z)!0.09!(H)-(Z)$) -- ($(Z)!0.09!(H)$);
+
+  % 点与严谨希腊大写点标
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    G/right/{$\Gamma$},
+    Z/above left/{$\mathrm{Z}$},
+    H/below right/{$\mathrm{H}$},
+    Delta/above right/{$\Delta$},
+    E/below/{$\mathrm{E}$},
+    Theta/left/{$\Theta$},
+    K/above right/{$\mathrm{K}$},
+    Lam/below left/{$\Lambda$},
+    M/left/{$\mathrm{M}$},
+    N/right/{$\mathrm{N}$}
+  } {
+    \fill[pt] (\p) circle (1.15pt);
+    \node[\pos=1.5pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.12：卷 I 命题 12 —— 双曲线的生成、面积贴合与超出矩形（Heiberg I, p. 45 点标）
+% 点标：A, B, Γ, Δ, E, Z, H, Θ(ZH延线与AΓ延线交点), K(AK∥ZH落于BΓ),
+%       Λ(直边ZΛ端点), M(曲线上点), N(纵坐标足), O, Ξ, Π(面积贴合超出图形),
+%       P, Σ(平行圆截面直径PNΣ)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropTwelve}{%
+\begin{tikzpicture}[geom, scale=0.98]
+  % 主圆锥与轴三角形 ABΓ
+  \coordinate (A) at (0.65, 3.35);
+  \coordinate (B) at (-1.45, 0.0);
+  \coordinate (G) at (2.35, 0.0);
+
+  % 双曲线顶点 Z 在 AB 上，直径 ZH 交 BΓ 于 H，上延交 ΓA 延线于 Θ
+  \coordinate (Z) at ($(A)!0.32!(B)$);
+  \coordinate (H) at ($(B)!0.42!(G)$);
+
+  % 所有辅助求交射线置于 pgfinterruptboundingbox，避免撑大空白边界框
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lineZH] ($(H)!3.5!(Z)$) -- (H);
+    \path[name path=lineAG] ($(G)!3.5!(A)$) -- (G);
+    \path[name intersections={of=lineZH and lineAG, by=Theta}];
+
+    \path[name path=lineAK] (A) -- ($(A) + 2.5*(H) - 2.5*(Z)$);
+    \path[name path=lineBG] (B) -- (G);
+    \path[name intersections={of=lineAK and lineBG, by=K}];
+
+    \coordinate (N) at ($(Z)!0.44!(H)$);
+    \path[name path=linePN] ($(N)+(-4,0)$) -- ($(N)+(4,0)$);
+    \path[name path=lineAB] (A) -- (B);
+    \path[name intersections={of=linePN and lineAB, by=P}];
+    \path[name intersections={of=linePN and lineAG, by=Sigma}];
+
+    % 使用 TikZ 原生 -90° 精确旋转构造垂直于 ZH 的 1.85cm 直边 ZΛ（指向左侧锥外）
+    \coordinate (Lam) at ($(Z)!1.85cm!-90:(H)$);
+    \coordinate (Nleft) at ($(N)!4.8cm!-90:(H)$);
+    \path[name path=lineNO] (N) -- (Nleft);
+    \path[name path=lineThetaLam] (Theta) -- ($(Theta)!3.0!(Lam)$);
+    \path[name intersections={of=lineNO and lineThetaLam, by=Xi}];
+  \end{pgfinterruptboundingbox}
+
+  % 过 Λ 作 ΛO ∥ ZN 交 NΞ 于 O；过 Ξ 作 ΞΠ ∥ NZ 交 ZΛ 延线于 Π
+  \coordinate (O) at ($(Lam) + (N) - (Z)$);
+  \coordinate (Pi) at ($(Xi) + (Z) - (N)$);
+
+  % 填充面积贴合区域：主矩形 ZΛON 与超出相似矩形 ΛOΞΠ
+  \fill[rectfill] (Z) -- (Lam) -- (O) -- (N) -- cycle;
+  \fill[excessfill] (Lam) -- (Pi) -- (Xi) -- (O) -- cycle;
+
+  % 绘制底圆与轴三角形
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.90, y radius=0.46];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.90, y radius=0.46];
+  \draw[coneedge] (B) -- (A) -- (G) -- cycle;
+  \draw[thinaux] (A) -- (Theta);
+  \draw[thinaux] (A) -- (K);
+
+  % 直径 ΘZH 及面积贴合框架
+  \draw[mainline] (Theta) -- (H);
+  \draw[mainline] (Z) -- (Pi) -- (Xi) -- (N);
+  \draw[mainline] (Lam) -- (O);
+  \draw[mainline] (Theta) -- (Xi);
+
+  % 底圆弦 ΔE ⊥ BΓ 及纵坐标 MN ∥ ΔE
+  \coordinate (Delta) at (0.72, 0.44);
+  \coordinate (E) at (-0.42, -0.44);
+  \draw[mainline] (Delta) -- (E);
+  \draw[thinaux] (P) -- (Sigma);
+  \coordinate (M) at ($(N) + (0.42, 0.28)$);
+  \draw[mainline] (M) -- (N);
+
+  % 双曲线 ΔZME
+  \draw[conic] (E) .. controls (-0.36, 0.90) and (-0.25, 1.85) .. (Z)
+               .. controls (0.16, 2.38) and (0.38, 1.98) .. (M)
+               .. controls (0.64, 1.32) and (0.70, 0.80) .. (Delta);
+
+  % 点标（合理避让，零重叠）
+  \foreach \p/\pos/\lab in {
+    Theta/above/{$\Theta$},
+    A/above right/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    G/right/{$\Gamma$},
+    Z/above right/{$\mathrm{Z}$},
+    H/below/{$\mathrm{H}$},
+    K/below right/{$\mathrm{K}$},
+    Delta/above right/{$\Delta$},
+    E/below/{$\mathrm{E}$},
+    Lam/above/{$\Lambda$},
+    Pi/above left/{$\Pi$},
+    Xi/below left/{$\Xi$},
+    O/below/{$\mathrm{O}$},
+    N/below right/{$\mathrm{N}$},
+    M/above right/{$\mathrm{M}$},
+    P/above left/{$\mathrm{P}$},
+    Sigma/right/{$\Sigma$}
+  } {
+    \fill[pt] (\p) circle (1.1pt);
+    \node[\pos=1.5pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.13：卷 I 命题 13 —— 椭圆的生成、面积贴合与亏缺矩形（Heiberg I, p. 51 点标）
+% 点标：A, B, Γ, E, Δ(椭圆直径两顶点), Z, H(底面交线ZH⊥BΓ延线), K(AK∥EΔ交BΓ延线),
+%       Θ(直边EΘ端点), Λ(曲线上点), M(纵坐标足), Ξ, N, O(面积贴合亏缺图形),
+%       Π, P(平行圆截面直径ΠMP)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropThirteen}{%
+\begin{tikzpicture}[geom, scale=0.96]
+  % 圆锥与轴三角形 ABΓ（拉开 H 与 K 距离，确保图形舒展清晰）
+  \coordinate (A) at (0.25, 4.35);
+  \coordinate (B) at (-1.65, 0.0);
+  \coordinate (G) at (1.75, 0.0);
+
+  % 椭圆直径 EΔ（E 在 AB 上较高处，Δ 在 AΓ 上较低处）
+  \coordinate (E) at ($(A)!0.28!(B)$);
+  \coordinate (Delta) at ($(A)!0.66!(G)$);
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lineED] (E) -- ($(E)!3.5!(Delta)$);
+    \path[name path=lineBGext] (B) -- (8.5, 0.0);
+    \path[name intersections={of=lineED and lineBGext, by=H}];
+
+    \path[name path=lineAK] (A) -- ($(A) + 4.5*(Delta) - 4.5*(E)$);
+    \path[name intersections={of=lineAK and lineBGext, by=K}];
+
+    % 使用 TikZ 原生 -90° 精确旋转构造垂直于 EΔ 的 1.85cm 直边 EΘ（向左下锥外展开）
+    \coordinate (Theta) at ($(E)!1.85cm!-90:(Delta)$);
+
+    % 在直径 EΔ 上取点 M
+    \coordinate (M) at ($(E)!0.42!(Delta)$);
+    \coordinate (N) at ($(Theta) + (M) - (E)$);
+    \path[name path=lineMN] (M) -- (N);
+    \path[name path=lineDTheta] (Delta) -- (Theta);
+    \path[name intersections={of=lineMN and lineDTheta, by=Xi}];
+    \coordinate (O) at ($(Xi) + (E) - (M)$);
+
+    % 过 M 作 ΠMP ∥ BΓ
+    \path[name path=linePiP] ($(M)+(-4,0)$) -- ($(M)+(4,0)$);
+    \path[name path=lineAB] (A) -- (B);
+    \path[name path=lineAG] (A) -- (G);
+    \path[name intersections={of=linePiP and lineAB, by=Pi}];
+    \path[name intersections={of=linePiP and lineAG, by=Rho}];
+  \end{pgfinterruptboundingbox}
+
+  % 填充：贴合矩形 MO (= E O Ξ M) 与亏缺相似矩形 ON (= O Θ N Ξ)
+  \fill[rectfill] (E) -- (O) -- (Xi) -- (M) -- cycle;
+  \fill[excessfill] (O) -- (Theta) -- (N) -- (Xi) -- cycle;
+
+  % 底圆与轴三角形
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.70, y radius=0.45];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.70, y radius=0.45];
+  \draw[coneedge] (A) -- (B) -- (G) -- cycle;
+  \draw[thinaux] (G) -- (K);
+  \draw[thinaux] (A) -- (K);
+  \draw[thinaux] (Delta) -- (H);
+
+  % 过 H 的底面交线 ZH ⊥ BΓ 延线
+  \coordinate (Z) at ($(H) + (0.45, 0.55)$);
+  \coordinate (Hlow) at ($(H) + (-0.36, -0.44)$);
+  \draw[mainline] (Hlow) -- (Z);
+
+  % 平行底圆截面径 ΠMP 与纵坐标 ΛM ∥ ZH
+  \draw[thinaux] (Pi) -- (Rho);
+  \coordinate (Lam) at ($(M) + (0.34, 0.42)$);
+  \draw[mainline] (Lam) -- (M);
+
+  % 面积贴合图形框架
+  \draw[mainline] (E) -- (Delta) -- (Theta) -- cycle;
+  \draw[mainline] (Theta) -- (N) -- (M);
+  \draw[mainline] (O) -- (Xi);
+
+  % 椭圆截线（平滑过 E, Λ, Δ）
+  \draw[conic] (E) .. controls ($(E)+(0.36,0.42)$) and ($(Lam)+(-0.18,0.18)$) .. (Lam)
+               .. controls ($(Lam)+(0.34,-0.02)$) and ($(Delta)+(-0.08,0.34)$) .. (Delta)
+               .. controls ($(Delta)+(-0.36,-0.34)$) and ($(E)+(0.24,-0.42)$) .. (E);
+
+  % 点标（零重叠）
+  \foreach \p/\pos/\lab in {
+    A/above/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    G/below/{$\Gamma$},
+    E/above left/{$\mathrm{E}$},
+    Delta/above right/{$\Delta$},
+    H/below right/{$\mathrm{H}$},
+    Z/above right/{$\mathrm{Z}$},
+    K/below right/{$\mathrm{K}$},
+    Theta/left/{$\Theta$},
+    O/above left/{$\mathrm{O}$},
+    N/below/{$\mathrm{N}$},
+    Xi/below right/{$\Xi$},
+    M/above right/{$\mathrm{M}$},
+    Lam/above/{$\Lambda$},
+    Pi/left/{$\Pi$},
+    Rho/right/{$\mathrm{P}$}
+  } {
+    \fill[pt] (\p) circle (1.1pt);
+    \node[\pos=1.4pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 1.14：卷 I 命题 14 —— 对置截线（双圆锥面截出双支双曲线，Heiberg I, p. 55 点标）
+% 点标：A(公共顶点), B, Γ(下底圆), Ξ, O(上底圆), Λ, Υ(两圆心),
+%       Δ, E, Z(下支双曲线), H, Θ, K(上支双曲线), M, N(直径与弦交点),
+%       Σ, T(过 A 平行于 MEΘN 交上下底径), Π, P(两支相等的直边 EΠ, ΘP)
+% -----------------------------------------------------------------------------
+\newcommand{\figBookOnePropFourteen}{%
+\begin{tikzpicture}[geom, scale=0.96]
+  \coordinate (A) at (0.0, 0.0);
+  \coordinate (B) at (-1.90, -2.75);
+  \coordinate (G) at (1.90, -2.75);
+  \coordinate (Xi) at (-1.90, 2.75);
+  \coordinate (O) at (1.90, 2.75);
+  \coordinate (Lam) at (0.0, -2.75);
+  \coordinate (Ups) at (0.0, 2.75);
+
+  % 上下两平行圆底
+  \draw[conebase] (B) arc[start angle=180, end angle=360, x radius=1.90, y radius=0.48];
+  \draw[coneback] (G) arc[start angle=0, end angle=180, x radius=1.90, y radius=0.48];
+  \draw[conebase] (Ups) ellipse [x radius=1.90, y radius=0.48];
+
+  % 轮廓母线 BAO, ΓAΞ 与底径
+  \draw[coneedge] (B) -- (O);
+  \draw[coneedge] (G) -- (Xi);
+  \draw[thinaux] (B) -- (G);
+  \draw[thinaux] (Xi) -- (O);
+  \draw[auxline] (Lam) -- (Ups);
+
+  % 严格平行的两线：MEΘN（主径）与 ΣAT（过顶点 A 平行于主径，略倾以与轴 ΛAΥ 区分）
+  \coordinate (M) at (-0.92, -2.75);
+  \coordinate (N) at (-1.22, 2.75);
+  \coordinate (Sigma) at (0.15, -2.75);
+  \coordinate (T) at (-0.15, 2.75);
+
+  \begin{pgfinterruptboundingbox}
+    \path[name path=lineMN] (M) -- (N);
+    \path[name path=lineAB] (B) -- (A);
+    \path[name path=lineAXi] (Xi) -- (A);
+    \path[name intersections={of=lineMN and lineAB, by=E}];
+    \path[name intersections={of=lineMN and lineAXi, by=Theta}];
+  \end{pgfinterruptboundingbox}
+
+  \draw[mainline] (M) -- (N);
+  \draw[thinaux] (Sigma) -- (T);
+
+  % 上下底圆中的垂弦 ZΔ ⊥ BΓ 与 HK ⊥ ΞO
+  \coordinate (Delta) at (-1.22, -3.12);
+  \coordinate (Z) at (-0.62, -2.38);
+  \coordinate (K) at (-1.50, 2.40);
+  \coordinate (H) at (-0.94, 3.10);
+  \draw[mainline] (Delta) -- (Z);
+  \draw[mainline] (H) -- (K);
+
+  % 上下两支对置截线 ΔEZ 与 HΘK
+  \draw[conic] (Delta) .. controls (-1.16, -2.25) and (-1.10, -1.70) .. (E)
+               .. controls (-0.84, -1.62) and (-0.70, -1.96) .. (Z);
+  \draw[conic] (H) .. controls (-0.98, 2.35) and (-1.04, 1.92) .. (Theta)
+               .. controls (-1.28, 1.88) and (-1.42, 2.10) .. (K);
+
+  % 相等的两条直边 EΠ 与 ΘP（均垂直于 MEΘN，向左引出等长线段）
+  \coordinate (Pi) at ($(E)!1.55cm!-90:(M)$);
+  \coordinate (Rho) at ($(Theta)!1.55cm!90:(N)$);
+  \draw[mainline] (E) -- (Pi);
+  \draw[mainline] (Theta) -- (Rho);
+
+  % 点标（拉大间距，避免 M/N 与边线重叠）
+  \foreach \p/\pos/\lab in {
+    A/right/{$\mathrm{A}$},
+    B/left/{$\mathrm{B}$},
+    G/right/{$\Gamma$},
+    Xi/left/{$\Xi$},
+    O/right/{$\mathrm{O}$},
+    Lam/below/{$\Lambda$},
+    Ups/above right/{$\Upsilon$},
+    Sigma/below right/{$\Sigma$},
+    T/above left/{$\mathrm{T}$},
+    M/below right/{$\mathrm{M}$},
+    N/above left/{$\mathrm{N}$},
+    E/above left/{$\mathrm{E}$},
+    Theta/below left/{$\Theta$},
+    Delta/below left/{$\Delta$},
+    Z/above right/{$\mathrm{Z}$},
+    H/above right/{$\mathrm{H}$},
+    K/below left/{$\mathrm{K}$},
+    Pi/left/{$\Pi$},
+    Rho/left/{$\mathrm{P}$}
+  } {
+    \fill[pt] (\p) circle (1.05pt);
+    \node[\pos=1.4pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 E.11：欧托基奥斯对卷 I 命题 11 的面积贴合构造图（Heiberg II, p. 217）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusPropEleven}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \coordinate (O) at (0, 1.45);
+  \coordinate (Pi) at (2.1, 1.45);
+  \coordinate (Sigma) at (3.6, 1.45);
+  \coordinate (Obot) at (0, 0);
+  \coordinate (Rho) at (2.1, 0);
+  \coordinate (Sbot) at (3.6, 0);
+
+  \fill[rectfill] (O) rectangle (Rho);
+  \fill[excessfill] (Pi) rectangle (Sbot);
+  \draw[mainline] (O) rectangle (Sbot);
+  \draw[mainline] (Pi) -- (Rho);
+
+  \foreach \p/\pos/\lab in {
+    O/above/{$\mathrm{O}$},
+    Pi/above/{$\Pi$},
+    Sigma/above/{$\Sigma$},
+    Rho/below/{$\mathrm{P}$}
+  } {
+    \fill[pt] (\p) circle (1.05pt);
+    \node[\pos=1.5pt, lbl] at (\p) {\lab};
+  }
+
+  % 下方比例线段 Θ - Z - A
+  \coordinate (Theta) at (0.3, -0.95);
+  \coordinate (Z) at (1.85, -0.95);
+  \coordinate (A) at (3.3, -0.95);
+  \draw[mainline] (Theta) -- (A);
+  \foreach \p/\lab in {Theta/{$\Theta$}, Z/{$\mathrm{Z}$}, A/{$\mathrm{A}$}} {
+    \fill[pt] (\p) circle (1.1pt) node[below=2pt, lbl] {\lab};
+  }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 E.Def2：欧托基奥斯对第二组定义的双曲线“第二直径”示意图（Heiberg II, p. 227）
+% -----------------------------------------------------------------------------
+\newcommand{\figEutociusSecondDef}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 主横径 ΓBΔ（B 为顶点，Z 为 BΔ 中点即中心）
+  \coordinate (G) at (-2.2, 0);
+  \coordinate (B) at (-0.4, 0);
+  \coordinate (Z) at (1.1, 0);
+  \coordinate (D) at (2.6, 0);
+  \draw[mainline] (G) -- (D);
+
+  % 双曲线左支（以 B 为顶点，开口向左）
+  \draw[conic] (-2.1, 1.45) .. controls (-1.1, 1.02) and (-0.4, 0.55) .. (B)
+               .. controls (-0.4, -0.55) and (-1.1, -1.02) .. (-2.1, -1.45);
+
+  % 按欧托基奥斯叮嘱：直边 BE 垂直于主径，纵坐标线 AH 与第二直径 ΘZK 故意画成锐角斜线以示区分
+  \coordinate (E) at (-0.4, -1.35);
+  \draw[mainline] (B) -- (E);
+
+  \coordinate (A) at (-1.55, 1.22);
+  \coordinate (H) at (-1.22, 0);
+  \draw[thinaux] (A) -- (H);
+
+  % 过 Z 作平行于 AH 的第二直径 ΘZK（由 Z 平分，ΘK^2 = ΔB × BE）
+  \coordinate (Theta) at ($(Z) + (-0.36, 1.32)$);
+  \coordinate (K) at ($(Z) + (0.36, -1.32)$);
+  \draw[mainline] (Theta) -- (K);
+
+  \foreach \p/\pos/\lab in {
+    G/left/{$\Gamma$},
+    H/below/{$\mathrm{H}$},
+    A/above/{$\mathrm{A}$},
+    B/above right/{$\mathrm{B}$},
+    E/right/{$\mathrm{E}$},
+    Z/above right/{$\mathrm{Z}$},
+    D/right/{$\Delta$},
+    Theta/above/{$\Theta$},
+    K/below/{$\mathrm{K}$}
+  } {
+    \fill[pt] (\p) circle (1.1pt);
+    \node[\pos=1.2pt, lbl] at (\p) {\lab};
+  }
+\end{tikzpicture}%
+}

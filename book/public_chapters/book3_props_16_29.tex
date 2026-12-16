@@ -1,0 +1,757 @@
+% =============================================================================
+% book/public_chapters/book3_props_16_29.tex
+% 第三卷：命题 16--29（切线与平行割线段矩形比、共轭对置截线矩形加权和差与平方和恒等式）暨欧托基奥斯古注
+% 100% 纯公有领域直译（主据 Heiberg 1891 Vol. 1 pp. 346--386 & 1893 Vol. 2 pp. 326--343）
+% 现代学术书面汉语风格，遵循 grc-to-zh / la-to-zh / GB/T 15834-2011 / GB/T 15835-2011 规范
+% =============================================================================
+
+\section{平行割线段矩形比与平方和差恒等式（命题 16--29）}
+
+% -----------------------------------------------------------------------------
+% 命题 III.16
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.16}{平行于一切线的割线截距矩形与切线截段平方之比等于两切线平方比}{Heiberg I, 346--351}
+\heibergpage{I, 346--351}%
+
+\begin{protasis}
+如果与圆锥截线或圆周相切的两条直线相交，从截线上任一点作一条平行于其中一条切线的直线，使之同时截割截线与另一条切线，那么由两切线构成的平方之比，等于“介于截线与切线之间的两段所围矩形”对“切线上靠切点所截线段平方”的比。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线或圆周 $\gseg{AB}$；相交切线 $\gseg{A\Gamma},\gseg{\Gamma B}$（交于 $\Gamma$）；曲线上一点 $\Delta$；平行于 $\gseg{\Gamma B}$ 的割线 $\gseg{E\Delta Z}$（交 $\gseg{A\Gamma}$ 于 $\mathrm{E}$、再交截线于 $\mathrm{Z}$）；过切点的直径 $\gseg{AH\Theta},\gseg{KB\Lambda}$；过 $\Delta$ 平行于 $\gseg{A\Lambda}$ 的辅助线 $\gseg{\Delta MN}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropSixteen
+  \caption{卷 III 命题 16：平行割线 $\gseg{E\Delta Z}\parallel\gseg{\Gamma B}$ 满足 $\gsq{B\Gamma}:\gsq{A\Gamma}=\grect{ZE}{E\Delta}:\gsq{EA}$（Heiberg I, p.\,349 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为圆锥截线或圆周，切线 $\gseg{A\Gamma},\gseg{\Gamma B}$ 相交于 $\Gamma$；在截线 $\gseg{AB}$ 上任取一点 $\Delta$，过 $\Delta$ 作 $\gseg{E\Delta Z}\parallel\gseg{\Gamma B}$。我断言：
+\[
+\gsq{B\Gamma}:\gsq{A\Gamma}=\grect{ZE}{E\Delta}:\gsq{EA}.
+\]
+
+过切点 $\mathrm{A},\mathrm{B}$ 分别作直径 $\gseg{AH\Theta},\gseg{KB\Lambda}$，再过 $\Delta$ 作 $\gseg{\Delta MN}\parallel\gseg{A\Lambda}$。由此立即可知：弦 $\gseg{\Delta Z}$ 被直径 $\gseg{KB\Lambda}$ 平分（$\gseg{\Delta K}=\gseg{KZ}$\apollref{I.46, I.47}），三角形 $\gtri{AEH}=\text{四边形 }\Lambda\Delta$\apollref{III.2}，且 $\gtri{B\Lambda\Gamma}=\gtri{A\Gamma\Theta}$\apollref{III.1}。\heibnote{Heiberg I, p.\,349 校勘注：主手稿 V 除正文两图外，还附有三个矩形与三个三角形示意图，以及抛物线与双曲线另一情形的两幅图。}
+
+既然 $\gseg{ZK}=\gseg{K\Delta}$ 且沿同一直线续接线段 $\gseg{\Delta E}$，由《原本》II.6\euclidref{II.6} 得 $\grect{ZE}{E\Delta}+\gsq{\Delta K}=\gsq{KE}$。又因为 $\gtri{E\Lambda K}\sim\gtri{\Delta NK}$，面积比等于对应边平方比\euclidref{VI.19}，所以
+\[
+\gsq{EK}:\gsq{K\Delta}=\gtri{EK\Lambda}:\gtri{\Delta NK}.
+\]
+取更比\euclidref{V.16}，得 $\gsq{EK}:\gtri{E\Lambda K}=\gsq{\Delta K}:\gtri{\Delta NK}$；按余量之比等于总量之比\euclidref{V.19}，就有
+\[
+\grect{ZE}{E\Delta}:\text{四边形 }\Lambda\Delta=\gsq{EK}:\gtri{E\Lambda K}.
+\]
+但因为 $\gtri{E\Lambda K}\sim\gtri{\Lambda\Gamma B}$，有 $\gsq{EK}:\gtri{E\Lambda K}=\gsq{\Gamma B}:\gtri{\Lambda\Gamma B}$\euclidref{VI.4}，因此 $\grect{ZE}{E\Delta}:\Lambda\Delta=\gsq{\Gamma B}:\gtri{\Lambda\Gamma B}$。以等积图形 $\gtri{AEH}=\Lambda\Delta$ 及 $\gtri{A\Theta\Gamma}=\gtri{\Lambda\Gamma B}$ 代换，得
+\[
+\grect{ZE}{E\Delta}:\gtri{AEH}=\gsq{\Gamma B}:\gtri{A\Theta\Gamma}.
+\]
+取更比\euclidref{V.16}，得 $\grect{ZE}{E\Delta}:\gsq{\Gamma B}=\gtri{AEH}:\gtri{A\Theta\Gamma}$；而由相似三角形\euclidref{VI.4} 有 $\gtri{AHE}:\gtri{A\Theta\Gamma}=\gsq{EA}:\gsq{A\Gamma}$，所以 $\grect{ZE}{E\Delta}:\gsq{\Gamma B}=\gsq{EA}:\gsq{A\Gamma}$。再次取更比\euclidref{V.16}，就证得 $\gsq{B\Gamma}:\gsq{A\Gamma}=\grect{ZE}{E\Delta}:\gsq{EA}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop16}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 椭圆与圆两切线平行于共轭直径的特例（{\sffamily Heib.\,II,\,326--329}）\boxid{Eut.III.16}]
+\heibtag{II, 326--329}某些传本将下文作为独立命题（列为命题 17）排入正文，实则它只是命题 16 的一个特例——唯一区别在于两切线 $\gseg{A\Gamma},\gseg{\Gamma B}$ 恰好分别平行于两条共轭直径，其余条件完全相同。因此它理应置于注疏之中，一如我们在卷 I 命题 41 处所作的编排。
+
+\textbf{【特例陈述与证明】}如果在椭圆或圆中，过两切点所引的直径彼此平行于两条切线，那么命题 16 的结论依然成立。
+\begin{center}
+  \figBookThreeEutSixteen
+\end{center}
+由卷 I 命题 21\apollref{I.21} 得 $\gsq{B\Theta}:\grect{\Lambda\Theta}{\Theta A}=\gsq{\Delta H}:\grect{\Lambda H}{HA}$。因为 $\gseg{A\Theta}=\gseg{\Theta\Lambda}$、$\gseg{\Delta K}=\gseg{KZ}$、$\gseg{H\Theta}=\gseg{\Theta I}$、$\gseg{AH}=\gseg{I\Lambda}$，所以 $\grect{\Lambda\Theta}{\Theta A}=\gsq{\Theta A}$ 且 $\grect{\Lambda H}{HA}=\grect{I\Lambda}{\Lambda H}$；由此立刻得到
+\[
+\gsq{A\Theta}:\gsq{\Theta B}=\grect{I\Lambda}{\Lambda H}:\gsq{\Delta H}, \quad\text{即}\quad \gsq{B\Gamma}:\gsq{\Gamma A}=\grect{ZE}{E\Delta}:\gsq{EA}.
+\]
+\end{eutociuscomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.17
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.17}{平行于两切线的两条相交弦截段矩形之比等于两切线平方之比}{Heiberg I, 350--354}
+\heibergpage{I, 350--354}%
+
+\begin{protasis}
+如果与圆锥截线或圆周相切的两条直线相交，在截线上任取两点，从这两点在截线内分别作平行于两条切线的直线使之既彼此相交又与曲线相交，那么两切线上的正方形之比，等于由同类截段分别围成的两个矩形之比。
+\end{protasis}
+
+\begin{geomobjects}
+圆锥截线或圆周 $\gseg{AB}$；相交切线 $\gseg{A\Gamma},\gseg{\Gamma B}$（交于 $\Gamma$）；曲线上两点 $\Delta,\mathrm{E}$；两条平行于切线的相交割线 $\gseg{EZIK}\parallel\gseg{A\Gamma}$、$\gseg{\Delta ZH\Theta}\parallel\gseg{\Gamma B}$（交于 $\mathrm{Z}$）；过切点的直径 $\gseg{A\Lambda MN},\gseg{BO\Xi\Pi}$；过 $\Delta,\mathrm{E}$ 引向两直径的平行线 $\gseg{\Delta\Xi},\gseg{EM}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropSeventeen
+  \caption{卷 III 命题 17：相交割线 $\gseg{EZIK}\parallel\gseg{A\Gamma}$ 与 $\gseg{\Delta ZH\Theta}\parallel\gseg{\Gamma B}$ 满足 $\gsq{A\Gamma}:\gsq{\Gamma B}=\grect{KZ}{ZE}:\grect{\Theta Z}{Z\Delta}$（Heiberg I, p.\,352 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB}$ 为圆锥截线或圆周，切线 $\gseg{A\Gamma},\gseg{\Gamma B}$ 相交于 $\Gamma$；在截线上任取两点 $\Delta,\mathrm{E}$，过它们作 $\gseg{EZIK}\parallel\gseg{A\Gamma}$ 与 $\gseg{\Delta ZH\Theta}\parallel\gseg{\Gamma B}$。我断言：
+\[
+\gsq{A\Gamma}:\gsq{\Gamma B}=\grect{KZ}{ZE}:\grect{\Theta Z}{Z\Delta}.
+\]
+
+过 $\mathrm{A},\mathrm{B}$ 作直径 $\gseg{A\Lambda MN},\gseg{BO\Xi\Pi}$，将切线与平行割线均延长至两直径，并从 $\Delta,\mathrm{E}$ 平行于两切线作 $\gseg{\Delta\Xi},\gseg{EM}$。显然两弦被各自直径平分：$\gseg{KI}=\gseg{IE}$ 且 $\gseg{\Theta H}=\gseg{H\Delta}$\apollref{I.46, I.47}。
+
+因为线段 $\gseg{KE}$ 在 $\mathrm{I}$ 处二等分、在 $\mathrm{Z}$ 处不等分，由《原本》II.5\euclidref{II.5} 得 $\grect{KZ}{ZE}+\gsq{ZI}=\gsq{EI}$。又由平行线构成的三角形相似\euclidref{I.29, VI.19, V.16}，有
+\[
+\gsq{EI}:\gtri{IME}=\gsq{IZ}:\gtri{ZI\Lambda},
+\]
+取余量比\euclidref{V.19}，得 $\grect{KZ}{ZE}:\text{四边形 }\mathrm{ZM}=\gsq{EI}:\gtri{MEI}$。但 $\gsq{EI}:\gtri{IME}=\gsq{\Gamma A}:\gtri{\Gamma AN}$\euclidref{VI.19, V.16}，所以
+\[
+\grect{KZ}{ZE}:\text{四边形 }\mathrm{ZM}=\gsq{A\Gamma}:\gtri{\Gamma AN}.
+\]
+又根据命题 1\apollref{III.1} 与命题 3\apollref{III.3} 分别有 $\gtri{A\Gamma N}=\gtri{\Gamma\Pi B}$ 和四边形 $\mathrm{ZM}=\mathrm{Z\Xi}$，因此
+\[
+\grect{KZ}{ZE}:\text{四边形 }\mathrm{Z\Xi}=\gsq{A\Gamma}:\gtri{\Gamma B\Pi}.
+\]
+完全同理可证 $\grect{\Theta Z}{Z\Delta}:\text{四边形 }\Xi\mathrm{Z}=\gsq{\Gamma B}:\gtri{\Gamma\Pi B}$。对后一比例取反比\euclidref{V.7 推论} 得 $\mathrm{Z\Xi}:\grect{\Theta Z}{Z\Delta}=\gtri{\Gamma\Pi B}:\gsq{\Gamma B}$；两式合并取首末比\euclidref{V.22}，就得到\heibnote{Heiberg I, p.\,353 校勘注：手稿 V、v、c 在此处另绘有若干辅助矩形与三角形。}
+\[
+\gsq{A\Gamma}:\gsq{B\Gamma}=\grect{KZ}{ZE}:\grect{\Theta Z}{Z\Delta}.
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop17}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 椭圆与圆两切线平行于共轭直径的特例（{\sffamily Heib.\,II,\,328--331}）\boxid{Eut.III.17}]
+\heibtag{II, 328--331}同前题一样，某些传本将此特例单列为定理，现在也移入注疏：在椭圆或圆中，如果过两切点所引的直径分别平行于两切线 $\gseg{B\Gamma},\gseg{\Gamma A}$，那么仍有 $\gsq{\Gamma A}:\gsq{\Gamma B}=\grect{KZ}{ZE}:\grect{\Delta Z}{Z\Theta}$。
+\begin{center}
+  \figBookThreeEutSeventeen
+\end{center}
+过 $\Delta,\Theta$ 按序作纵坐标线 $\gseg{\Delta\Pi},\gseg{\Theta M}$。由卷 I 命题 13 与 21\apollref{I.13, I.21} 有
+\[
+\gsq{A\Gamma}:\gsq{\Gamma B}=\gsq{BN}:\grect{AN}{N\Lambda}=\gsq{\Delta\Pi}:\grect{A\Pi}{\Pi\Lambda}=\gsq{ZO}:\grect{A\Pi}{\Pi\Lambda}=\gsq{EO}:\grect{AO}{O\Lambda}.
+\]
+取余量比\euclidref{V.19}：从 $\gsq{EO}$ 减去 $\gsq{\Delta\Pi}=\gsq{ZO}$，因 $\gseg{KO}=\gseg{OE}$ 余下 $\grect{KZ}{ZE}$\euclidref{II.5}；从 $\grect{AO}{O\Lambda}$ 减去 $\grect{A\Pi}{\Pi\Lambda}$，因 $\gseg{A\Pi}=\gseg{M\Lambda}$ 且 $\gseg{\Pi N}=\gseg{NM}$ 余下 $\grect{MO}{O\Pi}=\grect{\Theta Z}{Z\Delta}$（参帕普斯卷 II 引理 3 及欧托基奥斯卷 II 命题 23 古注\apollref{Eut.II.23}）。于是 $\gsq{\Gamma A}:\gsq{\Gamma B}=\grect{KZ}{ZE}:\grect{\Delta Z}{Z\Theta}$。当交点 $\mathrm{Z}$ 落在截线外部时（右图），只需将上述减法改为相反方向的加减即可。
+\end{eutociuscomment}
+
+\begin{modernnote}[现代几何旁注 · 圆幂定理的终极推广（牛顿定理）]
+命题 III.16 与 III.17 正是平面几何中极负盛名的\textbf{圆锥曲线牛顿定理（Newton's Theorem）}：过平面上任意一点 $\mathrm{Z}$ 作两条给定方向的割线交圆锥曲线于 $\mathrm{K},\mathrm{E}$ 与 $\Delta,\Theta$，截段乘积之比 $\frac{\mathrm{KZ}\cdot\mathrm{ZE}}{\Theta\mathrm{Z}\cdot\mathrm{Z}\Delta}$ 是一个\textbf{与点 $\mathrm{Z}$ 位置完全无关的常量}，始终等于平行于这两个方向的两条切线段长度平方之比！当圆锥曲线退化为圆时，两条切线等长，比值为 $1$，立刻还原为欧几里得《几何原本》III.35--36 的相交弦定理与切割线定理。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.18
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.18}{对置截线两切线与平行割线截另一支的矩形比定理}{Heiberg I, 354--357}
+\heibergpage{I, 354--357}%
+
+\begin{protasis}
+如果与对置截线相切的两条直线相交，在任一支截线上任取一点，从该点作平行于其中一条切线的直线使之截割截线与另一条切线，那么两切线上的正方形之比，等于介于截线与切线之间的两段所围矩形对切线上靠切点所截线段平方的比。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\gseg{AB},\gseg{MN}$；切于支 $\gseg{AB}$ 的两切线 $\gseg{A\Gamma\Lambda},\gseg{B\Gamma\Theta}$；过切点的直径 $\gseg{AM},\gseg{BN}$；另一支 $\gseg{MN}$ 上一点 $\Delta$；平行割线 $\gseg{E\Delta Z}\parallel\gseg{B\Theta}$（交 $\gseg{A\Gamma}$ 延长线于 $\mathrm{E}$、交 $\gseg{AM}$ 于 $\mathrm{H}$、交 $\gseg{BN}$ 于 $\mathrm{O}$、再交 $\gseg{MN}$ 于 $\mathrm{Z}$）；辅助平行线 $\gseg{\Delta\Xi}\parallel\gseg{AE}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropEighteen
+  \caption{卷 III 命题 18：平行割线 $\gseg{E\Delta Z}\parallel\gseg{B\Theta}$ 截另一支 $\gseg{MN}$ 与切线 $\gseg{A\Gamma}$ 延长线，满足 $\gsq{B\Gamma}:\gsq{\Gamma A}=\grect{ZE}{E\Delta}:\gsq{AE}$（Heiberg I, p.\,355 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB},\gseg{MN}$ 为对置截线，切线为 $\gseg{A\Gamma\Lambda},\gseg{B\Gamma\Theta}$，过切点的直径为 $\gseg{AM},\gseg{BN}$；在截线 $\gseg{MN}$ 上任取一点 $\Delta$，过 $\Delta$ 作 $\gseg{E\Delta Z}\parallel\gseg{B\Theta}$。我断言：
+\[
+\gsq{B\Gamma}:\gsq{\Gamma A}=\grect{ZE}{E\Delta}:\gsq{AE}.
+\]
+
+过 $\Delta$ 作 $\gseg{\Delta\Xi}\parallel\gseg{AE}$。因为 $\gseg{AB}$ 是双曲线，$\gseg{BN}$ 是其直径，$\gseg{B\Theta}$ 为切线且 $\gseg{\Delta Z}\parallel\gseg{B\Theta}$，所以弦 $\gseg{\Delta Z}$ 被直径平分：$\gseg{ZO}=\gseg{O\Delta}$\apollref{I.48}。由于续接了线段 $\gseg{E\Delta}$，所以 $\grect{ZE}{E\Delta}+\gsq{\Delta O}=\gsq{EO}$\euclidref{II.6}。又因为 $\gseg{E\Lambda}\parallel\gseg{\Delta\Xi}$，有 $\gtri{EO\Lambda}\sim\gtri{\Delta\Xi O}$\euclidref{I.29}，因此 $\gsq{EO}:\gtri{EO\Lambda}=\gsq{\Delta O}:\gtri{\Xi\Delta O}$\euclidref{VI.19, V.16}；取余量比\euclidref{V.19}，得
+\[
+\grect{\Delta E}{EZ}:\text{四边形 }\Delta\Lambda=\gsq{EO}:\gtri{EO\Lambda}.
+\]
+但 $\gsq{OE}:\gtri{OE\Lambda}=\gsq{B\Gamma}:\gtri{B\Gamma\Lambda}$\euclidref{VI.19, V.16}，于是 $\grect{ZE}{E\Delta}:\Delta\Lambda=\gsq{B\Gamma}:\gtri{B\Gamma\Lambda}$。由命题 6\apollref{III.6} 与命题 1\apollref{III.1} 分别知四边形 $\Delta\Lambda=\gtri{AEH}$ 且 $\gtri{B\Lambda\Gamma}=\gtri{A\Gamma\Theta}$，代换得
+\[
+\grect{ZE}{E\Delta}:\gtri{AEH}=\gsq{B\Gamma}:\gtri{A\Gamma\Theta}.
+\]
+又因为相似三角形有 $\gtri{AEH}:\gsq{EA}=\gtri{A\Gamma\Theta}:\gsq{A\Gamma}$\euclidref{VI.19, V.16}，两式合并取首末比\euclidref{V.22}，就得到
+\[
+\gsq{B\Gamma}:\gsq{\Gamma A}=\grect{ZE}{E\Delta}:\gsq{EA}.
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop18}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 两切线分别切于对置两支时的古本另证（{\sffamily Heib.\,II,\,330--333}）\boxid{Eut.III.18}]
+\heibtag{II, 330--333}在某些传本中见有本命题的另一种证明（对应两支各有一条切线的情形）：
+
+设对置截线为 $\mathrm{A},\mathrm{B}$，两支各自的切线 $\gseg{A\Gamma},\gseg{\Gamma B}$ 交于 $\Gamma$；在支 $\mathrm{B}$ 上取点 $\Delta$，过 $\Delta$ 作 $\gseg{E\Delta Z}\parallel\gseg{A\Gamma}$。下面证明 $\gsq{A\Gamma}:\gsq{\Gamma B}=\grect{EZ}{Z\Delta}:\gsq{ZB}$。
+\begin{center}
+  \figBookThreeEutEighteen
+\end{center}
+过 $\mathrm{A}$ 作直径 $\gseg{A\Theta H}$（交支 $\mathrm{B}$ 于 $\mathrm{H}$），过 $\mathrm{B},\mathrm{H}$ 作 $\gseg{B\Lambda},\gseg{HK}\parallel\gseg{EZ}$。因为 $\gseg{B\Theta}$ 切双曲线且 $\gseg{B\Lambda}$ 为纵坐标线，由卷 I 命题 36\apollref{I.36} 有 $\gseg{A\Lambda}:\gseg{\Lambda H}=\gseg{A\Theta}:\gseg{\Theta H}$。而由相似三角形\euclidref{VI.4} 分别有 $\gseg{A\Lambda}:\gseg{\Lambda H}=\gseg{\Gamma B}:\gseg{BK}$ 及 $\gseg{A\Theta}:\gseg{\Theta H}=\gseg{A\Gamma}:\gseg{KH}$，所以 $\gseg{\Gamma B}:\gseg{BK}=\gseg{A\Gamma}:\gseg{HK}$。取更比并平方，得 $\gsq{A\Gamma}:\gsq{\Gamma B}=\gsq{HK}:\gsq{KB}$。但因为 $\gseg{HK}$ 切支 $\mathrm{B}$ 于 $\mathrm{H}$（平行于 $\gseg{A\Gamma}$），由命题 16\apollref{III.16} 已有 $\gsq{HK}:\gsq{KB}=\grect{EZ}{Z\Delta}:\gsq{ZB}$；由此立刻得到 $\gsq{A\Gamma}:\gsq{\Gamma B}=\grect{EZ}{Z\Delta}:\gsq{ZB}$。
+\end{eutociuscomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.19
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.19}{对置截线两切线与两条相交平行割线的矩形比定理}{Heiberg I, 356--359}
+\heibergpage{I, 356--359}%
+
+\begin{protasis}
+如果与对置截线相切的两条直线相交，又分别平行于两条切线作两条彼此相交且截割截线的直线，那么两切线上的正方形之比，等于介于截线与两直线交点之间的两段所围矩形对同类截段所围矩形的比。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线（直径 $\gseg{A\Gamma},\gseg{B\Delta}$，中心 $\mathrm{E}$）；两支切线 $\gseg{AZ},\gseg{Z\Delta}$（交于 $\mathrm{Z}$）；两条平行割线 $\gseg{H\Theta IK\Lambda}\parallel\gseg{AZ}$ 与 $\gseg{MN\Xi O\Lambda}\parallel\gseg{Z\Delta}$（交于 $\Lambda$）；辅助平行线 $\gseg{I\Pi}\parallel\gseg{Z\Delta}$、$\gseg{\Xi P}\parallel\gseg{AZ}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropNineteen
+  \caption{卷 III 命题 19：对置截线两切线 $\gseg{AZ},\gseg{Z\Delta}$ 与平行割线 $\gseg{H\Lambda},\gseg{M\Lambda}$ 满足 $\gsq{AZ}:\gsq{Z\Delta}=\grect{H\Lambda}{\Lambda I}:\grect{M\Lambda}{\Lambda\Xi}$（Heiberg I, p.\,357 点标）}
+\end{figure}
+
+\begin{apollproof}
+设对置截线的直径为 $\gseg{A\Gamma},\gseg{B\Delta}$，中心为 $\mathrm{E}$，切线 $\gseg{AZ},\gseg{Z\Delta}$ 相交于 $\mathrm{Z}$；从任意点分别平行于 $\gseg{AZ},\gseg{Z\Delta}$ 作割线 $\gseg{H\Theta IK\Lambda}$ 与 $\gseg{MN\Xi O\Lambda}$。我断言：
+\[
+\gsq{AZ}:\gsq{Z\Delta}=\grect{H\Lambda}{\Lambda I}:\grect{M\Lambda}{\Lambda\Xi}.
+\]
+
+过 $\Xi,\mathrm{I}$ 分别平行于 $\gseg{AZ},\gseg{Z\Delta}$ 作 $\gseg{\Xi P},\gseg{I\Pi}$。因为相似三角形有\euclidref{VI.19, V.16}
+\[
+\gsq{AZ}:\gtri{AZ\Sigma}=\gsq{\Theta\Lambda}:\gtri{\Theta\Lambda O}=\gsq{\Theta I}:\gtri{\Theta I\Pi},
+\]
+再由 $\gseg{H\Theta}=\gseg{\Theta I}$\apollref{I.48} 及《原本》II.6\euclidref{II.6} 取余量比\euclidref{V.19}，就得到
+\[
+\grect{H\Lambda}{\Lambda I}:\text{四边形 }\mathrm{I\Pi O\Lambda}=\gsq{AZ}:\gtri{AZ\Sigma}.
+\]
+但根据命题 4\apollref{III.4} 与命题 7\apollref{III.7} 分别有 $\gtri{AZ\Sigma}=\gtri{\Delta ZT}$ 且四边形 $\mathrm{\Pi O\Lambda I}=\mathrm{KP\Xi\Lambda}$，所以
+\[
+\gsq{AZ}:\gtri{\Delta TZ}=\grect{H\Lambda}{\Lambda I}:\text{四边形 }\mathrm{P\Xi\Lambda K}.
+\]
+同理，对另一侧也有 $\gtri{\Delta TZ}:\gsq{Z\Delta}=\text{四边形 }\mathrm{P\Xi\Lambda K}:\grect{M\Lambda}{\Lambda\Xi}$。取首末比\euclidref{V.22}，就得到
+\[
+\gsq{AZ}:\gsq{Z\Delta}=\grect{H\Lambda}{\Lambda I}:\grect{M\Lambda}{\Lambda\Xi}.
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop19}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 命题 III.19 的两种古本另证（{\sffamily Heib.\,II,\,332--335}）\boxid{Eut.III.19}]
+\heibtag{II, 332--335}在某些传本中发现有如下两种补证：
+\begin{center}
+  \figBookThreeEutNineteen
+\end{center}
+\textbf{另证一（左图，两割线分别交于切点所在另一侧）：}设 $\gseg{M\Lambda}\parallel\gseg{ZA}$ 截支 $\Delta\Gamma$，$\gseg{H\Lambda}\parallel\gseg{Z\Delta}$ 截支 $\mathrm{AB}$。过切点 $\mathrm{A},\Delta$ 作直径 $\gseg{A\Gamma},\gseg{\Delta B}$，过对端 $\Gamma,\mathrm{B}$ 作平行于两切线的直线 $\gseg{\Gamma\Pi},\gseg{B\Pi}$，它们必在 $\Gamma,\mathrm{B}$ 处与截线相切\apollref{Eut.I.44}。因为中心 $\mathrm{E}$ 平分两直径（$\gseg{BE}=\gseg{\Delta E},\gseg{AE}=\gseg{E\Gamma}$），且 $\gseg{ATZ}\parallel\gseg{\Gamma\Sigma\Pi}$，所以 $\gseg{B\Sigma}=\gseg{T\Delta}$，从而 $\gtri{B\Pi\Sigma}=\gtri{\Delta TZ}$\euclidref{VI.19}，因此 $\gseg{B\Pi}=\gseg{\Delta Z}$，同理 $\gseg{\Gamma\Pi}=\gseg{AZ}$。套用正文命题 19 得 $\gsq{B\Pi}:\gsq{\Pi\Gamma}=\grect{H\Lambda}{\Lambda I}:\grect{M\Lambda}{\Lambda\Xi}$，即 $\gsq{\Delta Z}:\gsq{ZA}=\grect{H\Lambda}{\Lambda I}:\grect{M\Lambda}{\Lambda\Xi}$。
+
+\textbf{另证二（右图，两割线都截同一支 $\Delta\Gamma$）：}过 $\mathrm{A}$ 作直径 $\gseg{A\Gamma}$，过 $\Gamma$ 作 $\gseg{\Gamma M}\parallel\gseg{AZ}$，于是 $\gseg{\Gamma M}$ 切支 $\Gamma\Delta$ 于 $\Gamma$\apollref{Eut.I.44}。由命题 17\apollref{III.17} 有 $\gsq{\Delta M}:\gsq{M\Gamma}=\grect{I\Theta}{\Theta\Lambda}:\grect{H\Theta}{\Theta K}$；又由命题 18 古注\apollref{Eut.III.18} 已有 $\gsq{\Delta M}:\gsq{M\Gamma}=\gsq{\Delta Z}:\gsq{ZA}$，所以 $\gsq{\Delta Z}:\gsq{ZA}=\grect{I\Theta}{\Theta\Lambda}:\grect{H\Theta}{\Theta K}$。
+\end{eutociuscomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.20
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.20}{过切线交点平行于切点弦的跨支割线矩形比定理}{Heiberg I, 358--361}
+\heibergpage{I, 358--361}%
+
+\begin{protasis}
+如果与对置截线相切的两条直线相交，通过两切线交点作一条平行于切点连线的直线并与两支截线均相交，又另作一条平行于同一方向的直线同时截割两支截线与切线，那么“从切线交点引向两支截线的两段所围矩形”对“切线平方”的比，等于“介于两支截线与切线之间的两段所围矩形”对“切线上靠切点所截线段平方”的比。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\gseg{AB},\gseg{\Gamma\Delta}$，中心 $\mathrm{E}$；切线 $\gseg{AZ},\gseg{\Gamma Z}$（交于 $\mathrm{Z}$）；切点连线 $\gseg{A\Gamma}$、直径 $\gseg{EZ}$ 与 $\gseg{AE}$ 延长线；过 $\mathrm{Z}$ 的平行割线 $\gseg{BZ\Delta\Theta}\parallel\gseg{A\Gamma}$；另一平行割线 $\gseg{K\Lambda\Sigma MN\Xi}\parallel\gseg{A\Gamma}$；过 $\mathrm{K},\mathrm{B}$ 平行于 $\gseg{AZ}$ 的辅助线 $\gseg{K\Pi},\gseg{BP}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwenty
+  \caption{卷 III 命题 20：平行于切点弦 $\gseg{A\Gamma}$ 的两跨支割线 $\gseg{BZ\Delta}$ 与 $\gseg{K\Lambda\Xi}$ 满足 $\grect{BZ}{Z\Delta}:\gsq{ZA}=\grect{K\Lambda}{\Lambda\Xi}:\gsq{A\Lambda}$（Heiberg I, p.\,359 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\gseg{AB},\gseg{\Gamma\Delta}$ 为对置截线，中心为 $\mathrm{E}$，切线为 $\gseg{AZ},\gseg{\Gamma Z}$；连接 $\gseg{A\Gamma}$、$\gseg{EZ}$、$\gseg{AE}$ 并延长；过 $\mathrm{Z}$ 作 $\gseg{BZ\Theta}\parallel\gseg{A\Gamma}$；任取一点 $\mathrm{K}$，过 $\mathrm{K}$ 作 $\gseg{K\Lambda\Sigma MN\Xi}\parallel\gseg{A\Gamma}$。我断言：
+\[
+\grect{BZ}{Z\Delta}:\gsq{ZA}=\grect{K\Lambda}{\Lambda\Xi}:\gsq{A\Lambda}.
+\]
+
+从 $\mathrm{K},\mathrm{B}$ 分别作平行于 $\gseg{AZ}$ 的直线 $\gseg{K\Pi},\gseg{BP}$。由相似三角形\euclidref{VI.19, V.16} 有
+\[
+\gsq{BZ}:\gtri{BZP}=\gsq{K\Sigma}:\gtri{K\Sigma\Pi}=\gsq{\Lambda\Sigma}:\gtri{\Lambda\Sigma Z};
+\]
+因为 $\gseg{K\Sigma}=\gseg{\Sigma\Xi}$，由《原本》II.5\euclidref{II.5} 与余量比\euclidref{V.19} 得该比等于 $\grect{K\Lambda}{\Lambda\Xi}:\text{四边形 }\mathrm{K\Lambda Z\Pi}$。
+
+又因为 $\gseg{BZ}=\gseg{Z\Delta}$\apollref{II.38, II.39} 使 $\gsq{BZ}=\grect{BZ}{Z\Delta}$，且由命题 11\apollref{III.11} 与命题 5\apollref{III.5} 分别有 $\gtri{BPZ}=\gtri{AZ\Theta}$ 和四边形 $\mathrm{K\Lambda Z\Pi}=\gtri{A\Lambda N}$，代换就得到
+\[
+\grect{BZ}{Z\Delta}:\gtri{AZ\Theta}=\grect{K\Lambda}{\Lambda\Xi}:\gtri{A\Lambda N}.
+\]
+但由相似三角形又有 $\gtri{AZ\Theta}:\gsq{AZ}=\gtri{A\Lambda N}:\gsq{A\Lambda}$\euclidref{VI.19, V.16}；合并取首末比\euclidref{V.22}，就得到
+\[
+\grect{BZ}{Z\Delta}:\gsq{ZA}=\grect{K\Lambda}{\Lambda\Xi}:\gsq{A\Lambda}.
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop20}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.21
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.21}{平行于切线与切点弦的两相交割线截段矩形比定理}{Heiberg I, 360--363}
+\heibergpage{I, 360--363}%
+
+\begin{protasis}
+沿用前题假设：如果在截线上任取两点，过它们分别作一条平行于切线的直线和一条平行于切点连线的直线，使之既彼此相交又截割两支截线，那么“从切线交点引向两支截线的两段所围矩形”对“切线平方”的比，等于“介于两支截线与两直线交点之间的两段所围矩形”对“介于单支截线与该交点之间的两段所围矩形”的比。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 III.20 的对置截线、切线 $\gseg{AZ},\gseg{\Gamma Z}$ 与割线 $\gseg{BZ\Delta\Theta}$；曲线上两点 $\mathrm{H},\mathrm{K}$；平行于 $\gseg{AZ}$ 的割线 $\gseg{N\Xi HO\Pi P}$ 及辅助线 $\gseg{KT},\gseg{B\Upsilon}$；平行于 $\gseg{A\Gamma}$ 的割线 $\gseg{KO\Phi IX\Psi\Omega}$ 及辅助线 $\gseg{H\Lambda M}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwentyOne
+  \caption{卷 III 命题 21：相交割线 $\gseg{KO\Omega}\parallel\gseg{A\Gamma}$ 与 $\gseg{NOH}\parallel\gseg{AZ}$ 满足 $\grect{BZ}{Z\Delta}:\gsq{ZA}=\grect{KO}{O\Omega}:\grect{NO}{OH}$（Heiberg I, p.\,361 点标）}
+\end{figure}
+
+\begin{apollproof}
+设一切条件同前题，取点 $\mathrm{H},\mathrm{K}$，过它们作平行于 $\gseg{AZ}$ 的直线 $\gseg{N\Xi HO\Pi P}$ 与 $\gseg{KT}$，以及平行于 $\gseg{A\Gamma}$ 的直线 $\gseg{H\Lambda M}$ 与 $\gseg{KO\Phi IX\Psi\Omega}$。\heibnote{Heiberg I, p.\,363 注释 1：主手稿 V 原图中点 $\Upsilon$ 落在支 $\Gamma\Delta$ 内部，且图旁附有六个矩形示意图。} 我断言：
+\[
+\grect{BZ}{Z\Delta}:\gsq{ZA}=\grect{KO}{O\Omega}:\grect{NO}{OH}.
+\]
+
+由相似三角形\euclidref{VI.19, V.16} 有
+\[
+\gsq{AZ}:\gtri{AZ\Theta}=\gsq{A\Lambda}:\gtri{A\Lambda M}=\gsq{\Xi O}:\gtri{\Xi O\Phi}=\gsq{\Xi H}:\gtri{\Xi HM}.
+\]
+因为 $\gseg{N\Xi}=\gseg{\Xi H}$\apollref{I.47}，由《原本》II.6\euclidref{II.6} 与余量比\euclidref{V.19} 得
+\[
+\grect{NO}{OH}:\text{四边形 }\mathrm{HO\Phi M}=\gsq{AZ}:\gtri{AZ\Theta}.
+\]
+又由命题 11\apollref{III.11} 与命题 12\apollref{III.12} 分别有 $\gtri{AZ\Theta}=\gtri{B\Upsilon Z}$ 且四边形 $\mathrm{HO\Phi M}=\mathrm{KOPT}$，代换得
+\[
+\gsq{AZ}:\gtri{BZ\Upsilon}=\grect{NO}{OH}:\text{四边形 }\mathrm{KOPT}.
+\]
+但按命题 20\apollref{III.20} 已经证明 $\gtri{B\Upsilon Z}:\gsq{BZ}=\text{四边形 }\mathrm{KOPT}:\grect{KO}{O\Omega}$，其中 $\gsq{BZ}=\grect{BZ}{Z\Delta}$\apollref{II.38, II.39}。取首末比\euclidref{V.22} 得 $\gsq{AZ}:\grect{BZ}{Z\Delta}=\grect{NO}{OH}:\grect{KO}{O\Omega}$，再取反比\euclidref{V.7 推论}，就证得
+\[
+\grect{BZ}{Z\Delta}:\gsq{ZA}=\grect{KO}{O\Omega}:\grect{NO}{OH}.
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop21}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.22
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.22}{对置截线两平行切线与两相交平行割线的矩形比定理}{Heiberg I, 362--365}
+\heibergpage{I, 362--365}%
+
+\begin{protasis}
+如果两条彼此平行的直线与对置截线相切，又作两条既彼此相交又截割截线的直线，一条平行于切线，另一条平行于切点连线，那么贴合于切点连线的特征图形的横边对直边之比，等于“介于两支截线与两直线交点之间的两段所围矩形”对“介于单支截线与该交点之间的两段所围矩形”的比。
+\end{protasis}
+
+\begin{geomobjects}
+对置截线 $\mathrm{A},\mathrm{B}$；平行切线 $\gseg{A\Gamma}\parallel\gseg{B\Delta}$ 与直径 $\gseg{AB}$；相交割线 $\gseg{E\Xi H}\parallel\gseg{AB}$ 与 $\gseg{KE\Lambda M}\parallel\gseg{A\Gamma}$（交于 $\mathrm{E}$）；辅助纵坐标线 $\gseg{\Xi N},\gseg{HZ}\parallel\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwentyTwo
+  \caption{卷 III 命题 22：平行切线 $\gseg{A\Gamma}\parallel\gseg{B\Delta}$ 与相交割线 $\gseg{E\Xi H}\parallel\gseg{AB}$、$\gseg{KEM}\parallel\gseg{A\Gamma}$ 满足横边对直边之比等于 $\grect{HE}{E\Xi}:\grect{KE}{EM}$（Heiberg I, p.\,365 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B}$ 为对置截线，$\gseg{A\Gamma},\gseg{B\Delta}$ 是它们的两条平行切线，连接 $\gseg{AB}$；作 $\gseg{E\Xi H}\parallel\gseg{AB}$ 及 $\gseg{KE\Lambda M}\parallel\gseg{A\Gamma}$。我断言：$\gseg{AB}$ 对特征图形直边之比等于 $\grect{HE}{E\Xi}:\grect{KE}{EM}$。
+
+过 $\mathrm{H},\Xi$ 分别平行于 $\gseg{A\Gamma}$ 作 $\gseg{HZ},\gseg{\Xi N}$。因为 $\gseg{A\Gamma},\gseg{B\Delta}$ 是两支的平行切线，所以 $\gseg{AB}$ 为直径，且 $\gseg{K\Lambda},\gseg{\Xi N},\gseg{HZ}$ 都是按序引向 $\gseg{AB}$ 的纵坐标线\apollref{II.31}。根据卷 I 命题 21\apollref{I.21} 及平行四边形对边相等\euclidref{I.34}，有
+\[
+\gseg{AB}:\text{直边}=\grect{B\Lambda}{\Lambda A}:\gsq{\Lambda K}=\grect{BN}{NA}:\gsq{N\Xi}=\grect{BN}{NA}:\gsq{\Lambda E}.
+\]
+又因为 $\gseg{NA}=\gseg{BZ}$\apollref{I.21}，所以 $\grect{BN}{NA}=\grect{ZA}{AN}$；按余量比（参帕普斯引理 IV）与《原本》II.5\euclidref{II.5}（因为 $\gseg{K\Lambda}=\gseg{\Lambda M}$\apollref{I.47}），从整体 $\grect{B\Lambda}{\Lambda A}$ 与 $\gsq{\Lambda K}$ 中分别减去 $\grect{ZA}{AN}$ 与 $\gsq{\Lambda E}$，就余下 $\grect{Z\Lambda}{\Lambda N}$ 与 $\grect{KE}{EM}$，其比仍等于 $\gseg{AB}$ 对直边之比。最后由 $\grect{Z\Lambda}{\Lambda N}=\grect{HE}{E\Xi}$\euclidref{I.34}，就证得
+\[
+\gseg{AB}\text{（横边）}:\text{直边}=\grect{HE}{E\Xi}:\grect{KE}{EM}.
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop22}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.23
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.23}{共轭对置截线两切线与截另两共轭支的平行割线矩形比}{Heiberg I, 364--369}
+\heibergpage{I, 364--369}%
+
+\begin{protasis}
+如果在共轭对置截线中，分别与一对对置截线相切的两条直线在任一处相交，又分别平行于两条切线作直线使之既彼此相交又截割另一对对置截线，那么两切线上的正方形之比，等于介于两截线与两直线交点之间的两段所围矩形对同类截段所围矩形的比。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线 $\gseg{AB},\gseg{\Gamma\Delta},\gseg{EZ},\gseg{H\Theta}$，中心 $\mathrm{K}$；切于 $\gseg{AB},\gseg{EZ}$ 的切线 $\gseg{A\Phi\Gamma\Lambda},\gseg{EX\Delta\Lambda}$（交于 $\Lambda$）；直径 $\gseg{AKZ},\gseg{EKB}$；截共轭支 $\gseg{H\Theta},\gseg{\Gamma\Delta}$ 的两平行割线 $\gseg{HMN\Xi O}\parallel\gseg{A\Lambda}$ 与 $\gseg{\Theta\Pi P\Xi\Sigma}\parallel\gseg{E\Lambda}$（交于 $\Xi$）；辅助平行线 $\gseg{\Sigma T}\parallel\gseg{A\Lambda}$、$\gseg{O\Upsilon}\parallel\gseg{E\Lambda}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwentyThree
+  \caption{卷 III 命题 23：截共轭支 $\gseg{H\Theta},\gseg{\Gamma\Delta}$ 的平行割线 $\gseg{H\Xi O},\gseg{\Theta\Xi\Sigma}$ 满足 $\gsq{E\Lambda}:\gsq{A\Lambda}=\grect{\Theta\Xi}{\Xi\Sigma}:\grect{H\Xi}{\Xi O}$（Heiberg I, p.\,367 点标）}
+\end{figure}
+
+\begin{apollproof}
+设有一组共轭对置截线 $\gseg{AB},\gseg{\Gamma\Delta},\gseg{EZ},\gseg{H\Theta}$，中心为 $\mathrm{K}$；切线 $\gseg{A\Phi\Gamma\Lambda},\gseg{EX\Delta\Lambda}$ 分别切于 $\gseg{AB},\gseg{EZ}$ 并交于 $\Lambda$；连接 $\gseg{AK},\gseg{EK}$ 并延长至 $\mathrm{Z},\mathrm{B}$；从 $\mathrm{H}$ 作 $\gseg{HMN\Xi O}\parallel\gseg{A\Lambda}$，从 $\Theta$ 作 $\gseg{\Theta\Pi P\Xi\Sigma}\parallel\gseg{E\Lambda}$。我断言：
+\[
+\gsq{E\Lambda}:\gsq{A\Lambda}=\grect{\Theta\Xi}{\Xi\Sigma}:\grect{H\Xi}{\Xi O}.
+\]
+
+过 $\Sigma$ 作 $\gseg{\Sigma T}\parallel\gseg{A\Lambda}$，过 $\mathrm{O}$ 作 $\gseg{O\Upsilon}\parallel\gseg{E\Lambda}$。因为 $\gseg{BE}$ 是共轭对置截线的直径，$\gseg{E\Lambda}$ 切截线且 $\gseg{\Theta\Sigma}\parallel\gseg{E\Lambda}$，所以 $\gseg{\Theta\Pi}=\gseg{\Pi\Sigma}$\apollref{II.20, I.Def5}；同理 $\gseg{HM}=\gseg{MO}$。
+
+由相似三角形\euclidref{VI.19, V.16} 有
+\[
+\gsq{E\Lambda}:\gtri{E\Phi\Lambda}=\gsq{\Pi\Sigma}:\gtri{\Pi T\Sigma}=\gsq{\Pi\Xi}:\gtri{\Pi N\Xi},
+\]
+再由《原本》II.5\euclidref{II.5} 与余量比\euclidref{V.19} 得
+\[
+\grect{\Theta\Xi}{\Xi\Sigma}:\text{四边形 }\mathrm{TN\Xi\Sigma}=\gsq{E\Lambda}:\gtri{\Phi\Lambda E}.
+\]
+又由命题 4\apollref{III.4} 有 $\gtri{E\Phi\Lambda}=\gtri{A\Lambda X}$，且由命题 15（推广至两支各一切线情形\heibnote{Heiberg I, p.\,367 注释 1：此处援引命题 III.15，该结论在两切线分别切于对置两支时同样成立。}）有四边形 $\mathrm{TN\Xi\Sigma}=\mathrm{\Xi P\Upsilon O}$，因此
+\[
+\gsq{E\Lambda}:\gtri{A\Lambda X}=\grect{\Theta\Xi}{\Xi\Sigma}:\text{四边形 }\mathrm{\Xi O\Upsilon P}.
+\]
+完全同理可得 $\gtri{AX\Lambda}:\gsq{A\Lambda}=\text{四边形 }\mathrm{\Xi P\Upsilon O}:\grect{H\Xi}{\Xi O}$。合并取首末比\euclidref{V.22}，即证得
+\[
+\gsq{E\Lambda}:\gsq{A\Lambda}=\grect{\Theta\Xi}{\Xi\Sigma}:\grect{H\Xi}{\Xi O}.
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop23}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 平行割线经过中心 $\mathrm{K}$ 时的情形与另证（{\sffamily Heib.\,II,\,336--341}）\boxid{Eut.III.23}]
+\heibtag{II, 336--341}本命题与其他各题一样包含众多情形；由于某些传本把分情形与另证直接当作独立定理写入正文，我决定将其从正文删去，但仍收录于此注疏中，以便读者比勘异同、评判我们的校订旨意。
+\begin{center}
+  \figBookThreeEutTwentyThree
+\end{center}
+\textbf{情形一（左图，两平行割线 $\gseg{HKO},\gseg{\Theta KT}$ 都过中心 $\mathrm{K}$）：}过 $\mathrm{H},\Theta$ 分别平行于切线作 $\gseg{HM},\gseg{\Theta N}$。由命题 15\apollref{III.15} 得 $\gtri{HKM}=\gtri{AK\Xi}$ 且 $\gtri{\Theta NK}=\gtri{K\Pi E}$；又由命题 4\apollref{III.4} 有 $\gtri{AK\Xi}=\gtri{EK\Pi}$，所以 $\gtri{HKM}=\gtri{K\Theta N}$。再由相似三角形\euclidref{VI.22} 有 $\gsq{\Lambda E}:\gtri{\Lambda E\Xi}=\gsq{K\Theta}:\gtri{K\Theta N}$，以等积三角形 $\gtri{\Lambda E\Xi}=\gtri{\Lambda A\Pi}$、$\gtri{\Theta KN}=\gtri{KHM}$ 代换得 $\gsq{E\Lambda}:\gtri{A\Pi\Lambda}=\gsq{\Theta K}:\gtri{HKM}$；结合 $\gtri{A\Pi\Lambda}:\gsq{A\Lambda}=\gtri{HKM}:\gsq{HK}$，取首末比得 $\gsq{E\Lambda}:\gsq{\Lambda A}=\gsq{K\Theta}:\gsq{HK}=\grect{\Theta K}{KT}:\grect{HK}{KO}$。
+
+\textbf{情形二（右图，仅 $\gseg{\Theta K\Pi}$ 过中心 $\mathrm{K}$ 而 $\gseg{HO}$ 不过中心）：}过 $\mathrm{O},\Pi$ 平行于切线作 $\gseg{OP},\gseg{\Pi\Sigma}$。由 $\gtri{MOP}=\gtri{MNK}+\gtri{AKT}$ 与 $\gtri{K\Sigma\Pi}=\gtri{AKT}$\apollref{III.15} 得 $\gtri{MOP}=\gtri{MNK}+\gtri{K\Sigma\Pi}$，同减 $\gtri{MKN}+\gtri{KN\Xi}$ 余下四边形 $\Xi\mathrm{P}=\Xi\Sigma$。再由相似三角形\euclidref{VI.22}、余量比\euclidref{V.19} 及 $\gtri{A\Phi\Lambda}=\gtri{E\Lambda T}$\apollref{III.4}，就得到 $\gsq{E\Lambda}:\gtri{A\Lambda\Phi}=\grect{\Theta\Xi}{\Xi\Pi}:\Xi\Sigma$；结合另一侧 $\gtri{A\Lambda\Phi}:\gsq{A\Lambda}=\Xi\Sigma:\grect{H\Xi}{\Xi O}$，取首末比就得到 $\gsq{E\Lambda}:\gsq{A\Lambda}=\grect{\Theta\Xi}{\Xi\Pi}:\grect{H\Xi}{\Xi O}$。
+
+\textbf{另证（简证）：}也可如下证明：在直径 $\gseg{AZ}$ 交支 $\gseg{EZ}$ 处作切线，它必平行于 $\gseg{AT}$\apollref{Eut.I.44}，且其与所截线段之比等于 $\gseg{A\Lambda}:\gseg{\Lambda E}$，其余步骤全同命题 19 古注\apollref{Eut.III.19}。
+\end{eutociuscomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.24
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.24}{共轭对置截线四支间交点所引平行割线矩形加权和等于半横直径平方的两倍}{Heiberg I, 368--373}
+\heibergpage{I, 368--371}%
+
+\begin{protasis}
+如果在共轭对置截线中，从中心向截线引出两条共轭直径，称其一为横直径、另一为直直径，又分别平行于这两条直径作两条直线使之既彼此相交又与截线相交，且两直线的交点落在四支截线所围的中间区域内，那么：“平行于横直径的直线上两截段所围矩形”，加上一个满足“平行于直直径的直线上两截段所围矩形与之比等于直直径平方对横直径平方之比”的面积，其和等于半横直径平方的两倍。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，中心 $\mathrm{E}$；横直径 $\gseg{AE\Gamma}$ 与直直径 $\gseg{\Delta EB}$；渐近线 $\gseg{\Sigma ET},\gseg{\Upsilon E\Phi}$ 与过 $\mathrm{A}$ 的切线 $\gseg{\Sigma H A\Phi}$；平行割线 $\gseg{ZH\Theta IK\Lambda}\parallel\gseg{A\Gamma}$、$\gseg{MN\Xi O\Pi P}\parallel\gseg{\Delta B}$（交于四支之间一点 $\Xi$）。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwentyFour
+  \caption{卷 III 命题 24：交点 $\Xi$ 落在四支之间时（左：角 $\gang{\Sigma E\Phi}$ 内；右：角 $\gang{\Sigma EK}$ 内），$\grect{Z\Xi}{\Xi\Lambda}+S=2\gsq{AE}$，其中 $\grect{M\Xi}{\Xi P}:S=\gsq{\Delta B}:\gsq{A\Gamma}$（Heiberg I, pp.\,369, 373 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B},\Gamma,\Delta$ 为共轭对置截线，中心为 $\mathrm{E}$；过 $\mathrm{E}$ 引横直径 $\gseg{AE\Gamma}$ 与直直径 $\gseg{\Delta EB}$，并分别平行于 $\gseg{A\Gamma},\gseg{\Delta B}$ 作直线 $\gseg{ZH\Theta IK\Lambda}$ 与 $\gseg{MN\Xi O\Pi P}$，彼此相交于 $\Xi$。\heibnote{Heiberg I, p.\,369 校勘注：主手稿 V 在本命题处仅绘有两幅图（分别对应 $\Xi$ 落在渐近线两角区域内）。}
+
+\textbf{情形一：先设 $\Xi$ 落在角 $\gang{\Sigma E\Phi}$ 或 $\gang{\Upsilon ET}$ 内部（左图）。}下面证明：$\grect{Z\Xi}{\Xi\Lambda}$ 加上一个满足“$\grect{M\Xi}{\Xi P}$ 对该面积之比等于 $\gsq{\Delta B}:\gsq{A\Gamma}$”的面积，其和等于 $2\gsq{AE}$。
+
+引四支截线的公共渐近线 $\gseg{\Sigma ET},\gseg{\Upsilon E\Phi}$，并过 $\mathrm{A}$ 作截线切线 $\gseg{\Sigma HA\Phi}$。因为 $\grect{\Sigma A}{A\Phi}=\gsq{\Delta E}$\apollref{I.60, II.1}，所以\euclidref{V.7}
+\[
+\grect{\Sigma A}{A\Phi}:\gsq{EA}=\gsq{\Delta E}:\gsq{EA}.
+\]
+将左端拆为复合比：$\grect{\Sigma A}{A\Phi}:\gsq{AE}=(\gseg{\Sigma A}:\gseg{AE})\gcomp(\gseg{\Phi A}:\gseg{AE})$。而由相似三角形\euclidref{VI.4} 有 $\gseg{\Sigma A}:\gseg{AE}=\gseg{N\Xi}:\gseg{\Xi\Theta}$ 且 $\gseg{\Phi A}:\gseg{AE}=\gseg{\Pi\Xi}:\gseg{\Xi K}$，因此
+\[
+\gsq{\Delta E}:\gsq{AE}=(\gseg{N\Xi}:\gseg{\Xi\Theta})\gcomp(\gseg{\Pi\Xi}:\gseg{\Xi K})=\grect{\Pi\Xi}{\Xi N}:\grect{K\Xi}{\Xi\Theta}.
+\]
+由等比性质\euclidref{V.12}，得
+\[
+\gsq{\Delta E}:\gsq{AE}=(\gsq{\Delta E}+\grect{\Pi\Xi}{\Xi N}):(\gsq{AE}+\grect{K\Xi}{\Xi\Theta}).
+\]
+但根据卷 II 命题 11 与 16\apollref{II.11, II.16}，$\gsq{\Delta E}=\grect{\Pi M}{MN}=\grect{PN}{NM}$，且同理 $\gsq{AE}=\grect{KZ}{Z\Theta}=\grect{\Lambda\Theta}{\Theta Z}$，代入得
+\[
+\gsq{\Delta E}:\gsq{EA}=(\grect{\Pi\Xi}{\Xi N}+\grect{PN}{NM}):(\grect{K\Xi}{\Xi\Theta}+\grect{\Lambda\Theta}{\Theta Z}).
+\]
+然而 $\grect{\Pi\Xi}{\Xi N}+\grect{PN}{NM}=\grect{P\Xi}{\Xi M}$（参帕普斯引理 V.2），所以
+\[
+\gsq{\Delta E}:\gsq{EA}=\grect{P\Xi}{\Xi M}:(\grect{K\Xi}{\Xi\Theta}+\grect{KZ}{Z\Theta}).
+\]
+因此，原命题归结为证明 $\grect{Z\Xi}{\Xi\Lambda}+\grect{K\Xi}{\Xi\Theta}+\grect{KZ}{Z\Theta}=2\gsq{EA}$。两边同减公共量 $\gsq{AE}=\grect{KZ}{Z\Theta}$，只需证 $\grect{K\Xi}{\Xi\Theta}+\grect{\Lambda\Xi}{\Xi Z}=\gsq{AE}$。而这确实成立：因为 $\grect{K\Xi}{\Xi\Theta}+\grect{\Lambda\Xi}{\Xi Z}=\grect{\Lambda\Theta}{\Theta Z}=\grect{KZ}{Z\Theta}=\gsq{AE}$（参帕普斯引理 V.1）。
+
+\textbf{情形二：设 $\gseg{Z\Lambda},\gseg{MP}$ 恰在一条渐近线上相交于 $\Theta$。}此时由卷 II 命题 11、16\apollref{II.11, II.16} 已有 $\grect{Z\Theta}{\Theta\Lambda}=\gsq{AE}$ 且 $\grect{M\Theta}{\Theta P}=\gsq{\Delta E}$，所以 $\gsq{\Delta E}:\gsq{EA}=\grect{M\Theta}{\Theta P}:\grect{Z\Theta}{\Theta\Lambda}$；所要证明的就是 $2\grect{Z\Theta}{\Theta\Lambda}=2\gsq{AE}$，显然成立！
+
+\heibergpage{I, 372--373}%
+\textbf{情形三：设 $\Xi$ 落在角 $\gang{\Sigma EK}$ 或 $\gang{\Phi ET}$ 内部（右图）。}与情形一同理，由复合比仍有 $\gsq{\Delta E}:\gsq{EA}=\grect{\Pi\Xi}{\Xi N}:\grect{K\Xi}{\Xi\Theta}$。又因为 $\grect{\Pi M}{MN}=\grect{PN}{NM}=\gsq{\Delta E}$ 且 $\grect{\Lambda\Theta}{\Theta Z}=\gsq{AE}$\apollref{II.11, II.16}，所以
+\[
+\grect{PN}{NM}:\grect{\Lambda\Theta}{\Theta Z}=\grect{\Pi\Xi}{\Xi N}:\grect{K\Xi}{\Xi\Theta}.
+\]
+取余量比\euclidref{V.19}（参帕普斯引理 V.1），得
+\[
+\grect{P\Xi}{\Xi M}:(\gsq{AE}-\grect{K\Xi}{\Xi\Theta})=\gsq{\Delta E}:\gsq{EA}.
+\]
+于是归结为证明 $\grect{Z\Xi}{\Xi\Lambda}+(\gsq{AE}-\grect{K\Xi}{\Xi\Theta})=2\gsq{AE}$。减去公共量 $\gsq{AE}=\grect{Z\Theta}{\Theta\Lambda}$（并利用 $\grect{Z\Xi}{\Xi\Lambda}-\grect{Z\Theta}{\Theta\Lambda}=\grect{K\Xi}{\Xi\Theta}$，参帕普斯引理 V.2），即归结为恒等式 $\grect{K\Xi}{\Xi\Theta}+(\gsq{AE}-\grect{K\Xi}{\Xi\Theta})=\gsq{AE}$，显然成立！
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop24}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.25
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.25}{交点落在直直径所对应支内部时的矩形加权差定理}{Heiberg I, 372--375}
+\heibergpage{I, 372--375}%
+
+\begin{protasis}
+沿用前题假设：如果两条平行于 $\gseg{A\Gamma},\gseg{B\Delta}$ 的直线的交点 $\Xi$ 落在截线 $\Delta,\mathrm{B}$ 的任一支内部，那么平行于横直径的直线上两截段所围矩形 $\grect{O\Xi}{\Xi N}$，比那个满足“平行于直直径的直线上两截段所围矩形 $\grect{P\Xi}{\Xi M}$ 与之比等于直直径平方对横直径平方之比”的面积，多出半横直径平方的两倍。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 III.24 的共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$、中心 $\mathrm{E}$ 与渐近线；落在支 $\Delta$ 内部的交点 $\Xi$；平行割线 $\gseg{O\Sigma T\Xi K\Lambda N}\parallel\gseg{A\Gamma}$ 与 $\gseg{\Xi M\Theta H\Pi P}\parallel\gseg{\Delta B}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwentyFive
+  \caption{卷 III 命题 25：交点 $\Xi$ 落在共轭支 $\Delta$ 内部时，$\grect{O\Xi}{\Xi N}-S=2\gsq{AE}$，其中 $\grect{P\Xi}{\Xi M}:S=\gsq{\Delta B}:\gsq{A\Gamma}$（Heiberg I, p.\,374 点标）}
+\end{figure}
+
+\begin{apollproof}
+与前题同理，由渐近线与复合比得 $\gsq{\Delta E}:\gsq{EA}=\grect{\Pi\Xi}{\Xi\Theta}:\grect{\Sigma\Xi}{\Xi\Lambda}$。又由卷 II 命题 11\apollref{II.11} 有 $\gsq{\Delta E}=\grect{\Pi M}{M\Theta}$ 且 $\gsq{AE}=\grect{\Lambda O}{O\Sigma}$，所以
+\[
+\grect{\Pi\Xi}{\Xi\Theta}:\grect{\Lambda\Xi}{\Xi\Sigma}=\grect{\Pi M}{M\Theta}:\grect{\Lambda O}{O\Sigma}=\grect{\Pi M}{M\Theta}:\grect{\Sigma T}{T\Lambda}\apollref{II.22}.
+\]
+取余量比\euclidref{V.19}（结合卷 II 命题 8、16 及帕普斯引理 IV、V.2），得
+\[
+\grect{P\Xi}{\Xi M}:\grect{T\Xi}{\Xi K}=\gsq{\Delta E}:\gsq{AE}.
+\]
+因此，命题归结为证明 $\grect{O\Xi}{\Xi N}$ 比 $\grect{T\Xi}{\Xi K}$ 多出 $2\gsq{AE}$。减去公共量 $\grect{T\Xi}{\Xi K}$，就归结为证明 $\grect{OT}{TN}=2\gsq{AE}$（结合卷 II 命题 8、16 与帕普斯引理 V.2）。而这正是卷 II 命题 23\apollref{II.23} 所证的定理！
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop25}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.26
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.26}{交点落在横直径所对应支内部时的矩形加权差定理}{Heiberg I, 374--377}
+\heibergpage{I, 374--377}%
+
+\begin{protasis}
+沿用前题假设：如果平行线的交点 $\Xi$ 落在截线 $\mathrm{A},\Gamma$ 的任一支内部，那么平行于横直径的直线上两截段所围矩形 $\grect{\Lambda\Xi}{\Xi Z}$，比那个满足“另一平行线上两截段所围矩形 $\grect{P\Xi}{\Xi H}$ 与之比等于直直径平方对横直径平方之比”的面积，少去半横直径平方的两倍。
+\end{protasis}
+
+\begin{geomobjects}
+同前题共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$、中心 $\mathrm{E}$ 与渐近线；落在支 $\mathrm{A}$ 内部的交点 $\Xi$；平行割线 $\gseg{\Xi Z\Theta K\Lambda}\parallel\gseg{A\Gamma}$ 与 $\gseg{H\Sigma M\Xi\Phi P}\parallel\gseg{\Delta B}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwentySix
+  \caption{卷 III 命题 26：交点 $\Xi$ 落在主支 $\mathrm{A}$ 内部时，$S-\grect{\Lambda\Xi}{\Xi Z}=2\gsq{AE}$，其中 $\grect{P\Xi}{\Xi H}:S=\gsq{\Delta B}:\gsq{A\Gamma}$（Heiberg I, p.\,376 点标）}
+\end{figure}
+
+\begin{apollproof}
+与前题同理，有 $\gsq{\Delta E}:\gsq{EA}=\grect{\Phi\Xi}{\Xi\Sigma}:\grect{K\Xi}{\Xi\Theta}$；合并等比\euclidref{V.12}（参卷 II 命题 11、16 与帕普斯引理 V.2），整个矩形 $\grect{P\Xi}{\Xi H}$ 与 $(\grect{K\Xi}{\Xi\Theta}+\gsq{AE})$ 之比等于 $\gsq{\Delta E}:\gsq{EA}$。
+
+因此，命题归结为证明 $\grect{\Lambda\Xi}{\Xi Z}$ 比 $\grect{K\Xi}{\Xi\Theta}+\gsq{AE}$ 少去 $2\gsq{AE}$（即 $\grect{\Lambda\Xi}{\Xi Z}+2\gsq{AE}=\grect{K\Xi}{\Xi\Theta}+\gsq{AE}$）。两边同减公共量 $\gsq{AE}$，即归结为证明 $\grect{\Lambda\Xi}{\Xi Z}+\gsq{AE}=\grect{K\Xi}{\Xi\Theta}$，也就是 $\grect{\Lambda\Xi}{\Xi Z}+\grect{\Lambda\Theta}{\Theta Z}=\grect{K\Xi}{\Xi\Theta}$\apollref{II.11, II.16}——这正是帕普斯引理 IV 与卷 II 命题 16 所保证的恒等式！
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop26}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{modernnote}[现代几何旁注 · 命题 III.24--26 的统一符号公式]
+以共轭直径 $\gseg{AE\Gamma}=2a$、$\gseg{\Delta EB}=2b$ 为斜坐标系，四支共轭对置截线（共轭双曲线）的方程为 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=\pm 1$。过任意交点 $\Xi(x_0,y_0)$ 作两条坐标轴平行线：
+\begin{itemize}
+  \item 横向截两主支于 $x=\pm a\sqrt{1+y_0^2/b^2}$，有向乘积为 $a^2(1+y_0^2/b^2)-x_0^2$；
+  \item 纵向截两共轭支于 $y=\pm b\sqrt{1+x_0^2/a^2}$，有向乘积乘以 $\frac{a^2}{b^2}$ 为 $a^2(1+x_0^2/a^2)-\frac{a^2}{b^2}y_0^2$。
+\end{itemize}
+两者相加，含 $x_0^2$ 与 $y_0^2$ 的变量项\textbf{奇迹般地完全抵消}，始终等于常数 $2a^2=2\gsq{AE}$！因为古希腊几何无负数概念，所以按 $\Xi$ 落在中间空隙（两有向积都正，III.24）、共轭支内（纵积变负，III.25）与主支内（横积变负，III.26）自然分为三道命题。
+\end{modernnote}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.27
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.27}{椭圆或圆中平行于共轭直径的两相交割线截段平方加权和恒等式}{Heiberg I, 376--381}
+\heibergpage{I, 376--381}%
+
+\begin{protasis}
+如果在椭圆或圆周中作出两条共轭直径，称其一为直直径、另一为横直径，又分别平行于这两条直径作两条直线使之彼此相交并与曲线相交，那么：“平行于横直径的直线上介于交点与曲线间两截段上的正方形之和”，加上“平行于直直径的直线上介于交点与曲线间两截段上所作、且与贴合于直直径的特征图形相似并相似放置的图形之和”，等于横直径上的正方形。
+\end{protasis}
+
+\begin{geomobjects}
+椭圆或圆 $\mathrm{AB\Gamma\Delta}$，中心 $\mathrm{E}$；直直径 $\gseg{AE\Gamma}$、横直径 $\gseg{BE\Delta}$ 与直边 $\gseg{B\Pi}$；两条平行于共轭直径的相交割线 $\gseg{NZH\Theta}\parallel\gseg{B\Delta}$、$\gseg{KZ\Lambda M}\parallel\gseg{A\Gamma}$（交于 $\mathrm{Z}$）；纵坐标线 $\gseg{N\Xi}\parallel\gseg{AE}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwentySeven
+  \caption{卷 III 命题 27：椭圆（左，内交点 $\mathrm{Z}$）与圆（右，外交点 $\mathrm{Z}$）中 $(\gsq{NZ}+\gsq{Z\Theta})+\frac{\gsq{B\Delta}}{\gsq{A\Gamma}}(\gsq{KZ}+\gsq{ZM})=\gsq{B\Delta}$（Heiberg I, p.\,379 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{AB\Gamma\Delta}$ 为椭圆或圆周，中心为 $\mathrm{E}$，作出其两条共轭直径：直直径 $\gseg{AE\Gamma}$ 与横直径 $\gseg{BE\Delta}$；分别平行于 $\gseg{A\Gamma},\gseg{B\Delta}$ 作割线 $\gseg{KZ\Lambda M}$ 与 $\gseg{NZH\Theta}$。我断言：$\gsq{NZ}+\gsq{Z\Theta}$ 加上作在 $\gseg{KZ},\gseg{ZM}$ 上并与贴合于 $\gseg{A\Gamma}$ 的特征图形相似且相似放置的图形之和，等于 $\gsq{B\Delta}$。
+
+过 $\mathrm{N}$ 作 $\gseg{N\Xi}\parallel\gseg{AE}$，于是 $\gseg{N\Xi}$ 是按序引向 $\gseg{B\Delta}$ 的纵坐标线\apollref{I.Def6}；设 $\gseg{B\Pi}$ 为直边。因为 $\gseg{B\Pi}:\gseg{A\Gamma}=\gseg{A\Gamma}:\gseg{B\Delta}$\apollref{第二组定义 3}，所以 $\gseg{B\Pi}:\gseg{B\Delta}=\gsq{A\Gamma}:\gsq{B\Delta}$\euclidref{V.Def9}。但 $\gsq{B\Delta}$ 恰等于贴合于 $\gseg{A\Gamma}$ 的特征图形\apollref{I.15}，因此 $\gseg{B\Pi}:\gseg{B\Delta}=\gsq{A\Gamma}:$ 贴合于 $\gseg{A\Gamma}$ 的特征图形。而由相似图形比例\euclidref{VI.22}，后者又等于 $\gsq{N\Xi}:$ 作在 $\gseg{N\Xi}$ 上且与贴合于 $\gseg{A\Gamma}$ 的特征图形相似的图形。另一方面，由卷 I 命题 21\apollref{I.21} 已有 $\gseg{\Pi B}:\gseg{B\Delta}=\gsq{N\Xi}:\grect{B\Xi}{\Xi\Delta}$，因此\euclidref{V.9}
+\[
+\text{作在 }\gseg{N\Xi}\text{（即 }\gseg{Z\Lambda}\text{）上的上述相似图形}=\grect{B\Xi}{\Xi\Delta}.
+\]
+完全同理可证，作在 $\gseg{K\Lambda}$ 上的上述相似图形等于 $\grect{B\Lambda}{\Lambda\Delta}$。
+
+\heibergpage{I, 380--381}%
+现在，由于弦 $\gseg{N\Theta}$ 在 $\mathrm{H}$ 处二等分\apollref{I.Def6}、在 $\mathrm{Z}$ 处不等分，由《原本》II.9\euclidref{II.9} 得
+\[
+\gsq{\Theta Z}+\gsq{ZN}=2(\gsq{\Theta H}+\gsq{HZ})=2(\gsq{NH}+\gsq{HZ}).
+\]
+同理可得 $\gsq{MZ}+\gsq{ZK}=2(\gsq{K\Lambda}+\gsq{\Lambda Z})$，从而作在 $\gseg{MZ},\gseg{ZK}$ 上的相似图形之和等于作在 $\gseg{K\Lambda},\gseg{\Lambda Z}$ 上相似图形之和的两倍\euclidref{VI.22}。以 $\grect{B\Xi}{\Xi\Delta},\grect{B\Lambda}{\Lambda\Delta}$ 及 $\gsq{NH}+\gsq{HZ}=\gsq{\Xi E}+\gsq{E\Lambda}$\euclidref{I.34} 代换，就得到 $\gsq{NZ}+\gsq{Z\Theta}$ 连同作在 $\gseg{KZ},\gseg{ZM}$ 上的相似图形之和，等于
+\[
+2\bigl(\grect{B\Xi}{\Xi\Delta}+\grect{B\Lambda}{\Lambda\Delta}+\gsq{\Xi E}+\gsq{E\Lambda}\bigr).
+\]
+然而直径 $\gseg{B\Delta}$ 在中心 $\mathrm{E}$ 处平分，在 $\Xi,\Lambda$ 处不等分，由《原本》II.5\euclidref{II.5} 分别有
+\[
+\grect{B\Xi}{\Xi\Delta}+\gsq{\Xi E}=\gsq{BE}, \qquad \grect{B\Lambda}{\Lambda\Delta}+\gsq{\Lambda E}=\gsq{BE}.
+\]
+两式相加得 $2\gsq{BE}$，再取其两倍就得到 $4\gsq{BE}=\gsq{B\Delta}$。这就证得题述之和等于 $\gsq{B\Delta}$。
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop27}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.28
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.28}{共轭对置截线中平行于共轭直径的两相交割线截段平方和之比}{Heiberg I, 380--385}
+\heibergpage{I, 380--385}%
+
+\begin{protasis}
+如果在共轭对置截线中作出两条共轭直径，称其一为直直径、另一为横直径，又分别平行于这两条直径作两条彼此相交且截割截线的直线，那么“平行于直直径的直线上介于交点与截线间两截段的平方之和”对“平行于横直径的直线上介于交点与截线间两截段的平方之和”的比，等于直直径平方对横直径平方之比。
+\end{protasis}
+
+\begin{geomobjects}
+共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，中心 $\mathrm{E}$；直直径 $\gseg{AE\Gamma}$、横直径 $\gseg{BE\Delta}$ 与直边 $\gseg{B\Pi}$；相交平行割线 $\gseg{ZH\Theta K}\parallel\gseg{B\Delta}$、$\gseg{\Lambda HMN}\parallel\gseg{A\Gamma}$（交于 $\mathrm{H}$）；纵坐标线 $\gseg{\Lambda\Xi}\parallel\gseg{B\Delta}$、$\gseg{ZO}\parallel\gseg{A\Gamma}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwentyEight
+  \caption{卷 III 命题 28：共轭对置截线相交平行割线 $\gseg{\Lambda HN}\parallel\gseg{A\Gamma}$ 与 $\gseg{ZHK}\parallel\gseg{B\Delta}$ 满足 $(\gsq{\Lambda H}+\gsq{HN}):(\gsq{ZH}+\gsq{HK})=\gsq{A\Gamma}:\gsq{B\Delta}$（Heiberg I, p.\,382 点标）}
+\end{figure}
+
+\begin{apollproof}
+设 $\mathrm{A},\mathrm{B},\Gamma,\Delta$ 为共轭对置截线，直直径为 $\gseg{AE\Gamma}$，横直径为 $\gseg{BE\Delta}$；分别平行于它们作彼此相交且截割截线的直线 $\gseg{ZH\Theta K},\gseg{\Lambda HMN}$。我断言：
+\[
+(\gsq{\Lambda H}+\gsq{HN}):(\gsq{ZH}+\gsq{HK})=\gsq{A\Gamma}:\gsq{B\Delta}.
+\]
+
+过 $\mathrm{Z},\Lambda$ 按序作纵坐标线 $\gseg{ZO},\gseg{\Lambda\Xi}$，于是它们分别平行于 $\gseg{A\Gamma},\gseg{B\Delta}$\apollref{I.Def6}；从 $\mathrm{B}$ 作横直径 $\gseg{B\Delta}$ 对应的直边 $\gseg{B\Pi}$。显然有\heibnote{Heiberg I, p.\,383 拉丁译文此处再将共轭截线纵坐标关系误注为 \texttt{[I, 56]}，实应据卷 I 命题 60（及 I.21）。}
+\begin{align*}
+\gseg{\Pi B}:\gseg{B\Delta}
+&=\gsq{A\Gamma}:\gsq{B\Delta}\apollref{第二组定义 3}
+=\gsq{AE}:\gsq{EB}\euclidref{V.15} \\
+&=\gsq{ZO}:\grect{BO}{O\Delta}\apollref{I.21}
+=\grect{\Gamma\Xi}{\Xi A}:\gsq{\Lambda\Xi}\apollref{I.60}.
+\end{align*}
+由等比性质（前项之和对后项之和等于每一前项对后项\euclidref{V.12}）及对边相等 $\gseg{OZ}=\gseg{E\Theta}$、$\gseg{\Lambda\Xi}=\gseg{ME}$\euclidref{I.34}，得
+\[
+\gsq{A\Gamma}:\gsq{B\Delta}=\bigl(\grect{\Gamma\Xi}{\Xi A}+\gsq{AE}+\gsq{E\Theta}\bigr):\bigl(\grect{\Delta O}{OB}+\gsq{BE}+\gsq{ME}\bigr).
+\]
+但由《原本》II.6\euclidref{II.6}，$\grect{\Gamma\Xi}{\Xi A}+\gsq{AE}=\gsq{\Xi E}$ 且 $\grect{\Delta O}{OB}+\gsq{BE}=\gsq{OE}$；因此
+\[
+\gsq{A\Gamma}:\gsq{B\Delta}=(\gsq{\Xi E}+\gsq{E\Theta}):(\gsq{OE}+\gsq{EM})=(\gsq{\Lambda M}+\gsq{MH}):(\gsq{Z\Theta}+\gsq{\Theta H})\euclidref{I.34}.
+\]
+而由《原本》II.9\euclidref{II.9}（如命题 27 所证），$\gsq{NH}+\gsq{H\Lambda}=2(\gsq{\Lambda M}+\gsq{MH})$，且 $\gsq{ZH}+\gsq{HK}=2(\gsq{Z\Theta}+\gsq{\Theta H})$。因此，
+\[
+\gsq{A\Gamma}:\gsq{B\Delta}=(\gsq{\Lambda H}+\gsq{HN}):(\gsq{ZH}+\gsq{HK}).
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop28}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+\end{apollprop}
+
+% -----------------------------------------------------------------------------
+% 命题 III.29
+% -----------------------------------------------------------------------------
+\begin{apollprop}{III.29}{共轭对置截线直直径平行线截两渐近线时的平方和修正恒等式}{Heiberg I, 384--386}
+\heibergpage{I, 384--386}%
+
+\begin{protasis}
+沿用前题假设：如果平行于直直径的直线截割两条渐近线，那么“平行于直直径的直线上介于交点与渐近线间两截段的平方之和”加上“直直径平方的一半”，对“平行于横直径的直线上介于交点与截线间两截段的平方之和”的比，等于直直径平方对横直径平方之比。
+\end{protasis}
+
+\begin{geomobjects}
+同命题 III.28 的共轭对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$、中心 $\mathrm{E}$、共轭直径 $\gseg{AE\Gamma},\gseg{BE\Delta}$ 与割线 $\gseg{ZHK},\gseg{\Lambda HN}$；两条渐近线截 $\gseg{N\Lambda}$ 于 $\Xi,\mathrm{O}$。
+\end{geomobjects}
+
+\begin{figure}[H]
+  \centering
+  \figBookThreePropTwentyNine
+  \caption{卷 III 命题 29：割线 $\gseg{\Lambda HN}$ 截渐近线于 $\Xi,\mathrm{O}$，满足 $(\gsq{\Xi H}+\gsq{HO}+\frac{1}{2}\gsq{A\Gamma}):(\gsq{ZH}+\gsq{HK})=\gsq{A\Gamma}:\gsq{B\Delta}$（Heiberg I, p.\,384 点标）}
+\end{figure}
+
+\begin{apollproof}
+设一切条件同前题，令 $\gseg{N\Lambda}$ 与两条渐近线分别相交于 $\Xi,\mathrm{O}$。下面证明：$(\gsq{\Xi H}+\gsq{HO})$ 加上 $\frac{1}{2}\gsq{A\Gamma}$（即 $2\gsq{EA}$）\heibnote{Heiberg I, p.\,384 第 23 行校勘注：手稿原在 $2\gsq{EA}$ 后插有释语“[即 $2\grect{O\Lambda}{\Lambda\Xi}$]（\greek{τουτέστι τὸ δὶς ὑπὸ ΟΛΞ}）”，与下文紧接的 $2\grect{N\Xi}{\Xi\Lambda}$ 字母相讹，Heiberg 予以括删。}，对 $(\gsq{ZH}+\gsq{HK})$ 之比等于 $\gsq{A\Gamma}:\gsq{B\Delta}$。
+
+因为由卷 II 命题 16\apollref{II.16} 有 $\gseg{\Lambda\Xi}=\gseg{ON}$，所以两段平方之和 $\gsq{\Lambda H}+\gsq{HN}$ 比 $\gsq{\Xi H}+\gsq{HO}$ 多出 $2\grect{N\Xi}{\Xi\Lambda}$（参帕普斯引理 VII 及下方欧托基奥斯古注\apollref{Eut.III.29}）；而由卷 II 命题 11、16\apollref{II.11, II.16} 又有 $\grect{N\Xi}{\Xi\Lambda}=\gsq{AE}$，因此
+\[
+\gsq{\Xi H}+\gsq{HO}+2\gsq{AE}=\gsq{\Lambda H}+\gsq{HN}.
+\]
+又由命题 28\apollref{III.28} 已有 $(\gsq{\Lambda H}+\gsq{HN}):(\gsq{ZH}+\gsq{HK})=\gsq{A\Gamma}:\gsq{B\Delta}$，由此立刻得到
+\[
+(\gsq{\Xi H}+\gsq{HO}+2\gsq{EA}):(\gsq{ZH}+\gsq{HK})=\gsq{A\Gamma}:\gsq{B\Delta}.
+\]
+\end{apollproof}
+
+\leanref{Apollonius.Book3.Prop29}
+\begin{formalcomment}
+待第三阶段 Lean 4 验证回填。
+\end{formalcomment}
+
+\begin{eutociuscomment}[欧托基奥斯古注 · 线段对称截分平方差恒等式的磬折形证法（{\sffamily Heib.\,II,\,340--343}）\boxid{Eut.III.29}]
+\heibtag{II, 340--343}对原文“因为 $\gseg{\Lambda\Xi}=\gseg{ON}$，所以 $\gsq{\Lambda H}+\gsq{HN}=\gsq{\Xi H}+\gsq{HO}+2\grect{N\Xi}{\Xi\Lambda}$”（Heib.\,I, 384, 25--26）的几何补证：
+
+设直线段 $\gseg{\Lambda N}$ 两端截出等长线段 $\gseg{\Lambda\Xi}=\gseg{NO}$；[作垂线 $\gseg{\Lambda A},\gseg{NB}$，截取 $\gseg{\Lambda\Gamma}=\gseg{\Lambda\Xi}$、$\gseg{\Lambda I}=\gseg{HN}$、$\gseg{IA}=\gseg{\Lambda H}$、$\gseg{\Sigma A}=\gseg{\Lambda\Xi}$，并补全]正方形图形。\heibnote{Heiberg II, pp.\,340--341 校勘注：手稿 W 与 p 在“$\gseg{NO}$”之后脱漏作图构造句，此处方括号内文字据 Halley 与 Commandino 补全；又图中因标点繁多用尽 24 个标准希腊字母，另借用古体字母 $\gkoppa,\gsampi$ 与带撇字母 $\mathrm{A}',\mathrm{B}'$ 标示两个磬折形（gnomon）。}
+\begin{center}
+  \figBookThreeEutTwentyNine
+\end{center}
+由相似性与 $\gseg{\Lambda\Xi}=\gseg{ON}$ 显然可知，四个小正方形 $\Lambda\Delta,\mathrm{ZN},\mathrm{AT},\Phi\mathrm{B}$ 彼此相等。由于 $\gsq{\Lambda H}+\gsq{HN}$ 对应正方形 $\mathrm{AM}$ 与 $\mathrm{MN}$ 之和，而 $\gsq{\Xi H}+\gsq{HO}$ 对应正方形 $\mathrm{TM}$ 与 $\mathrm{MZ}$ 之和，因此 $(\gsq{\Lambda H}+\gsq{HN})$ 比 $(\gsq{\Xi H}+\gsq{HO})$ 恰多出两个磬折形 $\gkoppa\gsampi$ 与 $\mathrm{A}'\mathrm{B}'$。
+
+又因为矩形 $\mathrm{HZ}=\Omega\Phi$、矩形 $\Sigma\mathrm{K}=\Phi\mathrm{P}$，所以两磬折形 $\gkoppa\gsampi$ 与 $\mathrm{A}'\mathrm{B}'$ 之和等于矩形 $\mathrm{ZB}$ 与 $\mathrm{A}\Phi$ 之和；而 $\mathrm{A}\Phi=\mathrm{Z\Lambda}$，且矩形 $\mathrm{Z\Lambda}$ 与 $\mathrm{ZB}$ 之和恰等于 $2\grect{\Lambda\Xi}{\Xi N}$（即 $2\grect{\Lambda O}{ON}$）。因此，$\gsq{\Lambda H}+\gsq{HN}$ 恰比 $\gsq{\Xi H}+\gsq{HO}$ 多出 $2\grect{N\Xi}{\Xi\Lambda}$。
+\end{eutociuscomment}
+\end{apollprop}

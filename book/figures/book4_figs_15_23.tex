@@ -1,0 +1,400 @@
+% =============================================================================
+% 阿波罗尼奥斯《圆锥曲线论》第四卷 命题 IV.15--23 矢量图形定义
+% 所有图形均严格基于公有领域原始底本（Heiberg 1893, Vol. II, pp. 25--36）自主参数化重绘
+% 注意：TikZ/TeX 宏名禁止包含阿拉伯数字（避免 TeX 参数解析冲突）
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 4.15：卷 IV 命题 15 —— 对置截线渐近线角内点一切线与一割线的调和分割逆定理（Heiberg II, p. 25）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropFifteen}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\c{1.0} \def\ang{36}
+  \pgfmathsetmacro{\ux}{cos(\ang)} \pgfmathsetmacro{\uy}{-sin(\ang)}
+  \pgfmathsetmacro{\vx}{cos(\ang)} \pgfmathsetmacro{\vy}{sin(\ang)}
+  % 双曲线 uv = 1，Δ = (0.65, 0.80) 在右渐近线角内
+  % 极线 0.80 u + 0.65 v = 2.0 交右支于 Z = (0.3840, 2.6042), E = (2.1160, 0.4726)
+  % 水平割线 v - u = 0.15 交两支于 A = (-1.0778, -0.9278), B = (0.9278, 1.0778)
+  % 交极线于 Γ = (1.3121, 1.4621)
+  \coordinate (D) at ({0.65*\ux + 0.80*\vx}, {0.65*\uy + 0.80*\vy});
+  \coordinate (Z) at ({0.3840*\ux + 2.6042*\vx}, {0.3840*\uy + 2.6042*\vy});
+  \coordinate (E) at ({2.1160*\ux + 0.4726*\vx}, {2.1160*\uy + 0.4726*\vy});
+  \coordinate (A) at ({-1.0778*\ux - 0.9278*\vx}, {-1.0778*\uy - 0.9278*\vy});
+  \coordinate (B) at ({0.9278*\ux + 1.0778*\vx}, {0.9278*\uy + 1.0778*\vy});
+  \coordinate (G) at ({1.3121*\ux + 1.4621*\vx}, {1.3121*\uy + 1.4621*\vy});
+
+  % 两支对置截线
+  \draw[conic, domain=0.35:2.55, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-2.25:-0.45, samples=75, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+
+  % 两条渐近线
+  \draw[mainline] ({-2.4*\ux}, {-2.4*\uy}) -- ({2.7*\ux}, {2.7*\uy});
+  \draw[mainline] ({-2.4*\vx}, {-2.4*\vy}) -- ({2.85*\vx}, {2.85*\vy});
+
+  % 割线 AΔBΓ 与切线 ΔZ, ΔE 及切点弦 ZE
+  \draw[mainline] (A) -- ($(A)!1.18!(G)$);
+  \draw[mainline] (D) -- ($(D)!1.12!(Z)$);
+  \draw[mainline] (D) -- ($(D)!1.12!(E)$);
+  \draw[mainline, accentink] (Z) -- (E);
+
+  \foreach \p/\pos/\lab in {
+    A/below left/{$\mathrm{A}$}, B/below right/{$\mathrm{B}$},
+    D/below left/{$\Delta$}, Z/right/{$\mathrm{Z}$},
+    E/right/{$\mathrm{E}$}, G/above right/{$\Gamma$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+  \node[below right=1.0pt, lbl] at (G) {$\mathrm{H}$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.16：卷 IV 命题 16 —— 对置截线相邻渐近线角内点一切线与一割线的调和分割逆定理（Heiberg II, p. 26）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropSixteen}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  \def\c{0.50} \def\ang{38}
+  \pgfmathsetmacro{\ux}{cos(\ang)} \pgfmathsetmacro{\uy}{-sin(\ang)}
+  \pgfmathsetmacro{\vx}{cos(\ang)} \pgfmathsetmacro{\vy}{sin(\ang)}
+  % 双曲线 uv = 0.50，Δ = (1.00, -0.32) 在下方相邻角内
+  % 极线 -0.32 u + 1.00 v = 1.00 交两支于 Z = (0.4385, 1.1403), E = (-3.5635, -0.1403)
+  % 水平割线 v - u = -1.32 交两支于 A = (-0.3072, -1.6272), B = (1.6272, 0.3072)
+  % 交极线于 Γ = (3.4118, 2.0918)
+  \coordinate (D) at ({1.00*\ux - 0.32*\vx}, {1.00*\uy - 0.32*\vy});
+  \coordinate (Z) at ({0.4385*\ux + 1.1403*\vx}, {0.4385*\uy + 1.1403*\vy});
+  \coordinate (E) at ({-3.5635*\ux - 0.1403*\vx}, {-3.5635*\uy - 0.1403*\vy});
+  \coordinate (A) at ({-0.3072*\ux - 1.6272*\vx}, {-0.3072*\uy - 1.6272*\vy});
+  \coordinate (B) at ({1.6272*\ux + 0.3072*\vx}, {1.6272*\uy + 0.3072*\vy});
+  \coordinate (G) at ({3.4118*\ux + 2.0918*\vx}, {3.4118*\uy + 2.0918*\vy});
+
+  \draw[conic, domain=0.22:2.35, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-3.85:-0.22, samples=85, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+
+  % 两条渐近线
+  \draw[mainline] ({-3.9*\ux}, {-3.9*\uy}) -- ({2.5*\ux}, {2.5*\uy});
+  \draw[mainline] ({-2.2*\vx}, {-2.2*\vy}) -- ({2.4*\vx}, {2.4*\vy});
+
+  % 割线 AΔBΓ、切线 ΔZ, ΔE 与切点弦 EZΓ
+  \draw[mainline] (A) -- ($(A)!1.09!(G)$);
+  \draw[mainline] (D) -- ($(D)!1.15!(Z)$);
+  \draw[mainline] (D) -- ($(D)!1.06!(E)$);
+  \draw[mainline, accentink] (E) -- (G);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, B/above right/{$\mathrm{B}$},
+    D/below left/{$\Delta$}, Z/above left/{$\mathrm{Z}$},
+    E/left/{$\mathrm{E}$}, G/below/{$\Gamma$}
+  } { \fill[pt] (\p) circle (0.85pt); \node[\pos=1.5pt, lbl] at (\p) {\lab}; }
+  \node[above=1.2pt, lbl] at (G) {$\mathrm{H}$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.17：卷 IV 命题 17 —— 渐近线上一点一切线与一割线的调和分割逆定理（Heiberg II, p. 28）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropSeventeen}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\c{0.80} \def\ang{36}
+  \pgfmathsetmacro{\ux}{cos(\ang)} \pgfmathsetmacro{\uy}{-sin(\ang)}
+  \pgfmathsetmacro{\vx}{cos(\ang)} \pgfmathsetmacro{\vy}{sin(\ang)}
+  % 双曲线 uv = 0.80，Δ = (1.20, 0) 在 u-渐近线上
+  % 极线 v = 4/3 平行于 u-渐近线，切点 Z = (0.60, 1.3333)
+  % 水平割线 v - u = -1.20 交两支于 A = (-0.4770, -1.6770), B = (1.6770, 0.4770)
+  % 交极线于 Γ = (2.5333, 1.3333)
+  \coordinate (D) at ({1.20*\ux}, {1.20*\uy});
+  \coordinate (Z) at ({0.60*\ux + 1.3333*\vx}, {0.60*\uy + 1.3333*\vy});
+  \coordinate (A) at ({-0.4770*\ux - 1.6770*\vx}, {-0.4770*\uy - 1.6770*\vy});
+  \coordinate (B) at ({1.6770*\ux + 0.4770*\vx}, {1.6770*\uy + 0.4770*\vy});
+  \coordinate (G) at ({2.5333*\ux + 1.3333*\vx}, {2.5333*\uy + 1.3333*\vy});
+
+  \draw[conic, domain=0.34:2.45, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-2.30:-0.38, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+
+  \draw[mainline] ({-2.4*\ux}, {-2.4*\uy}) -- ({2.5*\ux}, {2.5*\uy});
+  \draw[mainline] ({-2.1*\vx}, {-2.1*\vy}) -- ({2.6*\vx}, {2.6*\vy});
+
+  \draw[mainline] (A) -- ($(A)!1.15!(G)$);
+  \draw[mainline] (D) -- ($(D)!1.18!(Z)$);
+  \draw[mainline, accentink] (Z) -- ($(Z)!1.25!(G)$);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, B/above right/{$\mathrm{B}$},
+    D/below left/{$\Delta$}, Z/above left/{$\mathrm{Z}$},
+    G/above right/{$\Gamma$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+  \node[below right=1.0pt, lbl] at (G) {$\mathrm{H}$};
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.18：卷 IV 命题 18 —— 对置截线渐近线角内点两割线的调和分割逆定理（Heiberg II, p. 29）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropEighteen}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  \def\c{0.90} \def\ang{36}
+  \pgfmathsetmacro{\ux}{cos(\ang)} \pgfmathsetmacro{\uy}{-sin(\ang)}
+  \pgfmathsetmacro{\vx}{cos(\ang)} \pgfmathsetmacro{\vy}{sin(\ang)}
+  % 双曲线 uv = 0.90，Δ = (0.72, 0.72) 在右角对称轴上
+  % 极线 u + v = 2.50（竖直）交右支于 E = (0.4361, 2.0639), Z = (2.0639, 0.4361)
+  % 割线1 A M N Δ B K：方向 (1, 1.8)
+  %   A = (-0.5650, -1.5930), M = (0, -0.5760), N = (0.3200, 0), B = (0.8850, 1.0170), K = (1.0986, 1.4014)
+  % 割线2 Γ Δ Θ H：方向 (1.6, 1)
+  %   Γ = (-1.4354, -0.6271), Θ = (1.0034, 0.8971), H = (1.3723, 1.1277)
+  \coordinate (D)  at ({0.72*\ux + 0.72*\vx}, {0.72*\uy + 0.72*\vy});
+  \coordinate (E)  at ({0.4361*\ux + 2.0639*\vx}, {0.4361*\uy + 2.0639*\vy});
+  \coordinate (Z)  at ({2.0639*\ux + 0.4361*\vx}, {2.0639*\uy + 0.4361*\vy});
+  \coordinate (A)  at ({-0.5650*\ux - 1.5930*\vx}, {-0.5650*\uy - 1.5930*\vy});
+  \coordinate (M)  at ({-0.5760*\vx}, {-0.5760*\vy});
+  \coordinate (N)  at ({0.3200*\ux}, {0.3200*\uy});
+  \coordinate (B)  at ({0.8850*\ux + 1.0170*\vx}, {0.8850*\uy + 1.0170*\vy});
+  \coordinate (K)  at ({1.0986*\ux + 1.4014*\vx}, {1.0986*\uy + 1.4014*\vy});
+  \coordinate (G)  at ({-1.4354*\ux - 0.6271*\vx}, {-1.4354*\uy - 0.6271*\vy});
+  \coordinate (Th) at ({1.0034*\ux + 0.8971*\vx}, {1.0034*\uy + 0.8971*\vy});
+  \coordinate (H)  at ({1.3723*\ux + 1.1277*\vx}, {1.3723*\uy + 1.1277*\vy});
+
+  \draw[conic, domain=0.35:2.45, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-2.20:-0.42, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+
+  \draw[mainline] ({-2.4*\ux}, {-2.4*\uy}) -- ({2.5*\ux}, {2.5*\uy});
+  \draw[mainline] ({-2.3*\vx}, {-2.3*\vy}) -- ({2.6*\vx}, {2.6*\vy});
+
+  \draw[mainline] (A) -- ($(A)!1.18!(K)$);
+  \draw[mainline] (G) -- ($(G)!1.18!(H)$);
+  \draw[mainline] (D) -- ($(D)!1.12!(E)$);
+  \draw[mainline] (D) -- ($(D)!1.12!(Z)$);
+  \draw[mainline, accentink] (E) -- (Z);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, G/left/{$\Gamma$},
+    M/below right/{$\mathrm{M}$}, N/below/{$\mathrm{N}$},
+    D/below/{$\Delta$}, B/above left/{$\mathrm{B}$},
+    Th/below left/{$\Theta$}, E/above/{$\mathrm{E}$},
+    Z/below right/{$\mathrm{Z}$}, K/above right/{$\mathrm{K}$},
+    H/below right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.19：卷 IV 命题 19 —— 对置截线相邻角内点两割线的调和分割逆定理（Heiberg II, p. 31）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropNineteen}{%
+\begin{tikzpicture}[geom, scale=0.82]
+  \def\c{0.45} \def\ang{34}
+  \pgfmathsetmacro{\ux}{cos(\ang)} \pgfmathsetmacro{\uy}{-sin(\ang)}
+  \pgfmathsetmacro{\vx}{cos(\ang)} \pgfmathsetmacro{\vy}{sin(\ang)}
+  % 双曲线 uv = 0.45，Δ = (0.90, -0.32) 在下方相邻角内
+  % 极线 -0.32 u + 0.90 v = 0.90 交两支于 E = (-3.2072, -0.1403), Z = (0.3947, 1.1403)
+  % 割线1 A Δ B K：A = (-0.20, -2.25), B = (1.2824, 0.3509), K = (2.0723, 1.7368)
+  % 割线2 Γ Δ Θ H：Γ = (-0.28, -1.6071), Θ = (1.4735, 0.3054), H = (3.1309, 2.1132)
+  \coordinate (D)  at ({0.90*\ux - 0.32*\vx}, {0.90*\uy - 0.32*\vy});
+  \coordinate (E)  at ({-3.2072*\ux - 0.1403*\vx}, {-3.2072*\uy - 0.1403*\vy});
+  \coordinate (Z)  at ({0.3947*\ux + 1.1403*\vx}, {0.3947*\uy + 1.1403*\vy});
+  \coordinate (A)  at ({-0.2000*\ux - 2.2500*\vx}, {-0.2000*\uy - 2.2500*\vy});
+  \coordinate (B)  at ({1.2824*\ux + 0.3509*\vx}, {1.2824*\uy + 0.3509*\vy});
+  \coordinate (K)  at ({2.0723*\ux + 1.7368*\vx}, {2.0723*\uy + 1.7368*\vy});
+  \coordinate (G)  at ({-0.2800*\ux - 1.6071*\vx}, {-0.2800*\uy - 1.6071*\vy});
+  \coordinate (Th) at ({1.4735*\ux + 0.3054*\vx}, {1.4735*\uy + 0.3054*\vy});
+  \coordinate (H)  at ({3.1309*\ux + 2.1132*\vx}, {3.1309*\uy + 2.1132*\vy});
+
+  \draw[conic, domain=0.22:2.35, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-3.55:-0.18, samples=85, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+
+  \draw[mainline] ({-3.6*\ux}, {-3.6*\uy}) -- ({2.5*\ux}, {2.5*\uy});
+  \draw[mainline] ({-2.5*\vx}, {-2.5*\vy}) -- ({2.4*\vx}, {2.4*\vy});
+
+  \draw[mainline] (A) -- (K);
+  \draw[mainline] (G) -- (H);
+  \draw[mainline] (D) -- ($(D)!1.14!(Z)$);
+  \draw[mainline] (D) -- ($(D)!1.05!(E)$);
+  \draw[mainline, accentink] (E) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, G/left/{$\Gamma$},
+    E/left/{$\mathrm{E}$}, D/below/{$\Delta$},
+    Z/above left/{$\mathrm{Z}$}, B/above right/{$\mathrm{B}$},
+    Th/below left/{$\Theta$}, K/above/{$\mathrm{K}$},
+    H/right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.82pt); \node[\pos=1.4pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.20：卷 IV 命题 20 —— 渐近线上一点两割线的调和分割逆定理（Heiberg II, p. 32）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwenty}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  \def\c{0.65} \def\ang{36}
+  \pgfmathsetmacro{\ux}{cos(\ang)} \pgfmathsetmacro{\uy}{-sin(\ang)}
+  \pgfmathsetmacro{\vx}{cos(\ang)} \pgfmathsetmacro{\vy}{sin(\ang)}
+  % 双曲线 uv = 0.65，Δ = (1.10, 0) 在 u-渐近线上
+  % 极线 v = 1.1818，切点 Z = (0.55, 1.1818)
+  % 割线1 A Δ B K：A = (-0.38, -1.7105), B = (1.4800, 0.4392), K = (2.1223, 1.1818)
+  % 割线2 Γ Δ Θ H：Γ = (-0.70, -0.9286), Θ = (1.7997, 0.3612), H = (3.3900, 1.1818)
+  \coordinate (D)  at ({1.10*\ux}, {1.10*\uy});
+  \coordinate (Z)  at ({0.55*\ux + 1.1818*\vx}, {0.55*\uy + 1.1818*\vy});
+  \coordinate (A)  at ({-0.3800*\ux - 1.7105*\vx}, {-0.3800*\uy - 1.7105*\vy});
+  \coordinate (B)  at ({1.4800*\ux + 0.4392*\vx}, {1.4800*\uy + 0.4392*\vy});
+  \coordinate (K)  at ({2.1223*\ux + 1.1818*\vx}, {2.1223*\uy + 1.1818*\vy});
+  \coordinate (G)  at ({-0.7000*\ux - 0.9286*\vx}, {-0.7000*\uy - 0.9286*\vy});
+  \coordinate (Th) at ({1.7997*\ux + 0.3612*\vx}, {1.7997*\uy + 0.3612*\vy});
+  \coordinate (H)  at ({3.3900*\ux + 1.1818*\vx}, {3.3900*\uy + 1.1818*\vy});
+
+  \draw[conic, domain=0.30:2.45, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-2.25:-0.30, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+
+  \draw[mainline] ({-2.3*\ux}, {-2.3*\uy}) -- ({2.7*\ux}, {2.7*\uy});
+  \draw[mainline] ({-2.2*\vx}, {-2.2*\vy}) -- ({2.5*\vx}, {2.5*\vy});
+
+  \draw[mainline] (A) -- ($(A)!1.14!(K)$);
+  \draw[mainline] (G) -- (H);
+  \draw[mainline] (D) -- ($(D)!1.18!(Z)$);
+  \draw[mainline, accentink] (Z) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, G/left/{$\Gamma$},
+    D/below left/{$\Delta$}, Z/above left/{$\mathrm{Z}$},
+    B/above/{$\mathrm{B}$}, Th/below/{$\Theta$},
+    K/above right/{$\mathrm{K}$}, H/right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=1.5pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.21：卷 IV 命题 21 —— 渐近线上一点一渐近线平行线与一割线的调和分割逆定理（Heiberg II, p. 34）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentyOne}{%
+\begin{tikzpicture}[geom, scale=0.90]
+  \def\c{0.65} \def\ang{36}
+  \pgfmathsetmacro{\ux}{cos(\ang)} \pgfmathsetmacro{\uy}{-sin(\ang)}
+  \pgfmathsetmacro{\vx}{cos(\ang)} \pgfmathsetmacro{\vy}{sin(\ang)}
+  % 双曲线 uv = 0.65，Δ = (1.10, 0) 在 u-渐近线上
+  % 极线 v = 1.1818，Z = (0.55, 1.1818)
+  % 平行线 ΔBK (u = 1.10)：B = (1.10, 0.5909), K = (1.10, 1.1818)
+  % 割线 ΓΔΘH：Γ = (-0.50, -1.30), Θ = (1.60, 0.4063), H = (2.5545, 1.1818)
+  \coordinate (D)  at ({1.10*\ux}, {1.10*\uy});
+  \coordinate (Z)  at ({0.55*\ux + 1.1818*\vx}, {0.55*\uy + 1.1818*\vy});
+  \coordinate (B)  at ({1.10*\ux + 0.5909*\vx}, {1.10*\uy + 0.5909*\vy});
+  \coordinate (K)  at ({1.10*\ux + 1.1818*\vx}, {1.10*\uy + 1.1818*\vy});
+  \coordinate (G)  at ({-0.50*\ux - 1.30*\vx}, {-0.50*\uy - 1.30*\vy});
+  \coordinate (Th) at ({1.60*\ux + 0.4063*\vx}, {1.60*\uy + 0.4063*\vy});
+  \coordinate (H)  at ({2.5545*\ux + 1.1818*\vx}, {2.5545*\uy + 1.1818*\vy});
+
+  \draw[conic, domain=0.30:2.40, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-2.20:-0.32, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+
+  \draw[mainline] ({-2.3*\ux}, {-2.3*\uy}) -- ({2.5*\ux}, {2.5*\uy});
+  \draw[mainline] ({-2.1*\vx}, {-2.1*\vy}) -- ({2.5*\vx}, {2.5*\vy});
+
+  \draw[mainline] (D) -- ($(D)!1.22!(K)$);
+  \draw[mainline] (G) -- (H);
+  \draw[mainline] (D) -- ($(D)!1.15!(Z)$);
+  \draw[mainline, accentink] (Z) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    G/left/{$\Gamma$}, D/below left/{$\Delta$},
+    Z/above left/{$\mathrm{Z}$}, B/below right/{$\mathrm{B}$},
+    K/above right/{$\mathrm{K}$}, Th/below/{$\Theta$},
+    H/right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.22：卷 IV 命题 22 —— 相邻角内点一渐近线平行线与一割线的调和分割逆定理（Heiberg II, p. 35）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentyTwo}{%
+\begin{tikzpicture}[geom, scale=0.82]
+  \def\c{0.45} \def\ang{34}
+  \pgfmathsetmacro{\ux}{cos(\ang)} \pgfmathsetmacro{\uy}{-sin(\ang)}
+  \pgfmathsetmacro{\vx}{cos(\ang)} \pgfmathsetmacro{\vy}{sin(\ang)}
+  % 双曲线 uv = 0.45，Δ = (0.90, -0.32) 在下方相邻角内
+  % 极线 -0.32 u + 0.90 v = 0.90 交两支于 E = (-3.2072, -0.1403), Z = (0.3947, 1.1403)
+  % 平行线 ΔBK (u = 0.90)：B = (0.90, 0.50), K = (0.90, 1.32)（精确 ΔB = BK）
+  % 割线 ΓΔΘH：Γ = (-0.28, -1.6071), Θ = (1.4735, 0.3054), H = (3.1309, 2.1132)
+  \coordinate (D)  at ({0.90*\ux - 0.32*\vx}, {0.90*\uy - 0.32*\vy});
+  \coordinate (E)  at ({-3.2072*\ux - 0.1403*\vx}, {-3.2072*\uy - 0.1403*\vy});
+  \coordinate (Z)  at ({0.3947*\ux + 1.1403*\vx}, {0.3947*\uy + 1.1403*\vy});
+  \coordinate (B)  at ({0.90*\ux + 0.50*\vx}, {0.90*\uy + 0.50*\vy});
+  \coordinate (K)  at ({0.90*\ux + 1.32*\vx}, {0.90*\uy + 1.32*\vy});
+  \coordinate (G)  at ({-0.2800*\ux - 1.6071*\vx}, {-0.2800*\uy - 1.6071*\vy});
+  \coordinate (Th) at ({1.4735*\ux + 0.3054*\vx}, {1.4735*\uy + 0.3054*\vy});
+  \coordinate (H)  at ({3.1309*\ux + 2.1132*\vx}, {3.1309*\uy + 2.1132*\vy});
+
+  \draw[conic, domain=0.22:2.35, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-3.55:-0.20, samples=85, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+
+  \draw[mainline] ({-3.6*\ux}, {-3.6*\uy}) -- ({2.5*\ux}, {2.5*\uy});
+  \draw[mainline] ({-2.3*\vx}, {-2.3*\vy}) -- ({2.4*\vx}, {2.4*\vy});
+
+  \draw[mainline] (D) -- (K);
+  \draw[mainline] (G) -- (H);
+  \draw[mainline] (D) -- ($(D)!1.14!(Z)$);
+  \draw[mainline] (D) -- ($(D)!1.05!(E)$);
+  \draw[mainline, accentink] (E) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    G/left/{$\Gamma$}, E/left/{$\mathrm{E}$},
+    D/below/{$\Delta$}, Z/above/{$\mathrm{Z}$},
+    B/right/{$\mathrm{B}$}, K/above right/{$\mathrm{K}$},
+    Th/below/{$\Theta$}, H/right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.82pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 4.23：卷 IV 命题 23 —— 相邻角内点两渐近线平行线的调和分割逆定理（Heiberg II, p. 36）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookFourPropTwentyThree}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  \def\c{0.64} \def\ang{38}
+  \pgfmathsetmacro{\ux}{cos(\ang)} \pgfmathsetmacro{\uy}{-sin(\ang)}
+  \pgfmathsetmacro{\vx}{cos(\ang)} \pgfmathsetmacro{\vy}{sin(\ang)}
+  % 双曲线 uv = 0.64，Δ = (0.90, -0.90) 在下方相邻角对称轴上
+  % 极线 v - u = 1.4222（水平）交两支于 E = (-1.7789, -0.3598), Z = (0.3598, 1.7789)
+  % 平行线 ΔBH (u = 0.90)：B = (0.90, 0.7111), H = (0.90, 2.3222)（精确 ΔB = BH）
+  % 平行线 ΔAK (v = -0.90)：A = (-0.7111, -0.90), K = (-2.3222, -0.90)（精确 ΔA = AK）
+  \coordinate (D) at ({0.90*\ux - 0.90*\vx}, {0.90*\uy - 0.90*\vy});
+  \coordinate (E) at ({-1.7789*\ux - 0.3598*\vx}, {-1.7789*\uy - 0.3598*\vy});
+  \coordinate (Z) at ({0.3598*\ux + 1.7789*\vx}, {0.3598*\uy + 1.7789*\vy});
+  \coordinate (B) at ({0.90*\ux + 0.7111*\vx}, {0.90*\uy + 0.7111*\vy});
+  \coordinate (H) at ({0.90*\ux + 2.3222*\vx}, {0.90*\uy + 2.3222*\vy});
+  \coordinate (A) at ({-0.7111*\ux - 0.90*\vx}, {-0.7111*\uy - 0.90*\vy});
+  \coordinate (K) at ({-2.3222*\ux - 0.90*\vx}, {-2.3222*\uy - 0.90*\vy});
+
+  \draw[conic, domain=0.28:2.15, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-2.15:-0.28, samples=80, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+
+  \draw[mainline] ({-2.2*\ux}, {-2.2*\uy}) -- ({2.1*\ux}, {2.1*\uy});
+  \draw[mainline] ({-2.1*\vx}, {-2.1*\vy}) -- ({2.2*\vx}, {2.2*\vy});
+
+  \draw[mainline] (D) -- (H);
+  \draw[mainline] (D) -- (K);
+  \draw[mainline] (D) -- (E);
+  \draw[mainline] (D) -- (Z);
+  \draw[mainline, accentink] (K) -- (H);
+
+  \foreach \p/\pos/\lab in {
+    K/left/{$\mathrm{K}$}, E/below left/{$\mathrm{E}$},
+    Z/below right/{$\mathrm{Z}$}, H/right/{$\mathrm{H}$},
+    A/below left/{$\mathrm{A}$}, B/below right/{$\mathrm{B}$},
+    D/below/{$\Delta$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}

@@ -1,0 +1,1027 @@
+% =============================================================================
+% book/figures/book3_figs_30_40.tex
+% 第三卷 命题 30--40 及欧托基奥斯古注 100% 自主重绘 TikZ 参数化矢量图
+% 所有点标严格对齐 Heiberg (1891) Vol. 1 pp. 387--413 与 (1893) Vol. 2 pp. 345--349
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 图 3.30：卷 III 命题 30 —— 过双曲线两切线交点作渐近线平行线被曲线平分（Heiberg I, p. 387）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirty}{%
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\a{1.25} \def\b{0.92}
+  % 渐近线 EZ, ZH（Z 为中心）
+  \coordinate (Z) at (0, 0);
+  \coordinate (Th) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (E) at (\a, \b);
+  \coordinate (H) at (\a, -\b);
+  % 切点 A, Γ（取 cosh t = 1.65）
+  \pgfmathsetmacro{\ch}{1.65}
+  \pgfmathsetmacro{\sh}{sqrt(\ch*\ch - 1)}
+  \coordinate (A) at ({\a*\ch}, {\b*\sh});
+  \coordinate (G) at ({\a*\ch}, {-\b*\sh});
+  \coordinate (M) at ({\a*\ch}, 0);
+  % 切线交点 Δ = (a/cosh t, 0)
+  \pgfmathsetmacro{\xD}{\a/\ch}
+  \coordinate (D) at (\xD, 0);
+  % 过 Δ 平行于 ZE 的直线 ΔKΛ：y = (b/a)(x - xD)
+  % 与双曲线交于 K：xK = (xD + xM)/2；与 AΓ 交于 Λ：xLam = xM
+  \pgfmathsetmacro{\xK}{0.5*(\xD + \a*\ch)}
+  \pgfmathsetmacro{\yK}{(\b/\a)*(\xK - \xD)}
+  \coordinate (K) at (\xK, \yK);
+  \coordinate (N) at (\xK, 0);
+  \pgfmathsetmacro{\yLam}{(\b/\a)*(\a*\ch - \xD)}
+  \coordinate (Lam) at ({\a*\ch}, \yLam);
+
+  % 双曲线
+  \draw[conic, domain=-1.18:1.18, samples=70, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  % 渐近线
+  \draw[mainline] (Z) -- ({1.55*\a}, {1.55*\b});
+  \draw[mainline] (Z) -- ({1.55*\a}, {-1.55*\b});
+  % 直径 ΘZΔBNM
+  \draw[mainline] ({-1.18*\a}, 0) -- ({1.82*\a}, 0);
+  % 切线 AΔ, ΔΓ 与切点弦 AΓ
+  \draw[mainline] (A) -- (D) -- (G);
+  \draw[mainline] (A) -- (G);
+  % 主结论线 ΔKΛ
+  \draw[mainline, accentink] (D) -- (Lam);
+  % 纵坐标线 BE, KN
+  \draw[thinaux] (B) -- (E);
+  \draw[thinaux] (K) -- (N);
+
+  \foreach \p/\pos/\lab in {
+    Th/above/{$\Theta$}, Z/above left/{$\mathrm{Z}$},
+    D/below left/{$\Delta$}, B/below/{$\mathrm{B}$},
+    N/below right/{$\mathrm{N}$}, M/right/{$\mathrm{M}$},
+    E/above left/{$\mathrm{E}$}, H/below left/{$\mathrm{H}$},
+    A/above/{$\mathrm{A}$}, G/below/{$\Gamma$},
+    K/above/{$\mathrm{K}$}, Lam/right/{$\Lambda$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=1.2pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.31：卷 III 命题 31 —— 对置截线过切线交点作渐近线平行线被曲线平分（Heiberg I, p. 388）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirtyOne}{%
+\begin{tikzpicture}[geom, scale=0.96]
+  \def\a{1.05} \def\b{0.92}
+  % E 为中心，横直径 NEKM 水平（K 在左支，N 在右支），共轭直径 ΓEΔ 竖直
+  \coordinate (E) at (0, 0);
+  \coordinate (K) at (-\a, 0);
+  \coordinate (N) at (\a, 0);
+  \pgfmathsetmacro{\sh}{0.58}
+  \pgfmathsetmacro{\ch}{sqrt(1 + \sh*\sh)}
+  \coordinate (A) at ({-\a*\ch}, {\b*\sh});
+  \coordinate (B) at ({\a*\ch}, {\b*\sh});
+  \coordinate (D) at (0, {\b*\sh});
+  \pgfmathsetmacro{\yG}{-\b/\sh}
+  \coordinate (G) at (0, \yG);
+  % 渐近线 ZE：y = -(b/a)x；KZ 竖直交渐近线于 Z = (-a, b)
+  \coordinate (Z) at (-\a, \b);
+  % 过 Γ 平行于 ZE 的直线 ΓHΘ：y = -(b/a)x + yG
+  \pgfmathsetmacro{\xTh}{-\a*(\sh + 1/\sh)}
+  \coordinate (Th) at (\xTh, {\b*\sh});
+  \pgfmathsetmacro{\xM}{-\a/\sh}
+  \coordinate (M) at (\xM, 0);
+  \pgfmathsetmacro{\xH}{0.5*\xTh}
+  \pgfmathsetmacro{\yH}{0.5*(\b*\sh + \yG)}
+  \coordinate (H) at (\xH, \yH);
+  \coordinate (Lam) at (\xH, 0);
+  \coordinate (Xi) at (0, \yH);
+
+  % 对置截线
+  \draw[conic, domain=-0.88:0.88, samples=60, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-0.88:0.88, samples=60, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  % 切点弦 ΘAΔB 与直径 NEKM, ΓEΔ
+  \draw[mainline] (Th) -- (B);
+  \draw[mainline] (M) -- (N);
+  \draw[mainline] (G) -- (D);
+  % 切线 AΓ, BΓ
+  \draw[mainline] (A) -- (G) -- (B);
+  % 渐近线 ZE
+  \draw[mainline] (Z) -- (E);
+  % 主结论线 ΓHΘ
+  \draw[mainline, accentink] (G) -- (Th);
+  % 辅助平行线 KZ, HΛ, HΞ
+  \draw[thinaux] (K) -- (Z);
+  \draw[thinaux] (H) -- (Lam);
+  \draw[thinaux] (H) -- (Xi);
+
+  \foreach \p/\pos/\lab in {
+    Th/left/{$\Theta$}, A/above left/{$\mathrm{A}$},
+    D/above/{$\Delta$}, B/right/{$\mathrm{B}$},
+    Z/above/{$\mathrm{Z}$}, K/above right/{$\mathrm{K}$},
+    E/above right/{$\mathrm{E}$}, N/right/{$\mathrm{N}$},
+    M/below left/{$\mathrm{M}$}, Lam/below/{$\Lambda$},
+    H/below left/{$\mathrm{H}$}, Xi/right/{$\Xi$},
+    G/below/{$\Gamma$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=1.1pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.32：卷 III 命题 32 —— 过切点弦中点作渐近线平行线至过切线交点的平行线被双曲线平分（Heiberg I, p. 391）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirtyTwo}{%
+\begin{tikzpicture}[geom, scale=1.05]
+  \def\a{1.25} \def\b{0.88}
+  \coordinate (D) at (0, 0);
+  \coordinate (H) at (-\a, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (E) at (\a, -\b);
+  \pgfmathsetmacro{\ch}{1.65}
+  \pgfmathsetmacro{\sh}{sqrt(\ch*\ch - 1)}
+  \coordinate (A) at ({\a*\ch}, {\b*\sh});
+  \coordinate (G) at ({\a*\ch}, {-\b*\sh});
+  \coordinate (Th) at ({\a*\ch}, 0);
+  \pgfmathsetmacro{\xZ}{\a/\ch}
+  \coordinate (Z) at (\xZ, 0);
+  % 过 Θ 平行于渐近线 ΔE (y = -(b/a)x) 的直线 ΘΛK
+  \pgfmathsetmacro{\xLam}{0.5*(\xZ + \a*\ch)}
+  \pgfmathsetmacro{\yLam}{-(\b/\a)*(\xLam - \a*\ch)}
+  \coordinate (Lam) at (\xLam, \yLam);
+  \coordinate (M) at (\xLam, 0);
+  \pgfmathsetmacro{\yK}{-(\b/\a)*(\xZ - \a*\ch)}
+  \coordinate (K) at (\xZ, \yK);
+
+  \draw[conic, domain=-1.18:1.18, samples=70, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[mainline] ({-1.15*\a}, 0) -- ({1.85*\a}, 0);
+  \draw[mainline] (D) -- ({1.68*\a}, {-1.68*\b});
+  \draw[mainline] (A) -- (Z) -- (G);
+  \draw[mainline] (A) -- (G);
+  \draw[mainline] (Z) -- (\xZ, {\yK + 0.35});
+  \draw[mainline, accentink] (K) -- (Th);
+  \draw[thinaux] (B) -- (E);
+  \draw[thinaux] (Lam) -- (M);
+
+  \foreach \p/\pos/\lab in {
+    H/below/{$\mathrm{H}$}, D/above/{$\Delta$},
+    Z/below left/{$\mathrm{Z}$}, B/below left/{$\mathrm{B}$},
+    M/below right/{$\mathrm{M}$}, Th/below right/{$\Theta$},
+    A/above/{$\mathrm{A}$}, G/below/{$\Gamma$},
+    K/left/{$\mathrm{K}$}, Lam/above right/{$\Lambda$},
+    E/below left/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.33：卷 III 命题 33 —— 对置截线过切点弦中点作渐近线平行线至过切线交点平行线被曲线平分（Heiberg I, p. 392）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirtyThree}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\a{1.05} \def\b{0.92}
+  % Θ 为中心，BΘE 横直径水平，ΛΘH 竖直
+  \coordinate (Th) at (0, 0);
+  \coordinate (B) at (-\a, 0);
+  \coordinate (E) at (\a, 0);
+  \pgfmathsetmacro{\sh}{0.60}
+  \pgfmathsetmacro{\ch}{sqrt(1 + \sh*\sh)}
+  \coordinate (A) at ({-\a*\ch}, {\b*\sh});
+  \coordinate (D) at ({\a*\ch}, {\b*\sh});
+  \coordinate (Lam) at (0, {\b*\sh});
+  \pgfmathsetmacro{\yH}{-\b/\sh}
+  \coordinate (H) at (0, \yH);
+  % ΓHZ 水平线 y = yH 交两支于 Γ, Z
+  \pgfmathsetmacro{\chH}{sqrt(1 + 1/(\sh*\sh))}
+  \coordinate (G) at ({-\a*\chH}, \yH);
+  \coordinate (Z) at ({\a*\chH}, \yH);
+  % 渐近线 KΘ：y = -(b/a)x，K = (a, -b)
+  \coordinate (K) at (\a, -\b);
+  % 过 Λ(0, b*sh) 平行于 KΘ 的直线 ΛMN：y = -(b/a)x + b*sh
+  \pgfmathsetmacro{\xM}{0.5*\a*(\sh + 1/\sh)}
+  \pgfmathsetmacro{\yM}{0.5*\b*(\sh - 1/\sh)}
+  \coordinate (M) at (\xM, \yM);
+  \coordinate (Xi) at (\xM, 0);
+  \coordinate (Pi) at (0, \yM);
+  \pgfmathsetmacro{\xN}{\a*(\sh + 1/\sh)}
+  \coordinate (N) at (\xN, \yH);
+
+  % 对置截线
+  \draw[conic, domain=-1.36:0.82, samples=70, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.36:0.82, samples=70, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  % 水平线 AΛD, BΘEΞ, ΓHZN
+  \draw[mainline] (A) -- (D);
+  \draw[mainline] (B) -- (Xi);
+  \draw[mainline] (G) -- (N);
+  % 竖直共轭直径 ΛΘΠH 与切线 AH, ΔH
+  \draw[mainline] (Lam) -- (H);
+  \draw[mainline] (A) -- (H) -- (D);
+  % 渐近线 KΘ
+  \draw[mainline] ({-1.15*\a}, {1.15*\b}) -- ({1.52*\a}, {-1.52*\b});
+  % 主结论线 ΛMN
+  \draw[mainline, accentink] (Lam) -- (N);
+  % 辅助平行线 EK, MΞ, MΠ
+  \draw[thinaux] (E) -- (K);
+  \draw[thinaux] (M) -- (Xi);
+  \draw[thinaux] (M) -- (Pi);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, Lam/above/{$\Lambda$}, D/right/{$\Delta$},
+    B/left/{$\mathrm{B}$}, Th/above right/{$\Theta$}, E/above right/{$\mathrm{E}$},
+    Xi/above right/{$\Xi$}, Pi/below left/{$\Pi$}, M/right/{$\mathrm{M}$},
+    K/below left/{$\mathrm{K}$}, G/left/{$\Gamma$}, H/below/{$\mathrm{H}$},
+    Z/below/{$\mathrm{Z}$}, N/right/{$\mathrm{N}$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.34：卷 III 命题 34 —— 渐近线上一点所作另一渐近线平行线被曲线平分（Heiberg I, p. 396）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirtyFour}{%
+\begin{tikzpicture}[geom, scale=1.05]
+  % 渐近线坐标 (u, v)，uv = c，映为 x = u*cos(-30) + v*cos(42), y = u*sin(-30) + v*sin(42)
+  \def\c{2.25}
+  \def\ux{0.866} \def\uy{-0.500}
+  \def\vx{0.743} \def\vy{0.669}
+  \coordinate (D) at (0, 0);
+  % B = (1.5, 1.5), Γ = (0, 3.0), E = (3.0, 0), A = (0.75, 3.0), H = (1.5, 3.0)
+  % K = (0, 1.5), Θ = (0.75, 0), Z = (1.5, 0)
+  \coordinate (B)  at ({1.5*\ux + 1.5*\vx}, {1.5*\uy + 1.5*\vy});
+  \coordinate (G)  at ({3.0*\vx}, {3.0*\vy});
+  \coordinate (E)  at ({3.0*\ux}, {3.0*\uy});
+  \coordinate (A)  at ({0.75*\ux + 3.0*\vx}, {0.75*\uy + 3.0*\vy});
+  \coordinate (H)  at ({1.5*\ux + 3.0*\vx}, {1.5*\uy + 3.0*\vy});
+  \coordinate (K)  at ({1.5*\vx}, {1.5*\vy});
+  \coordinate (Th) at ({0.75*\ux}, {0.75*\uy});
+  \coordinate (Z)  at ({1.5*\ux}, {1.5*\uy});
+
+  % 双曲线 uv = 2.25
+  \draw[conic, domain=0.60:3.75, samples=70, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  % 渐近线 ΓΔ, ΔE
+  \draw[mainline] (D) -- ({3.8*\vx}, {3.8*\vy});
+  \draw[mainline] (D) -- ({3.8*\ux}, {3.8*\uy});
+  % 切线 ΓBE
+  \draw[mainline] (G) -- (E);
+  % 平行线 ZBH 与主结论线 ΓAH
+  \draw[mainline] (Z) -- (H);
+  \draw[mainline, accentink] (G) -- (H);
+  % 辅助平行线 AΘ, BK
+  \draw[thinaux] (A) -- (Th);
+  \draw[thinaux] (B) -- (K);
+
+  \foreach \p/\pos/\lab in {
+    D/left/{$\Delta$}, K/above left/{$\mathrm{K}$}, G/above left/{$\Gamma$},
+    Th/below left/{$\Theta$}, Z/below left/{$\mathrm{Z}$}, E/below/{$\mathrm{E}$},
+    A/above/{$\mathrm{A}$}, H/right/{$\mathrm{H}$}, B/below right/{$\mathrm{B}$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.34-Eut：欧托基奥斯注 III.34 另证（Heiberg II, p. 345 上）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreeEutThirtyFour}{%
+\begin{tikzpicture}[geom, scale=1.00]
+  \def\c{2.25}
+  \def\ux{0.866} \def\uy{-0.500}
+  \def\vx{0.766} \def\vy{0.643}
+  \coordinate (D) at (0, 0);
+  \coordinate (B) at ({1.5*\ux + 1.5*\vx}, {1.5*\uy + 1.5*\vy});
+  \coordinate (G) at ({3.0*\vx}, {3.0*\vy});
+  \coordinate (E) at ({3.0*\ux}, {3.0*\uy});
+  \coordinate (A) at ({0.75*\ux + 3.0*\vx}, {0.75*\uy + 3.0*\vy});
+  \coordinate (H) at ({1.5*\ux + 3.0*\vx}, {1.5*\uy + 3.0*\vy});
+  \coordinate (Z) at ({1.5*\ux}, {1.5*\uy});
+  % 弦 AB：过 (0.75, 3.0) 与 (1.5, 1.5)，即 v = 4.5 - 2u，交 ΔΓ 于 Θ=(0, 4.5)，交 ΔE 于 K=(2.25, 0)
+  \coordinate (Th) at ({4.5*\vx}, {4.5*\vy});
+  \coordinate (K)  at ({2.25*\ux}, {2.25*\uy});
+
+  \draw[conic, domain=0.55:3.80, samples=70, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[mainline] (D) -- ({4.85*\vx}, {4.85*\vy});
+  \draw[mainline] (D) -- ({3.65*\ux}, {3.65*\uy});
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (Z) -- (H);
+  \draw[mainline, accentink] (G) -- (H);
+  \draw[thinaux] (Th) -- (K);
+
+  \foreach \p/\pos/\lab in {
+    D/left/{$\Delta$}, G/above left/{$\Gamma$}, Th/above left/{$\Theta$},
+    Z/below left/{$\mathrm{Z}$}, K/below left/{$\mathrm{K}$}, E/below/{$\mathrm{E}$},
+    A/above/{$\mathrm{A}$}, H/right/{$\mathrm{H}$}, B/left/{$\mathrm{B}$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.35：卷 III 命题 35 —— 渐近线上一点的割线被曲线与过切点的平行线调和分割（Heiberg I, p. 397）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirtyFive}{%
+\begin{tikzpicture}[geom, scale=0.92]
+  % 渐近线坐标 (u, v)，uv = 2.25：B=(1.5, 1.5), Γ=(0, 3), E=(3, 0), H=(4.5, 0)
+  % 割线 ΓAΛZH：v = 3(1 - u/4.5)，2u^2 - 9u + 6.75 = 0
+  \def\c{2.25}
+  \def\ux{0.92} \def\uy{-0.30}
+  \def\vx{0.58} \def\vy{0.92}
+  \coordinate (D)  at (0, 0);
+  \coordinate (G)  at ({3.0*\vx}, {3.0*\vy});
+  \coordinate (E)  at ({3.0*\ux}, {3.0*\uy});
+  \coordinate (B)  at ({1.5*\ux + 1.5*\vx}, {1.5*\uy + 1.5*\vy});
+  \coordinate (N)  at ({1.5*\ux + 3.0*\vx}, {1.5*\uy + 3.0*\vy});
+  \coordinate (O)  at ({1.5*\vx}, {1.5*\vy});
+  \coordinate (Th) at ({1.5*\ux}, {1.5*\uy});
+  \pgfmathsetmacro{\uA}{(9 - sqrt(27))/4}
+  \pgfmathsetmacro{\vA}{\c/\uA}
+  \pgfmathsetmacro{\uZ}{(9 + sqrt(27))/4}
+  \pgfmathsetmacro{\vZ}{\c/\uZ}
+  \pgfmathsetmacro{\vLam}{3.0*(1 - 1.5/4.5)}
+  \coordinate (H)   at ({4.5*\ux}, {4.5*\uy});
+  \coordinate (A)   at ({\uA*\ux + \vA*\vx}, {\uA*\uy + \vA*\vy});
+  \coordinate (Z)   at ({\uZ*\ux + \vZ*\vx}, {\uZ*\uy + \vZ*\vy});
+  \coordinate (Lam) at ({1.5*\ux + \vLam*\vx}, {1.5*\uy + \vLam*\vy});
+  \coordinate (Xi)  at ({\uZ*\ux + 3.0*\vx}, {\uZ*\uy + 3.0*\vy});
+  \coordinate (K)   at ({\vA*\vx}, {\vA*\vy});
+  \coordinate (Ph)  at ({1.5*\ux + \vA*\vx}, {1.5*\uy + \vA*\vy});
+  \coordinate (M)   at ({\uZ*\ux + \vA*\vx}, {\uZ*\uy + \vA*\vy});
+  \coordinate (Pi)  at ({\uA*\ux + 1.5*\vx}, {\uA*\uy + 1.5*\vy});
+  \coordinate (P)   at ({\uZ*\ux + 1.5*\vx}, {\uZ*\uy + 1.5*\vy});
+  \coordinate (Up)  at ({\vZ*\vx}, {\vZ*\vy});
+  \coordinate (Sg)  at ({\uA*\ux}, {\uA*\uy});
+  \coordinate (T)   at ({\uZ*\ux}, {\uZ*\uy});
+
+  \draw[conic, domain=0.68:4.20, samples=75, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[mainline] (D) -- ({3.5*\vx}, {3.5*\vy});
+  \draw[mainline] (D) -- ({4.85*\ux}, {4.85*\uy});
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (Th) -- (N);
+  \draw[mainline, accentink] (G) -- (H);
+  % 平行网格线
+  \draw[thinaux] (G) -- (Xi);
+  \draw[thinaux] (K) -- (M);
+  \draw[thinaux] (O) -- (P);
+  \draw[thinaux] (Up) -- (Z);
+  \draw[thinaux] (A) -- (Sg);
+  \draw[thinaux] (T) -- (Xi);
+
+  \foreach \p/\pos/\lab in {
+    D/left/{$\Delta$}, Up/left/{$\Upsilon$}, O/left/{$\mathrm{O}$},
+    K/left/{$\mathrm{K}$}, G/above left/{$\Gamma$},
+    Sg/below/{$\Sigma$}, Th/below/{$\Theta$}, E/below/{$\mathrm{E}$},
+    T/below/{$\mathrm{T}$}, H/below right/{$\mathrm{H}$},
+    N/above/{$\mathrm{N}$}, Xi/above right/{$\Xi$},
+    M/right/{$\mathrm{M}$}, P/right/{$\mathrm{P}$},
+    A/above/{$\mathrm{A}$}, Ph/above right/{$\Phi$},
+    Lam/below right/{$\Lambda$}, Pi/above left/{$\Pi$},
+    B/below left/{$\mathrm{B}$}, Z/below left/{$\mathrm{Z}$}
+  } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.35-Eut：欧托基奥斯注 III.35 另证（Heiberg II, p. 345 下）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreeEutThirtyFive}{%
+\begin{tikzpicture}[geom, scale=0.95]
+  \def\c{2.25}
+  \def\ux{0.88} \def\uy{-0.46}
+  \def\vx{0.72} \def\vy{0.69}
+  \coordinate (D) at (0, 0);
+  \coordinate (B) at ({1.5*\ux + 1.5*\vx}, {1.5*\uy + 1.5*\vy});
+  \coordinate (G) at ({3.0*\vx}, {3.0*\vy});
+  \coordinate (E) at ({3.0*\ux}, {3.0*\uy});
+  % 割线 ΓAHΘ：u_Θ = 4.5
+  \pgfmathsetmacro{\uA}{(9 - sqrt(27))/4}
+  \pgfmathsetmacro{\vA}{\c/\uA}
+  \pgfmathsetmacro{\uH}{(9 + sqrt(27))/4}
+  \pgfmathsetmacro{\vH}{\c/\uH}
+  \pgfmathsetmacro{\vZ}{3.0*(1 - 1.5/4.5)}
+  \coordinate (Th) at ({4.5*\ux}, {4.5*\uy});
+  \coordinate (A)  at ({\uA*\ux + \vA*\vx}, {\uA*\uy + \vA*\vy});
+  \coordinate (H)  at ({\uH*\ux + \vH*\vx}, {\uH*\uy + \vH*\vy});
+  \coordinate (K)  at ({1.5*\ux}, {1.5*\uy});
+  \coordinate (Z)  at ({1.5*\ux + \vZ*\vx}, {1.5*\uy + \vZ*\vy});
+  % 弦 AB 延长交 ΔΓ 于 Λ，交 ΔE 于 M：
+  % 直线过 (uA, vA) 与 (1.5, 1.5)，斜率 dv/du = (1.5 - vA)/(1.5 - uA)
+  \pgfmathsetmacro{\slAB}{(1.5 - \vA)/(1.5 - \uA)}
+  \pgfmathsetmacro{\vLam}{1.5 - 1.5*\slAB}
+  \pgfmathsetmacro{\uM}{1.5 - 1.5/\slAB}
+  \coordinate (Lam) at ({\vLam*\vx}, {\vLam*\vy});
+  \coordinate (M)   at ({\uM*\ux}, {\uM*\uy});
+  % 过 E(3, 0) 平行于 ΓΘ (dv/du = -3/4.5 = -2/3) 交 AB 于 N：
+  % v = -(2/3)(u - 3) 与 v = vLam + slAB*u => uN = (2 - vLam)/(slAB + 2/3)
+  \pgfmathsetmacro{\uN}{(2.0 - \vLam)/(\slAB + 2.0/3.0)}
+  \pgfmathsetmacro{\vN}{-(2.0/3.0)*(\uN - 3.0)}
+  \coordinate (N) at ({\uN*\ux + \vN*\vx}, {\uN*\uy + \vN*\vy});
+
+  \draw[conic, domain=0.66:4.15, samples=70, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[mainline] (D) -- ({(\vLam+0.45)*\vx}, {(\vLam+0.45)*\vy});
+  \draw[mainline] (D) -- ({4.85*\ux}, {4.85*\uy});
+  \draw[mainline] (G) -- (E);
+  \draw[mainline] (K) -- (Z);
+  \draw[mainline, accentink] (G) -- (Th);
+  \draw[thinaux] (Lam) -- (M);
+  \draw[thinaux] (E) -- (N);
+
+  \foreach \p/\pos/\lab in {
+    D/left/{$\Delta$}, G/above left/{$\Gamma$}, Lam/above left/{$\Lambda$},
+    K/below left/{$\mathrm{K}$}, M/below left/{$\mathrm{M}$},
+    E/below/{$\mathrm{E}$}, Th/below right/{$\Theta$},
+    A/right/{$\mathrm{A}$}, Z/right/{$\mathrm{Z}$},
+    B/left/{$\mathrm{B}$}, N/left/{$\mathrm{N}$}, H/above right/{$\mathrm{H}$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.36：卷 III 命题 36 —— 渐近线上一点交对置截线割线的调和分割（Heiberg I, p. 401）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirtySix}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 渐近线坐标 (u, v)，uv = 2.25：B=(1.5,1.5), H=(3,0), E=(0,3), Λ=(0,1.5)
+  % 割线 AΔHΘK：v = (1/3)(u - 3) => A=(-1.5,-1.5), Δ=(0,-1), H=(3,0), Θ=(4.5,0.5), K=(7.5,1.5)
+  % 取基底使割线方向 (3,1) 水平：eu = (0.64, -0.34), ev = (0.48, 1.02) => 3eu+ev = (2.40, 0)！
+  \def\c{2.25}
+  \def\ux{0.58} \def\uy{-0.32}
+  \def\vx{0.46} \def\vy{0.96}
+  \coordinate (G)  at (0, 0);
+  \coordinate (B)  at ({1.5*\ux + 1.5*\vx}, {1.5*\uy + 1.5*\vy});
+  \coordinate (H)  at ({3.0*\ux}, {3.0*\uy});
+  \coordinate (E)  at ({3.0*\vx}, {3.0*\vy});
+  \coordinate (Lam) at ({1.5*\vx}, {1.5*\vy});
+  \coordinate (A)  at ({-1.5*\ux - 1.5*\vx}, {-1.5*\uy - 1.5*\vy});
+  \coordinate (D)  at ({-1.0*\vx}, {-1.0*\vy});
+  \coordinate (Th) at ({4.5*\ux + 0.5*\vx}, {4.5*\uy + 0.5*\vy});
+  \coordinate (K)  at ({7.5*\ux + 1.5*\vx}, {7.5*\uy + 1.5*\vy});
+  % 辅助点：ΘM ∥ ΓH => M=(0, 0.5)；AN ∥ ΓH, PΘΣN ∥ ΔE => u=4.5:
+  % P=(4.5, 1.5), Σ=(4.5, 0), N=(4.5, -1.5)；BΞ ∥ ΔE => Ξ=(1.5, 0)；HΠ ∥ ΔE => Π=(3, 1.5)
+  \coordinate (M)  at ({0.5*\vx}, {0.5*\vy});
+  \coordinate (P)  at ({4.5*\ux + 1.5*\vx}, {4.5*\uy + 1.5*\vy});
+  \coordinate (Sg) at ({4.5*\ux}, {4.5*\uy});
+  \coordinate (N)  at ({4.5*\ux - 1.5*\vx}, {4.5*\uy - 1.5*\vy});
+  \coordinate (Xi) at ({1.5*\ux}, {1.5*\uy});
+  \coordinate (Pi) at ({3.0*\ux + 1.5*\vx}, {3.0*\uy + 1.5*\vy});
+  \coordinate (Z)  at ({-2.5*\ux}, {-2.5*\uy});
+
+  % 对置截线 uv = 2.25
+  \draw[conic, domain=0.95:5.30, samples=70, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-2.80:-0.88, samples=60, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  % 渐近线 ΔE, ZH
+  \draw[mainline] ({-1.6*\vx}, {-1.6*\vy}) -- ({3.4*\vx}, {3.4*\vy});
+  \draw[mainline] ({-2.8*\ux}, {-2.8*\uy}) -- ({6.0*\ux}, {6.0*\uy});
+  % 切线 HBE 与平行线 KBΛ
+  \draw[mainline] (H) -- (E);
+  \draw[mainline] (Lam) -- (K);
+  % 主割线 AΔHΘK
+  \draw[mainline, accentink] (A) -- (K);
+  % 辅助平行线 ΘM, AN, BΞ, HΠ, PΘΣN
+  \draw[thinaux] (Th) -- (M);
+  \draw[thinaux] (A) -- (N);
+  \draw[thinaux] (B) -- (Xi);
+  \draw[thinaux] (H) -- (Pi);
+  \draw[thinaux] (P) -- (N);
+
+  \foreach \p/\pos/\lab in {
+    Z/above/{$\mathrm{Z}$}, G/below left/{$\Gamma$},
+    M/above left/{$\mathrm{M}$}, Lam/above left/{$\Lambda$}, E/left/{$\mathrm{E}$},
+    A/left/{$\mathrm{A}$}, D/below right/{$\Delta$},
+    Xi/below left/{$\Xi$}, H/below/{$\mathrm{H}$},
+    Sg/below left/{$\Sigma$}, Th/below right/{$\Theta$},
+    K/right/{$\mathrm{K}$}, B/above right/{$\mathrm{B}$},
+    Pi/above right/{$\Pi$}, P/above right/{$\mathrm{P}$},
+    N/below/{$\mathrm{N}$}
+  } { \fill[pt] (\p) circle (0.80pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.36-EutA 与 图 3.36-EutB：欧托基奥斯注 III.36 两篇另证（Heiberg II, pp. 347, 349）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreeEutThirtySixA}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 对支 A（右）、Λ（左），渐近线 BK (v-axis), ΓΔ (u-axis)，切线 BAΔ：
+  % A=(1.5,1.5), Δ=(3,0), B=(0,3)，割线 ΛKΔHZ：v=(1/3)(u-3)
+  % Λ=(-1.5,-1.5), K=(0,-1), Δ=(3,0), H=(4.5,0.5), Z=(7.5,1.5)
+  \def\c{2.25}
+  \def\ux{0.58} \def\uy{-0.32}
+  \def\vx{0.46} \def\vy{0.96}
+  \coordinate (G)   at (0, 0);
+  \coordinate (A)   at ({1.5*\ux + 1.5*\vx}, {1.5*\uy + 1.5*\vy});
+  \coordinate (D)   at ({3.0*\ux}, {3.0*\uy});
+  \coordinate (B)   at ({3.0*\vx}, {3.0*\vy});
+  \coordinate (Lam) at ({-1.5*\ux - 1.5*\vx}, {-1.5*\uy - 1.5*\vy});
+  \coordinate (K)   at ({-1.0*\vx}, {-1.0*\vy});
+  \coordinate (H)   at ({4.5*\ux + 0.5*\vx}, {4.5*\uy + 0.5*\vy});
+  \coordinate (Z)   at ({7.5*\ux + 1.5*\vx}, {7.5*\uy + 1.5*\vy});
+  \coordinate (N)   at ({1.5*\vx}, {1.5*\vy});
+  % 弦 AH：过 (1.5, 1.5) 与 (4.5, 0.5)，v = 2 - u/3 => 交 BK(u=0) 于 Θ=(0, 2)，交 ΓΔ(v=0) 于 E=(6, 0)
+  \coordinate (Th)  at ({2.0*\vx}, {2.0*\vy});
+  \coordinate (E)   at ({6.0*\ux}, {6.0*\uy});
+  % 过 Δ(3, 0) 平行于 ΘΓ (u=0) 交 AH 于 M=(3, 1)
+  \coordinate (M)   at ({3.0*\ux + 1.0*\vx}, {3.0*\uy + 1.0*\vy});
+
+  \draw[conic, domain=0.95:5.30, samples=70, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-2.80:-0.88, samples=60, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[mainline] ({-1.7*\vx}, {-1.7*\vy}) -- ({3.5*\vx}, {3.5*\vy});
+  \draw[mainline] ({-2.6*\ux}, {-2.6*\uy}) -- ({6.5*\ux}, {6.5*\uy});
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (N) -- (Z);
+  \draw[mainline, accentink] (Lam) -- (Z);
+  \draw[thinaux] (Th) -- (E);
+  \draw[thinaux] (D) -- (M);
+
+  \foreach \p/\pos/\lab in {
+    G/below/{$\Gamma$}, N/above left/{$\mathrm{N}$},
+    Th/above left/{$\Theta$}, B/above/{$\mathrm{B}$},
+    Lam/left/{$\Lambda$}, K/below right/{$\mathrm{K}$},
+    D/below left/{$\Delta$}, H/below/{$\mathrm{H}$},
+    Z/right/{$\mathrm{Z}$}, A/above right/{$\mathrm{A}$},
+    M/above right/{$\mathrm{M}$}, E/below/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.80pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+\newcommand{\figBookThreeEutThirtySixB}{%
+\begin{tikzpicture}[geom, scale=0.80]
+  % 同上几何体，作过 A 平行于 BK 的直线 AM 交 ΛZ 于 M=(1.5, -0.5)
+  \def\c{2.25}
+  \def\ux{0.58} \def\uy{-0.32}
+  \def\vx{0.46} \def\vy{0.96}
+  \coordinate (G)   at (0, 0);
+  \coordinate (A)   at ({1.5*\ux + 1.5*\vx}, {1.5*\uy + 1.5*\vy});
+  \coordinate (D)   at ({3.0*\ux}, {3.0*\uy});
+  \coordinate (B)   at ({3.0*\vx}, {3.0*\vy});
+  \coordinate (Lam) at ({-1.5*\ux - 1.5*\vx}, {-1.5*\uy - 1.5*\vy});
+  \coordinate (K)   at ({-1.0*\vx}, {-1.0*\vy});
+  \coordinate (H)   at ({4.5*\ux + 0.5*\vx}, {4.5*\uy + 0.5*\vy});
+  \coordinate (Z)   at ({7.5*\ux + 1.5*\vx}, {7.5*\uy + 1.5*\vy});
+  \coordinate (Th)  at ({2.0*\vx}, {2.0*\vy});
+  \coordinate (E)   at ({6.0*\ux}, {6.0*\uy});
+  % 过 A(1.5, 1.5) 平行于 BK (u=1.5) 交 ΛZ (v=(u-3)/3) 于 M=(1.5, -0.5)
+  \coordinate (M)   at ({1.5*\ux - 0.5*\vx}, {1.5*\uy - 0.5*\vy});
+
+  \draw[conic, domain=0.95:5.30, samples=70, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[conic, domain=-2.80:-0.88, samples=60, smooth, variable=\u]
+    plot ({\u*\ux + (\c/\u)*\vx}, {\u*\uy + (\c/\u)*\vy});
+  \draw[mainline] ({-1.7*\vx}, {-1.7*\vy}) -- ({3.5*\vx}, {3.5*\vy});
+  \draw[mainline] ({-2.6*\ux}, {-2.6*\uy}) -- ({6.5*\ux}, {6.5*\uy});
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] ({1.5*\vx}, {1.5*\vy}) -- (Z);
+  \draw[mainline, accentink] (Lam) -- (Z);
+  \draw[thinaux] (Th) -- (E);
+  \draw[thinaux] (A) -- (M);
+
+  \foreach \p/\pos/\lab in {
+    G/above left/{$\Gamma$}, Th/above left/{$\Theta$}, B/right/{$\mathrm{B}$},
+    Lam/left/{$\Lambda$}, K/below right/{$\mathrm{K}$}, M/below/{$\mathrm{M}$},
+    D/below left/{$\Delta$}, H/below/{$\mathrm{H}$}, Z/right/{$\mathrm{Z}$},
+    A/above right/{$\mathrm{A}$}, E/below/{$\mathrm{E}$}
+  } { \fill[pt] (\p) circle (0.80pt); \node[\pos=0.9pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.37：卷 III 命题 37 —— 极点-极线调和分割基本定理（Heiberg I, pp. 402--403）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirtySeven}{%
+\begin{tikzpicture}[geom, scale=0.86]
+  % （一）抛物线情形（平行直径，Heiberg I, p. 402 左）
+  \begin{scope}[xshift=0cm]
+    \def\xA{1.00} \def\yA{1.22}
+    % 抛物线 x = xA * (y/yA)^2
+    \draw[conic, domain=-1.28:1.80, samples=75, smooth, variable=\u]
+      plot ({\xA*\u*\u}, {\yA*\u});
+    \coordinate (A)  at (\xA, \yA);
+    \coordinate (B)  at (\xA, -\yA);
+    \coordinate (Th) at (\xA, 0);
+    \coordinate (G)  at (-\xA, 0);
+    % 割线斜率比 r = 0.88
+    \pgfmathsetmacro{\r}{0.88}
+    \pgfmathsetmacro{\sq}{sqrt(1 - \r*\r)}
+    \pgfmathsetmacro{\uD}{(1 - \sq)/\r}
+    \pgfmathsetmacro{\uZ}{(1 + \sq)/\r}
+    \pgfmathsetmacro{\xD}{\xA*\uD*\uD} \pgfmathsetmacro{\yD}{\yA*\uD}
+    \pgfmathsetmacro{\xZ}{\xA*\uZ*\uZ} \pgfmathsetmacro{\yZ}{\yA*\uZ}
+    \coordinate (D)  at (\xD, \yD);
+    \coordinate (Z)  at (\xZ, \yZ);
+    \coordinate (E)  at (\xA, {\yA*\r});
+    % 纵线 ΛZKM 与 NΞΔO
+    \pgfmathsetmacro{\yLam}{\yA*0.5*(\uZ*\uZ + 1)}
+    \pgfmathsetmacro{\yXi}{\yA*0.5*(\uD*\uD + 1)}
+    \coordinate (Lam) at (\xZ, \yLam);
+    \coordinate (K)   at (\xZ, \yA);
+    \coordinate (M)   at (\xZ, 0);
+    \coordinate (N)   at (\xD, \yA);
+    \coordinate (Xi)  at (\xD, \yXi);
+    \coordinate (O)   at (\xD, 0);
+    % 平行于 AΓ 的线 ΔΠ, ZP 交 ΓM 于 Π, P
+    \pgfmathsetmacro{\xPi}{\xA*(\uD*\uD - 2*\uD)}
+    \pgfmathsetmacro{\xP}{\xA*(\uZ*\uZ - 2*\uZ)}
+    \coordinate (Pi) at (\xPi, 0);
+    \coordinate (P)  at (\xP, 0);
+
+    % 切线与切点弦
+    \draw[mainline] (G) -- (Lam);
+    \draw[mainline] (G) -- (B);
+    \draw[mainline] (A) -- (B);
+    % 直径 ΓΘM, NAK
+    \draw[mainline] (G) -- (M);
+    \draw[mainline] (N) -- (K);
+    % 主割线 ΓΔEZ
+    \draw[mainline, accentink] (G) -- (Z);
+    % 辅助平行线
+    \draw[thinaux] (Lam) -- (M);
+    \draw[thinaux] (N) -- (O);
+    \draw[thinaux] (D) -- (Pi);
+    \draw[thinaux] (Z) -- (P);
+
+    \foreach \p/\pos/\lab in {
+      G/left/{$\Gamma$}, Pi/below/{$\Pi$}, P/below/{$\mathrm{P}$},
+      O/below right/{$\mathrm{O}$}, Th/below right/{$\Theta$}, M/below right/{$\mathrm{M}$},
+      B/below/{$\mathrm{B}$}, A/above/{$\mathrm{A}$}, N/above/{$\mathrm{N}$},
+      K/right/{$\mathrm{K}$}, Lam/above/{$\Lambda$}, Z/right/{$\mathrm{Z}$},
+      Xi/left/{$\Xi$}, D/below right/{$\Delta$}, E/right/{$\mathrm{E}$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (1.05, -2.08) {（一）抛物线（p.\,402 左）};
+  \end{scope}
+
+  % （二）对置截线情形（割线交同一支于 Δ, Z；Heiberg I, p. 403）
+  \begin{scope}[xshift=7.85cm, yshift=-0.10cm]
+    \def\a{0.92} \def\b{0.92}
+    \pgfmathsetmacro{\sh}{0.75}
+    \pgfmathsetmacro{\ch}{1.25}
+    \coordinate (C)  at (0, 0);
+    \coordinate (A)  at ({-\a*\ch}, {\b*\sh});
+    \coordinate (B)  at ({\a*\ch}, {\b*\sh});
+    \coordinate (Th) at (0, {\b*\sh});
+    \pgfmathsetmacro{\vG}{-4.0/3.0}
+    \coordinate (G)  at (0, {\b*\vG});
+    % 割线 v = s*u - 4/3，取 s = -1.50
+    \pgfmathsetmacro{\s}{-1.50}
+    \pgfmathsetmacro{\uD}{(-144 + sqrt(2736))/90}
+    \pgfmathsetmacro{\vD}{\s*\uD + \vG}
+    \pgfmathsetmacro{\uZ}{(-144 - sqrt(2736))/90}
+    \pgfmathsetmacro{\vZ}{\s*\uZ + \vG}
+    \pgfmathsetmacro{\uE}{(\sh - \vG)/\s}
+    \coordinate (D) at ({\a*\uD}, {\b*\vD});
+    \coordinate (Z) at ({\a*\uZ}, {\b*\vZ});
+    \coordinate (E) at ({\a*\uE}, {\b*\sh});
+    % 水平线 KZΛM (v = vZ) 与 ΔΞNO (v = vD)
+    \pgfmathsetmacro{\uK}{-(\ch/\sh)*\vZ}
+    \pgfmathsetmacro{\uLam}{-(3.0/5.0)*(\vZ - \vG)}
+    \pgfmathsetmacro{\uXi}{-(3.0/5.0)*(\vD - \vG)}
+    \pgfmathsetmacro{\uN}{-(\ch/\sh)*\vD}
+    \coordinate (K)   at ({\a*\uK}, {\b*\vZ});
+    \coordinate (Lam) at ({\a*\uLam}, {\b*\vZ});
+    \coordinate (M)   at (0, {\b*\vZ});
+    \coordinate (Xi)  at ({\a*\uXi}, {\b*\vD});
+    \coordinate (N)   at ({\a*\uN}, {\b*\vD});
+    \coordinate (O)   at (0, {\b*\vD});
+    % 平行于 AΓ (dv/du = -5/3) 的线 ΔΠ, ZP 交 u=0 于 Π, P
+    \pgfmathsetmacro{\vPi}{\vD + (5.0/3.0)*\uD}
+    \pgfmathsetmacro{\vP}{\vZ + (5.0/3.0)*\uZ}
+    \coordinate (Pi) at (0, {\b*\vPi});
+    \coordinate (P)  at (0, {\b*\vP});
+
+    \draw[conic, domain=-0.90:1.45, samples=70, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-0.90:1.10, samples=60, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    % 直径 MP, KC 与切线 ΛΓ, BΓ，切点弦 EAB
+    \draw[mainline] (M) -- (P);
+    \draw[mainline] (K) -- (C);
+    \draw[mainline] (Lam) -- (G) -- (B);
+    \draw[mainline] (E) -- (B);
+    % 主割线 ΓΔEZ
+    \draw[mainline, accentink] (G) -- (Z);
+    % 辅助线
+    \draw[thinaux] (K) -- (M);
+    \draw[thinaux] (D) -- (O);
+    \draw[thinaux] (D) -- (Pi);
+    \draw[thinaux] (Z) -- (P);
+
+    \foreach \p/\pos/\lab in {
+      K/left/{$\mathrm{K}$}, Z/above left/{$\mathrm{Z}$},
+      Lam/above right/{$\Lambda$}, M/right/{$\mathrm{M}$},
+      E/below left/{$\mathrm{E}$}, A/above right/{$\mathrm{A}$},
+      Th/above right/{$\Theta$}, B/right/{$\mathrm{B}$},
+      D/left/{$\Delta$}, Xi/below/{$\Xi$},
+      N/above/{$\mathrm{N}$}, O/right/{$\mathrm{O}$},
+      G/above right/{$\Gamma$}, Pi/right/{$\Pi$}, P/below/{$\mathrm{P}$}
+    } { \fill[pt] (\p) circle (0.78pt); \node[\pos=1.0pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (-0.40, -2.08) {（二）对置截线（p.\,403）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.38：卷 III 命题 38 —— 过切点弦中点的割线被曲线与过切线交点平行线调和分割（Heiberg I, pp. 406--407）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirtyEight}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  % （一）抛物线情形（Heiberg I, p. 406）
+  \begin{scope}[xshift=0cm]
+    \def\xA{1.05} \def\yA{1.15}
+    \draw[conic, domain=-1.22:1.78, samples=75, smooth, variable=\u]
+      plot ({\xA*\u*\u}, {\yA*\u});
+    \coordinate (A) at (\xA, \yA);
+    \coordinate (B) at (\xA, -\yA);
+    \coordinate (E) at (\xA, 0);
+    \coordinate (G) at (-\xA, 0);
+    % 过 E 的割线：u = lam*(u^2 - 1)，取 lam = 0.90
+    \pgfmathsetmacro{\lam}{0.90}
+    \pgfmathsetmacro{\uZ}{(1 + sqrt(1 + 4*\lam*\lam))/(2*\lam)}
+    \pgfmathsetmacro{\uD}{-1/\uZ}
+    \pgfmathsetmacro{\uH}{-\uD}
+    \pgfmathsetmacro{\xZ}{\xA*\uZ*\uZ} \pgfmathsetmacro{\yZ}{\yA*\uZ}
+    \pgfmathsetmacro{\xD}{\xA*\uD*\uD} \pgfmathsetmacro{\yD}{\yA*\uD}
+    \coordinate (Z)  at (\xZ, \yZ);
+    \coordinate (D)  at (\xD, \yD);
+    \coordinate (H)  at (\xD, {-\yD});
+    \coordinate (O)  at (-\xA, {-2*\lam*\yA});
+    % 竖线 ΛZKM 与 NΞHΘΔ
+    \pgfmathsetmacro{\yLam}{\yA*0.5*(\uZ*\uZ + 1)}
+    \pgfmathsetmacro{\yXi}{\yA*0.5*(\uD*\uD + 1)}
+    \coordinate (Lam) at (\xZ, \yLam);
+    \coordinate (K)   at (\xZ, \yA);
+    \coordinate (M)   at (\xZ, 0);
+    \coordinate (N)   at (\xD, \yA);
+    \coordinate (Xi)  at (\xD, \yXi);
+    \coordinate (Th)  at (\xD, 0);
+    % 平行于 AΓ 的线 HΠ, ZP
+    \pgfmathsetmacro{\xPi}{\xA*(\uH*\uH - 2*\uH)}
+    \pgfmathsetmacro{\xP}{\xA*(\uZ*\uZ - 2*\uZ)}
+    \coordinate (Pi) at (\xPi, 0);
+    \coordinate (P)  at (\xP, 0);
+
+    \draw[mainline] (G) -- (Lam);
+    \draw[mainline] (G) -- ($(G)!1.15!(B)$);
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] (G) -- (O);
+    \draw[mainline] (G) -- (M);
+    \draw[mainline] (N) -- (K);
+    \draw[mainline, accentink] (O) -- (Z);
+    \draw[thinaux] (Lam) -- (M);
+    \draw[thinaux] (N) -- (D);
+    \draw[thinaux] (H) -- (Pi);
+    \draw[thinaux] (Z) -- (P);
+
+    \foreach \p/\pos/\lab in {
+      G/left/{$\Gamma$}, O/below/{$\mathrm{O}$},
+      Pi/below/{$\Pi$}, P/below/{$\mathrm{P}$},
+      Th/below right/{$\Theta$}, E/below right/{$\mathrm{E}$}, M/below right/{$\mathrm{M}$},
+      B/below/{$\mathrm{B}$}, D/below right/{$\Delta$},
+      H/right/{$\mathrm{H}$}, Xi/left/{$\Xi$}, N/above/{$\mathrm{N}$},
+      A/above/{$\mathrm{A}$}, K/right/{$\mathrm{K}$},
+      Z/right/{$\mathrm{Z}$}, Lam/above/{$\Lambda$}
+    } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (1.05, -2.58) {（一）抛物线（p.\,406）};
+  \end{scope}
+
+  % （二）对置截线情形（Heiberg I, p. 407）
+  \begin{scope}[xshift=7.85cm, yshift=-0.22cm]
+    \def\a{0.82} \def\b{0.72}
+    \pgfmathsetmacro{\sh}{0.55}
+    \pgfmathsetmacro{\ch}{sqrt(1 + \sh*\sh)}
+    \pgfmathsetmacro{\vG}{-1/\sh}
+    \coordinate (C) at (0, 0);
+    \coordinate (A) at ({-\a*\ch}, {\b*\sh});
+    \coordinate (B) at ({\a*\ch}, {\b*\sh});
+    \coordinate (E) at (0, {\b*\sh});
+    \coordinate (G) at (0, {\b*\vG});
+    % 过 E 的割线 v = s*u + sh，取 s = -0.70
+    \pgfmathsetmacro{\s}{-0.70}
+    \pgfmathsetmacro{\qa}{1 - \s*\s}
+    \pgfmathsetmacro{\qb}{-2*\s*\sh}
+    \pgfmathsetmacro{\qc}{-(1 + \sh*\sh)}
+    \pgfmathsetmacro{\sq}{sqrt(\qb*\qb - 4*\qa*\qc)}
+    \pgfmathsetmacro{\uD}{(-\qb + \sq)/(2*\qa)}
+    \pgfmathsetmacro{\vD}{\s*\uD + \sh}
+    \pgfmathsetmacro{\uZ}{(-\qb - \sq)/(2*\qa)}
+    \pgfmathsetmacro{\vZ}{\s*\uZ + \sh}
+    \pgfmathsetmacro{\uO}{(\vG - \sh)/\s}
+    \coordinate (D) at ({\a*\uD}, {\b*\vD});
+    \coordinate (H) at ({-\a*\uD}, {\b*\vD});
+    \coordinate (Z) at ({\a*\uZ}, {\b*\vZ});
+    \coordinate (O) at ({\a*\uO}, {\b*\vG});
+    % 切线 AΓ 斜率 mAG = (sh - vG)/(-ch)
+    \pgfmathsetmacro{\mAG}{(\sh - \vG)/(-\ch)}
+    \pgfmathsetmacro{\uK}{-(\ch/\sh)*\vZ}
+    \pgfmathsetmacro{\uLam}{(\vZ - \vG)/\mAG}
+    \pgfmathsetmacro{\uXi}{(\vD - \vG)/\mAG}
+    \pgfmathsetmacro{\uN}{-(\ch/\sh)*\vD}
+    \coordinate (K)   at ({\a*\uK}, {\b*\vZ});
+    \coordinate (Lam) at ({\a*\uLam}, {\b*\vZ});
+    \coordinate (M)   at (0, {\b*\vZ});
+    \coordinate (Xi)  at ({\a*\uXi}, {\b*\vD});
+    \coordinate (Th)  at (0, {\b*\vD});
+    \coordinate (N)   at ({\a*\uN}, {\b*\vD});
+    % HΠ, ZP ∥ AΓ 交 u=0 于 Π, P
+    \pgfmathsetmacro{\vPi}{\vD - \mAG*(-\uD)}
+    \pgfmathsetmacro{\vP}{\vZ - \mAG*\uZ}
+    \coordinate (Pi) at (0, {\b*\vPi});
+    \coordinate (P)  at (0, {\b*\vP});
+
+    \draw[conic, domain=-1.38:1.58, samples=75, smooth, variable=\t]
+      plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[conic, domain=-1.38:1.10, samples=65, smooth, variable=\t]
+      plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+    \draw[mainline] (M) -- (P);
+    \draw[mainline] (K) -- (D);
+    \draw[mainline] (Lam) -- (G) -- (B);
+    \draw[mainline] (A) -- (B);
+    \draw[mainline] ({-\a*sqrt(1+\vG*\vG)}, {\b*\vG}) -- (O);
+    \draw[mainline, accentink] (Z) -- (O);
+    \draw[thinaux] (K) -- (M);
+    \draw[thinaux] (H) -- (D);
+    \draw[thinaux] (H) -- (Pi);
+    \draw[thinaux] (Z) -- (P);
+
+    \foreach \p/\pos/\lab in {
+      K/left/{$\mathrm{K}$}, Z/above left/{$\mathrm{Z}$},
+      Lam/above/{$\Lambda$}, M/right/{$\mathrm{M}$},
+      A/left/{$\mathrm{A}$}, E/above right/{$\mathrm{E}$}, B/above right/{$\mathrm{B}$},
+      H/left/{$\mathrm{H}$}, Xi/above/{$\Xi$}, Th/below left/{$\Theta$},
+      N/below/{$\mathrm{N}$}, D/above right/{$\Delta$},
+      G/above right/{$\Gamma$}, Pi/right/{$\Pi$}, P/below/{$\mathrm{P}$},
+      O/below right/{$\mathrm{O}$}
+    } { \fill[pt] (\p) circle (0.76pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+    \node[below, font=\footnotesize] at (0.05, -2.58) {（二）对置截线（p.\,407）};
+  \end{scope}
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.39：卷 III 命题 39 —— 过对置截线切线交点交两支割线的调和分割（Heiberg I, p. 409）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropThirtyNine}{%
+\begin{tikzpicture}[geom, scale=0.88]
+  \def\a{1.05} \def\b{0.78}
+  % Γ 为中心，取 sinh t = 1.60 => cosh t = sqrt(3.56), vΔ = -1/1.6 = -0.625
+  \pgfmathsetmacro{\sh}{1.60}
+  \pgfmathsetmacro{\ch}{sqrt(1 + \sh*\sh)}
+  \pgfmathsetmacro{\vD}{-1.0/\sh}
+  \coordinate (G) at (0, 0);
+  \coordinate (A) at ({-\a*\ch}, {\b*\sh});
+  \coordinate (B) at ({\a*\ch}, {\b*\sh});
+  \coordinate (D) at (0, {\b*\vD});
+  % 过 Δ(0, vD) 割线 v = s*u + vD，取 s = 0.65 (|s| < 1 交两支)
+  \pgfmathsetmacro{\s}{0.65}
+  \pgfmathsetmacro{\qa}{1 - \s*\s}
+  \pgfmathsetmacro{\qb}{-2*\s*\vD}
+  \pgfmathsetmacro{\qc}{-(1 + \vD*\vD)}
+  \pgfmathsetmacro{\sq}{sqrt(\qb*\qb - 4*\qa*\qc)}
+  \pgfmathsetmacro{\uZ}{(-\qb + \sq)/(2*\qa)}
+  \pgfmathsetmacro{\vZ}{\s*\uZ + \vD}
+  \pgfmathsetmacro{\uE}{(-\qb - \sq)/(2*\qa)}
+  \pgfmathsetmacro{\vE}{\s*\uE + \vD}
+  \pgfmathsetmacro{\uH}{(\sh - \vD)/\s}
+  \coordinate (Z) at ({\a*\uZ}, {\b*\vZ});
+  \coordinate (E) at ({\a*\uE}, {\b*\vE});
+  \coordinate (H) at ({\a*\uH}, {\b*\sh});
+  % 切线 AΔ 斜率 mAD = (sh - vD)/(-ch)；切线 BΔ 斜率 -mAD
+  \pgfmathsetmacro{\mAD}{(\sh - \vD)/(-\ch)}
+  % 水平线 EΘΣK (v = vE) 与 OΞNMΛZ (v = vZ)
+  \pgfmathsetmacro{\uSg}{(\vE - \vD)/\mAD}
+  \pgfmathsetmacro{\uK}{-(\ch/\sh)*\vE}
+  \pgfmathsetmacro{\uLam}{(\vZ - \vD)/(-\mAD)}
+  \pgfmathsetmacro{\uN}{-(\ch/\sh)*\vZ}
+  \pgfmathsetmacro{\uXi}{(\vZ - \vD)/\mAD}
+  \coordinate (Th)  at (0, {\b*\vE});
+  \coordinate (Sg)  at ({\a*\uSg}, {\b*\vE});
+  \coordinate (K)   at ({\a*\uK}, {\b*\vE});
+  \coordinate (O)   at ({-\a*\uZ}, {\b*\vZ});
+  \coordinate (Xi)  at ({\a*\uXi}, {\b*\vZ});
+  \coordinate (N)   at ({\a*\uN}, {\b*\vZ});
+  \coordinate (M)   at (0, {\b*\vZ});
+  \coordinate (Lam) at ({\a*\uLam}, {\b*\vZ});
+  % EΠ, ZP ∥ AΔ 交 ΓΔ (u=0) 于 Π, P
+  \pgfmathsetmacro{\vPi}{\vE - \mAD*\uE}
+  \pgfmathsetmacro{\vP}{\vZ - \mAD*\uZ}
+  \coordinate (Pi) at (0, {\b*\vPi});
+  \coordinate (P)  at (0, {\b*\vP});
+
+  % 对置截线
+  \draw[conic, domain=-1.52:1.35, samples=75, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.52:1.35, samples=75, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  % 直径 PΓΔΘΠ 与 AΓK
+  \draw[mainline] (P) -- (Pi);
+  \draw[mainline] (A) -- (K);
+  % 切线 AΔΣ, BΔ 与切点弦 ABH
+  \draw[mainline] (A) -- (Sg);
+  \draw[mainline] (B) -- (D);
+  \draw[mainline] (A) -- (H);
+  % 主割线 EΔZH
+  \draw[mainline, accentink] (E) -- (H);
+  % 水平辅助线与平行线 EΠ, ZP
+  \draw[thinaux] (E) -- ({-\a*\uE}, {\b*\vE});
+  \draw[thinaux] (O) -- (Z);
+  \draw[thinaux] (E) -- (Pi);
+  \draw[thinaux] (Z) -- (P);
+
+  \foreach \p/\pos/\lab in {
+    A/left/{$\mathrm{A}$}, B/above left/{$\mathrm{B}$}, H/right/{$\mathrm{H}$},
+    P/above/{$\mathrm{P}$}, O/left/{$\mathrm{O}$}, Xi/below left/{$\Xi$},
+    N/above left/{$\mathrm{N}$}, M/above left/{$\mathrm{M}$},
+    Lam/above right/{$\Lambda$}, Z/below right/{$\mathrm{Z}$},
+    G/left/{$\Gamma$}, D/below left/{$\Delta$},
+    E/left/{$\mathrm{E}$}, Th/below left/{$\Theta$},
+    Sg/below/{$\Sigma$}, K/below/{$\mathrm{K}$}, Pi/below/{$\Pi$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% 图 3.40：卷 III 命题 40 —— 过对置截线切点弦中点交两支割线的调和分割（Heiberg I, p. 411）
+% -----------------------------------------------------------------------------
+\newcommand{\figBookThreePropForty}{%
+\begin{tikzpicture}[geom, scale=0.84]
+  \def\a{1.05} \def\b{0.90}
+  % Γ=(0,0)，sinh t = 0.85 => cosh t = sqrt(1.7225), vE = 0.85, vΔ = -1/0.85 = -1.17647
+  \pgfmathsetmacro{\sh}{0.85}
+  \pgfmathsetmacro{\ch}{sqrt(1 + \sh*\sh)}
+  \pgfmathsetmacro{\vD}{-1.0/\sh}
+  \coordinate (G) at (0, 0);
+  \coordinate (A) at ({-\a*\ch}, {\b*\sh});
+  \coordinate (B) at ({\a*\ch}, {\b*\sh});
+  \coordinate (E) at (0, {\b*\sh});
+  \coordinate (D) at (0, {\b*\vD});
+  % 过 E(0, sh) 割线 v = s*u + sh，取 s = -0.55
+  \pgfmathsetmacro{\s}{-0.55}
+  \pgfmathsetmacro{\qa}{1 - \s*\s}
+  \pgfmathsetmacro{\qb}{-2*\s*\sh}
+  \pgfmathsetmacro{\qc}{-(1 + \sh*\sh)}
+  \pgfmathsetmacro{\sq}{sqrt(\qb*\qb - 4*\qa*\qc)}
+  \pgfmathsetmacro{\uK}{(-\qb + \sq)/(2*\qa)}
+  \pgfmathsetmacro{\vK}{\s*\uK + \sh}
+  \pgfmathsetmacro{\uTh}{(-\qb - \sq)/(2*\qa)}
+  \pgfmathsetmacro{\vTh}{\s*\uTh + \sh}
+  \pgfmathsetmacro{\uLam}{(\vD - \sh)/\s}
+  \coordinate (K)   at ({\a*\uK}, {\b*\vK});
+  \coordinate (Th)  at ({\a*\uTh}, {\b*\vTh});
+  \coordinate (Lam) at ({\a*\uLam}, {\b*\vD});
+  % 切线 AΔ 斜率 mAD = (sh - vD)/(-ch)
+  \pgfmathsetmacro{\mAD}{(\sh - \vD)/(-\ch)}
+  % 水平线 ΞΘMN (v = vTh) 与 ΠΥOK (v = vK) 与 ZΔHTΛ (v = vD)
+  \pgfmathsetmacro{\uXi}{-(\ch/\sh)*\vTh}
+  \pgfmathsetmacro{\uM}{(\vTh - \vD)/\mAD}
+  \pgfmathsetmacro{\uPi}{(\vK - \vD)/\mAD}
+  \pgfmathsetmacro{\uUp}{-(\ch/\sh)*\vK}
+  \pgfmathsetmacro{\uH}{sqrt(1 + \vD*\vD)}
+  \pgfmathsetmacro{\uT}{-(\ch/\sh)*\vD}
+  \coordinate (Xi) at ({\a*\uXi}, {\b*\vTh});
+  \coordinate (M)  at ({\a*\uM}, {\b*\vTh});
+  \coordinate (N)  at (0, {\b*\vTh});
+  \coordinate (Pi) at ({\a*\uPi}, {\b*\vK});
+  \coordinate (Up) at ({\a*\uUp}, {\b*\vK});
+  \coordinate (O)  at (0, {\b*\vK});
+  \coordinate (H)  at ({\a*\uH}, {\b*\vD});
+  \coordinate (T)  at ({\a*\uT}, {\b*\vD});
+  % ΘP, KΣ ∥ AΔ 交 ΓΔE (u=0) 于 P, Σ；Z 为 ΘP 与 ZΔH (v=vD) 之交
+  \pgfmathsetmacro{\vP}{\vTh - \mAD*\uTh}
+  \pgfmathsetmacro{\vSg}{\vK - \mAD*\uK}
+  \pgfmathsetmacro{\uZ}{\uTh + (\vD - \vTh)/\mAD}
+  \coordinate (P)  at (0, {\b*\vP});
+  \coordinate (Sg) at (0, {\b*\vSg});
+  \coordinate (Z)  at ({\a*\uZ}, {\b*\vD});
+
+  % 对置截线
+  \draw[conic, domain=-1.10:1.56, samples=75, smooth, variable=\t]
+    plot ({-\a*cosh(\t)}, {\b*sinh(\t)});
+  \draw[conic, domain=-1.10:1.00, samples=65, smooth, variable=\t]
+    plot ({\a*cosh(\t)}, {\b*sinh(\t)});
+  % 直径 NΣEOΓΔP 与 ΞAΥΓT
+  \draw[mainline] (N) -- (P);
+  \draw[mainline] (Xi) -- (T);
+  % 切线 MAΔ, BΔ 与水平线 AB, ZΔHTΛ
+  \draw[mainline] (M) -- (D) -- (B);
+  \draw[mainline] (A) -- (B);
+  \draw[mainline] ({-\a*\uH}, {\b*\vD}) -- (Lam);
+  % 主割线 ΘEKΛ
+  \draw[mainline, accentink] (Th) -- (Lam);
+  % 辅助平行线 ΞΘMN, ΠΥOK, ΘZP, KΣ
+  \draw[thinaux] (Xi) -- (N);
+  \draw[thinaux] (Pi) -- (K);
+  \draw[thinaux] (Th) -- (P);
+  \draw[thinaux] (K) -- (Sg);
+
+  \foreach \p/\pos/\lab in {
+    Xi/above/{$\Xi$}, Th/above/{$\Theta$}, M/above right/{$\mathrm{M}$},
+    N/above/{$\mathrm{N}$}, Sg/below left/{$\Sigma$},
+    A/above right/{$\mathrm{A}$}, E/above right/{$\mathrm{E}$}, B/above right/{$\mathrm{B}$},
+    Pi/below left/{$\Pi$}, Up/below/{$\Upsilon$}, O/above right/{$\mathrm{O}$},
+    K/above right/{$\mathrm{K}$}, G/below left/{$\Gamma$},
+    Z/below left/{$\mathrm{Z}$}, D/below right/{$\Delta$}, P/below/{$\mathrm{P}$},
+    H/below left/{$\mathrm{H}$}, T/below right/{$\mathrm{T}$}, Lam/below right/{$\Lambda$}
+  } { \fill[pt] (\p) circle (0.78pt); \node[\pos=0.8pt, lbl] at (\p) {\lab}; }
+\end{tikzpicture}%
+}
