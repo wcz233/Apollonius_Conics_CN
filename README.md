@@ -1,5 +1,7 @@
 # 阿波罗尼奥斯《圆锥曲线论》（全八卷公有版）中文译注本
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 > **Conica / Κωνικά** — Apollonius of Perga（约公元前 200 年），附欧托基奥斯古注、帕普斯卷 VII 引理随文参注及哈雷 1710 卷 VIII 重构
 
 ## 项目说明
@@ -30,3 +32,7 @@ cd book
 xelatex -interaction=nonstopmode main_public_domain.tex
 xelatex -interaction=nonstopmode main_public_domain.tex
 ```
+
+## 许可证
+
+本仓库中的中文译注、LaTeX 源码、TikZ 矢量图及脚本等原创内容采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（`LicenseRef-MITNC-1.0`）许可协议（历史原典底本仍属公有领域）。
