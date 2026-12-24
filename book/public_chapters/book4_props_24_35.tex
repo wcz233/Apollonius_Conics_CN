@@ -34,11 +34,6 @@
 于是，过 $\mathrm{B}$ 平行于 $\gseg{A\Theta}$ 所作的直线必同时切于两条截线\apollref{I.32}，且平行于 $\gseg{\Delta E\Gamma}$\euclidref{I.30}。因此根据卷 I 命题 46--47\apollref{I.46, I.47}，在一条截线中有 $\gseg{\Delta Z} = \gseg{Z\Gamma}$，在另一条截线中有 $\gseg{EZ} = \gseg{Z\Gamma}$。由此推得 $\gseg{\Delta Z} = \gseg{ZE}$，这是不可能的。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop24}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 命题 24 的两种别证（{\sffamily Heib.\,II,\,356--359}）\boxid{Eut.IV.24}]
 \heibtag{II, 356--359}\textbf{【命题 IV.24 别证一（\greek{Ἄλλως τὸ κδ΄}）】}设 $\gseg{EAB\Gamma}$ 与 $\gseg{\Delta AB\Gamma}$ 为如前所述的两条截线，任作一条割线 $\gseg{\Delta E\Gamma}$，并过 $\mathrm{A}$ 作直线 $\gseg{A\Theta}$ 平行于 $\gseg{\Delta E\Gamma}$。
 
@@ -118,10 +113,6 @@
 命题 \apollref{IV.25} 是古典几何中最早的代数曲线相交数精确上界定理。在解析几何中，两条二次曲线的方程联立消元后至多得到四次方程，所以实交点至多 4 个。阿波罗尼奥斯完全不借助坐标方程，仅用前 23 个命题建立的极点-极线调和不变性（\apollref{IV.9} 与 \apollref{III.37}），就以极高的简洁度证明：如果两条曲线已有 4 个公共点 $\mathrm{A},\mathrm{B},\Gamma,\Delta$，那么弦 $\gseg{AB}$ 与 $\gseg{\Gamma\Delta}$ 的交点 $\Lambda$ 对两条曲线具有\textbf{同一条极线} $\gseg{P\Theta}$（平行情形下退化为公共直径）；于是任何第 5 个公共点 $\mathrm{E}$ 与 $\Lambda$ 的连线所截出的调和共轭点必唯一确定，从而排除了第 5 个相异交点的存在。
 \end{modernnote}
 
-\leanref{Apollonius.Book4.Prop25}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -157,10 +148,6 @@
 如果在椭圆或圆周的情形中，$\gseg{\Gamma B}$ 平行于切线 $\gseg{A\Lambda}$，那么只需先证 $\gseg{A\Theta}$ 为两条截线的公共直径，即可仿照前一命题（\apollref{IV.25} 平行情形）的方法完成证明。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop26}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -198,10 +185,6 @@
 这是荒谬的。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop27}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -229,10 +212,6 @@
 连接 $\gseg{AB}$，根据卷 II 命题 27\apollref{II.27} 可知 $\gseg{AB}$ 为两条截线的公共直径。因此根据卷 I 定义 4\apollref{I.Def4}，$\gseg{\Gamma H}$ 与 $\gseg{\Gamma M}$ 都在 $\mathrm{N}$ 点被二等分，这是荒谬的。因此两曲线不在其他任何点处相交，而仅在 $\mathrm{A},\mathrm{B}$ 两点相切。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop28}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -264,10 +243,6 @@
 同样地，当两条公切线互相平行时，也可以按照上述方法证明它不可能成立。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop29}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -297,10 +272,6 @@
 因为两条曲线 $\gseg{AHB},\gseg{AMB}$ 在两点 $\mathrm{A},\mathrm{B}$ 处彼此相切，所以它们不在任何其他点处相交（\apollref{IV.27}--\apollref{IV.29}）。因此直线 $\gseg{\Lambda Z}$ 必在不同点处分别截割两条截线。设它交于 $\mathrm{H},\mathrm{M}$。于是根据卷 I 命题 35\apollref{I.35}，由其中一条抛物线得 $\gseg{\Lambda H} = \gseg{HZ}$，而由另一条抛物线得 $\gseg{\Lambda M} = \gseg{MZ}$，这是不可能的。因此一条抛物线不可能在多于一点处切于另一条抛物线。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop30}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -334,10 +305,6 @@
 而 $\gseg{Z\Delta} > \gseg{\Delta M}$，所以 $\gseg{ZM} > \gseg{M\Lambda}$\euclidref{V.14}。但由抛物线的性质\apollref{I.35}，又有 $\gseg{ZH} = \gseg{H\Lambda}$；因为点 $\mathrm{H}$ 位于 $\Lambda$ 与 $\mathrm{M}$ 之间，所以 $\gseg{ZM} < \gseg{ZH} = \gseg{H\Lambda} < \gseg{M\Lambda}$，这与 $\gseg{ZM} > \gseg{M\Lambda}$ 矛盾。因此原假设不可能成立。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop31}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -371,10 +338,6 @@
 而 $\gseg{\Lambda\Delta} > \gseg{\Delta H}$，所以 $\gseg{\Lambda H} > \gseg{HZ}$\euclidref{V.14}。但由抛物线的性质\apollref{I.35}，有 $\gseg{\Lambda M} = \gseg{MZ}$；因为 $\mathrm{H}$ 位于 $\Lambda$ 与 $\mathrm{M}$ 之间，所以 $\gseg{\Lambda H} < \gseg{\Lambda M} = \gseg{MZ} < \gseg{HZ}$，矛盾。因此原假设不可能成立。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop32}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -404,10 +367,6 @@
 由此根据卷 I 命题 37\apollref{I.37}，由双曲线 $\gseg{AHB}$ 得 $\grect{Z\Delta}{\Delta\Lambda} = \gsq{\Delta H}$，而由双曲线 $\gseg{AMB}$ 得 $\grect{Z\Delta}{\Delta\Lambda} = \gsq{\Delta M}$。因此 $\gsq{M\Delta} = \gsq{\Delta H}$，这是不可能的。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop33}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -437,10 +396,6 @@
 如果可能，设公共中心为 $\Delta$。于是根据卷 I 命题 37\apollref{I.37}，由其中一条截线得 $\grect{\Lambda\Delta}{\Delta Z} = \gsq{\Delta H}$，由另一条截线得 $\grect{\Lambda\Delta}{\Delta Z} = \gsq{M\Delta}$，从而 $\gsq{H\Delta} = \gsq{\Delta M}$，这是不可能的。因此过 $\mathrm{A},\mathrm{B}$ 的两条公切线不相交，从而互相平行；由此 $\gseg{AB}$ 必为直径\apollref{II.27}，所以必经过中心。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop34}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -470,8 +425,4 @@
 因为在曲线 $\gseg{AB\Gamma}$ 上取了三点 $\mathrm{A},\mathrm{B},\Gamma$ 并连接 $\gseg{AB},\gseg{B\Gamma}$，所以 $\gseg{AB},\gseg{B\Gamma}$ 所围成的角朝向曲线 $\gseg{AB\Gamma}$ 的凹侧。\heibnote{Heiberg II, p.\,54 校勘注：梵蒂冈手抄本 V 脱漏了从“因为在曲线 $\gseg{AB\Gamma}$ 上”至“凹侧”之间的字句，Heiberg 依据 Commandino 与其余抄本将其补全。}同理，$\gseg{AB},\gseg{B\Gamma}$ 所围成的同一角也朝向曲线 $\gseg{A\Delta BE\Gamma}$ 的凹侧。由此得出，上述两条曲线的凹侧朝向同一方向，从而它们的凸侧也朝向同一方向，这是不可能的。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop35}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

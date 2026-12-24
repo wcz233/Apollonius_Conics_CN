@@ -1,5 +1,7 @@
 # 阿波罗尼奥斯《圆锥曲线论》（全八卷公有版）中文译注本
 
+> **[翻译路线](ROADMAP.md)**　只据原著逐句直译为现代书面汉语，按原有数学概念转写现代符号。起草、定词和校对都不得查阅或沿用已有中译本及其衍生资料。下文记载现有成书与文件结构。
+
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 > **Conica / Κωνικά** — Apollonius of Perga（约公元前 200 年），附欧托基奥斯古注、帕普斯卷 VII 引理随文参注及哈雷 1710 卷 VIII 重构
@@ -11,7 +13,7 @@
 - **成书 PDF**：[`Apollonius_Conics_PublicDomain.pdf`](./Apollonius_Conics_PublicDomain.pdf)（共 **480 页**，XeLaTeX 零报错、零未定义引用编译）
 - **法理底本（100% 公有领域）**：
   - 卷 I–IV（226 题）及欧托基奥斯古注：主据 J. L. Heiberg 校勘 Teubner 希拉对页标准本（1891–1893）直译；
-  - 卷 V–VII（161 题，阿拉伯语存世）与卷 VIII（33 题）：主据 Edmond Halley 牛津拉丁全本（1710）直译，并直核牛津博德利图书馆公元 1070 年阿拉伯原抄本 `MS. Marsh 667`；
+  - 卷 V–VII（161 题）以阿拉伯文抄本 `MS. Marsh 667` 核对 Halley 1710 拉丁传译本。卷 VIII（33 题）为哈雷的拉丁文重构。
   - 参校 Commandino (1566)、Borelli (1661)、Balsam (1861)、Zeuthen (1886)、Nix (1889) 与 Heath (1896)。
 - **版权纯度声明**：本仓库仅收录 100% 公有领域源文与原创矢量图，已与任何现代受版权保护参考译本及私人比勘笔记彻底物理隔离。详见 [`ROADMAP.md`](./ROADMAP.md)。
 

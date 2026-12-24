@@ -39,17 +39,12 @@
 \noindent\textbf{推论（\greek{πόρισμα}）}\heibnote{Heiberg I, p.\,10 校勘注：手稿 V 省去小标题 \greek{πόρισμα}，Heiberg 依体例补出。}：由此显然可知，如果从顶点向圆锥面内部的任一点连接一条直线，那么这条直线必落在圆锥面内部；如果向圆锥面外部的任一点连接一条直线，那么这条直线必落在圆锥面外部。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop01}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 论命题分图（\greek{πτῶσις}）与卷 I 命题 1（{\sffamily Heib.\,II,\,202--203}）\boxid{Eut.I.1}]
 \heibtag{II, 202--203}关于定理的不同图形或所谓\textbf{情形}（\greek{πτῶσις}），有这样一点须先明了：当题述中的给定条件是按位置给出时，它们在结论不变前提下的不同配置就会产生不同的情形；同样，作图步骤的变换也会产生不同情形。尽管许多定理有多种情形，但除了极少数细微差别外，同一套证明和同一套字母标记均适用于全部情形，下文很快就能看到这一点。例如，第一道命题立刻就有三种情形，因为曲面上所取的点 $\mathrm{B}$ 既可以位于下叶曲面上——这又分为在底圆上方与在底圆下方两种——也可以位于对顶的上叶曲面上。这道命题所要考察的是：并非连接圆锥面上任意两点的直线都落在圆锥面内，而唯有指向顶点的直线如此，因为圆锥面本就是由一条固定在顶点的直线扫出的。这一点将由第二道命题进一步阐明。
 \end{eutociuscomment}
 
 \begin{modernnote}[现代几何旁注 · 圆锥面的直纹性与两点决定唯一线]
-命题 I.1 与其推论以极简的反证法确立了圆锥面的\textbf{直纹面}（ruled surface）本质：任意母线完全包含于圆锥面中，且从顶点出发的射线，按其端点处于底圆内部、圆周上或外部，相应地整体落在锥面内部、锥面上或外部。\erratanote{推论中“位于圆锥面内部/外部”的拓扑定义与连续性由古希腊几何直觉支撑，第三阶段 Lean 4 建模须以底圆盘的凸性与射影坐标显式刻画圆锥内部。}
+命题 I.1 与其推论以极简的反证法确立了圆锥面的\textbf{直纹面}（ruled surface）本质：任意母线完全包含于圆锥面中，且从顶点出发的射线，按其端点处于底圆内部、圆周上或外部，相应地整体落在锥面内部、锥面上或外部。\transnote{推论中“位于圆锥面内部/外部”的拓扑定义与连续性由古希腊几何直觉支撑。}
 \end{modernnote}
 \end{apollprop}
 
@@ -84,17 +79,12 @@
 综上所述，线段 $\gseg{\Delta E}$ 在圆锥面内部，而它的延长线在圆锥面外部。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop02}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 2（{\sffamily Heib.\,II,\,202--205}）\boxid{Eut.I.2}]
 \heibtag{II, 202--205}第二道定理也有三种情形，因为所取的两点 $\Delta,\mathrm{E}$ 既可以位于对顶的上叶曲面上，也可以位于下叶曲面上（后者又分位于底圆之内与位于底圆之外两种）。此外应当留意，在一些传本中，整道定理全都是通过归谬法证明的。
 \end{eutociuscomment}
 
 \begin{modernnote}[现代几何旁注 · 圆锥的凸性与中心投影]
-命题 I.2 将圆盘的严格凸性\euclidref{III.2}通过以锥顶 $\mathrm{A}$ 为中心的中心投影传递到单叶圆锥面上，是命题 I.10（所有圆锥截线的严格凸性）的直接基石。\erratanote{注意在情形二（$\Delta,\mathrm{E}$ 在上叶）与情形三（$\Delta,\mathrm{E}$ 在底圆之下）中，如果直线 $\gseg{\Delta E}$ 恰好平行于 $\gseg{B\Gamma}$，那么延长线上的某个点 $\Theta$ 对应的射线 $\gseg{A\Theta}$ 可能与 $\gseg{B\Gamma}$ 平行而不相交（此时可另取足够靠近 $\mathrm{E}$ 的点或利用同侧有界性处理）；第三阶段 Lean 4 形式化需对 $\gseg{A\Theta}\parallel\gseg{B\Gamma}$ 作退化分支检查。}
+命题 I.2 将圆盘的严格凸性\euclidref{III.2}通过以锥顶 $\mathrm{A}$ 为中心的中心投影传递到单叶圆锥面上，是命题 I.10（所有圆锥截线的严格凸性）的直接基石。\transnote{注意在情形二（$\Delta,\mathrm{E}$ 在上叶）与情形三（$\Delta,\mathrm{E}$ 在底圆之下）中，如果直线 $\gseg{\Delta E}$ 恰好平行于 $\gseg{B\Gamma}$，那么延长线上的某个点 $\Theta$ 对应的射线 $\gseg{A\Theta}$ 可能与 $\gseg{B\Gamma}$ 平行而不相交（此时可另取足够靠近 $\mathrm{E}$ 的点或利用同侧有界性处理）。}
 \end{modernnote}
 \end{apollprop}
 
@@ -125,11 +115,6 @@
 
 由此可见，如果一个圆锥被经过顶点的平面所截，其截面必为三角形。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop03}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 3（{\sffamily Heib.\,II,\,204--205}）\boxid{Eut.I.3}]
 \heibtag{II, 204--205}第三道定理没有分情形讨论。在这道定理中应当注意：$\gseg{AB}$ 之所以是直线，是因为它是截平面与圆锥面的交线，而圆锥面本是由一条端点固定在顶点的直线所扫出的。并非任何曲面被平面所截都能得到直线，即使是圆锥本身，只要截平面不经过顶点，截面也不会是直线。
@@ -174,11 +159,6 @@
 
 此外也就一并证明了：截平面与过轴三角形的交线 $\gseg{\Delta HE}$ 是该圆的一条直径。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop04}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 4（{\sffamily Heib.\,II,\,204--205}）\boxid{Eut.I.4}]
 \heibtag{II, 204--205}这道定理的情形有三种，正如第一、二两道命题一样（即截平面分别位于顶点与底圆之间、位于底圆下方、或位于对顶的上叶圆锥面上）。
@@ -237,11 +217,6 @@
 同理可证，从曲线 $\mathrm{H}\Theta\mathrm{K}$ 上所有点向 $\gseg{HK}$ 所作的垂线，其平方均等于 $\gseg{HK}$ 上被截下的两段所围成的矩形。因此，该截面是一个以 $\gseg{HK}$ 为直径的圆。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop05}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 5 的构造与直接补证（{\sffamily Heib.\,II,\,204--213}）\boxid{Eut.I.5}]
 \heibtag{II, 204--207}\textbf{一、轴平面与反平行平面的具体作法}\quad 第五道定理没有分情形讨论。在斜圆锥中，过轴且垂直于底面的轴平面只存在唯一一个，作法如下：取底圆圆心，过圆心作垂直于底面的直线，再过这条垂线和圆锥的轴作平面，就得到所求平面\euclidref{XI.18}。阿波罗尼奥斯之所以特意假设圆锥是斜圆锥，是因为在直圆锥（等腰轴三角形）中，平行于底面的平面与反平行平面其实是同一个平面。至于反平行截平面的作法：在轴三角形 $\gtri{AB\Gamma}$ 的腰 $\gseg{AB}$ 上任取一点 $\mathrm{H}$，以 $\gseg{AH}$ 为边、以 $\mathrm{H}$ 为顶点作 $\gang{AHK} = \gang{A\Gamma B}$\euclidref{I.23}，再在 $\gseg{HK}$ 上任取一点 $\mathrm{Z}$，过 $\mathrm{Z}$ 作 $\gseg{Z\Theta}$ 垂直于平面 $\gtri{AB\Gamma}$，过 $\gseg{HK}$ 与 $\gseg{Z\Theta}$ 作平面即可。
 
@@ -294,11 +269,6 @@
 然而，在圆 $\mathrm{B}\Gamma$ 中，弦 $\gseg{K\Lambda}$ 垂直于直径 $\gseg{B\Gamma}$，所以 $\gseg{K\Theta} = \gseg{\Theta\Lambda}$\euclidref{III.3}。因此 $\gseg{\Delta Z} = \gseg{ZH}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop06}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 6（{\sffamily Heib.\,II,\,212--213}）\boxid{Eut.I.6}]
 \heibtag{II, 212--213}应当留意，题述中专门规定“所作直线必须平行于底面中\textbf{垂直于轴三角形底边}的某条直线”，这并非多此一举；如果不满足这一条件，它就不可能被轴三角形平分。这一点从原著插图即可明白：如果与 $\gseg{\Delta ZH}$ 平行的 $\gseg{MN}$ 不垂直于 $\gseg{B\Gamma}$，那么弦 $\gseg{K\Lambda}$ 显然不会被 $\gseg{B\Gamma}$ 平分；按同样比例关系 $\gseg{K\Theta}:\gseg{\Theta\Lambda} = \gseg{\Delta Z}:\gseg{ZH}$，$\gseg{\Delta H}$ 在点 $\mathrm{Z}$ 处也将被分成不等的两段。此外，本命题在底圆下方以及对顶的上叶圆锥面上均可同样证明。
 \end{eutociuscomment}
@@ -344,11 +314,6 @@
 \noindent\textbf{推论（\greek{πόρισμα}）}\heibnote{Heiberg I, p.\,28 校勘注：手稿 V 省去 \greek{πόρισμα} 标题，Heiberg 据 p 本补出。}：由此显然可知，$\gseg{ZH}$ 是截线 $\Delta\mathrm{ZE}$ 的\textbf{直径}\apollref{I.Def4}，因为它平分所有平行于某一直线 $\gseg{\Delta E}$ 所作的弦；同时也表明，直径 $\gseg{ZH}$ 可以\textbf{不垂直地}平分一组平行弦。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop07}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 7（{\sffamily Heib.\,II,\,214--215}）\boxid{Eut.I.7}]
 \heibtag{II, 214--215}第七道定理共有四种情形：直径 $\gseg{ZH}$ 要么不与腰 $\gseg{A\Gamma}$ 相交（抛物线或双曲线），要么与 $\gseg{A\Gamma}$ 相交——而相交又有三种方式：交点落在底圆之外、落在底圆之内，或者恰好落在点 $\Gamma$ 处。
 \end{eutociuscomment}
@@ -385,11 +350,6 @@
 
 同时显然可见，可以在直线 $\gseg{Z\Theta}$ 上从点 $\mathrm{Z}$ 起截出等于任意给定线段的长度：只需取 $\gseg{Z\Xi}$ 等于给定线段，并过 $\Xi$ 作平行于 $\gseg{\Delta E}$ 的直线（$\gseg{P\Xi\Sigma}$），它必与截线相交，正如前文已证过 $\Theta$ 所作的直线与截线交于 $\mathrm{M},\mathrm{N}$ 一样。因此，总可以作出一条平行于 $\gseg{\Delta E}$ 并与截线相交的直线，在 $\gseg{ZH}$ 上从点 $\mathrm{Z}$ 起截出等于给定线段的长度。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop08}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 无界性与定义域 $(0, +\infty)$]
 用现代分析的语言表述，命题 I.8 证明了抛物线与双曲线单支在横坐标方向上是\textbf{无界且完备}的：对任意实数 $x > 0$（即“任意给定线段 $\gseg{Z\Xi}$”），曲线上都存在横坐标为 $x$ 的点（其纵坐标非零），这为后续卷中在直径上任意远取点作了严格的存在性铺垫。
@@ -429,17 +389,13 @@
 \begin{equation*}
   \grect{NM}{M\Xi} = \gsq{KM}.
 \end{equation*}
-另一方面，也有 $\grect{\Delta M}{ME} = \gsq{KM}$，因为按假设曲线 $\Delta\mathrm{KE}\Lambda$ 是一个以 $\gseg{\Delta E}$ 为直径的圆\erratanote{此处阿波罗尼奥斯由“$\Delta\mathrm{KE}\Lambda$ 为以 $\gseg{\Delta E}$ 为直径的圆”直接写出 $\grect{\Delta M}{ME} = \gsq{KM}$。须注意该等式要求 $\gseg{KM}\perp\gseg{\Delta E}$：在圆中，平分非直径弦 $\gseg{K\Lambda}$ 的直径 $\gseg{\Delta E}$ 必然垂直于该弦（《几何原本》III.3 逆定理），从而由命题 I.7 反推出轴平面必垂直于底面！这一精妙的隐含环节值得在第三阶段 Lean 4 中显式补全。}。因此
+另一方面，也有 $\grect{\Delta M}{ME} = \gsq{KM}$，因为按假设曲线 $\Delta\mathrm{KE}\Lambda$ 是一个以 $\gseg{\Delta E}$ 为直径的圆\transnote{此处阿波罗尼奥斯由“$\Delta\mathrm{KE}\Lambda$ 为以 $\gseg{\Delta E}$ 为直径的圆”直接写出 $\grect{\Delta M}{ME} = \gsq{KM}$。须注意该等式要求 $\gseg{KM}\perp\gseg{\Delta E}$：在圆中，平分非直径弦 $\gseg{K\Lambda}$ 的直径 $\gseg{\Delta E}$ 必然垂直于该弦（《几何原本》III.3 逆定理），从而由命题 I.7 反推出轴平面必垂直于底面。}。因此
 \begin{equation*}
   \grect{NM}{M\Xi} = \grect{\Delta M}{ME}.
 \end{equation*}
 由此可得比例 $\gseg{MN} : \gseg{M\Delta} = \gseg{EM} : \gseg{M\Xi}$\euclidref{VI.16}；再由对顶角相等，可知三角形 $\gtri{\Delta MN}$ 相似于三角形 $\gtri{\Xi ME}$\euclidref{VI.6}，于是 $\gang{\Delta NM} = \gang{ME\Xi}$。\heibergpage{I, 36--37}然而因为 $\gseg{N\Xi} \parallel \gseg{B\Gamma}$，有 $\gang{\Delta NM} = \gang{AB\Gamma}$\euclidref{I.29}，所以 $\gang{AB\Gamma} = \gang{ME\Xi}$。这就意味着截面是反平行截圆\apollref{I.5}，与假设矛盾。因此，曲线 $\Delta\mathrm{KE}$ 不是圆。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop09}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % =============================================================================
@@ -465,13 +421,8 @@
 \begin{apollproof}
 设圆锥的顶点为点 $\mathrm{A}$，底面为圆 $\mathrm{B}\Gamma$。用过轴的平面截此圆锥，得到截面三角形 $\gtri{AB\Gamma}$；再用另一个平面截此圆锥，在圆锥面上形成截线 $\Delta\mathrm{EZ}$。在截线 $\Delta\mathrm{EZ}$ 上任取两点 $\mathrm{H},\Theta$。我要证明：连接 $\mathrm{H},\Theta$ 的线段落在曲线 $\Delta\mathrm{EZ}$ 内部，而它的延长线落在外部。
 
-因为圆锥（顶点 $\mathrm{A}$，底面圆 $\mathrm{B}\Gamma$）被过轴的平面所截，在其曲面上所取的两点 $\mathrm{H},\Theta$ 不在轴三角形的边上，并且连接 $\mathrm{H}$ 与 $\Theta$ 的直线不指向顶点 $\mathrm{A}$\erratanote{按命题 I.2，只要 $\gseg{H\Theta}$ 不指向顶点 $\mathrm{A}$（因截平面不过 $\mathrm{A}$ 且截线非直线，这恒成立），结论对截线上任意两点均成立，即便 $\mathrm{H}$ 或 $\Theta$ 恰好落在轴三角形的腰上也是如此。}，所以由命题 I.2 可知\apollref{I.2}，连接 $\mathrm{H},\Theta$ 的线段落在圆锥内部，其延长线落在圆锥外部；因此，该线段也落在截线 $\Delta\mathrm{ZE}$ 内部，而其延长线落在截线外部。
+因为圆锥（顶点 $\mathrm{A}$，底面圆 $\mathrm{B}\Gamma$）被过轴的平面所截，在其曲面上所取的两点 $\mathrm{H},\Theta$ 不在轴三角形的边上，并且连接 $\mathrm{H}$ 与 $\Theta$ 的直线不指向顶点 $\mathrm{A}$\transnote{按命题 I.2，只要 $\gseg{H\Theta}$ 不指向顶点 $\mathrm{A}$（因截平面不过 $\mathrm{A}$ 且截线非直线，这恒成立），结论对截线上任意两点均成立，即便 $\mathrm{H}$ 或 $\Theta$ 恰好落在轴三角形的腰上也是如此。}，所以由命题 I.2 可知\apollref{I.2}，连接 $\mathrm{H},\Theta$ 的线段落在圆锥内部，其延长线落在圆锥外部；因此，该线段也落在截线 $\Delta\mathrm{ZE}$ 内部，而其延长线落在截线外部。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop10}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 1--10 总评（{\sffamily Heib.\,II,\,214--217}）\boxid{Eut.I.Post10}]
 \heibtag{II, 214--217}应当看到，前面这十道定理环环相扣：第一道确立了圆锥面上指向顶点的直线必留在曲面内，第二道证明其反面；第三道讨论过圆锥顶点的平面截面，第四道讨论平行于底面的截圆，第五道讨论反平行截圆；第六道犹如第七道的引理，证明底圆与截平面的交线务必垂直于底圆直径，且在此条件下平行于该交线的各弦都被轴三角形平分；第七道由此确立了其余三种截线及其直径和平行于底面交线的纵坐标线；第八道证明了我在总序中提到过的事实——抛物线与双曲线都是无限延伸的曲线；第九道则证明椭圆虽然像圆一样首尾闭合（因为截平面与轴三角形两腰都相交），却并不是圆，因为只有反平行截面和平行截面才会产生圆。同时应注意：抛物线的直径截三角形的一条腰和底边，双曲线的直径截一条腰及另一腰向顶点方向的延长线，而椭圆的直径既截两条腰又截底边（或其延长线）。至于第十道命题，粗略一看或许会以为它与第二道相同，其实不然：第二道说的是在整个圆锥面上任取两点，而第十道说的是在已经生成的圆锥截线上任取两点。在紧接着的三道命题（I.11--13）中，阿波罗尼奥斯将更精确地区分这三种截线，并揭示它们各自的基本特征关系。

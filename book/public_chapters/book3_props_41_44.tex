@@ -64,10 +64,6 @@
 命题 41 揭示了抛物线的一个极其优美的仿射不变量：任意第三条切线 $\gseg{\Delta BZ}$ 按同一比例 $t:(1-t)$ 分割另两条切线 $\gseg{AE},\gseg{E\Gamma}$，且切点 $\mathrm{B}$ 本身也按完全相同的比例 $t:(1-t)$ 分割 $\gseg{Z\Delta}$！在现代计算几何与计算机图形学中，如果以控制三角形 $\gtri{AE\Gamma}$ 定义二次 Bézier 曲线 $\mathbf{P}(t)=(1-t)^2\Gamma+2t(1-t)\mathrm{E}+t^2\mathrm{A}$，那么 de Casteljau 递归插值正是：取 $\mathrm{Z}=(1-t)\Gamma+t\mathrm{E}$、$\Delta=(1-t)\mathrm{E}+t\mathrm{A}$，再取 $\mathrm{B}=(1-t)\mathrm{Z}+t\Delta$——这条二次 Bézier 曲线恰好是一段抛物线弧，其包络构造在两千多年前已被阿波罗尼奥斯严格证明。
 \end{modernnote}
 
-\leanref{Apollonius.Book3.Prop41}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -116,10 +112,6 @@
 如果取 $\gseg{AB}$ 为主轴（长 $2a$），那么特征图形的四分之一正是半短轴/半虚轴的平方 $b^2$，本命题即著名公式：中心圆锥曲线任意切线在两顶点切线上截出的线段乘积始终等于 $b^2$（$\grect{A\Gamma}{B\Delta}=b^2$）。正是凭借这一简洁有力的恒等式，阿波罗尼奥斯在紧随其后的命题 45--52 中一举建立起完整的椭圆与双曲线焦点理论——包括切线被两焦点张成直角、光学反射定律及焦半径和差定值！
 \end{modernnote}
 
-\leanref{Apollonius.Book3.Prop42}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -157,10 +149,6 @@
 即使 $\gseg{\Delta B}$ 不是主轴而是任意其他直径，上述结论同样以完全相同的方式成立。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop43}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -196,11 +184,6 @@
 \]
 因此由《原本》VI.2 的逆定理\euclidref{VI.2}，直线 $\gseg{ZH}\parallel\gseg{AB}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book3.Prop44}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 命题 44 另证及对置截线补证（{\sffamily Heib.\,II,\,350--351}）\boxid{Eut.III.44}]
 \heibtag{II, 350--351}\textbf{【另证】}在证得 $\gseg{\Gamma E}\parallel\gseg{ZH}$ 后，在原图（Heiberg I, p.\,422）中连接 $\gseg{HA},\gseg{ZB}$。因为 $\gseg{ZH}\parallel\gseg{\Gamma E}$，同底等高的三角形 $\gtri{\Gamma HZ}=\gtri{EHZ}$\euclidref{I.37}。又由卷 II 命题 3\apollref{II.3} 有 $\gseg{\Gamma Z}=2\gseg{ZA}$ 与 $\gseg{EH}=2\gseg{HB}$，所以 $\gtri{\Gamma ZH}=2\gtri{AHZ}$ 且 $\gtri{EHZ}=2\gtri{BHZ}$\euclidref{VI.1}。从而 $\gtri{AHZ}=\gtri{BHZ}$，由此立即得到 $\gseg{ZH}\parallel\gseg{AB}$\euclidref{I.39}\heibnote{Heiberg II, p.\,351 拉丁译文此处误引 [Eucl. VI, 1]，实际所据为同底等积三角形顶点连线平行于底边的定理《原本》I.39。}。

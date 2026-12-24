@@ -42,10 +42,6 @@
 这与假设矛盾，因为根据假设 $\gseg{A\Delta} : \gseg{\Delta B} = \gseg{A\Gamma} : \gseg{\Gamma B}$。因此直线 $\gseg{ZE}$ 必经过 $\Gamma$，从而 $\gseg{Z\Gamma}$ 延长后与截线交于 $\mathrm{E}$，且 $\gseg{\Delta E}$ 切于截线。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop15}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -77,10 +73,6 @@
 这是荒谬的，因为根据假设 $\gseg{A\Delta} : \gseg{\Delta B} = \gseg{A\Gamma} : \gseg{\Gamma B}$。因此 $\gseg{EZ}$ 延长后必过 $\Gamma$，即连接 $\mathrm{Z},\Gamma$ 的直线反向延长后与另一支截线 $\mathrm{A}$ 交于 $\mathrm{E}$，且 $\gseg{\Delta E}$ 切于该截线。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop16}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -112,10 +104,6 @@
 这是荒谬的。因此，过 $\mathrm{Z}$ 平行于该渐近线所作的直线必落在 $\Gamma$ 上。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop17}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -150,10 +138,6 @@
 因为点 $\Delta$ 位于两条渐近线所围成的角内部，所以可以从 $\Delta$ 作截线的两条切线\apollref{II.49}。作切线 $\gseg{\Delta E},\gseg{\Delta Z}$，并连接 $\gseg{EZ}$。那么 $\gseg{EZ}$ 必经过点 $\mathrm{K},\mathrm{H}$。\heibnote{Heiberg II, pp.\,30--31 脚注 1：手抄本在此句后有“否则，它或者只经过其中一点，或者两点都不经过（\greek{εἰ γὰρ μή, ἢ διὰ τοῦ ἑνὸς αὐτῶν ἐλεύσεται μόνου ἢ δι᾽ οὐδετέρου}）”，Heiberg 将其加方括号括删，指出该句既冗余又与紧随其后的 \greek{γάρ}（“因为”）抵牾。}因为，如果它只经过其中一点，那么另一条割线将在另一点处按同一比例被分割\apollref{III.37}，这是不可能的；如果它两点都不经过，那么两条割线上都将出现这一不可能的情形。因此 $\gseg{EZ}$ 必同时经过 $\mathrm{K},\mathrm{H}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop18}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -181,10 +165,6 @@
 从 $\Delta$ 作分别切于两支截线的切线 $\gseg{\Delta E},\gseg{\Delta Z}$。于是经过 $\mathrm{E},\mathrm{Z}$ 的直线必经过 $\mathrm{K},\mathrm{H}$。因为否则，它或者只经过其中一点，或者两点都不经过；无论哪一种情形，都将根据卷 III 命题 39\apollref{III.39} 同样推出矛盾。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop19}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -214,10 +194,6 @@
 从 $\Delta$ 作切线 $\gseg{\Delta Z}$，并过 $\mathrm{Z}$ 作直线平行于点 $\Delta$ 所在的那条渐近线。该直线必经过 $\mathrm{K},\mathrm{H}$。因为否则，它或者只经过其中一点，或者两点都不经过，于是都将根据卷 III 命题 36\apollref{III.36} 推出与前题相同的矛盾。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop20}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -250,10 +226,6 @@
 从 $\Delta$ 作切线 $\gseg{\Delta Z}$，并过 $\mathrm{Z}$ 作直线平行于点 $\Delta$ 所在的那条渐近线。该直线必经过 $\mathrm{K},\mathrm{H}$。因为否则，将根据卷 III 命题 34 与命题 36\apollref{III.34, III.36} 推出前文已经指明的各种矛盾。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop21}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -286,10 +258,6 @@
 从 $\Delta$ 作切线 $\gseg{\Delta E},\gseg{\Delta Z}$，并连接 $\gseg{EZ}$。如果可能，设 $\gseg{EZ}$ 不经过 $\mathrm{K},\mathrm{H}$，而只经过其中一点或两点都不经过。如果只经过 $\mathrm{H}$，那么根据卷 III 命题 31\apollref{III.31}，线段 $\gseg{\Delta B}$ 将不等于 $\gseg{BK}$，而等于另一条线段，这是荒谬的；如果只经过 $\mathrm{K}$，那么根据卷 III 命题 39\apollref{III.39}，不再有 $\gseg{\Gamma\Delta}:\gseg{\Delta\Theta}=\gseg{\Gamma H}:\gseg{H\Theta}$，而是另两条线段之比，同样是荒谬的；如果 $\mathrm{K},\mathrm{H}$ 两点都不经过，那么上述两项不可能的情形将同时发生。因此 $\gseg{EZ}$ 必同时经过 $\mathrm{K},\mathrm{H}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop22}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -325,8 +293,4 @@
 至此，阿波罗尼奥斯完成了第四卷第一部分（\apollref{IV.1}--\apollref{IV.23}）的全部调和分割逆定理：无论是单支圆锥截线或圆周（\apollref{IV.1}--\apollref{IV.14}），还是对置截线及其渐近线划分出的全部区域（\apollref{IV.15}--\apollref{IV.23}），极点 $\Delta$ 的极线都由两条割线（或渐近线平行线）上的调和共轭点唯一确定。从下一命题（\apollref{IV.24}）起，全卷正式进入核心主题——利用这一完备的极点-极线判定工具，系统证明任意两条圆锥截线（含圆周与对置截线）交点与切点个数的精确上界。
 \end{modernnote}
 
-\leanref{Apollonius.Book4.Prop23}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

@@ -53,10 +53,6 @@
 既然切线与主轴的夹角相等（$\angle\gamma=\angle\theta$），且切线与截段直径成相同比例，所以按本卷命题 18\apollref{VI.18}，截段 $\gseg{B\Gamma\Delta}$ 与截段 $\gseg{ZHX}$ 相似且相似放置。至于任何其他非对应截段 $\gseg{\iota\zeta}$，同理依照命题 19 与命题 20\apollref{VI.19, VI.20} 归谬可知它绝不与上述截段相似。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop22}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -96,10 +92,6 @@
 然而根据卷 I 命题 37\apollref{I.37}，左端等于 $\gseg{AB}$ 的横轴与其直边之比，右端等于 $\gseg{\Gamma\Delta}$ 的横轴与其直边之比；从而两截线的特征图形相似，再根据本卷命题 12\apollref{VI.12} 就推得两截线 $\gseg{AB}$、$\gseg{\Gamma\Delta}$ 彼此相似——这与不相似的假设相矛盾！因此，不相似的双曲线或椭圆绝不存在相似截段。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop23}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -127,10 +119,6 @@
 设 $\gseg{ABE}$ 为抛物线，$\gseg{\Gamma\Delta Z}$ 为双曲线或椭圆；如果可能，假设截段 $\gseg{BE}$ 相似于截段 $\gseg{\Delta Z}$。按定义 7\apollref{VI.Def7}，在两个截段内可以作数目相等、分别平行于底弦 $\gseg{BE}$、$\gseg{\Delta Z}$ 的各条弦，使它们与两截段直径 $\gseg{MH}$、$\gseg{N\Theta}$ 从顶点 $\mathrm{M}$、$\mathrm{N}$ 起所截出的各段各自成相同比例，并且两直径上的各截段也彼此成相同比例。然而根据卷 I 命题 20 与命题 21\apollref{I.20, I.21}（适用于任意直径），完全沿用命题 14\apollref{VI.14} 对整条截线的反证推演，就会立刻导出矛盾。同理，如果一条是双曲线而另一条是椭圆，也完全沿用命题 15\apollref{VI.15} 的论证归于荒谬。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop24}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -164,10 +152,6 @@
 在微积分中，圆是平面上唯一具有恒定非零曲率的曲线，而抛物线、双曲线、椭圆的曲率都不是常数函数（随点连续变化），因此绝无任何非退化弧段能与圆弧重合。阿波罗尼奥斯的纯综合证明极为精妙：圆拥有\textbf{无穷多条对称轴}（任意方向平行弦的中垂线都是轴），而任意非圆圆锥截线至多只有两条轴——仅用三组不平行弦便一举证伪。
 \end{modernnote}
 
-\leanref{Apollonius.Book6.Prop25}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -201,10 +185,6 @@
 因为 $\gseg{B\Lambda}\perp\gseg{KN}$ 且 $\gseg{BH}\perp\gseg{M\Theta}$，根据卷 I 命题 12\apollref{I.12}，$\gseg{\Delta\Sigma}$、$\gseg{ZI}$ 正是两双曲线关于横直径 $\gseg{O\Delta}$、$\gseg{EZ}$ 的直边；又因为 $\gseg{\Delta\Lambda}\parallel\gseg{ZH}$ 且 $\gseg{KN}\parallel\gseg{\Theta M}$，所以 $\angle\Delta\Lambda\mathrm{K}=\angle\mathrm{ZH\Theta}$，而且已经证得 $\gseg{O\Delta}:\gseg{\Delta\Sigma}=\gseg{EZ}:\gseg{ZI}$，因此两个特征图形 $\gseg{O\Delta\Sigma}$ 与 $\gseg{EZI}$ 彼此相似。根据本卷命题 12\apollref{VI.12}（一般斜直径情形为命题 13\apollref{VI.13}），这两条双曲线彼此相似。又因为由平行线截割可知 $\gseg{O\Delta}>\gseg{EZ}$，所以矩形 $\grect{O\Delta}{\Delta\Sigma}>\grect{EZ}{ZI}$，根据本卷命题 2\apollref{VI.2}，这两条双曲线不全等。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop26}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -238,10 +218,6 @@
 又因为 $\gseg{K\Lambda}\parallel\gseg{\Theta H}$ 且 $\gseg{\Delta\Lambda}\parallel\gseg{ZH}$，两纵坐标线与各自直径所夹的角相等（$\angle\mathrm{K\Lambda\Delta}=\angle\Theta\mathrm{HZ}$）；因此两椭圆在对应直径上的特征图形彼此相似，按本卷命题 12--13\apollref{VI.12, VI.13} 可知椭圆 $\gseg{ZPE}$ 相似于椭圆 $\gseg{\Delta XO}$。最后，因为 $\gseg{EZ}>\gseg{O\Delta}$，矩形 $\grect{EZ}{ZI}>\grect{O\Delta}{\Delta\Sigma}$，所以根据本卷命题 2\apollref{VI.2}，两椭圆不全等。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop27}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % =============================================================================
@@ -282,10 +258,6 @@
 我进一步断言：在该圆锥上，再无任何另一条顶点落在母线 $\gseg{AB}$ 上的抛物线全等于 $\gseg{\Delta E}$。因为直圆锥中一切截线的主轴都必然落在某个轴截面内且截平面垂直于该轴截面；所以凡是顶点在母线 $\gseg{AB}$ 上的抛物线，其主轴必然位于平面 $\triangle\mathrm{AB\Gamma}$ 内且平行于 $\gseg{A\Gamma}$。如果它的顶点异于 $\mathrm{H}$，那么它的直边与该顶点到 $\mathrm{A}$ 的距离之比仍然始终等于 $\gsq{B\Gamma}:\grect{AB}{A\Gamma}=\gseg{\Delta Z}:\gseg{AH}$，所以它的直边必然不等于 $\gseg{\Delta Z}$，从而根据命题 1\apollref{VI.1} 绝不能全等于 $\gseg{\Delta E}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop28}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -330,10 +302,6 @@
 \textbf{情形三（大于，不可能）：}如果 $\gsq{A\Theta}:\gsq{B\Theta}>\gseg{H\Delta}:\gseg{\Delta Z}$，那么在该直圆锥中绝不可能截出全等于 $\gseg{\Delta E}$ 的双曲线：因为对任意穿入 $\triangle\mathrm{AB\Gamma}$ 内部的直线 $\gseg{AM}$，都有 $\gsq{AM}\ge\gsq{A\Theta}$ 且 $\grect{BM}{M\Gamma}\le\grect{B\Theta}{\Theta\Gamma}$，所以 $\gsq{AM}:\grect{BM}{M\Gamma}\ge\gsq{A\Theta}:\gsq{B\Theta}>\gseg{H\Delta}:\gseg{\Delta Z}$，永远无法等于 $\gseg{H\Delta}:\gseg{\Delta Z}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop29}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -377,10 +345,6 @@
 \end{itemize}
 \end{modernnote}
 
-\leanref{Apollonius.Book6.Prop30}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -416,10 +380,6 @@
 我进一步断言：在抛物线平面的同一侧，再无任何另一个相似于 $\mathrm{EZK}$ 的直圆锥包含抛物线 $\gseg{AB\Gamma}$。否则，假设存在另一个顶点为 $\mathrm{I}$ 的相似直圆锥；过它的轴作垂直于抛物线平面的轴截面，交线必然为主轴 $\gseg{A\Lambda}$，所以按立体几何引理（帕普斯卷 VII 引理 7），顶点 $\mathrm{I}$ 必然落在平面 $\Theta\mathrm{A}\Lambda$ 内。设该圆锥的两条母线为 $\gseg{AI}$、$\gseg{IN}$，那么 $\gseg{IN}\parallel\gseg{A\Lambda}$ 且 $\angle\mathrm{AIN}=\angle\mathrm{ZEK}=\angle\mathrm{A\Theta M}$，所以 $\gseg{AI}$ 必然与 $\gseg{\Theta A}$ 共线。延长 $\gseg{AM}$ 交 $\gseg{IN}$ 于 $\Xi$，根据卷 I 命题 11\apollref{I.11} 必然有 $\gsq{A\Xi}:\grect{AI}{I\Xi}=\gseg{A\Delta}:\gseg{AI}$；但由相似三角形可知 $\gsq{A\Xi}:\grect{AI}{I\Xi}=\gsq{AM}:\grect{A\Theta}{\Theta M}=\gseg{A\Delta}:\gseg{A\Theta}$，从而 $\gseg{A\Theta}=\gseg{AI}$，产生矛盾！
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop31}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -465,10 +425,6 @@
 \textbf{情形三（大于，不可能）：}如果 $\gsq{EH}:\gsq{ZH}>\gseg{AN}:\gseg{A\Delta}$，那么不可能存在相似于 $\mathrm{EZK}$ 且包含双曲线 $\gseg{AB\Gamma}$ 的直圆锥：否则假设顶点 $\mathrm{I}$ 落在弧 $\gseg{A\Theta N}$ 上，就会得到 $\gseg{PX}:\gseg{XI}=\gseg{AN}:\gseg{A\Delta}<\gseg{P\Sigma}:\gseg{\Sigma\Theta}$，然而圆内弦分比始终满足 $\gseg{PX}:\gseg{XI}\ge\gseg{P\Sigma}:\gseg{\Sigma\Theta}$，这是荒谬的！
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop32}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -522,8 +478,4 @@
 \end{enumerate}
 \end{modernnote}
 
-\leanref{Apollonius.Book6.Prop33}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

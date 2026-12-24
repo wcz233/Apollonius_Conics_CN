@@ -39,11 +39,6 @@
 因为 $\mathrm{A}$ 是一支以 $\gseg{AB}$ 为直径、$\gseg{\Delta E}$ 为切线的双曲线，且 $\gsq{\Delta A},\gsq{AE}$ 均等于就 $\gseg{AB}$ 所作特征图形的四分之一，所以 $\gseg{\Delta\Gamma},\gseg{\Gamma E}$ 是截线 $\mathrm{A}$ 的渐近线\apollref{II.1}。出于完全相同的理由，$\gseg{Z\Gamma},\gseg{\Gamma H}$ 是截线 $\mathrm{B}$ 的渐近线。因此，这对对置截线拥有公共的渐近线。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop15}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 从单支双曲线拓展至对置双支]
 卷 II 命题 1--14 全程针对单支双曲线立论；从命题 II.15 起，阿波罗尼奥斯正式将渐近线理论拓展至双支对置截线（II.15--16）与四支共轭对置截线（II.17--23）。
 \end{modernnote}
@@ -81,11 +76,6 @@
 但由对置截线中心对称性\apollref{I.30}可知 $\gseg{A\Gamma}=\gseg{\Gamma B}$，因此 $\grect{K\Lambda}{\Lambda\Theta} = \grect{\Theta M}{MK}$。因为 $\gseg{K\Lambda} = \gseg{K\Theta}+\gseg{\Theta\Lambda}$ 而 $\gseg{\Theta M} = \gseg{\Theta K}+\gseg{KM}$，所以必有 $\gseg{\Lambda\Theta} = \gseg{KM}$。\transnote{如果设 $c = \gseg{\Theta K}$，$x = \gseg{\Lambda\Theta}$，$y = \gseg{KM}$，那么 $(c+x)x = (c+y)y$ 且 $x,y>0$ 立即推出 $x = y$（按古典几何：如果 $x>y$，那么 $c+x>c+y$，从而 $(c+x)x>(c+y)y$，矛盾）。}
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop16}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 与命题 II.8 的完美对称]
 命题 II.8 讨论的是与\textbf{同一支}双曲线交于两点的割线，命题 II.16 讨论的是横跨\textbf{对置两支}双曲线各交一点的割线——两者的核心结论完全一致：割线在两支曲线与两渐近线之间截出的两段外截段总是相等（$\gseg{\Lambda\Theta} = \gseg{KM}$）！
 \end{modernnote}
@@ -120,11 +110,6 @@
 因为就横直径 $\gseg{AB}$ 所作的特征图形等于 $\gsq{\Gamma\Delta}$\apollref{I.60}\heibnote{Heiberg I, p.\,223、227、231、233 拉丁译文此处及后续命题 II.20、II.21、II.22 中均误将共轭对置截线定义题号印作 \texttt{[I, 56]}，实际应为卷 I 命题 60（\texttt{I, 60}）。}，而 $\gseg{\Gamma E} = \gseg{E\Delta}$（因此也等于 $\gseg{ZA}$、$\gseg{AH}$、$\gseg{KB}$、$\gseg{B\Theta}$），所以 $\gsq{ZA}$、$\gsq{AH}$、$\gsq{KB}$、$\gsq{B\Theta}$ 中的每一个都等于就 $\gseg{AB}$ 所作特征图形的四分之一\heibnote{Heiberg I, p.\,222 校勘注：第 8 行主手稿 V 误将 \greek{ἀπό}（正方形）抄作 \greek{ὑπό}（矩形），Memus 已校订。}。因此，$\gseg{ZE\Theta}$ 与 $\gseg{KEH}$ 是对置截线 $\mathrm{A},\mathrm{B}$ 的渐近线\apollref{II.1, II.15}。完全同理可证，这两条直线也是对置截线 $\Gamma,\Delta$ 的渐近线。由此，共轭对置截线共享同一对渐近线。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop17}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 渐近线平行四边形]
 四支共轭双曲线 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=\pm 1$ 在任意一对共轭直径的四顶点处所作的切线恰好围成面积恒定（$= 4ab\sin\theta$）的外接平行四边形 $\mathrm{ZH\Theta K}$，而它的两条对角线正是共享的两条渐近线！
 \end{modernnote}
@@ -156,11 +141,6 @@
 \heibergpage{I, 224--225}%
 设四支截线的公共渐近线为 $\gseg{H\Theta},\gseg{K\Lambda}$\apollref{II.17}。因为直线 $\gseg{EZ}$ 与支 $\Gamma$ 相切或交于两点，根据命题 3 与命题 8\apollref{II.3, II.8}，$\gseg{EZ}$ 必与两条渐近线 $\gseg{H\Theta},\gseg{K\Lambda}$ 都相交（所截的正是两支 $\mathrm{A},\mathrm{B}$ 所处夹角的邻补角两边）。由此根据命题 16\apollref{II.16}显而易见，它必与 $\mathrm{A},\mathrm{B}$ 两支截线各自仅交于一点。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop18}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 涵盖切线与双点割线的统一表述]
 注意阿波罗尼奥斯用“与一支相交且向两端延长都落在截线外部（\greek{συμπίπτουσα εὐθεῖα ἐκβαλλομένη ἐφ' ἑκάτερα ἐκτὸς πίπτῃ τῆς τομῆς}）”这一精巧措辞，同时囊括了“与支 $\Gamma$ 相切”（II.3）与“与支 $\Gamma$ 交于两点”（II.8）两类直线，仅排除了平行于直径或平行于渐近线的单点割线！
@@ -194,11 +174,6 @@
 
 作四支截线的公共渐近线 $\gseg{K\Lambda},\gseg{MN}$（与切线交于 $\mathrm{E},\mathrm{Z}$）。根据命题 16\apollref{II.16}，有 $\gseg{EH} = \gseg{Z\Theta}$；又根据命题 3\apollref{II.3}，有 $\gseg{\Gamma E} = \gseg{\Gamma Z}$。两式相加，立即得到全段 $\gseg{\Gamma H} = \gseg{\Gamma\Theta}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop19}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 切线在相邻共轭支间成比例平分]
 命题 II.19 是 II.3 与 II.16 的直接合璧：支 $\Gamma$ 的切线不仅在两渐近线间被切点平分（$\gseg{\Gamma E}=\gseg{\Gamma Z} = a'$），延长至相邻两支 $\mathrm{A},\mathrm{B}$ 时也被切点平分（$\gseg{\Gamma H}=\gseg{\Gamma\Theta} = \sqrt{2}\,a'$）！
@@ -276,11 +251,6 @@
 然而，$\grect{\Sigma}{HX}$ 正是就直径 $\gseg{HO}$ 所作特征图形的四分之一（因为 $\gseg{HX}=\tfrac{1}{2}\gseg{HO}$\apollref{I.30} 且 $\Sigma$ 为直边的一半），而 $\gsq{EX} = \tfrac{1}{4}\gsq{E\Xi}$（因为 $\gseg{EX}=\gseg{X\Xi}$\apollref{I.30}）！由此推出：$\gsq{E\Xi}$ 等于就直径 $\gseg{HO}$ 所作的特征图形。完全同理可证，$\gsq{HO}$ 也等于就直径 $\gseg{E\Xi}$ 所作的特征图形。因此，$\gseg{E\Xi}$ 与 $\gseg{HO}$ 正是对置截线 $\mathrm{A},\mathrm{B},\Gamma,\Delta$ 的一对共轭直径\apollref{I.60}。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop20}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何与解析旁注 · 共轭直径对称性与双曲旋转不变性]
 命题 II.20 是全卷理论深度最高的核心定理之一：设 $\mathrm{E}=(-a\cosh t, b\sinh t)$ 在左支双曲线上，那么过中心平行于 $\mathrm{E}$ 处切线的射线交共轭上支于 $\mathrm{H}=(-a\sinh t, b\cosh t)$。命题 II.20 纯综合地证明了两件大事：
 \begin{enumerate}
@@ -316,11 +286,6 @@
 \heibergpage{I, 232--233}%
 因为 $\gsq{\Gamma X}$ 等于就直径 $\gseg{AB}$ 所作特征图形的四分之一\apollref{I.60}，而在平行四边形 $\mathrm{AEX\Gamma}$ 中 $\gseg{\Gamma X} = \gseg{AE}$，所以 $\gsq{AE} = \gsq{\Gamma X}$ 同样等于就 $\gseg{AB}$ 所作特征图形的四分之一。连接 $\gseg{EX}$；根据命题 1\apollref{II.1}，$\gseg{EX}$ 必是一条渐近线。因此交点 $\mathrm{E}$ 落在渐近线上。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop21}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 渐近线即共轭切线交点的轨迹]
 结合 II.20 与 II.21 可知：无论怎样沿着四支共轭双曲线滑动一对共轭直径 $\gseg{E\Xi},\gseg{HO}$，其外切平行四边形的四个顶点始终沿着同一对渐近线滑动！
@@ -361,11 +326,6 @@
   \grect{\Theta K}{KE} = \gsq{\Gamma X}.
 \end{equation*}
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop22}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 命题 II.10 的共轭双曲线诠释]
 在单一双曲线中，命题 II.10 只能把割线截距乘积表述为抽象的“特征图形的四分之一”；一旦引入共轭双曲线（I.60），这一“四分之一特征图形”就获得了极其直观的几何实长——它正是平行于该割线的\textbf{共轭半直径（半径）$\gseg{\Gamma X}$ 的平方}！
@@ -411,11 +371,6 @@
   \grect{\Lambda M}{MK} = 2\gsq{\Gamma X}.
 \end{equation*}
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop23}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 23 线段矩形恒等式的两种证法（{\sffamily Heib.\,II,\,302--305}）\boxid{Eut.II.23}]
 \heibtag{II, 302--305}\textbf{对原文“因为两外端相等，所以 $\grect{\Theta M}{ME} + \grect{\Theta K}{KE} = \grect{\Lambda M}{MK}$”（Heib.\,I,\,234, 18--19）的补证}：

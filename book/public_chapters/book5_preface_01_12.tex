@@ -89,10 +89,6 @@
 阿波罗尼奥斯之所以在卷 V 开篇将 $y^{2}$ 改写成梯形面积的两倍，正是为了把后文（命题 5, 6, 9, 10, 11）中两点距离平方 $y^{2}+(x-x_{0})^{2}$ 的求和与相减，完全转化为同一坐标系内两个线性边界图元（梯形与 $45^{\circ}$ 等腰直角三角形）的几何拼割——无需任何代数展开，就能一目了然地读出二次余项！
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop1}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -120,10 +116,6 @@
 连接直线 $\gseg{\Gamma E}$，设它交 $\gseg{A\Delta}$ 延长线于 $\mathrm{H}$。因为 $\gseg{BZ}=\gseg{ZE}$，而且 $\gseg{\Delta H}$ 平行于 $\gseg{BE}$ 并经过 $\gseg{B\Gamma}$ 中点 $\Delta$，所以 $\gseg{\Delta H}=\frac{1}{2}\gseg{BE}=\gseg{ZE}=\gseg{BZ}$\euclidref{VI.2}。于是矩形 $\grect{\Delta H}{\Delta B}$ 等于三角形 $\gtri{\Delta ZB}$ 面积的两倍。又根据卷 I 命题 13\apollref{I.13}，矩形 $\grect{\Delta H}{\Delta B}$ 等于 $\gsq{A\Delta}$。因此，$\gsq{A\Delta}$ 等于三角形 $\gtri{\Delta ZB}$ 面积的两倍。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop2}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -153,10 +145,6 @@
 而四边形 $\gseg{\Gamma K\Theta Z}$ 恰好等于三角形 $\gtri{\Gamma\Delta K}$ 与 $\gtri{Z\Delta\Theta}$ 面积之差；其中三角形 $\gtri{\Gamma\Delta K}$ 等于三角形 $\gtri{B\Delta H}$，因为 $\gseg{B\Delta}=\gseg{\Delta\Gamma}$ 且 $\gseg{BH}\parallel\gseg{\Gamma K}$\euclidref{I.26}。因此，$\gsq{AZ}$ 等于两三角形 $\gtri{B\Delta H}$ 与 $\gtri{Z\Delta\Theta}$ 面积之差的两倍。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop3}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -216,10 +204,6 @@
 一次项 $-px$ 与 $+px$ 恰好完全抵消！由此即知：以 $\mathrm{Z}=(p/2,\,0)$ 为圆心、半径 $R=p/2$ 的圆，不仅在顶点 $\Gamma$ 与抛物线相切且整个圆位于抛物线内部，而且其二阶曲率与抛物线在顶点处的曲率完全一致——这正是抛物线顶点处的\textbf{密切圆（osculating circle）}，而 $\mathrm{Z}=(p/2,\,0)$ 即抛物线顶点处的\textbf{曲率中心}（渐屈线的尖点）！
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop4}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -279,10 +263,6 @@
 综上所述，各线段平方超出 $\gsq{\Gamma Z}$ 的差分别是建在 $\gseg{\Gamma E},\gseg{\Gamma Z},\gseg{\Gamma\Lambda},\gseg{\Gamma M}$ 上的彼此相似的矩形，且随着截段长度严格递减：建在 $\gseg{\Gamma E}$ 上的大于建在 $\gseg{\Gamma Z}$ 上的，后者大于建在 $\gseg{\Gamma\Lambda}$ 上的，再大于建在 $\gseg{\Gamma M}$ 上的。因此，$\gseg{\Gamma Z}$ 是全部所引线段中最短的一条；其余线段中越靠近它的越短，越远离它的越长；并且每条所引线段的平方都等于极小线段平方加上建在对应截段上的上述相似矩形。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop5}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -362,10 +342,6 @@ x^{2}, & \text{抛物线（V.4）},\\[3pt]
 注意到对于椭圆长轴，$d=2a>2b^{2}/a=p$，因此系数 $1-p/d=e^{2}>0$（正是离心率的平方！），于是 $(p/2,0)$ 处为严格极小点；而双曲线上系数 $1+p/d=e^{2}>1$，抛物线上系数 $e^{2}=1$——三类曲线的距离平方超额项竟统一为 $\mathbf{e^{2}x^{2}}$！
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop6}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -397,10 +373,6 @@ x^{2}, & \text{抛物线（V.4）},\\[3pt]
 同理，因为 $\gseg{BE}>\gseg{\Gamma E}$，有 $\gang{B\Gamma E}>\gang{\Gamma BE}$；又 $\gang{B\Gamma Z}>\gang{B\Gamma E}$ 且 $\gang{\Gamma BE}>\gang{ZB\Gamma}$，所以更有 $\gang{B\Gamma Z}>\gang{ZB\Gamma}$，于是 $\gseg{BZ}>\gseg{Z\Gamma}$。完全同理可证 $\gseg{AZ}>\gseg{BZ}$。因此，$\gseg{\Delta Z}$ 是从点 $\mathrm{Z}$ 引向截线各直线中最短的一条，且其余各线段中越靠近 $\gseg{\Delta Z}$ 的短于越远离它的。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop7}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % =============================================================================
@@ -483,10 +455,6 @@ x^{2}, & \text{抛物线（V.4）},\\[3pt]
 其中 $\gseg{ZE}=x_{E}-x_{Z}=p/2$ 是一个\textbf{与点 $\mathrm{H}$ 位置无关的常数}——这就是解析几何中著名的\textbf{抛物线次法距恒等于半直边（现代称半通径或半正焦弦）$p/2$} 的经典定律。
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop8}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -547,10 +515,6 @@ x^{2}, & \text{抛物线（V.4）},\\[3pt]
 综上，$\gseg{E\Theta}$ 是从点 $\mathrm{E}$ 引向截线的一切直线中最短的一条，两侧越靠近它的短于越远离它的，且任意线段平方超出 $\gsq{\Theta E}$ 的差都等于建在两纵坐标间截段上的上述相似矩形。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop9}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -636,10 +600,6 @@ d^{2}(\mathrm{E},P)-d^{2}(\mathrm{E},P_{0})=\left(1\pm\frac{p}{d}\right)(u-u_{Z}
 \]
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop10}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -689,10 +649,6 @@ d^{2}(\mathrm{E},P)-d^{2}(\mathrm{E},P_{0})=\left(1\pm\frac{p}{d}\right)(u-u_{Z}
 因此，从中心 $\mathrm{E}$ 所引各直线中，$\gseg{E\Gamma}$ 是最长的一条，$\gseg{EB}$ 是最短的一条；位于 $\gseg{E\Gamma},\gseg{EB}$ 之间的各线段中，越靠近 $\gseg{E\Gamma}$ 的长于越远离它的；并且任意线段平方超出 $\gsq{EB}$ 的差都等于建在其纵坐标垂足与中心之间截段上的上述相似矩形。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop11}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -730,8 +686,4 @@ d^{2}(\mathrm{E},P)-d^{2}(\mathrm{E},P_{0})=\left(1\pm\frac{p}{d}\right)(u-u_{Z}
 以点 $\Gamma$ 为圆心、$\gseg{\Gamma A}$ 为半径作圆，因为 $\gseg{\Gamma A}$ 是从 $\Gamma$ 到曲线的极小线段，该圆必从内侧与圆锥曲线相切于 $\mathrm{A}$。取线段 $\gseg{\Gamma A}$ 内部任一点 $\Delta$，以 $\Delta$ 为圆心、$\gseg{\Delta A}$ 为半径的小圆完全内切于以 $\Gamma$ 为圆心的大圆，因而必然严格内切于圆锥曲线于点 $\mathrm{A}$！这正是本命题的直观本质；同时它也埋下伏笔：如果 $\Delta$ 沿着法线 $\gseg{\Gamma A}$ \textbf{反向延伸超过 $\Gamma$}，该小圆逐渐扩大，直到 $\Delta$ 抵达该点处的\textbf{曲率中心}（命题 51--52）之前，$\gseg{\Delta A}$ 才开始失去极小性！
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop12}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

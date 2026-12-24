@@ -44,10 +44,6 @@
 由于 $\gang{\Gamma AZ}$ 是直角，所以 $\gang{A\Gamma Z}+\gang{AZ\Gamma}$ 等于一直角\euclidref{I.32}。以等角 $\gang{\Delta ZB}=\gang{A\Gamma Z}$ 代换，得到 $\gang{\Gamma ZA}+\gang{\Delta ZB}$ 等于一直角；因此余角 $\gang{\Delta Z\Gamma}$ 必为直角\euclidref{I.13}。完全同理可证 $\gang{\Gamma H\Delta}$ 也是直角。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop45}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -79,10 +75,6 @@
 因为由命题 45\apollref{III.45} 已经证明 $\gang{\Gamma Z\Delta}$ 与 $\gang{\Gamma H\Delta}$ 都是直角，所以以 $\gseg{\Gamma\Delta}$ 为直径所作的圆必经过点 $\mathrm{Z},\mathrm{H}$\euclidref{III.31}。由此，$\gang{\Delta\Gamma H}=\gang{\Delta ZH}$\euclidref{III.21}，因为它们位于同一圆弓形内（同弧所对圆周角相等）。但命题 45 又已证得 $\gang{\Delta ZH}=\gang{A\Gamma Z}$；因此 $\gang{\Delta\Gamma H}=\gang{A\Gamma Z}$。完全同理可证 $\gang{\Gamma\Delta Z}=\gang{B\Delta H}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop46}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -125,10 +117,6 @@
 这是荒谬的（因为 $\Lambda$ 与 $\mathrm{E}$ 是直线 $\gseg{\Gamma\Delta}$ 上不同的两点）。因此 $\gseg{\Theta\Lambda}$ 不可能是垂线，除 $\gseg{\Theta E}$ 外也没有其他垂线；所以 $\gseg{E\Theta}\perp\gseg{\Gamma\Delta}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop47}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -168,10 +156,6 @@
 \end{itemize}
 \end{modernnote}
 
-\leanref{Apollonius.Book3.Prop48}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -204,10 +188,6 @@
 由此（在椭圆中两边同加 $\gang{A\Theta H}$，在双曲线中两边同加 $\gang{\Gamma\Theta B}$）得到 $\gang{\Gamma\Theta H}=\gang{A\Theta B}$。但 $\gang{\Gamma\Theta H}$ 是直角；所以 $\gang{A\Theta B}$ 也是直角。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop49}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -241,10 +221,6 @@
 另一方面，由命题 48\apollref{III.48} 得到 $\gang{\Gamma EZ}=\gang{\Delta EH}$，而因为 $\gseg{EZ}\parallel\gseg{HM}$ 有 $\gang{\Gamma EZ}=\gang{EMH}$\euclidref{I.29}，因此 $\gang{EMH}=\gang{MEH}$，从而 $\gseg{EH}=\gseg{HM}$\euclidref{I.6}。又已知 $\gseg{E\Lambda}=\gseg{\Lambda M}$，所以等腰三角形底边中线 $\gseg{H\Lambda}\perp\gseg{EM}$\euclidref{I.8}。根据前一命题\apollref{III.49}，垂足 $\Lambda$ 满足 $\gang{A\Lambda B}$ 为直角，因此以 $\gseg{AB}$ 为直径所作的圆必经过 $\Lambda$\euclidref{III.31}。既然 $\gseg{\Theta A}=\gseg{\Theta B}$，作为该半圆的半径，就有 $\gseg{\Theta\Lambda}=\gseg{\Theta B}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop50}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -282,10 +258,6 @@
 但由相似三角形\euclidref{VI.4}，$\gseg{Z\Delta}=2\gseg{H\Gamma}$，且 $\gseg{AB}=2\gseg{\Gamma B}$；因此证得 $\gseg{EZ}=\gseg{Z\Delta}+\gseg{AB}$，即 $\gseg{EZ}$ 超出 $\gseg{Z\Delta}$ 恰等于主轴 $\gseg{AB}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop51}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -329,8 +301,4 @@
 一个广受数学史家关注的谜题是：\textbf{为何阿波罗尼奥斯在命题 45--52 中未提及抛物线的焦点？}答案植根于他定义焦点的方法——“沿主轴向两端贴合等于特征图形四分之一的面积”强依赖于\emph{有界主轴} $\gseg{AB}$ 及中心的存在，而抛物线只有一个顶点，没有第二端点和中心，这一贴合公式无法直接套用（抛物线的焦点反射性质则已由迪奥克勒斯《论焦镜》及阿基米德学派另途证得，而准线概念直到约六百年后的帕普斯《数学汇编》卷 VII 才首次见诸现存文献）。
 \end{modernnote}
 
-\leanref{Apollonius.Book3.Prop52}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

@@ -36,11 +36,6 @@
 \textbf{【综合】}作法如下：在给定圆锥截线上任作两条彼此平行的弦 $\gseg{B\Delta},\gseg{AE}$，分别平分于 $\mathrm{Z},\Theta$，连接 $\gseg{Z\Theta}$ 并延长。根据命题 28\apollref{II.28}，直线 $\gseg{Z\Theta}$ 必是该截线的一条直径。用同样的方法，还可以找出无穷多条直径。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop44}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 古希腊“分析—综合”双段作图范式]
 从命题 II.44 开始，阿波罗尼奥斯正式采用古希腊几何最高典范的\textbf{“分析（\greek{ἀνάλυσις}）—综合（\greek{σύνθεσις}）”}体例：先假定所求图形已经作出（\greek{γεγονέτω}），借助欧几里得《已知数》（\greek{Δεδομένα}）反推出待定元素的位置或大小，再反向写出尺规作图步骤并证明其正确性。
 \end{modernnote}
@@ -69,11 +64,6 @@
 \begin{apollproof}[作毕]
 这一点是显而易见的：按前题\apollref{II.44}作出该椭圆或双曲线的两条不同直径 $\gseg{AB},\gseg{\Gamma\Delta}$，它们彼此相交的交点 $\mathrm{E}$ 就是截线的中心\apollref{第二组定义 1}，如图所示。\heibnote{Heiberg I, p.\,267 校勘注：主手稿 V 将命题 45 的双图排在了命题 44 处，并在命题 45 页边由第一手注明“图形已绘于上方（\greek{ἐγράφη τὸ σχῆμα ἄνω}）”。}
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop45}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 两对平行弦确定中心]
 结合 II.44 与 II.45：在平面内只要任取两组不同方向的平行弦，连出两条直径，其交点即是椭圆或双曲线的唯一中心。
@@ -112,11 +102,6 @@
 
 \textbf{【唯一性】}由此也显而易见，抛物线\textbf{只有唯一一条轴}。如果还有另一条轴（如 $\gseg{AB}$），那么它必平行于 $\gseg{\Gamma\Delta}$\apollref{I.51 推论}，且与 $\gseg{EZ}$ 相交并垂直平分它\apollref{I.Def4, I.Def7}，从而推出 $\gseg{BE}=\gseg{BZ}$，与 $\gseg{E\Delta}=\gseg{\Delta Z}$ 矛盾！
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop46}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 抛物线对称轴的一步尺规法]
 由于抛物线所有直径都平行于对称轴，只要任取一条直径并作其垂弦，该垂弦的中垂线就是抛物线的唯一对称轴——构图极为简练。
@@ -158,11 +143,6 @@
 再过中心 $\mathrm{K}$ 作 $\gseg{MKN} \parallel \gseg{\Gamma A}$；于是 $\gseg{MN}$ 是截线与 $\gseg{BK}$ 共轭的另一条轴\apollref{I.Def8}。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop47}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 同心圆定位主轴的绝妙构想]
 命题 II.47 的尺规作法构思极其轻盈：圆与中心对称的椭圆或双曲线同心相交时，交点必关于主轴成镜像对称！只需画一个以中心 $\mathrm{K}$ 为圆心的同心圆，找到同一侧的两个交点 $\Gamma,\mathrm{A}$，弦 $\gseg{\Gamma A}$ 的垂直平分线立即锁定主轴，过 $\mathrm{K}$ 作 $\gseg{\Gamma A}$ 的平行线就得到共轭副轴！
 \end{modernnote}
@@ -192,7 +172,7 @@
 \heibergpage{I, 272--273}%
 如果可能，设双曲线或椭圆除了共轭轴 $\gseg{KB},\gseg{MN}$ 之外，还有另一条轴 $\gseg{KH}$。仿照前题，从圆周交点 $\mathrm{A}$ 向 $\gseg{KH}$ 作垂弦 $\gseg{A\Theta\Lambda}$（垂足 $\Theta$，另一端交截线于 $\Lambda$），于是 $\gseg{A\Theta} = \gseg{\Theta\Lambda}$\apollref{I.Def7}，从而由全等三角形\euclidref{I.4}得到 $\gseg{AK} = \gseg{K\Lambda}$。但前题已有 $\gseg{AK} = \gseg{K\Gamma}$，所以 $\gseg{K\Lambda} = \gseg{K\Gamma}$——也就是说，以 $\mathrm{K}$ 为圆心、$\gseg{K\Gamma}$ 为半径的圆 $\mathrm{AE}\Gamma$ 除了 $\mathrm{A},\Gamma$ 之外，还在 $\mathrm{A},\mathrm{B},\Gamma$ 之间的另一点 $\Lambda$ 处与截线相交！
 
-在\textbf{双曲线}中，圆 $\mathrm{AE}\Gamma$ 在 $\mathrm{A},\mathrm{B},\Gamma$ 之间绝不会再与截线交于另一点，这一点是显而易见的\erratanote{双曲线同心圆交点唯一性：在双曲线 $x^2/a^2 - y^2/b^2 = 1$ 上，$r^2 = x^2 + y^2 = (1 + b^2/a^2)x^2 - b^2$ 随 $|x|$ 严格递增，所以同一象限内至多只有一个点与中心距离等于定长 $\gseg{K\Gamma}$。原著对此以“显而易见”带过，第三阶段 Lean 4 形式化时可由直角坐标或仿椭圆法直接严密补证。}。
+在\textbf{双曲线}中，圆 $\mathrm{AE}\Gamma$ 在 $\mathrm{A},\mathrm{B},\Gamma$ 之间绝不会再与截线交于另一点，这一点是显而易见的\transnote{双曲线同心圆交点唯一性：在双曲线 $x^2/a^2 - y^2/b^2 = 1$ 上，$r^2 = x^2 + y^2 = (1 + b^2/a^2)x^2 - b^2$ 随 $|x|$ 严格递增，所以同一象限内至多只有一个点与中心距离等于定长 $\gseg{K\Gamma}$。原著对此以“显而易见”带过。}。
 
 在\textbf{椭圆}中，证明该圆不会再交于另一点 $\Lambda$ 如下：从 $\Gamma,\Lambda$ 分别向轴 $\gseg{MN}$ 作垂线 $\gseg{\Gamma P},\gseg{\Lambda\Sigma}$。因为 $\gseg{K\Gamma} = \gseg{K\Lambda}$（同为圆的半径），所以 $\gsq{\Gamma K} = \gsq{K\Lambda}$。根据《几何原本》卷 I 命题 47（直角三角形斜边上的正方形等于两直角边上的正方形之和）\euclidref{I.47}，有
 \begin{equation*}
@@ -219,13 +199,8 @@
 这意味着椭圆 $\Lambda\Gamma\mathrm{M}$ 实际上是一个\textbf{圆}（见卷 I 命题 5 古注）！这与已知它是椭圆相矛盾！因此，双曲线与椭圆绝无其他轴。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop48}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 II 命题 48 等和与等差量引理（{\sffamily Heib.\,II,\,310--313}）\boxid{Eut.II.48}]
-\heibtag{II, 310--313}\textbf{引理一}：设两等量 $\gseg{AB}=\gseg{\Gamma\Delta}$ 分别被点 $\mathrm{E},\mathrm{Z}$ 分成不等两段\heibnote{Heiberg II, p.\,311 校勘注：手稿 W 与 p 标题误作“注第 50 题（\greek{νʹ}）”，Commandino 正确归入命题 48（对应 Heib.\,I,\,272, 13--15）。又 Heiberg 拉丁译文此处误将古希腊文 \greek{εἰς ἄνισα}（“分成不等两段”）印作 \textit{in partes aequales}。}。我要证明：$\gseg{\Gamma Z} - \gseg{AE} = \gseg{EB} - \gseg{Z\Delta}$。
+\heibtag{II, 310--313}\textbf{引理一}：设两等量 $\gseg{AB}=\gseg{\Gamma\Delta}$ 分别被点 $\mathrm{E},\mathrm{Z}$ 分成不等两段\heibnote{Heiberg II, p.\,311 校勘注：手稿 W 与 p 标题误作“注第 50 题”，Commandino 正确归入命题 48（对应 Heib.\,I,\,272, 13--15）。又 Heiberg 拉丁译文此处误将古希腊文 \greek{εἰς ἄνισα}（“分成不等两段”）印作 \textit{in partes aequales}。}。我要证明：$\gseg{\Gamma Z} - \gseg{AE} = \gseg{EB} - \gseg{Z\Delta}$。
 
 \begin{center}
   \figEutociusBookTwoPropFortyEight
@@ -377,11 +352,6 @@
   \item \textbf{综合}：与双曲线情形 3 完全相同（作 $\gseg{K\Lambda\Theta N}$，在 $\gseg{\Lambda N}$ 上内取 $\mathrm{M}$ 使 $\gseg{NM}:\gseg{M\Lambda}=\gseg{NK}:\gseg{K\Lambda}$，过 $\mathrm{M}$ 作 $\gseg{MA}$ 平行于 $\Lambda$ 处的切线交椭圆于两点，连向 $\mathrm{K}$ 就得到两条切线\apollref{I.34}）。
 \end{itemize}
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop49}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何与解析旁注 · 调和分割的统摄威力]
 通览长达 12 页的命题 II.49，会发现阿波罗尼奥斯竟用同一把钥匙打开了所有三种曲线的切线大门——\textbf{调和点列（\greek{ἁρμονικὴ διαίρεσις}）}！

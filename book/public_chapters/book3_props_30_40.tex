@@ -54,10 +54,6 @@
 从射影几何看，本命题与紧随其后的命题 31--34 共同构成双曲线极点-极线调和分割（命题 35--40）的无穷远特例：设渐近线 $\gseg{ZE}$ 的无穷远点为 $\infty_1$，那么过切线交点（极点）$\Delta$ 平行于 $\gseg{ZE}$ 的直线与曲线交于 $\mathrm{K}$ 及 $\infty_1$，与切点弦（极线）$\gseg{A\Gamma}$ 交于 $\Lambda$，四点 $(\Delta,\Lambda;\mathrm{K},\infty_1)$ 调和，恰好等价于 $\mathrm{K}$ 是 $\gseg{\Delta\Lambda}$ 的中点。在双曲线的标准坐标 $x^2/a^2-y^2/b^2=1$ 下，如果切点弦为 $x=x_M$，那么 $x_\Delta=a^2/x_M$，直线 $y=(b/a)(x-x_\Delta)$ 与双曲线交点的横坐标恰为 $x_K=(a^2+x_\Delta^2)/(2x_\Delta)=(x_M+x_\Delta)/2$。
 \end{modernnote}
 
-\leanref{Apollonius.Book3.Prop30}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -107,11 +103,6 @@
 由《原本》II.5 的逆定理\euclidref{II.5} 可知，线段 $\gseg{\Gamma\Delta}$ 在 $\Xi$ 处二等分、在 $\mathrm{E}$ 处不等分（$\gseg{\Gamma\Xi}=\gseg{\Xi\Delta}$）。又因为 $\gseg{\Delta\Theta}\parallel\gseg{H\Xi}$，所以 $\gseg{\Gamma H}=\gseg{H\Theta}$\euclidref{VI.2}。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop31}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 命题 31 为何取切于不同两支的情形（{\sffamily Heib.\,II,\,342--343}）\boxid{Eut.III.31}]
 \heibtag{II, 342--343}本命题固然也可以仿照前一命题的做法，使两条直线都与同一支截线相切来加以证明；但正因为那种情形与前面在单支双曲线上已经证明过的结果\apollref{III.30}完全一致，所以这里选用了（两切线分别切于对置截线两支的）这一证法。
 \end{eutociuscomment}
@@ -154,10 +145,6 @@
 由此根据《原本》II.6 的逆定理\euclidref{II.6}，线段 $\gseg{Z\Theta}$ 附接 $\gseg{\Delta Z}$ 后在 $\mathrm{M}$ 处被二等分（$\gseg{ZM}=\gseg{M\Theta}$）。又因为 $\gseg{KZ}\parallel\gseg{\Lambda M}$，所以 $\gseg{K\Lambda}=\gseg{\Lambda\Theta}$\euclidref{VI.2}。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop32}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -205,11 +192,6 @@
 从而 $\gsq{\Lambda\Pi}=\grect{H\Theta}{\Theta\Lambda}+\gsq{\Theta\Pi}$\euclidref{V.9}。由《原本》II.5 的逆定理\euclidref{II.5} 可知，线段 $\gseg{\Lambda H}$ 在 $\Pi$ 处二等分、在 $\Theta$ 处不等分（$\gseg{\Lambda\Pi}=\gseg{\Pi H}$）。又因为 $\gseg{M\Pi}\parallel\gseg{HN}$，所以 $\gseg{\Lambda M}=\gseg{MN}$\euclidref{VI.2}。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop33}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 命题 33 残存另证（{\sffamily Heib.\,II,\,342--343}）\boxid{Eut.III.33}]
 \heibtag{II, 342--343}本命题还有另一种证法：如果连接 $\gseg{\Gamma\Delta},\gseg{AZ}$\heibnote{Heiberg II, p.\,342 校勘注：手稿 W, p 原作 $\gseg{\Gamma A},\gseg{AZ}$，Heiberg 将前者校改为 $\gseg{\Gamma\Delta}$；但按卷 III 命题 33 原图与卷 II 命题 40，连接 $\Gamma,\mathrm{Z}$ 与切点弦中点 $\Lambda$ 所得的对置截线切线实为 $\gseg{\Gamma\Lambda},\gseg{\Lambda Z}$（抄本 $\gseg{\Gamma A},\gseg{AZ}$ 疑系希腊大写字母 $\Lambda$ 误抄为 $\mathrm{A}$）。手稿 W, p 在 \greek{ἐπεὶ οὖν} 之后留有大段空白（lacuna）。}，根据卷 II 命题 40\apollref{II.40} 的结论，它们必与对置截线相切。既然如此，……\transnote{古注手稿在此处脱文。如果补全其思路：由卷 II 命题 40，过切点弦中点 $\Lambda$ 所作的两条切线恰切对置截线于 $\Gamma,\mathrm{Z}$（两切点连线即为 $\gseg{\Gamma HZ}$），因此 $\Lambda$ 与 $\gseg{\Gamma HZ}$ 互换为“切线交点”与“切点弦”，直接套用命题 31 即可立即得到 $\gseg{\Lambda M}=\gseg{MN}$！这一对偶转换极其精妙。}
 \end{eutociuscomment}
@@ -247,11 +229,6 @@
 \]
 由此化为比例\euclidref{VI.16}，得到 $\gseg{\Delta\Gamma}:\gseg{\Gamma K}=\gseg{\Gamma H}:\gseg{A\Gamma}$。由于 $\gseg{\Delta\Gamma}=2\gseg{\Gamma K}$，所以 $\gseg{\Gamma H}=2\gseg{A\Gamma}$，也就是说 $\gseg{\Gamma A}=\gseg{AH}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book3.Prop34}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 命题 34 另证（{\sffamily Heib.\,II,\,342--345}）\boxid{Eut.III.34}]
 \heibtag{II, 342--345}设 $\gseg{AB}$ 为双曲线，渐近线为 $\gseg{\Gamma\Delta},\gseg{\Delta E}$，切线为 $\gseg{\Gamma BE}$，平行线为 $\gseg{\Gamma AH},\gseg{ZBH}$。我断言 $\gseg{\Gamma A}=\gseg{AH}$。
@@ -307,11 +284,6 @@
 \]
 因此证得 $\gseg{Z\Gamma}:\gseg{\Gamma A}=\gseg{Z\Lambda}:\gseg{\Lambda A}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book3.Prop35}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 命题 35 另证（{\sffamily Heib.\,II,\,344--347}）\boxid{Eut.III.35}]
 \heibtag{II, 344--347}设 $\gseg{AB}$ 为双曲线，$\gseg{\Gamma\Delta},\gseg{\Delta E}$ 为渐近线，过 $\Gamma$ 作切线 $\gseg{\Gamma BE}$ 与割线 $\gseg{\Gamma AH\Theta}$（交曲线于 $\mathrm{A},\mathrm{H}$），过 $\mathrm{B}$ 平行于 $\gseg{\Gamma\Delta}$ 作 $\gseg{KBZ}$。需证 $\gseg{H\Gamma}:\gseg{\Gamma A}=\gseg{HZ}:\gseg{ZA}$。
@@ -383,11 +355,6 @@
 \]
 所以最终证得 $\gseg{AK}:\gseg{K\Theta}=\gseg{AH}:\gseg{H\Theta}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book3.Prop36}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 命题 36 两篇另证（{\sffamily Heib.\,II,\,346--349}）\boxid{Eut.III.36}]
 \heibtag{II, 346--349}\textbf{【另证一】}设 $\mathrm{A},\Lambda$ 为对置截线，渐近线为 $\gseg{BK},\gseg{\Gamma\Delta}$，切线为 $\gseg{BA\Delta}$，割线为 $\gseg{\Lambda K\Delta HZ}$，过 $\mathrm{A}$ 平行于 $\gseg{\Gamma\Delta}$ 的直线为 $\gseg{AZ}$。需证 $\gseg{\Lambda Z}:\gseg{ZH}=\gseg{\Lambda\Delta}:\gseg{\Delta H}$。
@@ -472,10 +439,6 @@
 命题 37 是整个《圆锥曲线论》乃至古典射影几何史上最核心的里程碑之一。用现代射影几何的语言表述，它证明了：对于任何圆锥曲线（含圆），过曲线外一点（极点）$\Gamma$ 的任意割线与曲线交于 $\Delta,\mathrm{Z}$，与其切点弦（极线）$\gseg{AB}$ 交于 $\mathrm{E}$，那么四点 $(\Gamma,\mathrm{E};\Delta,\mathrm{Z})$ 必成调和点列，交比 $(\Gamma,\mathrm{E};\Delta,\mathrm{Z})=-1$。更令人惊叹的是阿波罗尼奥斯的逻辑架构：本卷开篇的命题 1--15 看似只是零散的三角形与四边形等积定理，实则是为此刻精心锻造的统一引擎——借助 $\text{四边形 }\Lambda\Gamma\mathrm{PZ}=\gtri{A\Lambda K}$ 与 $\text{四边形 }\Xi\Gamma\Pi\Delta=\gtri{AN\Xi}$，他在短短十行内将抛物线、椭圆、圆、单支双曲线与对置截线的所有情形一网打尽！紧随其后的命题 38--40 则系统补全了极点在曲线内（切点弦中点）及割线分交对置截线两支的全部情形。
 \end{modernnote}
 
-\leanref{Apollonius.Book3.Prop37}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -521,10 +484,6 @@
 在射影几何中，因为 $\Gamma$ 与 $\mathrm{E}$ 是直径 $\gseg{\Gamma M}$ 上关于圆锥曲线的一对共轭点，且切点弦 $\gseg{AB}$ 的方向与直径 $\gseg{\Gamma M}$ 共轭，所以 $\mathrm{E}$ 的极线恰为过 $\Gamma$ 平行于 $\gseg{AB}$ 的直线 $\gseg{\Gamma O}$。因此本命题正是命题 37 的对偶补充：它证明极点 $\mathrm{E}$ 落在曲线内部（或两支之间）时，过 $\mathrm{E}$ 的任意割线同样被曲线与极线 $\gseg{\Gamma O}$ 调和分割，交比 $(\mathrm{E},\mathrm{O};\mathrm{Z},\Delta)=-1$。
 \end{modernnote}
 
-\leanref{Apollonius.Book3.Prop38}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -579,10 +538,6 @@
 于是 $\gsq{EH}:\gsq{ZH}=\gsq{E\Delta}:\gsq{\Delta Z}$，从而证得 $\gseg{EH}:\gseg{HZ}=\gseg{E\Delta}:\gseg{\Delta Z}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop39}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -643,8 +598,4 @@
 因此 $\gsq{\Theta E}:\gsq{EK}=\gsq{\Theta\Lambda}:\gsq{\Lambda K}$，从而证得 $\gseg{\Theta E}:\gseg{EK}=\gseg{\Theta\Lambda}:\gseg{\Lambda K}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book3.Prop40}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

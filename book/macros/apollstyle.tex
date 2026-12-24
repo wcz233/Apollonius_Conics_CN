@@ -88,7 +88,6 @@
 \definecolor{modbg}{RGB}{244, 248, 252}
 \definecolor{privframe}{RGB}{138, 60, 60}
 \definecolor{privbg}{RGB}{253, 246, 246}
-\definecolor{erratacolor}{RGB}{145, 72, 20}
 
 % ---- 图表标题与列表样式 ----
 \captionsetup{
@@ -212,7 +211,7 @@
 }
 
 % =============================================================================
-% ROADMAP 规范：面向“人读 + 图形复现 + Lean 4 解析”三友好的语义宏体系
+% 篇章定位、图形及几何记号
 % =============================================================================
 
 % 1. 唯一规范锚点与双标对照号
@@ -242,7 +241,7 @@
   \else\hspace{0.15em}{\footnotesize\sffamily\color{accentink}[本书/#1]}\fi
 }
 
-% 3. 古典综合几何语义记号（保留无代数面积/比例本体，便于第三阶段 Lean AST 解析）
+% 3. 古典综合几何记号
 %    \gseg{AB}        -> 线段 AB（直立希腊-拉丁大写点标）
 %    \gsq{K\Lambda}   -> 以 KΛ 为边的正方形
 %    \grect{BA}{A\Gamma} -> 以 BA, AΓ 为邻边所围矩形
@@ -281,7 +280,7 @@
   \noindent\textbf{【限定与分类条件（\greek{διορισμός}）】}\ignorespaces
 }{\par\addvspace{0.4\baselineskip}}
 
-% 几何对象与点标清单（直通第三阶段 Lean 构造参数）
+% 几何对象与点标清单
 \newenvironment{geomobjects}{%
   \noindent\textbf{【几何对象与点标】}\small\ignorespaces
 }{\par\addvspace{0.45\baselineskip}}
@@ -353,34 +352,3 @@
 \newcommand{\heibnote}[1]{\footnote{【Heiberg 校勘注】#1}}
 \newcommand{\halleynote}[1]{\footnote{【Halley 1710 / 抄本校勘注】#1}}
 \newcommand{\transnote}[1]{\footnote{#1——译者注}}
-
-% 9. 待核勘误钩子（第一阶段轻量标记，第三阶段交由 Lean 机器终裁）
-\newif\ifshowerrata
-\showerratatrue
-\newcommand{\erratanote}[1]{%
-  \ifshowerrata
-    \footnote{\textcolor{erratacolor}{【待 Lean 复核】}#1}%
-  \fi
-}
-
-% 10. 静默 Lean 4 形式化接口（第一、二阶段隐藏，第三阶段 \showformaltrue 激活）
-\newif\ifshowformal
-\showformalfalse
-\newcommand{\leanref}[1]{%
-  \ifshowformal
-    {\scriptsize\ttfamily\color{modframe}[Lean: #1]}%
-  \fi
-}
-\newenvironment{formalcomment}{%
-  \ifshowformal
-    \par\noindent\textbf{【Lean 4 机器核验附注】}\small\ignorespaces
-  \else
-    \setbox0=\vbox\bgroup
-  \fi
-}{%
-  \ifshowformal
-    \par\addvspace{0.4\baselineskip}
-  \else
-    \egroup
-  \fi
-}

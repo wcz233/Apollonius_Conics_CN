@@ -48,11 +48,6 @@
 因为已经证明 $\gtri{A\Gamma\Theta} = \text{平行四边形}\,\mathrm{H}\Theta$，所以必有 $\gtri{E\Delta Z} = \text{平行四边形}\,\mathrm{HZ}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop42}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 42 的十一种位置情形（{\sffamily Heib.\,II,\,253--255}）\boxid{Eut.I.42}]
 \heibtag{II, 253--255}本定理共有 11 种位置情形：
 \begin{enumerate}
@@ -109,11 +104,6 @@
 \end{equation*}
 于是，根据第 41 题所证的定理\apollref{I.41}，对作为这些三角形两倍的等角平行四边形而言，建在 $\gseg{\Gamma K}$ 上相似于 $\gseg{B\Gamma}$ 上平行四边形的图形，与 $\gseg{B\Gamma}$ 上平行四边形之差恰等于 $\gseg{HK}$ 上的平行四边形；两边同取一半，就得到 $\gtri{\Gamma KM}$ 与 $\gtri{B\Gamma\Lambda}$ 之差等于 $\gtri{H\Theta K}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop43}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 43 的古代另证与全部 96 种情形详述（{\sffamily Heib.\,II,\,254--264}）\boxid{Eut.I.43}]
 \heibtag{II, 254--259}\textbf{一、古代部分传本保存的另证（不经由命题 I.41）}：因为由命题 37 有 $\grect{Z\Gamma}{\Gamma\Delta} = \gsq{\Gamma B}$，所以 $\gseg{Z\Gamma} : \gseg{\Gamma B} = \gseg{\Gamma B} : \gseg{\Gamma\Delta}$\euclidref{VI.17}，从而建在 $\gseg{\Gamma Z}$ 与 $\gseg{\Gamma B}$ 上的相似形之比等于 $\gseg{Z\Gamma} : \gseg{\Gamma\Delta}$\euclidref{VI.19 推论}。然而 $\gsq{Z\Gamma} : \gsq{\Gamma B} = \gtri{EZ\Gamma} : \gtri{\Lambda\Gamma B}$，且 $\gseg{Z\Gamma} : \gseg{\Gamma\Delta} = \gtri{EZ\Gamma} : \gtri{E\Gamma\Delta}$\euclidref{VI.1}，所以
@@ -179,11 +169,6 @@
 于是，在双曲线 $\mathrm{BE}$ 中，直径为 $\gseg{AB}$，中心为 $\Gamma$，切线为 $\gseg{\Delta E}$，纵坐标线为 $\gseg{E\Xi}$，$\gseg{B\Lambda} \parallel \gseg{E\Xi}$，且从曲线上一点 $\mathrm{N}$ 引出的纵坐标线为 $\gseg{N\Theta}$、平行于切线 $\gseg{\Delta E}$ 的直线为 $\gseg{KN}$；因此，直接据命题 43\apollref{I.43}立即得到 $\gtri{N\Theta K}$ 比 $\gtri{\Theta M\Gamma}$ 小出 $\gtri{B\Gamma\Lambda}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop44}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 44 对置截线对称点切线平行的证明（{\sffamily Heib.\,II,\,264--265}）\boxid{Eut.I.44}]
 \heibtag{II, 264--265}\textbf{对“$\gseg{ZH} \parallel \gseg{E\Delta}$”（Heib.\,I,\,134, 21--24）的补证}：因为 $\mathrm{AZ}$ 是双曲线，$\gseg{ZH}$ 为切线，$\gseg{ZO}$ 为纵坐标线，由命题 37 有 $\grect{O\Gamma}{\Gamma H} = \gsq{\Gamma A}$；同理在右支 $\mathrm{BE}$ 中有 $\grect{\Xi\Gamma}{\Gamma\Delta} = \gsq{\Gamma B}$。所以 $\grect{O\Gamma}{\Gamma H} : \gsq{A\Gamma} = \grect{\Xi\Gamma}{\Gamma\Delta} : \gsq{B\Gamma}$，更比并由 $\gsq{A\Gamma} = \gsq{\Gamma B}$ 得 $\grect{O\Gamma}{\Gamma H} = \grect{\Xi\Gamma}{\Gamma\Delta}$。而由命题 30 与相似三角形已有 $\gseg{O\Gamma} = \gseg{\Gamma\Xi}$，因此 $\gseg{H\Gamma} = \gseg{\Gamma\Delta}$；又由命题 30 有 $\gseg{Z\Gamma} = \gseg{\Gamma E}$，且对顶角 $\gang{Z\Gamma H} = \gang{E\Gamma\Delta}$，因此 $\gtri{Z\Gamma H} \cong \gtri{E\Gamma\Delta}$\euclidref{I.4}，从而 $\gseg{ZH} = \gseg{E\Delta}$ 且内错角 $\gang{\Gamma ZH} = \gang{\Gamma E\Delta}$，于是 $\gseg{ZH} \parallel \gseg{E\Delta}$\euclidref{I.27}。
 
@@ -241,13 +226,8 @@
 最后，因为 $\gtri{BZE} \sim \gtri{\Gamma\Delta\Lambda}$ 且 $\gtri{HZ\Theta} \sim \gtri{\Gamma\Delta\Theta}$\euclidref{I.29, VI.4}，它们对应边保持完全相同的比\transnote{因此将 $\gseg{\Gamma K}:\gseg{K\Theta}$ 与 $\gseg{\Gamma\Delta}:\gseg{\Delta\Lambda}$ 替换为 $\gseg{HZ}$、$\gseg{Z\Theta}$、$\gseg{BZ}$、$\gseg{ZE}$ 的对应边之比，仍精确满足命题 I.41 的复合比条件。}；其中 $\gtri{BZE}$ 建在中心截距 $\gseg{N\Theta}$（即 $\gseg{BZ}$）上，而 $\gtri{HZ\Theta}$ 建在纵坐标线 $\gseg{BN}$（即 $\gseg{Z\Theta}$）上。于是再据命题 41\apollref{I.41}，在双曲线中 $\gtri{BZE}$ 比 $\gtri{H\Theta Z}$ 大出建在 $\gseg{A\Theta}$ 上相似于 $\gtri{\Gamma\Delta\Lambda}$ 的三角形——也就是大出 $\gtri{\Gamma\Lambda\Theta}$；在椭圆与圆周中 $\gtri{BZE} + \gtri{H\Theta Z}$ 等于 $\gtri{\Gamma\Lambda\Theta}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop45}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 45 的情形统计与推广（{\sffamily Heib.\,II,\,264--269}）\boxid{Eut.I.45}]
-\heibtag{II, 264--269}本命题同样包含多种位置情形：在双曲线中，依据动点 $\mathrm{B}$ 重合于 $\mathrm{A}$ 或 $\Gamma$、落在 $\mathrm{A},\Gamma$ 之间、落在 $\Gamma$ 外侧或落在双曲线另一侧，以及点 $\Delta,\Lambda$ 与点 $\mathrm{Z},\mathrm{E}$ 相对于第二直径端点的上下位置，共分 20 种情形\heibnote{Heiberg II, p.\,267 脚注指出：欧托基奥斯此处总计声称双曲线有 20 种情形，但文中实际漏举了 $\Delta,\Lambda$ 落在第二直径端点下方的一支，且分类略显含混；在椭圆与圆周中各有与命题 43 相同的 42 种情形，因此总数为 $20 + 42 + 42 = 104$（希腊字母数字 \greek{ρδʹ}，手稿误作 \greek{ρʹ}“100”，Heiberg 据总数校订为 \greek{ρδʹ}）。}；而在椭圆与圆周中，情形划分与命题 43 相同（各 42 种），所以全题总计 104 种情形。此外，本命题的结论同样可以对对置截线证明。
+\heibtag{II, 264--269}本命题同样包含多种位置情形：在双曲线中，依据动点 $\mathrm{B}$ 重合于 $\mathrm{A}$ 或 $\Gamma$、落在 $\mathrm{A},\Gamma$ 之间、落在 $\Gamma$ 外侧或落在双曲线另一侧，以及点 $\Delta,\Lambda$ 与点 $\mathrm{Z},\mathrm{E}$ 相对于第二直径端点的上下位置，共分 20 种情形\heibnote{Heiberg II, p.\,267 脚注指出：欧托基奥斯此处总计声称双曲线有 20 种情形，但文中实际漏举了 $\Delta,\Lambda$ 落在第二直径端点下方的一支，且分类略显含混；在椭圆与圆周中各有与命题 43 相同的 42 种情形，因此总数为 $20 + 42 + 42 = 104$。手稿作 100，Heiberg 据分项之和校作 104。}；而在椭圆与圆周中，情形划分与命题 43 相同（各 42 种），所以全题总计 104 种情形。此外，本命题的结论同样可以对对置截线证明。
 \end{eutociuscomment}
 
 \begin{modernnote}[现代几何旁注 · 命题 I.43 的共轭直径对偶与纯综合巧妙转译]
@@ -292,11 +272,6 @@
 \end{equation*}
 又因为 $\gseg{KZ} \parallel \gseg{\Lambda M}$，所以 $\gtri{KZN}$ 与 $\gtri{\Lambda MN}$ 相似且面积相等，从而对应边必相等\euclidref{VI.22 推论}，即 $\gseg{ZN} = \gseg{\Lambda N}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop46}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 46 的其他位置情形（{\sffamily Heib.\,II,\,268--269}）\boxid{Eut.I.46}]
 \heibtag{II, 268--269}本定理依命题 42 的不同图式有若干分情形。举例而言：
@@ -349,11 +324,6 @@
 又因为 $\gseg{MH} \parallel \gseg{N\Xi}$，所以这对相似三角形面积相等必对应边相等\euclidref{VI.22 推论}，即 $\gseg{NO} = \gseg{OH}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop47}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 47 的位置情形补充（{\sffamily Heib.\,II,\,268--271}）\boxid{Eut.I.47}]
 \heibtag{II, 268--271}本定理在双曲线中的分情形个数与命题 46 在抛物线中相同，都可依命题 43 的各情形推证；在椭圆中也可依命题 43 各情形同理完成。例如，当椭圆上另一端点 $\mathrm{H}$ 取在 $\mathrm{E}$ 的外侧（使 $\gseg{\Theta H}$ 与中心线交于 $\mathrm{O}$ 且过 $\mathrm{N}$ 的纵坐标线落在另一侧，交点记作 $\Pi$）时，由命题 43 有
 \begin{equation*}
@@ -396,11 +366,6 @@
 
 过点 $\mathrm{E}$ 作右支截线的切线 $\gseg{E\Delta}$。由对置截线对称点切线的性质（参见命题 44 古注）可知 $\gseg{E\Delta} \parallel \gseg{\Lambda K}$，从而 $\gseg{E\Delta} \parallel \gseg{NH}$\euclidref{I.30}。既然 $\mathrm{BNH}$ 是以 $\Gamma$ 为中心的双曲线，$\gseg{\Delta E}$ 与之相切，连线 $\gseg{\Gamma E}$ 延长入曲线内部，且过曲线上点 $\mathrm{N}$ 所作弦 $\gseg{NH}$ 平行于切线 $\gseg{\Delta E}$，因此直接根据前文关于双曲线的命题 47\apollref{I.47}，立即得到 $\gseg{NO} = \gseg{OH}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop48}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 48（{\sffamily Heib.\,II,\,270--271}）\boxid{Eut.I.48}]
 \heibtag{II, 270--271}本命题的各项位置情形，与命题 47 中关于双曲线图式所论述的情形完全相同。
@@ -466,11 +431,6 @@
   \gsq{K\Lambda} = \grect{H}{\Delta\Lambda}.
 \end{equation*}
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop49}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 49 与命题 50 的面积乘积引理（{\sffamily Heib.\,II,\,270--273}）\boxid{Eut.I.49}]
 \heibtag{II, 270--273}\textbf{引理一（对“$\gtri{K\Lambda N} = \text{平行四边形}\,\Delta\Lambda\Pi\Gamma$ 且 $\gang{\Delta\Lambda\Pi} = \gang{K\Lambda N} \implies \grect{K\Lambda}{\Lambda N} = 2\grect{\Delta\Lambda}{\Delta\Gamma}$”，Heib.\,I,\,148, 3--6）}：将 $\gtri{K\Lambda N}$ 与平行四边形 $\Delta\Lambda\Pi\Gamma$ 单独绘出如下：
@@ -574,11 +534,6 @@
 \end{equation*}
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop50}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 50 与 51（{\sffamily Heib.\,II,\,272--273}）\boxid{Eut.I.50}]
 \heibtag{II, 272--273}本命题的各项位置情形与命题 43 完全相同；对下一题命题 51 而言也是如此。
 \end{eutociuscomment}
@@ -632,11 +587,6 @@
 \end{equation*}
 由此，将命题 50\apollref{I.50}应用于双曲线 $\mathrm{AZ}$（以 $\gseg{AB}$ 为直径、$\gseg{MZ}$ 为切线、$\gseg{AN}$ 为顶点纵坐标线），便知在 $\mathrm{AZ}$ 支内平行于 $\gseg{ZM}$ 引向 $\gseg{EZ}$ 延长线的任意线段，其平方都等于贴合在 $\mathrm{K}$ 上、宽为至切点 $\mathrm{Z}$ 所截线段且超出相似于 $\grect{\Gamma Z}{K}$ 图形的矩形。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop51}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 从“轴平面截线”彻底解放为平面内禀几何对象]
 命题 I.51 是直径变换理论的收官之作。至此，抛物线（I.46, I.49）、双曲线与椭圆（I.47, I.50）、对置截线（I.48, I.51）全部完成了从“三维圆锥轴截面生成的特权原始直径”向“平面内任意新直径与新共轭纵坐标方向”的完全等价转化。紧随其后的总后记（Epilogue），正是阿波罗尼奥斯亲自宣告这一历史性突破的宣言。

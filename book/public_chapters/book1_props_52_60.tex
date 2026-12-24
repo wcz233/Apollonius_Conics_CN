@@ -39,7 +39,7 @@
 
 在 $\gseg{EA}$ 上作垂直于所在底平面的等腰三角形 $\gtri{EAZ}$，使 $\gseg{EA} = \gseg{AZ}$ 且 $\gseg{ZE} = \Theta$；作 $\gseg{AK} \parallel \gseg{ZE}$、$\gseg{ZK} \parallel \gseg{EA}$。设想一个圆锥，其顶点为点 $\mathrm{Z}$，底面是以 $\gseg{KA}$ 为直径且垂直于平面 $\mathrm{AZK}$ 的圆。因为 $\gseg{AZ} = \gseg{ZK}$，这个圆锥必为直圆锥\apollref{第一组定义 3}。
 
-用一个平行于圆 $\mathrm{KA}$ 的平面截此圆锥，所得截面为圆 $\mathrm{MN}\Xi$\apollref{I.4}，显然该圆垂直于平面 $\mathrm{MZN}$；设圆 $\mathrm{MN}\Xi$ 与 $\gtri{MZN}$ 的交线为 $\gseg{MN}$（因此 $\gseg{MN}$ 是圆 $\mathrm{MN}\Xi$ 的直径），并设所在底平面与圆 $\mathrm{MN}\Xi$ 的交线为 $\gseg{\Xi\Lambda}$。既然圆 $\mathrm{MN}\Xi$ 垂直于 $\gtri{MZN}$ 所在平面，而所在底平面同样垂直于 $\gtri{MZN}$ 所在平面\heibnote{Heiberg I, p.\,161 脚注 1：主手稿 V 原文误作“既然圆 $\mathrm{MN}\Xi$ 垂直于底平面，又垂直于 $\gtri{MZN}$”。Heiberg 指出圆 $\mathrm{MN}\Xi$ 绝不可能垂直于底平面，Memus 与 Halley 均将其校订为“圆 $\mathrm{MN}\Xi$ 垂直于 $\gtri{MZN}$，且底平面也垂直于 $\gtri{MZN}$”，从而由《几何原本》XI.19 得交线 $\gseg{\Xi\Lambda} \perp \gtri{MZN}$。}\erratanote{主手稿 V 此处平面垂直对象笔误（将“底平面 $\perp \gtri{MZN}$”误抄为“圆 $\mathrm{MN}\Xi \perp$ 底平面”），第三阶段 Lean 4 形式化按 Halley 校订的严密立体几何路径（圆面 $\perp \gtri{MZN}$ 且底平面 $\perp \gtri{MZN} \Rightarrow \gseg{\Xi\Lambda} \perp \gtri{MZN}$）验证。}，所以它们的公共交线 $\gseg{\Xi\Lambda}$ 垂直于 $\gtri{MZN}$ 所在平面\euclidref{XI.19}，从而垂直于平面 $\mathrm{MZN}$ 内所有与它相交的直线\euclidref{XI.Def3}，即 $\gseg{\Xi\Lambda}$ 同时垂直于 $\gseg{MN}$ 与 $\gseg{AB}$。
+用一个平行于圆 $\mathrm{KA}$ 的平面截此圆锥，所得截面为圆 $\mathrm{MN}\Xi$\apollref{I.4}，显然该圆垂直于平面 $\mathrm{MZN}$；设圆 $\mathrm{MN}\Xi$ 与 $\gtri{MZN}$ 的交线为 $\gseg{MN}$（因此 $\gseg{MN}$ 是圆 $\mathrm{MN}\Xi$ 的直径），并设所在底平面与圆 $\mathrm{MN}\Xi$ 的交线为 $\gseg{\Xi\Lambda}$。既然圆 $\mathrm{MN}\Xi$ 垂直于 $\gtri{MZN}$ 所在平面，而所在底平面同样垂直于 $\gtri{MZN}$ 所在平面\heibnote{Heiberg I, p.\,161 脚注 1：主手稿 V 原文误作“既然圆 $\mathrm{MN}\Xi$ 垂直于底平面，又垂直于 $\gtri{MZN}$”。Heiberg 指出圆 $\mathrm{MN}\Xi$ 绝不可能垂直于底平面，Memus 与 Halley 均将其校订为“圆 $\mathrm{MN}\Xi$ 垂直于 $\gtri{MZN}$，且底平面也垂直于 $\gtri{MZN}$”，从而由《几何原本》XI.19 得交线 $\gseg{\Xi\Lambda} \perp \gtri{MZN}$。}\transnote{主手稿 V 此处平面垂直对象笔误（将“底平面 $\perp \gtri{MZN}$”误抄为“圆 $\mathrm{MN}\Xi \perp$ 底平面”）。据 Halley 的校订，此处的关系是圆面 $\perp \gtri{MZN}$ 且底平面 $\perp \gtri{MZN} \Rightarrow \gseg{\Xi\Lambda} \perp \gtri{MZN}$。}，所以它们的公共交线 $\gseg{\Xi\Lambda}$ 垂直于 $\gtri{MZN}$ 所在平面\euclidref{XI.19}，从而垂直于平面 $\mathrm{MZN}$ 内所有与它相交的直线\euclidref{XI.Def3}，即 $\gseg{\Xi\Lambda}$ 同时垂直于 $\gseg{MN}$ 与 $\gseg{AB}$。
 
 于是，以圆 $\mathrm{MN}\Xi$ 为底面、$\mathrm{Z}$ 为顶点的圆锥，被过轴平面截得轴三角形 $\gtri{MZN}$，又被底平面沿垂直于 $\gseg{MN}$ 的直线 $\gseg{\Xi\Lambda}$ 所截，且底平面与 $\gtri{MZN}$ 的交线 $\gseg{AB}$ 平行于圆锥母线 $\gseg{ZKM}$；根据命题 11\apollref{I.11}，在底平面内形成的圆锥截线正是抛物线，其直径为 $\gseg{AB}$，顶点为 $\mathrm{A}$，且各纵坐标线都平行于 $\gseg{\Xi\Lambda}$ 因而垂直于 $\gseg{AB}$。
 
@@ -49,11 +49,6 @@
 \end{equation*}
 由命题 11\apollref{I.11}可知，所作抛物线的直边正是给定线段 $\gseg{\Gamma\Delta}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop52}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何与解析旁注 · 存在性定理与直圆锥反演构型]
 从命题 I.52 到 I.60，阿波罗尼奥斯完成了整个第一卷的完整收束——\textbf{存在性构造定理（\greek{πρόβλημα}）}：此前命题 I.11--14 证明了“用平面截圆锥必得满足特征关系的曲线”，而现在 I.52--60 证明了其逆问题——“给定平面内任意合法的直径、顶点、直边与纵坐标角，总能在三维空间中构造出一个\textbf{直圆锥}（甚至不必动用斜圆锥！），使给定平面恰好截出具有指定参数的圆锥曲线”。在 I.52 中，由于直圆锥顶点角满足 $2\sin\frac{\alpha}{2} = \frac{\Theta}{\gseg{EA}} = \sqrt{\frac{p}{\gseg{EA}}}$，只要任选 $\gseg{EA} > \frac{p}{4}$ 就有 $0 < \sin\frac{\alpha}{2} < 1$，从而总有无穷多个不同顶角的直圆锥能截出同一条抛物线！
@@ -71,7 +66,7 @@
 \end{protasis}
 
 \begin{diorismos}
-射线 $\gseg{AB}$ 位置给定（端点 $\mathrm{A}$），直边 $\gseg{\Gamma\Delta}$ 大小给定，给定非直角 $\gang{\Theta AE}$（$\mathrm{A}\Theta$ 位于 $\gseg{BA}$ 反向延长线上；如给定角为钝角，可取其补角使 $\gang{\Theta AE}$ 为锐角\erratanote{原文径作 $\gseg{\Theta E} \perp \gseg{AE}$ 而令 $\mathrm{E}$ 落在射线 $\gseg{AE}$ 上，隐含假定 $\gang{\Theta AE}$ 为锐角（如果给定角为钝角，取射线反向即可得到其锐补角）。第三阶段 Lean 4 形式化须显式规范锐角取法。}）。
+射线 $\gseg{AB}$ 位置给定（端点 $\mathrm{A}$），直边 $\gseg{\Gamma\Delta}$ 大小给定，给定非直角 $\gang{\Theta AE}$（$\mathrm{A}\Theta$ 位于 $\gseg{BA}$ 反向延长线上；如给定角为钝角，可取其补角使 $\gang{\Theta AE}$ 为锐角\transnote{原文径作 $\gseg{\Theta E} \perp \gseg{AE}$ 而令 $\mathrm{E}$ 落在射线 $\gseg{AE}$ 上，隐含假定 $\gang{\Theta AE}$ 为锐角（如果给定角为钝角，取射线反向即可得到其锐补角）。}）。
 \end{diorismos}
 
 \begin{geomobjects}
@@ -100,11 +95,6 @@
 \end{equation*}
 由第 49 题所证定理\apollref{I.49}，以 $\gseg{AB}$ 为新直径时的直边恰好就是 $\gseg{\Gamma\Delta}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop53}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何与解析旁注 · 由新直边公式逆推主轴与顶点]
 命题 I.53 展示了命题 I.49 的强大威力：要作给定斜直径与倾角 $\alpha = \gang{\Theta AE}$、斜通径 $p' = \gseg{\Gamma\Delta}$ 的抛物线，无需再做三维圆锥截面，只需在平面内反解出主轴通径 $p = p' \sin^2\alpha$ 以及顶点 $\mathrm{K}$ 相对 $\mathrm{A}$ 的坐标位移：
@@ -166,11 +156,6 @@
 \end{equation*}
 因为 $\gseg{ZO} \parallel \gseg{A\Delta}$，由命题 12\apollref{I.12}可知，$\gseg{AB}$ 正是横边，而 $\gseg{B\Gamma}$ 正是所求双曲线的直边。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop54}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 54 辅助圆的尺规作法（{\sffamily Heib.\,II,\,274--279}）\boxid{Eut.I.54}]
 \heibtag{II, 274--279}\textbf{对“在竖直平面内过 $\gseg{AB}$ 作圆 $\mathrm{AEBZ}$，使其直径被 $\gseg{AB}$ 分割的两段之比不大于 $\gseg{AB}:\gseg{B\Gamma}$”（Heib.\,I,\,166, 24--168, 2）的补作}：
@@ -244,11 +229,6 @@
 \end{equation*}
 根据第 50 题所证定理\apollref{I.50}，以 $\gseg{AB}$ 为新直径时的直边正是 $\gseg{A\Gamma}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop55}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 55 半圆斜截引理的尺规作法（{\sffamily Heib.\,II,\,278--281}）\boxid{Eut.I.55}]
 \heibtag{II, 278--281}\textbf{对“在以 $\gseg{A\Delta}$ 为直径的半圆 $\mathrm{AZ}\Delta$ 中作 $\gseg{ZH} \parallel \gseg{A\Theta}$，使 $\gsq{ZH} : \grect{\Delta H}{HA} = \gseg{\Gamma A} : 2\gseg{A\Delta}$”（Heib.\,I,\,172, 8--12）的补作}：
@@ -330,11 +310,6 @@
 由命题 13\apollref{I.13}可知，此椭圆的直边恰好就是给定线段 $\gseg{A\Gamma}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop56}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 任意弓形都可截出同一长轴椭圆]
 在命题 I.56 中，给定椭圆长轴 $2a = \gseg{AB}$ 与直边 $p = \gseg{A\Gamma} < 2a$，那么短轴 $2b = \sqrt{2ap} < 2a$。令人拍案的是，竖直平面内建在 $\gseg{AB}$ 上的圆弧弓形 $\mathrm{A}\Delta\mathrm{B}$ 的半径完全可以自由选取（只要足够容纳弦 $\gseg{AB}$ 即可），不同半径对应不同顶角的直圆锥，截出的却全都是同一个给定长短轴的椭圆！
 \end{modernnote}
@@ -389,11 +364,6 @@
 从而由命题 21\apollref{I.21}立即得到 $\gseg{A\Gamma}$ 正是相对于直径 $\gseg{AB}$ 的直边。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop57}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 椭圆两主轴的互易对称]
 如果给定短轴 $2b = \gseg{AB}$ 与其对应通径 $p_b = \frac{2a^2}{b} = \gseg{A\Gamma} > 2b$，那么长轴长度即为 $\gseg{EZ} = \sqrt{2b \cdot p_b} = 2a$，长轴对应的新通径为 $\gseg{ZH} = 2a \cdot \frac{2b}{p_b} = \frac{2b^2}{a} = p_a < 2a$。命题 I.57 优雅地把短轴情形直接规约为长轴情形（I.56）；而当 $\gseg{AB} = \gseg{A\Gamma}$ 时，曲线显然就是以 $\gseg{AB}$ 为直径的圆。
 \end{modernnote}
@@ -446,11 +416,6 @@
 \end{equation*}
 再由 $\gseg{\Theta\Xi N} \parallel \gseg{AZ}$ 及 $\gseg{ZH} \parallel \gseg{A\Delta}$，由相似三角形\euclidref{VI.4}得 $\gseg{ZH} : \gseg{HA} = \gseg{\Xi A} : \gseg{AN}$，于是 $\gseg{\Gamma A} : 2\gseg{A\Delta} = \gseg{\Xi A} : \gseg{AN}$。根据第 50 题所证定理\apollref{I.50}，给定线段 $\gseg{A\Gamma}$ 正是以 $\gseg{AB}$ 为直径时的直边。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop58}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 58 半圆内弦引理的尺规作法（{\sffamily Heib.\,II,\,280--283}）\boxid{Eut.I.58}]
 \heibtag{II, 280--283}\textbf{对“在以 $\gseg{AE}$ 为直径的半圆 $\mathrm{AEZ}$ 中作 $\gseg{ZH} \parallel \gseg{A\Delta}$，使 $\gsq{ZH} : \grect{AH}{HE} = \gseg{\Gamma A} : 2\gseg{AE}$”（Heib.\,I,\,182, 19--22）的补作}：
@@ -510,13 +475,8 @@
 
 其次，过另一端点 $\mathrm{E}$ 作 $\gseg{EK} \perp \gseg{BE}$，取 $\gseg{EK} = \gseg{B\Theta}$，并完全同理按命题 54--55\apollref{I.54, I.55}作出另一条双曲线 $\Delta\mathrm{EZ}$，使其横直径为 $\gseg{BE}$、特征图形直边为 $\gseg{EK}$，且纵坐标线按与角 $\mathrm{H}$ 相邻互补的角（\greek{ἐν τῇ ἐφεξῆς γωνίᾳ τῇ Η}）\heibnote{Heiberg I, p.\,186 校勘注：第 18 行“\greek{ἐφεξῆς}”（邻补角）被 Halley 误删；Heiberg 保留手稿原文——因为两支双曲线背向延伸，如果要在同一直线上保持两支的纵坐标线彼此平行，右支纵坐标线与射线 $\gseg{BE}$ 延长线所成角恰与左支纵坐标线与 $\gseg{EB}$ 延长线所成角互为邻补角！}引向 $\gseg{BE}$ 的延长线。
 
-由此显然可见：两支截线 $\mathrm{B},\mathrm{E}$ 正是共享同一横直径 $\gseg{BE}$、且两直边相等的对置截线\erratanote{按第一卷定义，对置截线本应是“同一个平面同时截同一对顶双圆锥面”所得的两支；此处命题 I.59 直接分别构造两支共享横边与直边的平面双曲线，并未重新验证它们可由同一三维双圆锥一刀截出（不过由命题 I.14 与命题 I.54--55 的解析唯一性可知，二者必然重合于同一双圆锥截面）。第三阶段 Lean 4 形式化时宜显式补全“同参数对置截线可由同一双圆锥面截出”的桥接引理。}。
+由此显然可见：两支截线 $\mathrm{B},\mathrm{E}$ 正是共享同一横直径 $\gseg{BE}$、且两直边相等的对置截线\transnote{按第一卷定义，对置截线本应是“同一个平面同时截同一对顶双圆锥面”所得的两支；此处命题 I.59 直接分别构造两支共享横边与直边的平面双曲线，并未重新验证它们可由同一三维双圆锥一刀截出（不过由命题 I.14 与命题 I.54--55 的解析唯一性可知，二者必然重合于同一双圆锥截面）。}。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop59}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 邻补角与两支纵坐标平行性]
 Heiberg 保留“邻补角（\greek{ἐφεξῆς}）”一词的精微之处在于：如果左支的纵坐标方向与向左射线 $\gseg{EB}$ 成锐角 $\mathrm{H}$，那么同一组平行线与向右射线 $\gseg{BE}$ 所成的角恰好是 $180^\circ - \mathrm{H}$（邻补角）。这样两支的纵坐标线才共享同一斜率方向，从而构成真正中心对称的对置截线。
@@ -559,11 +519,6 @@ Heiberg 保留“邻补角（\greek{ἐφεξῆς}）”一词的精微之处�
 \heibergpage{I, 190--191}%
 \textbf{【终结命名】} 这样的四支截线称为\textbf{共轭截线}（\greek{συζυγεῖς}）\heibnote{Heiberg I, p.\,190 校勘注：主手稿 V 末尾题记作“\greek{Ἀπολλωνίου κωνικῶν αʹ}”（阿波罗尼奥斯《圆锥曲线论》第一卷终）。}。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop60}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何与解析旁注 · 共轭双曲线对偶家族]
 在斜坐标系（以互相平分的 $\gseg{A\Gamma}=2a$ 与 $\gseg{\Delta E}=2b$ 为坐标轴，中心在 $\mathrm{B}$）下，命题 I.60 构造的四支共轭截线正是满足同一双渐近线框架的两对共轭双曲线：

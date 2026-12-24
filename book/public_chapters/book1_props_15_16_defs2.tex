@@ -102,11 +102,6 @@
 由分比性质\euclidref{V.17}得 $\gseg{X\Xi} : \gseg{\Xi A} = \gseg{X\Xi} : \gseg{XB}$，从而 $\gseg{A\Xi} = \gseg{XB}$\euclidref{V.9}。又已知 $\gseg{A\Gamma} = \gseg{\Gamma B}$，\heibergpage{I, 64--65}相减就得到余段 $\gseg{\Xi\Gamma} = \gseg{\Gamma X}$，所以 $\gseg{H\Theta} = \gseg{\Theta\Phi}$\euclidref{I.34}。因此，$\gseg{\Theta H}$ 延长至截线另一侧时被 $\gseg{\Delta\Theta}$ 平分。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop15}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何与解析旁注 · 椭圆共轭直径的完全对称性]
 设原直径 $\gseg{AB} = 2a$，过中点 $\Gamma$ 的纵坐标全弦 $\gseg{\Delta E} = 2b$（斜坐标系下的共轭径）。在原坐标 $(x,y)$（以 $\Gamma$ 为原点，$x$ 沿 $\gseg{AB}$，$y$ 沿 $\gseg{\Delta E}$）下，椭圆方程为 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$。命题 I.15 令人惊叹地完全不用代数就证明了：如果互换角色，以 $\gseg{\Delta E} = 2b$ 为新直径，令其直边为第三比例项 $p' = \gseg{\Delta Z} = \dfrac{(2a)^2}{2b} = \dfrac{2a^2}{b}$，那么平行于 $\gseg{AB}$ 的弦全被 $\gseg{\Delta E}$ 平分，且满足完全对称的椭圆特征关系
 \[
@@ -165,11 +160,6 @@
 \end{equation*}
 既然前文已证 $\grect{MK}{KA} = \grect{N\Lambda}{\Lambda B}$，因此必有 $\grect{BK}{KA} = \grect{A\Lambda}{\Lambda B}$，由此推出 $\gseg{AK} = \gseg{\Lambda B}$。又已知 $\gseg{A\Gamma} = \gseg{\Gamma B}$，相加就得到全段 $\gseg{K\Gamma} = \gseg{\Gamma\Lambda}$，从而 $\gseg{H\Xi} = \gseg{\Xi\Theta}$\euclidref{I.34}。因此，平行于 $\gseg{AB}$ 的弦 $\gseg{H\Theta}$ 被 $\gseg{\Xi\Gamma\Delta}$ 平分；于是 $\gseg{\Xi\Gamma\Delta}$ 也是一条直径，且与直径 $\gseg{AB}$ 共轭\apollref{I.Def5, I.Def6}。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop16}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 16 的比例补证与作图体例（{\sffamily Heib.\,II,\,224--225}）\boxid{Eut.I.16}]
 \heibtag{II, 224--225}\textbf{一、由 $\grect{BK}{KA} = \grect{A\Lambda}{\Lambda B}$ 推出 $\gseg{KA} = \gseg{B\Lambda}$}\quad 由两矩形相等化为比例\euclidref{VI.16}得 $\gseg{KB} : \gseg{A\Lambda} = \gseg{\Lambda B} : \gseg{AK}$；更比\euclidref{V.16}得 $\gseg{KB} : \gseg{B\Lambda} = \gseg{\Lambda A} : \gseg{AK}$；再合比\euclidref{V.18}得

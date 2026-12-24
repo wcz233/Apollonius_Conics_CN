@@ -45,10 +45,6 @@
 这是不可能的。因此 $\mathrm{E}$ 与 $\mathrm{K}$ 不相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop44}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -80,10 +76,6 @@
 因此直线 $\gseg{A\Gamma},\gseg{B\Gamma}$ 仅在一点 $\Gamma$ 与截线 $\Gamma$ 相交，而与截线 $\Delta$ 全然不相交；由此截线 $\Delta$ 必完全位于 $\gang{E\Gamma Z}$ 内部。因此截线 $\Delta$ 必不与 $\gseg{AB},\Gamma$ 相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop45}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -135,10 +127,6 @@
 由此推得 $\grect{OP}{P\Gamma} = \grect{\Xi P}{P\Gamma}$\euclidref{V.9}，这是不可能的。因此 $\gseg{\Delta EK}$ 与 $\gseg{\Delta EZ}$ 相交不多于一点。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop46}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -170,10 +158,6 @@
 再者，因为 $\gseg{AB\Gamma}$ 为双曲线，直线 $\gseg{AB}$ 与 $\gseg{\Gamma Z}$ 相交，且交点 $\mathrm{A},\mathrm{B}$ 不夹住交点 $\Gamma$，所以点 $\mathrm{Z}$ 位于截线 $\gseg{AB\Gamma}$ 的两条渐近线之间。\heibnote{Heiberg II, p.\,75 脚注 1：此处传本证明与命题 IV.43 存在完全相同的逻辑瑕疵，且梵蒂冈手抄本 V 的插图同样未经证明就把 $\Gamma,\mathrm{Z},\Delta$ 绘作同一直线。可仿照欧托基奥斯古注 \apollref{Eut.IV.43} 的渐近线楔形分离法予以严格补正。}而 $\Delta$ 是它的另一支截线，所以从 $\Delta$ 连向 $\mathrm{Z}$ 的直线必落入 $\gang{AZ\Gamma}$ 内部；这是荒谬的，因为该直线同时构成 $\gang{BZ\Delta}$ 的一边。因此 $\gseg{\Gamma E}$ 不与 $\gseg{AB\Gamma},\Delta$ 中的任一支相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop47}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -213,10 +197,6 @@
 这是不可能的。因此另一支截线必不相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop48}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -267,10 +247,6 @@
 由此得 $\grect{\Delta N}{N\Gamma} = \grect{BN}{N\Gamma}$\euclidref{V.9}，这是不可能的。因此另一支截线与相对一支相交不多于一点。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop49}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -319,10 +295,6 @@
 由此得 $\grect{HP}{P\Theta} = \grect{ZP}{P\Theta}$\euclidref{V.9}，这是不可能的。因此 $\gseg{E\Delta Z}$ 与 $\gseg{E\Delta H}$ 相交不多于两点。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop50}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -351,11 +323,6 @@
 
 如果可能，设它与 $\mathrm{A}$ 相交于 $\Delta$，并从 $\mathrm{A},\mathrm{B}$ 作两截线的公切线；它们必在截线 $\gseg{AB}$ 的两条渐近线内部彼此相交\apollref{II.25}。设交于 $\Gamma$，并连接 $\gseg{\Gamma\Delta}$。于是 $\gseg{\Gamma\Delta}$ 必位于 $\gseg{A\Gamma},\gseg{\Gamma B}$ 之间的区域内（的对顶角中）；但同时它又必落在 $\gseg{B\Gamma},\gseg{\Gamma Z}$ 之间，\heibnote{Heiberg II, p.\,83 脚注 1：因为根据 \apollref{II.33}，切线 $\gseg{\Gamma B}$ 不与另一支截线 $\gseg{A\Delta}$ 相交，也就是说它必落在与 $\gseg{A\Delta}$ 相交的直线 $\gseg{\Delta\Gamma}$ 的外侧。}这是荒谬的。因此 $\mathrm{E}$ 不与 $\mathrm{A},\mathrm{B}$ 相交。
 \end{apollproof}
-
-\leanref{Apollonius.Book4.Prop51}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 命题 51 的切线楔形别证暨卷 IV 古注终篇（{\sffamily Heib.\,II,\,358--361}）\boxid{Eut.IV.51}]
 \heibtag{II, 358--361}\textbf{【命题 IV.51 别证（\greek{Ἄλλως τὸ να΄}）】}我断言：截线 $\mathrm{E}$ 不与 $\mathrm{A},\mathrm{B}$ 中的任一支相交。
@@ -399,10 +366,6 @@
 如果可能，设它们另交于点 $\mathrm{E}$。因为一条双曲线在 $\Delta$ 点切于对置截线的一支且在 $\mathrm{E}$ 点与之相交，所以根据命题 49（\apollref{IV.49}），左支 $\gseg{AB}$ 与 $\gseg{A\Gamma}$ 相交不多于一点（即仅相切于 $\mathrm{A}$）。从 $\mathrm{A},\Delta$ 作两截线的公切线 $\gseg{A\Theta},\gseg{\Theta\Delta}$，连接 $\gseg{A\Delta}$，并过 $\mathrm{E}$ 作直线 $\gseg{EB\Gamma}$ 平行于 $\gseg{A\Delta}$；再从 $\Theta$ 作对置截线的第二直径 $\gseg{\Theta K\Lambda}$，\heibnote{Heiberg II, p.\,85 脚注 1：此处原文次序写作 $\gseg{\Theta K\Lambda}$，按图面顺序应如 Commandino 所改作 $\gseg{\Theta\Lambda K}$，或如 Halley 那样调整插图（手抄本原图中 $\Gamma,\mathrm{B}$ 也互换）；Heiberg 并指出全段证明的表述略嫌粗疏。}于是该直径将 $\gseg{A\Delta}$ 二等分于 $\mathrm{K}$\apollref{II.39}。由此根据卷 I 定义 4\apollref{I.Def4}，$\gseg{EB}$ 与 $\gseg{E\Gamma}$ 都在 $\Lambda$ 点被二等分，从而 $\gseg{B\Lambda} = \gseg{\Lambda\Gamma}$，这是不可能的。因此两对对置截线不在其他任何点处相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop52}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -440,10 +403,6 @@
 这是不可能的。因此 $\mathrm{Z}$ 不与 $\mathrm{E}$ 相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop53}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -473,10 +432,6 @@
 从 $\mathrm{A}$ 作两截线的公切线 $\gseg{A\Gamma}$。根据卷 II 命题 33\apollref{II.33}，就截线 $\gseg{A\Delta}$ 而言，$\gseg{A\Gamma}$ 不与 $\mathrm{Z}$ 相交；就截线 $\mathrm{A}$ 而言，$\gseg{A\Gamma}$ 不与 $\mathrm{B}$ 相交。因此 $\gseg{A\Gamma}$ 必落在截线 $\mathrm{B}$ 与 $\mathrm{Z}$ 之间，从而显而易见，$\mathrm{B}$ 与 $\mathrm{Z}$ 不相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop54}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -542,10 +497,6 @@
 既然在一切可设想的分配情形下，所提出的命题都成立，因此一对对置截线与另一对对置截线相交，交点不多于四个。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop55}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -607,10 +558,6 @@
 因此，在一切可设想的分配情形下，所求证的命题都由已经证明的各定理显而易见。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop56}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -674,10 +621,6 @@
 至此，《圆锥曲线论》以古希腊语原典存世并附有欧托基奥斯古注的前四卷“基础纲要”（\greek{στοιχειώδης ἀγωγή}，共 $60+53+56+57 = 226$ 条命题）已全部译完。从第五卷起，本书将进入仅凭九世纪阿拉伯语译本（希拉勒·希姆西与萨比特·伊本·库拉译本，据 Halley 1710 公有领域拉丁文译本与手稿对校）传世的高阶专题三卷：卷 V（极大极小线段、法线与渐屈线）、卷 VI（圆锥截线的相等、相似与圆锥截构）与卷 VII（共轭直径的极值不等式与限定条件）。
 \end{modernnote}
 
-\leanref{Apollonius.Book4.Prop57}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 \medskip

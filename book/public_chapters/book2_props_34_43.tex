@@ -33,11 +33,6 @@
 如果可能，设过 $\mathrm{A}$ 的某条不同直线 $\gseg{A\Theta K}$（交支 $\mathrm{B}$ 于 $\Theta$、交 $\gseg{EZ}$ 于 $\mathrm{K}$）是对置截线的直径。根据命题 31\apollref{II.31}，在 $\Theta$ 处与支 $\mathrm{B}$ 相切的直线必平行于 $\gseg{\Gamma\Delta}$；但已知 $\gseg{\Gamma\Delta} \parallel \gseg{EZ}$，所以 $\Theta$ 处的切线也平行于 $\gseg{EZ}$\euclidref{I.30}。由此直径 $\gseg{A\Theta}$ 必平分弦 $\gseg{EZ}$\apollref{I.47}，即 $\gseg{EK} = \gseg{KZ}$；然而这是不可能的，因为已知 $\gseg{EH} = \gseg{HZ}$。所以 $\gseg{A\Theta}$ 不可能是对置截线的直径，必是 $\gseg{AB}$（即 $\gseg{AH}$）。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop34}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 命题 II.7 的对置截线推广]
 命题 II.34--36 依次把单支截线的直径判定定理 II.7、II.5、II.28 全面推广到跨越两支的对置截线上。
 \end{modernnote}
@@ -70,11 +65,6 @@
 如果可能，设弦 $\gseg{\Delta Z}$（交直径于 $\mathrm{H}$）平行于 $\mathrm{A}$ 处的切线；根据卷 I 命题 48\apollref{I.48}（即 $\mathrm{A}$ 与 $\mathrm{B}$ 处切线平行，所以直径 $\gseg{AB}$ 平分所有平行于 $\mathrm{A}$ 处切线的弦），必有 $\gseg{\Delta H} = \gseg{HZ}$。但已知又有 $\gseg{\Delta E} = \gseg{E\Gamma}$，由此得到 $\gseg{\Gamma Z} \parallel \gseg{EH}$\euclidref{VI.2}；然而这是不可能的，因为割线 $\gseg{\Gamma Z}$ 延长后必与直径 $\gseg{EH}$ 相交\apollref{I.22}。所以 $\gseg{\Delta Z}$ 不可能平行于 $\mathrm{A}$ 处的切线，除 $\gseg{\Gamma\Delta}$ 之外也没有任何其他直线与之平行。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop35}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 跨越两支的唯一纵坐标方向]
 由 II.31（过心直径两端点切线平行）与 II.5，本命题也可以立即归约；阿波罗尼奥斯这里直接复用 II.5 的经典三角形中位线归谬法，风格高度统一。
 \end{modernnote}
@@ -105,11 +95,6 @@
 
 如果不然，设过 $\mathrm{H}$ 的某条不同直线 $\gseg{HK}$（交支 $\mathrm{A}$ 于 $\mathrm{A}$、交 $\gseg{EZ}$ 于 $\mathrm{K}$）是对置截线的直径。根据命题 5\apollref{II.5}，在 $\mathrm{A}$ 处与支 $\mathrm{A}$ 相切的直线平行于 $\gseg{\Gamma\Delta}$；又因 $\gseg{\Gamma\Delta} \parallel \gseg{EZ}$，所以该切线也平行于 $\gseg{EZ}$\euclidref{I.30}。于是根据卷 I 命题 48\apollref{I.48}，直径 $\gseg{HK}$ 必平分弦 $\gseg{EZ}$，即 $\gseg{EK} = \gseg{KZ}$；\heibergpage{I, 254--255}但这与已知 $\gseg{E\Theta} = \gseg{\Theta Z}$ 相矛盾！所以 $\gseg{HK}$ 不是直径，$\gseg{H\Theta}$ 必是对置截线的直径。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop36}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 命题 II.28 的双支对应]
 将 II.28 与 II.36 合观：无论两条平行弦落在同一支截线上，还是分居对置两支，它们的中点连线总是直径！
@@ -144,11 +129,6 @@
 由此可知，横直径 $\gseg{AB}$ 平分支 $\mathrm{A}$ 中的弦 $\gseg{\Gamma Z}$，所以在顶点 $\mathrm{A}$ 处与支 $\mathrm{A}$ 相切的直线平行于 $\gseg{\Gamma Z}$\apollref{II.5}，从而也平行于 $\gseg{EX}$\euclidref{I.30}！根据卷 I 命题 16\apollref{I.16}，直线 $\gseg{EX}$ 与 $\gseg{AB}$ 正是对置截线的一对共轭直径（$\gseg{EX}$ 平分一切平行于 $\gseg{AB}$ 的跨支弦，就是直直径；$\gseg{AB}$ 平分一切平行于 $\gseg{EX}$ 的单支弦，就是横直径）。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop37}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 卷 I 定义 5 中“直直径”的完整呼应]
 回顾第一卷第一组定义 5：阿波罗尼奥斯定义位于两支之间的“直直径（\greek{ὀρθία διάμετρος}）”平分所有夹在两支之间的平行跨支弦。本命题极其优雅地利用中心对称点 $\mathrm{Z}$ 把跨支弦 $\gseg{\Gamma\Delta}$ 转化为了支 $\mathrm{A}$ 内部的单支弦 $\gseg{\Gamma Z}$，一步打通了“跨支弦中点”与“共轭横直径”之间的桥梁！
 \end{modernnote}
@@ -178,15 +158,10 @@
 \heibergpage{I, 256--257}%
 设对置截线为 $\mathrm{A},\mathrm{B}$，两条相交直线 $\gseg{\Gamma X},\gseg{X\Delta}$ 分别在 $\Gamma,\Delta$ 处与两支相切；连接 $\gseg{\Gamma\Delta}$ 并平分于 $\mathrm{E}$，再连接 $\gseg{EX}$。我要证明：$\gseg{EX}$ 是对置截线的直直径，而过中心平行于 $\gseg{\Gamma\Delta}$ 所引的直线是与它共轭的横直径。
 
-如果可能，设过 $\mathrm{E}$ 的某条异于 $\gseg{EX}$ 的直线 $\gseg{EZ}$ 是平分 $\gseg{\Gamma\Delta}$ 的直直径；由于 $\gseg{EZ}$ 与 $\gseg{EX}$ 不同，切线 $\gseg{\Delta X}$（或 $\gseg{\Gamma X}$）延长后必与 $\gseg{EZ}$ 相交于某一点 $\mathrm{Z}$\erratanote{此处原文以“$\gseg{\Delta X}$ 必与 $\gseg{EZ}$ 交于某点 $\mathrm{Z}$”直接进入反证（如果 $\gseg{EZ}\parallel\gseg{\Delta X}$，那么 $\gseg{EZ}$ 必与另一切线 $\gseg{\Gamma X}$ 相交，对偶处理即可；且无论 $\mathrm{Z}$ 落在 $\Delta$ 与 $\mathrm{X}$ 之间还是 $\mathrm{X}$ 之外，连接 $\gseg{\Gamma Z}$ 始终穿过支 $\mathrm{A}$ 另一侧）。第三阶段 Lean 4 形式化时宜补全分情况对称性。}。连接 $\gseg{\Gamma Z}$；因为 $\gseg{\Gamma X}$ 是支 $\mathrm{A}$ 的切线而 $\mathrm{Z}$ 不在 $\gseg{\Gamma X}$ 上，所以 $\gseg{\Gamma Z}$ 必割切支 $\mathrm{A}$\apollref{I.32}。设交支 $\mathrm{A}$ 于 $\mathrm{A}$，过 $\mathrm{A}$ 作 $\gseg{AB} \parallel \gseg{\Gamma\Delta}$（交 $\gseg{EZ}$ 于 $\mathrm{H}$、交 $\gseg{\Delta Z}$ 于 $\mathrm{K}$、交支 $\mathrm{B}$ 于 $\mathrm{B}$）。
+如果可能，设过 $\mathrm{E}$ 的某条异于 $\gseg{EX}$ 的直线 $\gseg{EZ}$ 是平分 $\gseg{\Gamma\Delta}$ 的直直径；由于 $\gseg{EZ}$ 与 $\gseg{EX}$ 不同，切线 $\gseg{\Delta X}$（或 $\gseg{\Gamma X}$）延长后必与 $\gseg{EZ}$ 相交于某一点 $\mathrm{Z}$\transnote{此处原文以“$\gseg{\Delta X}$ 必与 $\gseg{EZ}$ 交于某点 $\mathrm{Z}$”直接进入反证（如果 $\gseg{EZ}\parallel\gseg{\Delta X}$，那么 $\gseg{EZ}$ 必与另一切线 $\gseg{\Gamma X}$ 相交，对偶处理即可；且无论 $\mathrm{Z}$ 落在 $\Delta$ 与 $\mathrm{X}$ 之间还是 $\mathrm{X}$ 之外，连接 $\gseg{\Gamma Z}$ 始终穿过支 $\mathrm{A}$ 另一侧）。}。连接 $\gseg{\Gamma Z}$；因为 $\gseg{\Gamma X}$ 是支 $\mathrm{A}$ 的切线而 $\mathrm{Z}$ 不在 $\gseg{\Gamma X}$ 上，所以 $\gseg{\Gamma Z}$ 必割切支 $\mathrm{A}$\apollref{I.32}。设交支 $\mathrm{A}$ 于 $\mathrm{A}$，过 $\mathrm{A}$ 作 $\gseg{AB} \parallel \gseg{\Gamma\Delta}$（交 $\gseg{EZ}$ 于 $\mathrm{H}$、交 $\gseg{\Delta Z}$ 于 $\mathrm{K}$、交支 $\mathrm{B}$ 于 $\mathrm{B}$）。
 
 既然 $\gseg{EZ}$ 被假定为平分 $\gseg{\Gamma\Delta}$ 的直直径，它就必平分一切平行于 $\gseg{\Gamma\Delta}$ 的跨支弦\apollref{I.Def5}，从而 $\gseg{AH} = \gseg{HB}$。另一方面，在 $\gtri{\Gamma Z\Delta}$ 中，因为 $\gseg{\Gamma E} = \gseg{E\Delta}$ 且 $\gseg{AK} \parallel \gseg{\Gamma\Delta}$，由平行线分线段成比例\euclidref{VI.4}得到 $\gseg{AH} = \gseg{HK}$！于是 $\gseg{HK} = \gseg{HB}$，而 $\mathrm{K}$ 落在切线 $\gseg{\Delta Z}$ 上、$\mathrm{B}$ 落在支 $\mathrm{B}$ 上，不可能重合，矛盾！所以 $\gseg{EZ}$ 不可能是直直径，唯有 $\gseg{EX}$ 是直直径（进而由命题 37\apollref{II.37}，过中心平行于 $\gseg{\Gamma\Delta}$ 的直线是与它共轭的横直径）。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop38}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 命题 II.29 的对置双支对应]
 对比命题 II.29 与 II.38：当两条切线切于\textbf{同一支}截线时，交点与切点弦中点的连线是\textbf{横直径}（II.29）；当两条切线分别切于\textbf{对置两支}截线时，交点与切点弦中点的连线是\textbf{直直径}（II.38）！在射影观点下，两者完全统一为“极点与中心连线共轭于极线方向”。
@@ -219,11 +194,6 @@
 
 如果不然，平分 $\gseg{\Gamma\Delta}$ 于另一点 $\mathrm{H}$，并连接 $\gseg{HE}$。根据前题\apollref{II.38}，$\gseg{HE}$ 必是对置截线的直直径\heibnote{Heiberg I, p.\,258 校勘注：第 4 行“\greek{ἡ ΗΕ}”为主手稿 V 脱文，手稿 p 校补；第 7 行“\greek{οὐκ ἄρα ἄνισός}”也是主手稿 V 脱文，Heiberg 校补。}；但已知 $\gseg{EZ}$ 也是直径，因此两直径的交点 $\mathrm{E}$ 必是对置截线的中心！然而这意味着两切线的交点 $\mathrm{E}$ 落在了中心上，这与命题 32\apollref{II.32}（交点必严格落在邻补角内部）相矛盾！所以 $\gseg{\Gamma Z}$ 与 $\gseg{Z\Delta}$ 不可能不等，必有 $\gseg{\Gamma Z} = \gseg{Z\Delta}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop39}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 命题 II.30 的对置双支对应]
 正如命题 II.30 借助命题 II.25 排除了交点落在中心的可能，本命题则借助命题 II.32 排除了跨支两切线交点落在中心的可能，前后呼应，严密对称。
@@ -259,11 +229,6 @@
 
 反过来，因为 $\gseg{ZE}$ 同样是按序引向第二直径 $\gseg{\Theta E}$ 的纵坐标线，且 $\grect{EX}{X\Theta}$ 仍等于第二半直径的平方，所以连接 $\gseg{Z\Theta}$ 后，由卷 I 命题 38 的逆定理\apollref{I.38}可知，$\gseg{Z\Theta}$ 必在 $\mathrm{Z}$ 处与支 $\mathrm{A}$ 相切！出于完全相同的理由，$\gseg{H\Theta}$ 也必在 $\mathrm{H}$ 处与支 $\mathrm{B}$ 相切。因此 $\gseg{Z\Theta},\gseg{\Theta H}$ 分别与对置截线 $\mathrm{A},\mathrm{B}$ 相切。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop40}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何与解析旁注 · 极点极线对偶律（拉伊尔定理的古典前身）]
 命题 II.40 在射影几何中正是\textbf{极点—极线互反定理（La Hire 定理）}的璀璨特例！
@@ -304,11 +269,6 @@
 出于完全相同的理由，过 $\mathrm{X}$ 作 $\gseg{\Theta XK} \parallel \gseg{A\Delta}$，那么在 $\Theta$ 处与支 $\mathrm{A}$ 相切的直线也平行于 $\gseg{EX}$。由此推出，$\mathrm{Z}$ 处的切线与 $\Theta$ 处的切线彼此平行\euclidref{I.30}！\heibergpage{I, 262--263}然而这是荒谬的：因为 $\gseg{\Theta Z}$ 不经过中心 $\mathrm{X}$，根据命题 31\apollref{II.31}，这两条切线必相交！所以不过中心的 $\gseg{\Gamma B},\gseg{A\Delta}$ 不可能互相平分。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop41}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 命题 II.26 的对置双支推广]
 如果 $\gseg{\Gamma B}$ 与 $\gseg{A\Delta}$ 互相平分于非中心点 $\mathrm{E}$，那么直线 $\gseg{EX}$ 将被迫同时共轭于两个不同方向 $\gseg{HXZ}$ 与 $\gseg{\Theta XK}$，立刻导出两条非对径点的切线平行的矛盾！
 \end{modernnote}
@@ -342,11 +302,6 @@
 然而这是不可能的：因为根据命题 19\apollref{II.19}，$\Gamma$ 处的切线必截割 $\mathrm{A},\mathrm{B}$ 两支，而 $\mathrm{A}$ 处的切线必截割 $\Delta,\Gamma$ 两支，两者必然相交（且交点显然落在角 $\gang{AX\Gamma}$ 所在区域内\apollref{II.21}）。所以不过中心的 $\gseg{EZ},\gseg{H\Theta}$ 不可能互相平分。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop42}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 中心唯一性的全谱系闭合]
 至此，命题 II.26（椭圆/圆）、II.41（对置截线）与 II.42（共轭对置截线）联手证明了有心二次曲线中“两条相交弦互相平分 $\iff$ 交点必为唯一中心”的完整几何判据。
 \end{modernnote}
@@ -378,11 +333,6 @@
 
 因为 $\gseg{AX}$ 是平分弦 $\gseg{EZ}$ 的直径，所以在 $\mathrm{A}$ 处与支 $\mathrm{A}$ 相切的直线平行于 $\gseg{EZ}$\apollref{II.5}，从而也平行于 $\gseg{\Gamma X}$\euclidref{I.30}。既然这是共轭对置截线，在支 $\mathrm{A}$ 的点 $\mathrm{A}$ 处作有切线，且从中心 $\mathrm{X}$ 一条直线 $\gseg{XA}$ 连向切点 $\mathrm{A}$、另一条直线 $\gseg{\Gamma X}$ 平行于切线，那么根据前文命题 20\apollref{II.20}，$\gseg{XA}$ 与 $\gseg{\Gamma X}$ 必互为共轭直径\heibnote{Heiberg I, p.\,264 校勘注：第 18 行主手稿 V 误将 $\gseg{XA}$ 抄作 $\gseg{\Gamma A}$，Halley 校订为 $\gseg{XA}$。}。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop43}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 命题 II.37 与 II.43 的双璧完结]
 至此，卷 II 前半段的理论定理告一段落；从下一命题 II.44 起至卷末 II.53，阿波罗尼奥斯转入全卷压轴的十道\textbf{综合几何作图题与配套定理}（包含八道作图题 \greek{προβλήματα} 以及 II.48、II.52 两道配套定理），以纯分析（\greek{ἀνάλυσις}）与综合（\greek{σύνθεσις}）的双段体例，依次解决寻找直径、中心、轴以及按给定点或给定角度作切线的全部构造难题！

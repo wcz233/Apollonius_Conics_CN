@@ -140,11 +140,6 @@
 由于夹直角的两边对应成比例，所以 $\gang{\Gamma\Delta E}=\gang{ZH\Theta}$\euclidref{VI.6}。因此，切线 $\gseg{\Gamma\Delta}$ 即为所求。
 \end{apollproof}
 
-\leanref{Apollonius.Book2.Prop50}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 切线斜率与中心射线斜率的共轭乘积关系]
 命题 II.50 本质上是利用中心圆锥曲线中“切线斜率 $m_{\mathrm{tan}}$ 与过切点直径斜率 $m_{\mathrm{rad}}$ 的乘积为常数”这一核心性质（I.37）：
 \begin{itemize}
@@ -243,11 +238,6 @@
 
 \textbf{【等轴特例】}如果横边与直边之比为相等之比（即横边等于直边），那么 $\gseg{K\Lambda}$ 与圆 $\gseg{ZK\Theta}$ 相切\euclidref{III.16}，且从圆心 $\mathrm{N}$ 连至 $\mathrm{K}$ 的直线平行于 $\gseg{Z\Theta}$；此时该直线同样完成本作图题。\heibnote{Heiberg I, p.\,303 校勘注：主手稿 V 除正文所绘情形（横边大于直边）外，还另附有两幅圆弓形附图：一幅令点 $\Pi$ 与圆心 $\mathrm{N}$ 重合，旁注“两轴边相等之时（\greek{ἐπὶ ἰσότητος δύο πλευρῶν}）”；另一幅令点 $\Pi$ 落在 $\mathrm{N}$ 的上方，旁注“直边大于横边之时（\greek{ὅταν ᾖ μείζων ἡ ὀρθία πλευρά}）”，此时点 $\mathrm{M}$ 位于 $\mathrm{K}$ 的下方。}
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop51}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 为何双曲线夹角可取遍 $(0, \frac{\pi}{2})$ 而椭圆有下界？]
 设双曲线 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ 上点 $\Gamma(a\cosh t, b\sinh t)$（$t>0$），过 $\Gamma$ 的直径向量为 $(a\cosh t, b\sinh t)$，切线方向向量为 $(a\sinh t, b\cosh t)$。两者所夹锐角 $\Omega(t)$ 满足
@@ -358,11 +348,6 @@
 \]
 综上所述，无论何种情形，$\gang{\Lambda Z\Theta}$ 都绝不小于 $\gang{\Lambda\Gamma\Theta}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop52}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 等共轭直径与椭圆最小共轭角]
 设椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$（$a>b$），切点 $\mathrm{Z}(a\cos\theta,b\sin\theta)$。过 $\mathrm{Z}$ 的直径与切线（即共轭直径方向）所夹锐角 $\varphi(\theta)$ 满足
@@ -477,11 +462,6 @@
 
 这样就作出了椭圆的切线 $\gseg{H\Theta}$，使其与过切点所引直径 $\gseg{KE}$ 构成角 $\gang{HKE}$ 等于给定锐角 $\Upsilon$。
 \end{apollproof}
-
-\leanref{Apollonius.Book2.Prop53}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[第二卷卷尾题记与全卷逻辑收束]
 主手稿 V 在命题 II.53 末页（fol.\,92v，第二手）附有如下卷尾题记：\greek{ἐνταῦθα δοκεῖ εἶναι τέλος τοῦ δευτέρου τῶν κωνικῶν Ἀπολλωνίου}（“此处似为阿波罗尼奥斯《圆锥曲线论》第二卷的终结”；Heiberg I, p.\,317 校勘注）。欧托基奥斯对第二卷的古注已止于命题 II.48（见前文 \texttt{Eut.II.48}，Heiberg II, pp.\,310--313）。

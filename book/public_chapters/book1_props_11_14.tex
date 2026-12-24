@@ -81,17 +81,12 @@
 这样的截线称为\textbf{抛物线}（\greek{παραβολή}），线段 $\gseg{\Theta Z}$ 称为\textbf{按序引至直径 $\gseg{ZH}$ 的各纵坐标线平方所贴合的边}（\greek{παρ’ ἣν δύνανται αἱ καταγόμεναι τεταγμένως ἐπὶ τὴν ΖΗ διάμετρον}，拉丁文称参线 \textit{parametrus}），也称为\textbf{直边}（\greek{ὀρθία}，拉丁文称 \textit{latus rectum}）。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop11}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何与解析旁注 · 抛物线方程与“贴合”的本义]
 以截线顶点 $\mathrm{Z}$ 为原点，沿直径 $\gseg{ZH}$ 方向取横坐标 $x = \gseg{Z\Lambda}$，沿纵坐标线 $\gseg{K\Lambda}$ 方向取纵坐标 $y = \gseg{K\Lambda}$，并记定长直边（现代解析几何常称通径，主轴情形也称正焦弦）$p = \gseg{Z\Theta} = \gseg{ZA}\cdot \dfrac{\gseg{B\Gamma}^2}{\gseg{BA}\cdot \gseg{A\Gamma}}$，那么命题 I.11 给出的正是抛物线的斜坐标方程：
 \[
   y^2 = p x.
 \]
-古希腊词 \greek{παραβολή} 原是欧几里得《几何原本》\euclidref{I.44, VI.28--29}“面积贴合术”中的术语，意为“\textbf{恰好贴合}”：以纵坐标 $y$ 为边的正方形，\textbf{无盈无亏}地贴合在定长线段 $p$ 上，宽度恰好等于横坐标 $x$。注意在一般斜圆锥中，$\gseg{K\Lambda}$ 未必垂直于 $\gseg{ZH}$（当且仅当轴三角形 $\gtri{AB\Gamma}$ 垂直于底圆时，$\gseg{\Delta E}$ 垂直于轴平面，从而 $\gseg{K\Lambda}\perp\gseg{ZH}$），因此阿波罗尼奥斯的推导天然适用于一般斜坐标系。\erratanote{本证隐含点 $\Lambda$ 落在线段 $\gseg{MN}$ 内部（即 $\gseg{MN} - \gseg{\Lambda M} = \gseg{N\Lambda}$ 且 $\gseg{MA} - \gseg{MZ} = \gseg{ZA}$），也隐含过 $\mathrm{K}$ 引纵坐标线必与 $\gseg{ZH}$ 相交，第三阶段须用空间顺序公理显式补证。}
+古希腊词 \greek{παραβολή} 原是欧几里得《几何原本》\euclidref{I.44, VI.28--29}“面积贴合术”中的术语，意为“\textbf{恰好贴合}”：以纵坐标 $y$ 为边的正方形，\textbf{无盈无亏}地贴合在定长线段 $p$ 上，宽度恰好等于横坐标 $x$。注意在一般斜圆锥中，$\gseg{K\Lambda}$ 未必垂直于 $\gseg{ZH}$（当且仅当轴三角形 $\gtri{AB\Gamma}$ 垂直于底圆时，$\gseg{\Delta E}$ 垂直于轴平面，从而 $\gseg{K\Lambda}\perp\gseg{ZH}$），因此阿波罗尼奥斯的推导天然适用于一般斜坐标系。\transnote{本证隐含点 $\Lambda$ 落在线段 $\gseg{MN}$ 内部（即 $\gseg{MN} - \gseg{\Lambda M} = \gseg{N\Lambda}$ 且 $\gseg{MA} - \gseg{MZ} = \gseg{ZA}$），也隐含过 $\mathrm{K}$ 引纵坐标线必与 $\gseg{ZH}$ 相交。}
 \end{modernnote}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 11（{\sffamily Heib.\,II,\,216--221}）\boxid{Eut.I.11}]
@@ -169,11 +164,6 @@
 这样的截线称为\textbf{双曲线}（\greek{ὑπερβολή}）；线段 $\gseg{\Lambda Z}$ 称为按序引至直径 $\gseg{ZH}$ 的各纵坐标线平方所贴合的边，也称为\textbf{直边}（\greek{ὀρθία}）；线段 $\gseg{Z\Theta}$ 称为\textbf{横边}（\greek{πλαγία}）。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop12}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何与解析旁注 · 双曲线斜坐标方程与“超出”的本义]
 取顶点 $\mathrm{Z}$ 为原点，横坐标 $x = \gseg{ZN}$，纵坐标 $y = \gseg{MN}$，横边（实径）$d = \gseg{Z\Theta}$，直边（通径）$p = \gseg{Z\Lambda}$。由相似三角形 $\gtri{\Theta Z\Lambda} \sim \gtri{\Theta N\Xi}$ 可得
 \[
@@ -184,7 +174,7 @@
 \[
   y^2 = px + \frac{p}{d}x^2.
 \]
-古希腊词 \greek{ὑπερβολή} 本义正是“\textbf{超出}”，直接来源于这个面积贴合图中的超出矩形 $\Lambda\Xi$。如果把原点移至横边中点（中心），并令 $d = 2a,\ p = 2b^2/a,\ X = x + a$，就化为熟悉的双曲线中心方程 $\dfrac{X^2}{a^2} - \dfrac{y^2}{b^2} = 1$。\erratanote{注意：在命题 12 的附图中，直边 $\gseg{Z\Lambda}$ 与横边 $\gseg{Z\Theta}$ 在图面上画成互相垂直（处于辅助面积平面内），但纵坐标 $\gseg{MN}$ 在三维空间中实际垂直于轴平面内的 $\gseg{PN\Sigma}$ 并位于截平面内。Heiberg 本附图将三维斜圆锥与二维贴合矩形折叠绘于同一平面，第三阶段 Lean 建模须严格区分三维空间平面与二维面积度量。}
+古希腊词 \greek{ὑπερβολή} 本义正是“\textbf{超出}”，直接来源于这个面积贴合图中的超出矩形 $\Lambda\Xi$。如果把原点移至横边中点（中心），并令 $d = 2a,\ p = 2b^2/a,\ X = x + a$，就化为熟悉的双曲线中心方程 $\dfrac{X^2}{a^2} - \dfrac{y^2}{b^2} = 1$。\transnote{注意：在命题 12 的附图中，直边 $\gseg{Z\Lambda}$ 与横边 $\gseg{Z\Theta}$ 在图面上画成互相垂直（处于辅助面积平面内），但纵坐标 $\gseg{MN}$ 在三维空间中实际垂直于轴平面内的 $\gseg{PN\Sigma}$ 并位于截平面内。Heiberg 本附图将三维斜圆锥与二维贴合矩形折叠绘于同一平面。图中合绘的对象分属不同平面，须分别辨认。}
 \end{modernnote}
 \end{apollprop}
 
@@ -248,11 +238,6 @@
 这样的截线称为\textbf{椭圆}（\greek{ἔλλειψις}）；线段 $\gseg{E\Theta}$ 称为按序引至直径 $\gseg{\Delta E}$ 的各纵坐标线平方所贴合的边，也称为\textbf{直边}（\greek{ὀρθία}）；线段 $\gseg{E\Delta}$ 称为\textbf{横边}（\greek{πλαγία}）。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop13}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 13 的三图分类（{\sffamily Heib.\,II,\,222--223}）\boxid{Eut.I.13}]
 \heibtag{II, 222--223}应当注意：本定理（正如关于椭圆反复指出的那样）共有\textbf{三种图形情形}（\greek{τρεῖς καταγραφάς}）：直径 $\gseg{\Delta E}$ 要么在点 $\Gamma$ 的上方与腰 $\gseg{A\Gamma}$ 相交（如图中所示），要么恰好在点 $\Gamma$ 处与之相交，要么越出圆锥底面而在下方与 $\gseg{A\Gamma}$ 的延长线相交。
 \end{eutociuscomment}
@@ -266,7 +251,7 @@
 \[
   y^2 = px - \frac{p}{d}x^2.
 \]
-古希腊词 \greek{ἔλλειψις} 本义正是“\textbf{亏缺}”。在欧托基奥斯提示的三种情形中，如果 $\Delta$ 落在 $\gseg{A\Gamma}$ 延长线下方（超出底圆），只需将圆锥母线向下延展至新的平行底面即可归约到本证，这一点在第三阶段 Lean 4 形式化中尤为关键。\erratanote{本证默认 $\gseg{E\Delta}$ 不平行于 $\gseg{B\Gamma}$，因而交点 $\mathrm{H},\mathrm{K}$ 存在；当截平面平行于底面或成反平行截圆时，对应 \apollref{I.4} 与 \apollref{I.5}，此时 $p=d$，椭圆退化为圆。}
+古希腊词 \greek{ἔλλειψις} 本义正是“\textbf{亏缺}”。在欧托基奥斯提示的三种情形中，如果 $\Delta$ 落在 $\gseg{A\Gamma}$ 延长线下方（超出底圆），只需将圆锥母线向下延展至新的平行底面即可归约到本证。\transnote{本证默认 $\gseg{E\Delta}$ 不平行于 $\gseg{B\Gamma}$，因而交点 $\mathrm{H},\mathrm{K}$ 存在；当截平面平行于底面或成反平行截圆时，对应 \apollref{I.4} 与 \apollref{I.5}，此时 $p=d$，椭圆退化为圆。}
 \end{modernnote}
 \end{apollprop}
 
@@ -327,11 +312,6 @@
 \end{equation*}
 因此 $\gseg{E\Pi} = \gseg{\Theta P}$\euclidref{V.9}。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop14}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 14 的另证（{\sffamily Heib.\,II,\,222--223}）\boxid{Eut.I.14}]
 \heibtag{II, 222--223}不用复合比，也可以这样证明 $\gsq{A\Sigma} : \grect{B\Sigma}{\Sigma\Gamma} = \gsq{AT} : \grect{\Xi T}{TO}$：因为 $\gseg{B\Gamma} \parallel \gseg{\Xi O}$，有 $\gseg{\Gamma\Sigma} : \gseg{\Sigma A} = \gseg{\Xi T} : \gseg{TA}$，同理 $\gseg{A\Sigma} : \gseg{\Sigma B} = \gseg{AT} : \gseg{TO}$；由首末比（\greek{δι’ ἴσου}，\euclidref{V.22}）得 $\gseg{\Gamma\Sigma} : \gseg{\Sigma B} = \gseg{\Xi T} : \gseg{TO}$，从而（两边分别同乘以 $\gseg{\Gamma\Sigma}$ 与 $\gseg{\Xi T}$，\euclidref{VI.1}）

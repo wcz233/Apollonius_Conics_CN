@@ -79,11 +79,6 @@
 然而，由截线的特征关系\apollref{I.12, I.13}又有 $\gsq{\Lambda\Theta} = \grect{A\Theta}{\Theta\Xi}$。于是 $\gsq{K\Theta} = \gsq{\Lambda\Theta}$，这是荒谬的。因此，在直线 $\gseg{A\Gamma}$ 与截线之间的区域内，绝不可能再插入任何其他直线。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop32}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 32（{\sffamily Heib.\,II,\,246--247}）\boxid{Eut.I.32}]
 \heibtag{II, 246--247}在命题 17 中，阿波罗尼奥斯只是较简略地证明了过顶点平行于纵坐标线的直线落在截线外部并相切；在这里，他把《几何原本》\euclidref{III.16}中仅对圆证明过的性质，更普遍地推广到了所有圆锥截线上。
 
@@ -146,11 +141,6 @@
 \end{equation*}
 但这是不可能的：因为 $\gseg{AE} = \gseg{E\Delta}$，所以 $4\grect{AE}{E\Delta} = \gsq{A\Delta}$；而点 $\mathrm{E}$ 并不是线段 $\gseg{AB}$ 的中点，据欧几里得\euclidref{II.5}必有 $4\grect{BE}{EA} < \gsq{BA}$\heibnote{Heiberg I, p.\,100 校勘注：第 22 行手稿 V 误作“\greek{ἐκτός}”（外部），p 本据文意校正为“\greek{ἐντός}”（内部）。}。因此，直线 $\gseg{A\Gamma}$ 不可能落在截线内部，它必与截线相切。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop33}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何与解析旁注 · 抛物线次切距定理与均值不等式]
 在抛物线 $y^2 = px$ 中，曲线上点 $\Gamma(x_0, y_0)$ 处的切线方程为 $y_0 y = \frac{p}{2}(x + x_0)$，令 $y = 0$ 就得到切线与直径的交点 $\mathrm{A}(-x_0, 0)$，即\textbf{抛物线的次切距等于横坐标的两倍}（$\gseg{AE} = \gseg{E\Delta} = x_0$）。阿波罗尼奥斯的反证法极其精妙：本质上是把抛物线切线条件化归为几何算术—几何平均不等式 $4 x_0 x < (x + x_0)^2$（当且仅当 $x \ne x_0$，即《几何原本》II.5），从而一步同时排除了割线落在点 $\Gamma$ 左侧与右侧的全部可能。
@@ -245,11 +235,6 @@
 由此推出 $\gseg{\Theta H} < \gseg{ZH}$\euclidref{V.10}。但这是不可能的（因为 $\mathrm{Z}$ 位于截线内部，应有 $\gseg{ZH} < \gseg{\Theta H}$）。因此，$\gseg{E\Gamma}$ 不可能割穿截线，它必与截线相切。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop34}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 34 的情形分类与两条引理（{\sffamily Heib.\,II,\,246--251}）\boxid{Eut.I.34}]
 \heibtag{II, 246--249}应当留意：按序引向直径的纵坐标线 $\gseg{\Gamma\Delta}$，在双曲线中先确定了线段 $\gseg{\Delta B},\gseg{\Delta A}$，从而要求我们在 $\gseg{BA}$ 内部截出满足 $\gseg{B\Delta}:\gseg{\Delta A}$ 之比的点 $\mathrm{E}$；而在椭圆与圆中则恰好相反，$\gseg{\Gamma\Delta}$ 先把 $\gseg{BA}$ 按定比 $\gseg{B\Delta}:\gseg{\Delta A}$ 内分，再要求我们在延长线上寻求满足同样比值的 $\gseg{BE}:\gseg{EA}$——既然给定了一个比，作出与之相等的比并无困难。
 
@@ -301,13 +286,8 @@
 \textbf{二、证明在直线 $\gseg{A\Gamma}$ 与截线之间不能再插入任何直线}。如果可能，假设有直线 $\gseg{\Gamma\Delta}$ 插入其间（交直径延长线于 $\Delta$，位于 $\mathrm{A}$ 与 $\mathrm{H}$ 之间）。在直径内部取 $\gseg{HE} = \gseg{H\Delta}$，按序引纵坐标线 $\gseg{EZ}$ 交抛物线于 $\mathrm{Z}$。于是，连接 $\Delta$ 与 $\mathrm{Z}$ 的直线 $\gseg{\Delta Z}$ 必与抛物线相切\apollref{I.33}，其延长线必落在抛物线外部，从而必与 $\gseg{\Delta\Gamma}$ 再次相交；这样两条直线便共享相同的两端点，这是荒谬的。因此，在抛物线与切线 $\gseg{A\Gamma}$ 之间的区域内，绝不可能再插入任何直线。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop35}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 反证唯一性与隐含凸性前提]
-命题 I.35 与 I.36 分别是 I.33 与 I.34 的逆命题，并且同时确立了一般切点处的切线唯一性（正如 I.32 确立了顶点处的切线唯一性）。值得注意的是，阿波罗尼奥斯在反证时说“切线 $\gseg{AZ}$ 延长后必落在截线外部，因而必与 $\gseg{A\Gamma}$ 再交”，此处隐含使用了抛物线弧的连续性与凸性（帕施公理 / 约尔当分离性质）：点 $\mathrm{Z}$ 严格位于由射线 $\gseg{A\Gamma}$、曲线弧 $\mathrm{H}\Gamma$ 和直径 $\gseg{AH}$ 围成的区域一侧，因此射线 $\gseg{AZ}$ 必穿过边界 $\gseg{A\Gamma}$。第三阶段 Lean 4 形式化时可据此显式补全凸性/顺序引理。
+命题 I.35 与 I.36 分别是 I.33 与 I.34 的逆命题，并且同时确立了一般切点处的切线唯一性（正如 I.32 确立了顶点处的切线唯一性）。值得注意的是，阿波罗尼奥斯在反证时说“切线 $\gseg{AZ}$ 延长后必落在截线外部，因而必与 $\gseg{A\Gamma}$ 再交”，此处隐含使用了抛物线弧的连续性与凸性（帕施公理 / 约尔当分离性质）：点 $\mathrm{Z}$ 严格位于由射线 $\gseg{A\Gamma}$、曲线弧 $\mathrm{H}\Gamma$ 和直径 $\gseg{AH}$ 围成的区域一侧，因此射线 $\gseg{AZ}$ 必穿过边界 $\gseg{A\Gamma}$。
 \end{modernnote}
 \end{apollprop}
 
@@ -346,11 +326,6 @@
 \end{equation*}
 并按序引纵坐标线 $\gseg{HZ}$ 交截线于 $\mathrm{Z}$。于是，连接 $\Theta$ 与 $\mathrm{Z}$ 的直线 $\gseg{\Theta Z}$ 必与截线相切\apollref{I.34}，其延长线必与 $\gseg{\Theta\Gamma}$ 再次相交\heibnote{Heiberg I, p.\,108 校勘注：第 17 行手稿 V 误作 $\Delta\Gamma$，p 本校正为 $\Theta\Gamma$。}；这样两条直线便共享相同的两端点，这是不可能的。因此，在截线与切线 $\gseg{\Gamma\Delta}$ 之间的区域内，不可能再插入任何直线。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop36}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 切线交横边的存在性范围]
 在双曲线中，由命题 I.31 可知任意非顶点切线必与横边 $\gseg{AB}$ 相交于中心与顶点 $\mathrm{A}$ 之间（不可能平行于横边，也不可能落在中心另一侧）；在椭圆或圆中，切线在共轭直径的两端点处平行于横边 $\gseg{AB}$，其余所有非顶点切线都交 $\gseg{AB}$ 的延长线于外部一点 $\Delta$。命题 I.34 与 I.36 合在一起给出了有心圆锥截线切线的\textbf{充要调和刻画}。
@@ -433,11 +408,6 @@
 \end{equation*}
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop37}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 37 的作图推论（{\sffamily Heib.\,II,\,250--251}）\boxid{Eut.I.37}]
 \heibtag{II, 250--251}借助这两道定理（指命题 37 与命题 38），显然可以轻易看出：如何过直径上任意给定一点，以及过截线的顶点（即截线上任意给定一点），作出截线的切线\transnote{古希腊原文写作“\greek{τῆς κορυφῆς τῆς τομῆς}”（字面义“截线的顶点”），欧托基奥斯此处泛指截线上给定的切点 $\mathrm{E}$。正如 Heiberg 在卷 II 第 251 页注 2--3 所补释：由等式 $\grect{\Delta Z}{ZE} = \gsq{ZB}$（或第二直径上的 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$），如果给定直径上一点，就可以立即确定纵坐标足与切点；反之，如果给定截线上一点，那么纵坐标线与中心距都已知，由第二关系即可确定切线在直径上的交点。}。
 \end{eutociuscomment}
@@ -514,7 +484,7 @@
 \end{align*}
 因此，$\grect{Z\Theta}{\Theta H} : \gsq{\Theta E} = \text{直边} : \text{横边}$。
 
-\textbf{二、第二直径上的调和分割附证}。在相同假设下，还需证明：切线与“位于所引直线同侧的第二直径端点”之间的线段，与切线和“第二直径另一端点”之间的线段之比\heibnote{Heiberg I, p.\,116 第 15--18 行古希腊原文此处文字略有讹省：第 16 行作“\greek{καὶ τῆς δευτέρας διαμέτρου}”（疑脱“\greek{τοῦ ἑτέρου πέρατος}”，即“另一端点”），第 17--18 行又连续两次作“\greek{τοῦ ἑτέρου πέρατος}”（“另一端点”）。译文据后文实际所证比例 $\gseg{\Gamma Z} : \gseg{Z\Delta} = \gseg{\Delta\Theta} : \gseg{\Theta\Gamma}$ 顺释其意。}，等于“另一端点与所引直线之间线段”与“前所言端点与所引直线之间线段”之比\erratanote{本附证原文只按双曲线中 $\gseg{HZ} > \gseg{H\Delta}$ 且 $\mathrm{Z},\Theta$ 分居中心 $\mathrm{H}$ 两侧的图示推进，从而推出 $\gseg{\Gamma Z}:\gseg{Z\Delta} = \gseg{\Delta\Theta}:\gseg{\Theta\Gamma}$；但在双曲线中如果 $\mathrm{Z}$ 落在 $\mathrm{H},\Delta$ 之间（此时 $\Theta$ 落在 $\Gamma$ 上方，见下方欧托基奥斯古注），须先取反比再转比；而在椭圆中因 $\mathrm{Z},\Theta$ 位于中心 $\mathrm{H}$ 的\textbf{同侧}（$\Delta$ 侧），应得 $\gseg{\Gamma Z}:\gseg{Z\Delta} = \gseg{\Gamma\Theta}:\gseg{\Theta\Delta}$（端点顺序相反）。第三阶段 Lean 4 形式化时须按圆锥曲线类型与点序分情形严密陈述。}。
+\textbf{二、第二直径上的调和分割附证}。在相同假设下，还需证明：切线与“位于所引直线同侧的第二直径端点”之间的线段，与切线和“第二直径另一端点”之间的线段之比\heibnote{Heiberg I, p.\,116 第 15--18 行古希腊原文此处文字略有讹省：第 16 行作“\greek{καὶ τῆς δευτέρας διαμέτρου}”（疑脱“\greek{τοῦ ἑτέρου πέρατος}”，即“另一端点”），第 17--18 行又连续两次作“\greek{τοῦ ἑτέρου πέρατος}”（“另一端点”）。译文据后文实际所证比例 $\gseg{\Gamma Z} : \gseg{Z\Delta} = \gseg{\Delta\Theta} : \gseg{\Theta\Gamma}$ 顺释其意。}，等于“另一端点与所引直线之间线段”与“前所言端点与所引直线之间线段”之比\transnote{本附证原文只按双曲线中 $\gseg{HZ} > \gseg{H\Delta}$ 且 $\mathrm{Z},\Theta$ 分居中心 $\mathrm{H}$ 两侧的图示推进，从而推出 $\gseg{\Gamma Z}:\gseg{Z\Delta} = \gseg{\Delta\Theta}:\gseg{\Theta\Gamma}$；但在双曲线中如果 $\mathrm{Z}$ 落在 $\mathrm{H},\Delta$ 之间（此时 $\Theta$ 落在 $\Gamma$ 上方，见下方欧托基奥斯古注），须先取反比再转比；而在椭圆中因 $\mathrm{Z},\Theta$ 位于中心 $\mathrm{H}$ 的\textbf{同侧}（$\Delta$ 侧），应得 $\gseg{\Gamma Z}:\gseg{Z\Delta} = \gseg{\Gamma\Theta}:\gseg{\Theta\Delta}$（端点顺序相反）。}。
 
 证明如下：因为 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$，也就是等于 $\grect{\Gamma H}{H\Delta}$（由于 $\gseg{\Gamma H} = \gseg{H\Delta}$），所以由欧几里得\euclidref{VI.16}有
 \begin{equation*}
@@ -534,13 +504,8 @@
 \end{equation*}
 
 \heibergpage{I, 118--119}%
-\textbf{【推论】} 由以上所证显然可见：无论满足 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$，还是满足 $\grect{Z\Theta}{\Theta H} : \gsq{\Theta E} = \text{直边} : \text{横边}$\heibnote{Heiberg I, p.\,118 校勘注：第 3 行手稿 V 误作 $\mathrm{ZH}\Theta$，Memus 校订为 $\mathrm{Z}\Theta\mathrm{H}$。}，直线 $\gseg{EZ}$ 都必与截线相切；因为这只要反向推演即可证得\erratanote{此处即历史上著名的“I.38 推论漏洞”：无向线段等式 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$ 在第二直径上确定中心 $\mathrm{H}$ 两侧的\textbf{两个}对称点（双曲线须限定 $\mathrm{Z},\Theta$ 居 $\mathrm{H}$ 异侧，椭圆须限定居 $\mathrm{H}$ 同侧），而比例条件 $\grect{Z\Theta}{\Theta H} : \gsq{\Theta E} = p : d$ 更是仅确定距 $\Theta$ 为定长的两个点（在双曲线中除真实切线截点 $y_{\mathrm{Z}} = -b^2/y$ 外，在 $\Theta$ 上方还有另一伪解 $y_{\mathrm{Z}'} = 2y + b^2/y$，其连线 $\gseg{EZ'}$ 并非切线！）。此外，反推还需假定 $\mathrm{E}$ 异于横边顶点（$y \ne 0$）。留待第三阶段 Lean 4 形式化严格补全定向前提。}。
+\textbf{【推论】} 由以上所证显然可见：无论满足 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$，还是满足 $\grect{Z\Theta}{\Theta H} : \gsq{\Theta E} = \text{直边} : \text{横边}$\heibnote{Heiberg I, p.\,118 校勘注：第 3 行手稿 V 误作 $\mathrm{ZH}\Theta$，Memus 校订为 $\mathrm{Z}\Theta\mathrm{H}$。}，直线 $\gseg{EZ}$ 都必与截线相切；因为这只要反向推演即可证得\transnote{此处即历史上著名的“I.38 推论漏洞”：无向线段等式 $\grect{ZH}{H\Theta} = \gsq{H\Gamma}$ 在第二直径上确定中心 $\mathrm{H}$ 两侧的\textbf{两个}对称点（双曲线须限定 $\mathrm{Z},\Theta$ 居 $\mathrm{H}$ 异侧，椭圆须限定居 $\mathrm{H}$ 同侧），而比例条件 $\grect{Z\Theta}{\Theta H} : \gsq{\Theta E} = p : d$ 更是仅确定距 $\Theta$ 为定长的两个点（在双曲线中除真实切线截点 $y_{\mathrm{Z}} = -b^2/y$ 外，在 $\Theta$ 上方还有另一伪解 $y_{\mathrm{Z}'} = 2y + b^2/y$，其连线 $\gseg{EZ'}$ 并非切线！）。此外，反推还需假定 $\mathrm{E}$ 异于横边顶点（$y \ne 0$）。}。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop38}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 38 的手稿异本与三情形讨论（{\sffamily Heib.\,II,\,250--253}）\boxid{Eut.I.38}]
 \heibtag{II, 250--253}在某些抄本中，这道命题仅针对双曲线作出证明，但在这里它被普遍地证明了，因为同样的性质对其他截线也成立。而且在阿波罗尼奥斯看来，不仅双曲线有第二直径，椭圆同样也有第二直径，正如我们在前文已经多次听他说过的那样。
@@ -602,11 +567,6 @@
 完全同理可证另一式\transnote{原文仅写出 $\gseg{\Gamma E} : \gseg{E\Delta}$ 一式；由于构造等式 $\grect{ZE}{E\Delta} = \grect{E\Gamma}{H}$ 对 $\gseg{ZE}$ 与 $\gseg{E\Delta}$ 完全对称，互换二者即可立即得到 $\gseg{\Gamma E} : \gseg{ZE} = (\text{直边} : \text{横边}) \gcomp (\gseg{E\Delta} : \gseg{E\Gamma})$。}。
 \end{apollproof}
 
-\leanref{Apollonius.Book1.Prop39}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
-
 \begin{modernnote}[现代几何旁注 · 为命题 I.41 和 I.43 准备的“斜率乘积”桥接引理]
 从代数上看，命题 I.39 不过是将 I.37 的面积恒等式 $\frac{\gseg{ZE}\cdot\gseg{E\Delta}}{\gsq{\Gamma E}} = \frac{d}{p}$ 改写为比例乘积形式
 \begin{equation*}
@@ -659,11 +619,6 @@
 \end{equation*}
 完全同理可证 $\gseg{AH} : \gseg{\Theta H} = (\text{横边} : \text{直边}) \gcomp (\gseg{ZH} : \gseg{HA})$。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop40}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{modernnote}[现代几何旁注 · 命题 I.39 的第二直径对偶]
 命题 I.40 仅将命题 I.38 的恒等式 $\frac{\gseg{\Theta H}\cdot\gseg{HZ}}{\gsq{HA}} = \frac{p}{d}$ 重写为复合比 $\frac{\gseg{AH}}{\gseg{HZ}} = \frac{d}{p}\cdot\frac{\gseg{H\Theta}}{\gseg{HA}}$ 与 $\frac{\gseg{AH}}{\gseg{H\Theta}} = \frac{d}{p}\cdot\frac{\gseg{ZH}}{\gseg{HA}}$，与命题 I.39 构成完美对偶（后文命题 I.45 虽然直接经由命题 I.39 与平行四边形对边相等来推导第二直径上的面积差定理，但命题 I.40 为第二直径坐标系提供了完全平行的比例表述）。
@@ -749,11 +704,6 @@
 \end{equation*}
 由此立即得到\euclidref{V.9}：建在 $\gseg{\Delta E}$ 上与 $\mathrm{AZ}$ 相似的图形等于 $\mathrm{AZ} - \Delta\mathrm{H}$；因而它与 $\Delta\mathrm{H}$ 之和等于 $\mathrm{AZ}$。
 \end{apollproof}
-
-\leanref{Apollonius.Book1.Prop41}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 卷 I 命题 41 在椭圆中心的退化情形（{\sffamily Heib.\,II,\,252--253}）\boxid{Eut.I.41}]
 \heibtag{II, 252--253}本定理在双曲线中没有其他分情形；但在椭圆中，如果纵坐标线恰好落在中心上，而其余条件不变，那么建在纵坐标线上的图形恰好等于建在半直径上的图形。

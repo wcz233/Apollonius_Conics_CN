@@ -80,10 +80,6 @@
 反之，设两条抛物线 $\gseg{AB}$、$\gseg{ZH}$ 全等。在两主轴上取 $\gseg{AK}=\gseg{Z\Lambda}$，在点 $\mathrm{K}$、$\Lambda$ 处分别作垂线 $\gseg{BK}$、$\gseg{H\Lambda}$，并补全矩形 $\gseg{KE}$、$\gseg{\Lambda M}$。当截线 $\gseg{AB}$ 叠合在 $\gseg{ZH}$ 上时，主轴 $\gseg{AK}$ 必然与主轴 $\gseg{Z\Lambda}$ 重合，否则抛物线 $\gseg{ZH}$ 就会有两条主轴，这是不可能的\apollref{II.48}。由于 $\gseg{AK}=\gseg{Z\Lambda}$，点 $\mathrm{K}$ 必然落在点 $\Lambda$ 上，从而两条垂线重合、点 $\mathrm{B}$ 落在点 $\mathrm{H}$ 上，得到 $\gseg{BK}=\gseg{\Lambda H}$。按卷 I 命题 11\apollref{I.11}，矩形 $\gseg{KE}$ 等于矩形 $\gseg{\Lambda M}$；又因为这两个矩形的一边相等（$\gseg{AK}=\gseg{Z\Lambda}$），所以它们的另一边（直边）也必然相等：$\gseg{AE}=\gseg{ZM}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop1}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -123,10 +119,6 @@
 \medskip\noindent\textbf{附推论（一般斜直径情形）：}同样地，对于两条抛物线，如果纵坐标线与各自某条直径所成的角相等，并且这两条直径对应的直边相等，那么这两条抛物线全等；对于两条双曲线或两条椭圆，如果纵坐标线与各自某条直径所成的角相等，并且建在这两条直径上的特征图形彼此全等且相似，那么这两条截线也全等。其证法与上述主轴情形完全相同。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop2}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -168,10 +160,6 @@
 而 $\gseg{\Theta M}\neq\gseg{\Theta\Lambda}$，所以该比值不等于 $\gseg{MK}:\gseg{K\Lambda}$。因此，抛物线绝不可能全等于双曲线。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop3}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -201,10 +189,6 @@
 否则，假设曲线 $\gseg{A\Gamma B}$ 不能与曲线 $\gseg{AEB}$ 处处重合，在不重合处任取一点 $\Gamma$，从 $\Gamma$ 向轴 $\gseg{AB}$ 作垂线 $\gseg{\Gamma\Delta}$ 并延长至对侧曲线上的点 $\mathrm{E}$。将一侧沿轴 $\gseg{AB}$ 翻折叠合到另一侧时，因为 $\Delta$ 处的两个角都是直角，线段 $\gseg{\Gamma\Delta}$ 必然落在 $\gseg{\Delta E}$ 所在直线上；又因为轴平分垂直弦（$\gseg{\Gamma\Delta}=\gseg{\Delta E}$），点 $\Gamma$ 必然落在点 $\mathrm{E}$ 上，这与假设“点 $\Gamma$ 不落在曲线 $\gseg{AEB}$ 上”相矛盾！因此曲线 $\gseg{A\Gamma B}$ 与曲线 $\gseg{AEB}$ 处处重合，区域 $\gseg{A\Gamma B}$ 也与区域 $\gseg{AEB}$ 处处重合；从而周界相等，面积也相等。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop4}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -234,10 +218,6 @@
 又因为直角三角形 $\triangle\mathrm{AE\Theta}$ 与 $\triangle\mathrm{BH\Theta}$ 全等，两者分别相加，就得到扇形区域 $\gseg{A\Gamma\Theta}$ 等于扇形区域 $\gseg{B\Delta\Theta}$。从而余下的区域 $\gseg{A\Theta K}$ 等于余下的区域 $\gseg{B\Theta\Lambda}$，弧 $\gseg{AK}$ 也等于弧 $\gseg{B\Lambda}$。最后分别加上全等象限（弧 $\gseg{K\Delta}=\text{弧 }\gseg{\Gamma\Lambda}$、区域 $\gseg{K\Theta\Delta}=\text{区域 }\gseg{\Gamma\Theta\Lambda}$），就得到半周弧 $\gseg{AK\Delta B}$ 全等于半周弧 $\gseg{A\Gamma\Lambda B}$，而且整个面积 $\gseg{AK\Delta B}$ 等于整个面积 $\gseg{A\Gamma\Lambda B}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop5}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -273,10 +253,6 @@
 命题 6 是古典综合几何中最具现代分析精神的定理之一：在代数几何与复分析中，任意不可约代数曲线（此处为二次曲线 $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$）只要在任意小的连续弧段上重合（甚至只要在 5 个一般位置点上重合），整条曲线就全局唯一确定。阿波罗尼奥斯的证明极为精妙：他无需待定系数法，仅凭\textbf{重合弧内的切线与平行弦中点连线确定了同一条直径}，便迫使重合弧之外的任意弦都被同一点平分，从而瞬间堵死了一切分叉可能。
 \end{modernnote}
 
-\leanref{Apollonius.Book6.Prop6}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -308,10 +284,6 @@
 现在另取一条并非由上述两条垂线截出的任意弧段 $\gseg{\Theta K}$。我断言：如果把弧 $\gseg{\Delta E}$ 叠合在 $\gseg{\Theta K}$ 上，二者绝不能重合。否则，如果二者能够重合，那么根据前一条命题 6\apollref{VI.6}，整条曲线 $\gseg{\Gamma\Delta E}$ 必然与包含弧 $\gseg{\Theta K}$ 的整条曲线处处重合；但因为弧 $\gseg{K\Theta\Gamma}$ 与弧 $\gseg{\Gamma\Delta E}$ 不相等，顶点 $\Gamma$ 在此次叠合下必然落在曲线另一不同位置，从而主轴 $\gseg{H\Gamma}$ 将叠合在另一不同位置，导致该抛物线或双曲线拥有多于一条的主轴——按卷 II 命题 48\apollref{II.48}，这是荒谬的！因此弧 $\gseg{\Delta E}$ 不可能与弧 $\gseg{\Theta K}$ 重合。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop7}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -343,10 +315,6 @@
 现在假设在这四个弧段之外另取椭圆的任意弧段 $\gseg{TX}$。我断言它不能与上述任一弧段重合。否则，如果 $\gseg{TX}$ 能与 $\gseg{MN}$ 重合，那么仿照前一条命题 7（结合命题 6\apollref{VI.6}）就会推得该椭圆拥有多于两条的轴——按卷 II 命题 48\apollref{II.48}，这是不可能的！因此弧段 $\gseg{MN}$ 不可能与 $\gseg{TX}$ 重合。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop8}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -376,10 +344,6 @@
 我进一步断言：如果把 $\gseg{AB}$ 叠合在第二条截线的任何其他不等距弧段（如 $\gseg{Z\Theta}$）上，二者绝不重合。因为如果 $\gseg{AB}$ 能与 $\gseg{Z\Theta}$ 重合，结合已证的 $\gseg{AB}$ 与 $\gseg{EH}$ 重合，就会推得同一截线上的两弧段 $\gseg{Z\Theta}$ 与 $\gseg{EH}$ 重合！然而 $\gseg{Z\Theta}$ 与 $\gseg{EH}$ 既不是由同一对垂直于主轴的弦所截，也不位于距中心等距的对称位置；按前两条命题 7 与命题 8\apollref{VI.7, VI.8}，这是不可能的。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop9}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -407,8 +371,4 @@
 设 $\gseg{AB\Gamma}$、$\gseg{\Delta EZ}$ 为两条不全等的圆锥截线。我断言：前者的任何一部分都不能与后者的任何一部分重合。否则，假设弧段 $\gseg{AB}$ 能与弧段 $\gseg{\Delta E}$ 重合，那么根据本卷命题 6\apollref{VI.6}，整条截线 $\gseg{AB\Gamma}$ 必然与整条截线 $\gseg{\Delta EZ}$ 重合并全等，这与两截线不全等的假设相矛盾！因此，截线 $\gseg{AB\Gamma}$ 的任何一部分都不能与 $\gseg{\Delta EZ}$ 的任何一部分重合。
 \end{apollproof}
 
-\leanref{Apollonius.Book6.Prop10}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

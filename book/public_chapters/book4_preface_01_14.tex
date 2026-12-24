@@ -76,10 +76,6 @@
 卷 III 命题 30--40 证明了极点-极线调和分割的\textbf{正向命题}（极点引割线必被曲线与极线调和分割）；卷 IV 命题 1--23 则以简洁的归谬法系统证明其全部\textbf{逆命题}（从切点或割线上调和共轭点反推极线唯一性）。本命题正是全卷第一块奠基石：给定极点 $\Delta$ 与一条切线 $\gseg{\Delta B}$ 及割线调和点 $\mathrm{Z}$，直线 $\gseg{BZ}$ 必为 $\Delta$ 的极线，其与曲线的另一交点 $\mathrm{A}$ 必给出第二切线 $\gseg{\Delta A}$。
 \end{modernnote}
 
-\leanref{Apollonius.Book4.Prop1}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -100,10 +96,6 @@
 因为点 $\Delta$ 位于包含该双曲线支的两渐近线夹角内，所以从点 $\Delta$ 必定可以向同一支双曲线作另一条切线 $\gseg{\Delta A}$\apollref{II.49}，此后其余步骤都与命题 1\apollref{IV.1} 完全相同。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop2}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -131,10 +123,6 @@
 因为点 $\Delta$ 位于两渐近线所夹角内，所以可以从 $\Delta$ 向该双曲线再作另一条切线 $\gseg{\Delta A}$\apollref{II.49}；连接 $\gseg{BA}$ 并利用卷 III 命题 37\apollref{III.37}，与命题 1\apollref{IV.1} 完全同理可证 $\gseg{BA}$ 必经过分点 $\mathrm{Z}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop3}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -168,10 +156,6 @@
 这是荒谬的，因为已知 $\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma Z}:\gseg{ZE}$。因此 $\gseg{\Theta B}$ 必经过 $\mathrm{Z}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop4}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -205,10 +189,6 @@
 与已知 $\gseg{\Gamma\Delta}:\gseg{\Delta E}=\gseg{\Gamma Z}:\gseg{ZE}$ 矛盾。因此 $\gseg{BZ}\parallel\gseg{MN}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop5}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -238,10 +218,6 @@
 从 $\Delta$ 作双曲线另一切线 $\gseg{\Delta A}$，连接 $\gseg{BA}$；如果可能，设 $\gseg{BA}$ 不在 $\mathrm{Z}$ 处而在另一点 $\mathrm{H}$ 处截割 $\gseg{\Delta E}$ 延长线。根据卷 III 命题 30\apollref{III.30}，必有 $\gseg{\Delta E}=\gseg{EH}$，这是荒谬的，因为已知 $\gseg{\Delta E}=\gseg{EZ}$。因此 $\gseg{BA}$ 必经过 $\mathrm{Z}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop6}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -269,10 +245,6 @@
 从 $\Delta$ 作另一支截线的切线 $\gseg{\Delta\Theta}$，连接 $\gseg{\Theta B}$；如果可能，设它不经过 $\mathrm{Z}$ 而经过 $\mathrm{H}$。根据卷 III 命题 31\apollref{III.31}，必有 $\gseg{\Delta E}=\gseg{EH}$，与已知 $\gseg{\Delta E}=\gseg{EZ}$ 矛盾。因此 $\gseg{\Theta B}$ 必经过 $\mathrm{Z}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop7}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -300,10 +272,6 @@
 设一切如题述，截取 $\gseg{EZ}=\gseg{\Delta E}$；如果可能，过 $\mathrm{B}$ 平行于 $\gseg{MN}$ 作直线 $\gseg{BH}$（$\mathrm{H}\neq\mathrm{Z}$）。根据卷 III 命题 34\apollref{III.34}，必有 $\gseg{\Delta E}=\gseg{EH}$，与已知 $\gseg{\Delta E}=\gseg{EZ}$ 矛盾。因此 $\gseg{BZ}\parallel\gseg{MN}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop8}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -350,10 +318,6 @@
 命题 9 实质上确立了射影几何中著名的\textbf{极线唯一性定理}：只要从曲线外一点 $\Delta$ 引任意两条割线并标出调和共轭点 $\Lambda,\mathrm{K}$，连线 $\gseg{\Lambda K}$ 即为 $\Delta$ 的极线，它与圆锥曲线的两交点 $\mathrm{A},\mathrm{B}$ 即为切点！这也正是后面命题 25 等核心交点上界定理反复使用的关键工具——如果两条不同的圆锥曲线竟有 5 个公共点，就可以借助两条割线构造出相矛盾的极线与切点。
 \end{modernnote}
 
-\leanref{Apollonius.Book4.Prop9}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -374,10 +338,6 @@
 因为点 $\Delta$ 位于两渐近线所夹角内，所以可以向同一支双曲线作两条切线 $\gseg{\Delta B},\gseg{\Delta A}$\apollref{II.49}，此后其余步骤与命题 9\apollref{IV.9} 及命题 2\apollref{IV.2} 完全相同。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop10}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -398,10 +358,6 @@
 既然一条割线的两个交点并不夹住另一条割线的两个交点，点 $\Delta$ 就必落在包含该支双曲线的两渐近线夹角内\transnote{试验证阿波罗尼奥斯的原句实属精确：如果 $\Delta$ 落在两渐近线的邻角内或渐近线上，从 $\Delta$ 至该支双曲线仅有一条切线，所有从 $\Delta$ 引出且交该支于两点的割线都位于切线与渐近线方向之间，随着射线转动，两交点沿双曲线向两侧单调外展，因此任意两条割线的交点对必呈嵌套（包含）关系；而在对顶角内则根本不存在交该支于两点的割线。因此当两割线交点互不包含时，$\Delta$ 必处于包含该支的渐近线夹角内！}，从而图形与论证都与命题 9\apollref{IV.9} 完全一致。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop11}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -442,10 +398,6 @@
 与已知 $\gseg{Z\Delta}:\gseg{\Delta H}=\gseg{Z\Lambda}:\gseg{\Lambda H}$ 矛盾。如果 $\gseg{M\Sigma}$ 既不经过 $\mathrm{K}$ 也不经过 $\Lambda$，那么在 $\gseg{E\Delta},\gseg{\Delta Z}$ 两条割线上都会产生矛盾。因此 $\gseg{M\Sigma}$ 必同时经过 $\mathrm{K},\Lambda$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop12}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -479,10 +431,6 @@
 与已知矛盾。同理，两个都不经过也会产生矛盾；因此该平行线必同时经过 $\mathrm{K},\Lambda$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop13}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -512,8 +460,4 @@
 如果该直线仅经过 $\mathrm{K}$ 而不经过 $\Lambda$，那么根据卷 III 命题 34\apollref{III.34} 必不能有 $\gseg{\Delta H}=\gseg{H\Lambda}$，矛盾；如果仅经过 $\Lambda$ 而不经过 $\mathrm{K}$，那么根据卷 III 命题 35\apollref{III.35} 必不能有 $\gseg{E\Delta}:\gseg{\Delta\Theta}=\gseg{EK}:\gseg{K\Theta}$，矛盾；如果既不经过 $\mathrm{K}$ 也不经过 $\Lambda$，那么两边都会产生矛盾。因此必同时经过 $\mathrm{K},\Lambda$。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop14}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

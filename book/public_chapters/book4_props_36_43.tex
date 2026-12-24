@@ -34,10 +34,6 @@
 连接 $\gseg{AZ}$。因为 $\Delta$ 与 $\gseg{A\Gamma Z}$ 为对置截线，而直线 $\gseg{AZ}$ 在两点处截割双曲线 $\gseg{A\Gamma Z}$，所以直线 $\gseg{AZ}$ 延长后必不与另一支截线 $\Delta$ 相交\apollref{II.33}。因此曲线 $\gseg{ABZ}$ 也必不与 $\Delta$ 相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop36}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -69,10 +65,6 @@
 同理可证，当曲线 $\gseg{AB\Gamma}$ 与另一支截线相切时，结论同样成立。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop37}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -97,10 +89,6 @@
 在命题 \apollref{IV.25} 证得任意两条单支圆锥截线至多交于 4 点之后，命题 \apollref{IV.38} 随即将其推广至包含两支的完整双曲线（对置截线）：如果单支圆锥截线或圆周只交其中一支，那么由 \apollref{IV.25} 至多 4 点；如果同时交于两支，那么由 \apollref{IV.37} 每支至多 2 点，总计仍不超过 4 点。
 \end{modernnote}
 
-\leanref{Apollonius.Book4.Prop38}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -130,10 +118,6 @@
 过 $\mathrm{A}$ 作切线 $\gseg{EAZ}$。该直线在 $\mathrm{A}$ 点同时切于两条曲线，所以根据卷 II 命题 33\apollref{II.33} 不与 $\mathrm{B}$ 相交。因此曲线 $\gseg{\Gamma A\Delta}$ 也不与 $\mathrm{B}$ 相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop39}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -163,10 +147,6 @@
 因为曲线 $\gseg{AB\Gamma}$ 切于截线 $\mathrm{A}$ 且同时在一点处与 $\mathrm{B}$ 相交，所以根据前题（\apollref{IV.39}），它必不以凹侧切于截线 $\mathrm{A}$；同理可证，它也不以凹侧切于截线 $\mathrm{B}$。现在作截线 $\mathrm{A},\mathrm{B}$ 的切线 $\gseg{A\Delta},\gseg{BE}$，那么这两条直线也必切于曲线 $\gseg{AB\Gamma}$。如果可能，设其中之一（设为 $\gseg{AZ}$）截割 $\gseg{AB\Gamma}$；\heibnote{Heiberg II, p.\,60 校勘注：手抄本 V、p 在此处夹入了一段说明“如果 $\gseg{\Gamma A\Delta}$ 也交于 $\mathrm{B}$，那么它不以凹侧切于 $\mathrm{A}$”的冗余文字，Commandino 与 Heiberg 都予以删去，Halley 则移置篇末。}于是切线 $\gseg{AZ}$ 与截线 $\mathrm{A}$ 之间将落入直线 $\gseg{AH}$，这根据卷 I 命题 36\apollref{I.36} 是不可能的。因此 $\gseg{A\Delta},\gseg{BE}$ 都切于 $\gseg{AB\Gamma}$，从而显而易见，曲线 $\gseg{AB\Gamma}$ 不在任何其他点处与对置截线 $\mathrm{A},\mathrm{B}$ 相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop40}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % =============================================================================
@@ -200,10 +180,6 @@
 连接 $\gseg{AB}$ 并延长至 $\mathrm{H}$。因为直线 $\gseg{ABH}$ 截割双曲线 $\gseg{AB\Delta}$，且向两端延长后落在截线外部，所以根据卷 II 命题 33\apollref{II.33} 它不与截线 $\mathrm{Z}$ 相交。同理，就双曲线 $\gseg{AB\Gamma}$ 而言，直线 $\gseg{ABH}$ 也不与其另一支截线 $\mathrm{E}$ 相交。因此 $\mathrm{E}$ 必不与 $\mathrm{Z}$ 相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop41}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -235,10 +211,6 @@
 基于同样的理由，它也不可能与两支中的任一支相切。因为如果过切点 $\mathrm{E}$ 作公切线 $\gseg{\Theta E}$，那么 $\gseg{\Theta E}$ 同时切于两条截线；\heibnote{Heiberg II, p.\,63 脚注 1：此处希腊原文存在明显的句法破格（\greek{ἀγαγόντες \ldots\ ἐφάπτεται μέν}）以及冗余的 \greek{μέν}，表明该处传抄文本有所扰动。}于是就截线 $\gseg{\Delta E}$ 而言，它不与 $\gseg{A\Gamma}$ 相交，而就截线 $\gseg{AE}$ 而言，它也不与 $\mathrm{B}$ 相交\apollref{II.33}。由此推得 $\gseg{A\Gamma}$ 也不能与 $\mathrm{B}$ 相交，这与已知条件矛盾。
 \end{apollproof}
 
-\leanref{Apollonius.Book4.Prop42}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -269,11 +241,6 @@
 
 再者，因为 $\gseg{\Gamma AE}$ 为双曲线，直线 $\gseg{\Gamma A\Theta}$ 与 $\gseg{\Theta E}$ 相交，且交点 $\Gamma,\mathrm{A}$ 不夹住 $\mathrm{E}$，所以点 $\Theta$ 必位于截线 $\gseg{\Gamma AE}$ 的两条渐近线之间。\heibnote{Heiberg II, p.\,65 脚注 1：此处传本证明存在实质性逻辑瑕疵！根据 \apollref{II.25}，只有先确立 $\gseg{\Theta E}$ 与截线 $\gseg{\Gamma AE}$ 相切或交于两点，才能推出 $\Theta$ 位于其渐近线之间，而此处尚未证明这一点；此外下文还未经证明就暗中假定 $\mathrm{E},\Theta,\mathrm{B}$ 三点共线（梵蒂冈抄本 V 的插图也如此绘制）。因此 Heiberg 指出这段传本证明应整体视为有误，而不应如 Commandino 与 Halley 那样仅强行改写其结尾。下文所附欧托基奥斯古注 \apollref{Eut.IV.43} 则给出了完全严谨的渐近线别证。}而 $\gseg{B\Delta}$ 是它的另一支截线，所以从 $\mathrm{B}$ 连向 $\Theta$ 的直线必落入 $\gang{\Gamma\Theta E}$ 内部；这是荒谬的，因为该直线已经构成 $\gang{A\Theta B}$ 的一边。因此 $\gseg{EZ}$ 必不与 $\mathrm{A},\mathrm{B}$ 中的任一支相交。
 \end{apollproof}
-
-\leanref{Apollonius.Book4.Prop43}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 
 \begin{eutociuscomment}[欧托基奥斯古注 · 命题 43 的严谨渐近线别证（{\sffamily Heib.\,II,\,358--359}）\boxid{Eut.IV.43}]
 \heibtag{II, 358--359}\textbf{【命题 IV.43 别证（\greek{Ἄλλως τὸ μγ΄}）】}设 $\mathrm{A},\mathrm{B}$ 为对置截线，双曲线 $\gseg{\Gamma AB\Delta}$ 分别在 $\Gamma,\mathrm{A}$ 与 $\mathrm{B},\Delta$ 处截割两支对置截线，其另一支截线为 $\gseg{EZ}$。我断言：$\gseg{EZ}$ 必不与原对置截线的任一支相交。

@@ -46,10 +46,6 @@
 由此可见，当点 $\mathrm{Z}$ 满足 $\angle\mathrm{ZAE}$ 为锐角且不能从 $\mathrm{Z}$ 引出截出极小线段的直线时，$\gseg{AZ}$ 最短且沿曲线单调递增。此外，即使从 $\mathrm{Z}$ 恰好能引出一条截出极小线段的直线（且 $\angle\mathrm{ZAE}$ 为锐角），下文命题 67\apollref{V.67} 还将证明 $\gseg{AZ}$ 依然最短且单调递增。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop64}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -87,10 +83,6 @@
 于是，完全沿用前条命题 64\apollref{V.64} 对抛物线所作的同心圆反证论证，即可证得 $\gseg{AZ}$ 短于从 $\mathrm{Z}$ 引向双曲线 $\gseg{AB\Gamma}$ 的一切其他直线，而且越靠近 $\gseg{AZ}$ 的直线短于越远离它的直线。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop65}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -126,10 +118,6 @@
 由此可见，无论哪种情形，凡是象限 $\gseg{A\Sigma}$ 上各点的极小线段都比连向 $\mathrm{Z}$ 的直线更远离顶点 $\mathrm{A}$；所以用与抛物线命题 64\apollref{V.64} 完全相同的论证，即可证明 $\gseg{AZ}$ 短于从 $\mathrm{Z}$ 引向象限 $\gseg{A\Sigma}$ 的任何其他直线，而且越靠近它的直线短于越远离它的直线。事实上，只要在给定曲线弧上各点的极小线段都交主轴于比连向 $\mathrm{Z}$ 的直线更远离顶点的位置，三类圆锥截线的证明便完全一致。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop66}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -171,10 +159,6 @@
 命题 67 是古典极值分析的一块瑰宝：当点 $\mathrm{Z}$ 恰好落在渐屈线上（即 $\mathrm{B}$ 处的曲率中心）时，距离平方函数 $f(t)=\|\mathrm{Z}-\gamma(t)\|^2$ 在 $\mathrm{B}$ 处满足一阶与二阶导数同时为零（$f'(t_0)=f''(t_0)=0$），而三阶导数 $f'''(t_0)>0$，因此 $\mathrm{B}$ 点虽然满足法线正交条件，却\textbf{既非极大也非极小}，而是一个严格递增的水平拐点。阿波罗尼奥斯完全不借助导数，而是用左右两侧的同心圆连续夹逼（介值论证）严格证明了跨越拐点 $\mathrm{B}$ 后距离仍保持严格单调递增。
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop67}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -204,10 +188,6 @@
 连接 $\gseg{\Delta E}$，过 $\mathrm{A}$ 作直线 $\gseg{AH}\parallel\gseg{B\Gamma}$ 交 $\gseg{\Delta E}$ 于 $\mathrm{H}$，按卷 II 命题 30\apollref{II.30}，$\gseg{\Delta H}=\gseg{EH}$。从 $\Delta$ 向主轴作垂线 $\gseg{\Delta\Gamma}$，与 $\gseg{AH}$ 延长线交于 $\Theta$，则 $\angle\Delta\Theta\mathrm{H}$ 为直角，所以其外角 $\angle\Delta\mathrm{HA}$ 为钝角。又在三角形 $\triangle\mathrm{A\Delta H}$ 与 $\triangle\mathrm{EAH}$ 中，$\gseg{AH}$ 是公共边，$\gseg{\Delta H}=\gseg{EH}$，而夹角 $\angle\mathrm{EHA}<\angle\Delta\mathrm{HA}$；因此对边 $\gseg{AE}<\gseg{A\Delta}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop68}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -235,10 +215,6 @@
 连接 $\gseg{EH}$ 并向前延长，再连接切点弦 $\gseg{AZ}$ 交 $\gseg{EH}$ 延长线于 $\Gamma$；由卷 II 命题 30\apollref{II.30} 可知 $\gseg{A\Gamma}=\gseg{\Gamma Z}$。从 $\mathrm{A}$ 向主轴作垂线 $\gseg{A\Delta}$，延长 $\gseg{E\Gamma}$ 交 $\gseg{A\Delta}$ 于 $\Theta$。因为 $\angle\mathrm{A\Delta E}$ 为直角，所以在 $\triangle\mathrm{E\Delta\Theta}$ 中外角 $\angle\mathrm{A\Theta E}$ 为钝角；从而在 $\triangle\mathrm{A\Gamma\Theta}$ 中外角 $\angle\mathrm{A\Gamma H}$ 也为钝角，其邻补角 $\angle\mathrm{H\Gamma Z}$ 为锐角，所以 $\angle\mathrm{H\Gamma Z}<\angle\mathrm{A\Gamma H}$。又 $\gseg{A\Gamma}=\gseg{\Gamma Z}$，$\gseg{H\Gamma}$ 是两个三角形 $\triangle\mathrm{A\Gamma H},\triangle\mathrm{H\Gamma Z}$ 的公共边，因此底边 $\gseg{ZH}<\gseg{HA}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop69}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -266,10 +242,6 @@
 连接 $\gseg{\Theta X}$ 与 $\gseg{HEZ}$，按卷 II 命题 30\apollref{II.30} 可知 $\gseg{XE}=\gseg{E\Theta}$。因为 $\gseg{ZX}$ 比 $\gseg{Z\Theta}$ 更靠近短半轴 $\gseg{ZB}$，而 $\gseg{Z\Theta}$ 比 $\gseg{ZX}$ 更靠近长半轴，所以根据本卷命题 11\apollref{V.11} 有 $\gseg{Z\Theta}>\gseg{ZX}$。又在 $\triangle\mathrm{ZE\Theta}$ 与 $\triangle\mathrm{ZEX}$ 中，两边 $\gseg{ZE},\gseg{E\Theta}$ 分别等于两边 $\gseg{ZE},\gseg{EX}$，所以 $\angle\Theta\mathrm{EZ}>\angle\mathrm{XEZ}$；取邻补角立即得到 $\angle\mathrm{XEH}>\angle\mathrm{HE\Theta}$。再在 $\triangle\mathrm{XEH}$ 与 $\triangle\mathrm{\Theta EH}$ 中，$\gseg{XE}=\gseg{\Theta E}$ 且 $\gseg{EH}$ 共用，所以底边 $\gseg{XH}>\gseg{\Theta H}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop70}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -299,10 +271,6 @@
 因为 $\gseg{HE}>\gseg{\Theta\tau}$，所以 $\gseg{O\Pi}>\gseg{\Theta\tau}$，由此可知半径 $\gseg{\Delta\Theta}$ 比 $\gseg{\Delta O}$ 更靠近长轴 $\gseg{A\Gamma}$；根据本卷命题 11\apollref{V.11}，就有 $\gseg{\Delta\Theta}>\gseg{\Delta O}=\gseg{\Delta H}$。又按卷 II 命题 30\apollref{II.30}，$\gseg{\Theta K}=\gseg{KH}$；在 $\triangle\Delta\mathrm{K\Theta}$ 与 $\triangle\mathrm{HK\Delta}$ 中，因为 $\gseg{\Delta K}$ 共用且 $\gseg{\Delta\Theta}>\gseg{\Delta H}$，所以 $\angle\Delta\mathrm{K\Theta}>\angle\mathrm{HK\Delta}$，取邻补角得 $\angle\mathrm{TKH}>\angle\mathrm{TK\Theta}$。再在 $\triangle\mathrm{TKH}$ 与 $\triangle\mathrm{TK\Theta}$ 中，$\gseg{HK}=\gseg{K\Theta}$ 且 $\gseg{TK}$ 共用，因此底边 $\gseg{HT}>\gseg{T\Theta}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop71}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -346,10 +314,6 @@
 最后，至于 $\gseg{\Delta A}$ 短于从 $\Delta$ 引向其余截线 $\gseg{AX}$ 的任何其他直线，而且在引向 $\gseg{AX}$ 的直线中越靠近 $\gseg{\Delta A}$ 的直线短于越远离它的直线\halleynote{Halley 1710 p.\,53 最末句误印作“majorem esse remotiore ab eadem”（越靠近它的越长于越远离它的），与他自己在该命题题述（p.\,52）中正确写出的“minor erit remotiore”（越靠近它的短于越远离它的）以及命题 64 的论证直接矛盾；显然是排印笔误，这里直接校正译作“越靠近 $\gseg{\Delta A}$ 的直线短于越远离它的直线”。}，则完全由命题 64\apollref{V.64} 的论证立即得到。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop72}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -397,10 +361,6 @@
 综上所述，$\gseg{Z\Theta}$ 大于从 $\mathrm{Z}$ 引向整个半椭圆 $\gseg{AB\Gamma}$ 的任何其他直线，而且在它两侧越靠近它的直线长于越远离它的直线。又 $\gseg{Z\Gamma}$ 是引向弧 $\gseg{\Gamma\Theta}$ 的最短直线，正如 $\gseg{ZA}$ 是引向弧 $\gseg{A\Theta}$ 的最短直线；而因为 $\mathrm{Z}$ 偏向 $\mathrm{A}$ 侧，$\gseg{Z\Gamma}>\gseg{ZA}$，所以 $\gseg{ZA}$ 是从 $\mathrm{Z}$ 引向整个半椭圆 $\gseg{AB\Gamma}$ 的全局最短直线，正如 $\gseg{Z\Theta}$ 是其全局最长直线。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop73}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -438,10 +398,6 @@
 最后，因为点 $\mathrm{Z}$ 位于 $\angle\mathrm{A\Delta E}$ 内，且向另一象限 $\gseg{B\Gamma}$ 引出了被主轴截出极小线段的直线 $\gseg{Z\Theta}$\halleynote{Halley 1710（p.\,57）此处将 $\gseg{Z\Theta}$ 被长轴截出的极小线段误印作 $\gseg{\Theta\Delta}$，与椭圆中心字母 $\Delta$ 重名，本译文不另增未定义符号，直接译明其义。}，所以依前条命题 73\apollref{V.73} 的论证，$\gseg{Z\Theta}$ 是从 $\mathrm{Z}$ 引向象限 $\gseg{B\Gamma}$ 的一切直线中的极大者，在它两侧越靠近它的直线长于越远离它的直线。再结合前述 $\gseg{ZB}$ 是象限 $\gseg{AB}$ 的极大直线并沿 $\gseg{AB}$ 单调递增，可知 $\gseg{Z\Theta}$ 长于从 $\mathrm{Z}$ 引向整个半椭圆 $\gseg{AB\Gamma}$ 的任何其他直线，而且在它两侧越靠近它的直线长于越远离它的直线；而全局最短直线仍为 $\gseg{ZA}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop74}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -491,10 +447,6 @@
 延长垂线 $\gseg{EO}$ 交弦 $\gseg{Z\Pi}$ 于 $\mathrm{X}$。因为 $\gseg{ZP}=\gseg{P\Pi}$ 且 $\mathrm{X}$ 在 $\mathrm{Z},\mathrm{P}$ 之间，必有 $\gseg{\Pi X}>\gseg{XZ}$。又 $\gseg{EX}$ 是两个直角三角形 $\triangle\mathrm{EXZ}$ 与 $\triangle\mathrm{EX\Pi}$ 的公共直角边（$\gseg{EX}\perp\gseg{Z\Pi}$），所以斜边 $\gseg{E\Pi}>\gseg{EZ}$。另一方面，$\Pi$ 落在弧 $\gseg{A\Delta}$ 内，而已经证得 $\gseg{EH}$ 是弧 $\gseg{A\Delta}$ 上的极大直线，因此 $\gseg{EH}>\gseg{E\Pi}>\gseg{EZ}$。由此彻底证得：$\gseg{EH}$ 是从 $\mathrm{E}$ 引向整个半椭圆 $\gseg{AB\Gamma}$ 的全局极大线段，而且各弧段上的单调性恰如命题所述。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop75}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -524,10 +476,6 @@
 因为无法从 $\mathrm{E}$ 向象限 $\gseg{B\Gamma}$ 引出任何截出极小线段的直线，按本卷命题 53\apollref{V.53}，从 $\mathrm{E}$ 引向象限 $\gseg{B\Gamma}$ 的任意直线，其曲线端点所作的极小线段都比该直线更远离顶点 $\Gamma$。于是依次作切线，完全沿用命题 72\apollref{V.72} 的切线不等式论证（结合命题 70），立刻可证得 $\gseg{EB}$ 大于从 $\mathrm{E}$ 引向截线的任何其他直线，而且越靠近它的直线长于越远离它的直线。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop76}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -569,8 +517,4 @@
 这套内蕴于综合几何的极值与曲率理论，近两千年后才由惠更斯（1673 年《摆钟论》）及牛顿、莱布尼茨以微积分重获；本卷借萨比特阿拉伯译本与埃德蒙·哈雷 1710 年校本完整传世，堪称古代数学分析精神的最高典范。
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop77}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

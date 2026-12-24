@@ -46,10 +46,6 @@
 又因为 $\gang{AH\Delta}$ 为直角，所以（据帕普斯引理 I，即《几何原本》卷 VI 命题 8 的逆定理\euclidref{VI.8}）$\gang{\Delta A\Gamma}$ 必为直角。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop27}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -100,10 +96,6 @@
 两式对照立即得到 $\grect{HZ}{HE}=\gsq{AH}$。又因为 $\gang{AHZ}$ 为直角，所以（据帕普斯引理 I\euclidref{VI.8}）$\gang{ZAE}$ 必为直角。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop28}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -131,10 +123,6 @@
 如果 $\gang{\Delta AB}$ 不是直角，那么从点 $\mathrm{B}$ 向切线 $\gseg{A\Delta}$ 作垂线 $\gseg{BE}$，设它穿出截线交曲线于点 $\mathrm{Z}$。在直角三角形 $\gtri{BEA}$ 中，斜边大于直角边，所以 $\gseg{AB}>\gseg{BE}$；又点 $\mathrm{Z}$ 在 $\mathrm{B},\mathrm{E}$ 之间，所以 $\gseg{BE}>\gseg{BZ}$，从而更有 $\gseg{AB}>\gseg{BZ}$。这与 $\gseg{AB}$ 为极小线段的假设相矛盾。因此，只要 $\gseg{AB}$ 为极小线段，$\gang{\Delta AB}$ 必为直角。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop29}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -164,10 +152,6 @@
 从中心 $\mathrm{E}$ 向短轴作垂线 $\gseg{EK}$ 交截线于 $\mathrm{K}$（即半长轴），设它交极大线段 $\gseg{OB}$ 于点 $\Lambda$。因为 $\gseg{A\Gamma}$ 是短轴而长轴 $\gseg{EK}$ 截极大线段 $\gseg{OB}$ 于 $\Lambda$，根据本卷命题 23\apollref{V.23}，夹在截线与长轴之间的截段 $\gseg{B\Lambda}$ 必是极小线段。又直线 $\gseg{B\Delta}$ 切截线于 $\mathrm{B}$，因此根据前三题\apollref{V.27, V.28, V.29}，$\gseg{B\Delta}$ 必垂直于 $\gseg{B\Lambda}$，即垂直于极大线段 $\gseg{BO}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop30}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -197,10 +181,6 @@
 否则，设该垂线不与截线相切而截割截线，记为直线 $\gseg{EB\Theta}$（在 $\mathrm{B}$ 的一侧进入曲线内部，在另一侧 $\gseg{B\Theta}$ 位于曲线外部）。于是可在曲线与射线 $\gseg{B\Theta}$ 之间、曲线外部的楔形区域内任引射线 $\gseg{BZ}$，使 $\gang{\Gamma BZ}$ 小于直角 $\gang{\Gamma B\Theta}$，再从点 $\Gamma$ 向 $\gseg{BZ}$ 作垂线 $\gseg{\Gamma HZ}$（交曲线于点 $\mathrm{H}$、垂足为 $\mathrm{Z}$）。在直角三角形 $\gtri{\Gamma ZB}$ 中，因为 $\gang{\Gamma ZB}$ 为直角、$\gang{\Gamma BZ}$ 为锐角，所以 $\gseg{\Gamma Z}<\gseg{\Gamma B}$；而 $\mathrm{H}$ 介于 $\Gamma,\mathrm{Z}$ 之间，所以更有 $\gseg{\Gamma H}<\gseg{\Gamma B}$。这与 $\gseg{\Gamma B}$ 为极小线段的假设相矛盾。因此，过点 $\mathrm{B}$ 垂直于 $\gseg{B\Gamma}$ 的直线必与截线相切。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop31}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -234,10 +214,6 @@
 命题 27--32 完整证明了现代微积分中最核心的一阶必要条件与充要等价性：在任意圆锥曲线上，\textbf{“从主轴向曲线所引的极小线段”（及椭圆短轴的极大线段）与“过曲线上该点垂直于切线的法线（normal）”是完全等价的概念}！阿波罗尼奥斯甚至给出了两种截然不同的证法：命题 27--28 是纯比例度量法（由卷 I 的次切距公式结合卷 V 的次法距公式算出 $\grect{\text{次切距}}{\text{次法距}}=y^{2}$），而命题 29 与 31 则是无须任何比例计算的凸几何极值法！
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop32}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -267,10 +243,6 @@
 否则，设该垂线截割椭圆于另一点，记为 $\gseg{EB\Delta}$；于是可在它落在椭圆内部的弦段上取点 $\Delta$，从点 $\Gamma$ 连接 $\gseg{\Gamma\Delta}$ 并延长交截线于点 $\mathrm{A}$。因为直角三角形 $\gtri{\Gamma B\Delta}$ 中 $\gseg{\Gamma\Delta}$ 对直角、$\gseg{\Gamma B}$ 对锐角，所以 $\gseg{\Gamma\Delta}>\gseg{\Gamma B}$；而 $\gseg{A\Gamma}>\gseg{\Delta\Gamma}$，所以更有 $\gseg{A\Gamma}>\gseg{\Gamma B}$。这与 $\gseg{\Gamma B}$ 为极大线段的假设相矛盾。因此，过点 $\mathrm{B}$ 垂直于 $\gseg{\Gamma B}$ 的直线必与截线相切。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop33}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -302,10 +274,6 @@
 再连接 $\gseg{HB},\gseg{HE}$。因为 $\gang{\Delta BE}$ 为钝角且曲线外凸，弦 $\gseg{EH}$ 向背离 $\Delta$ 的一侧弯折，所以 $\gang{\Delta EH}$ 必为钝角，从而三角形 $\gtri{\Delta EH}$ 中另一角 $\gang{\Delta HE}$ 为锐角\halleynote{Halley 1710（p.\,23）在此处印作 \emph{angulus vero $\Delta HZ$ acutus}，系排印误将点标 $\mathrm{E}$ 错排为 $\mathrm{Z}$；在三角形 $\gtri{\Delta EH}$ 中与钝角 $\gang{\Delta EH}$ 相对的锐角应为 $\gang{\Delta HE}$，此处予以订正。}，由此大角对大边\euclidref{I.19}得 $\gseg{\Delta H}>\gseg{\Delta E}$。完全同理可证 $\gseg{\Delta A}>\gseg{\Delta H}$。对于引向 $\gseg{B\Delta}$ 另一侧的各直线，证明完全相同。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop34}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % =============================================================================
@@ -339,10 +307,6 @@
 从 $\mathrm{A},\mathrm{B}$ 向轴作垂线 $\gseg{AZ},\gseg{BH}$。根据本卷命题 13\apollref{V.13}，因为 $\gseg{BE}$ 与 $\gseg{A\Delta}$ 都是极小线段，所以 $\gseg{EH}=\frac{1}{2}p$ 且 $\gseg{\Delta Z}=\frac{1}{2}p$，从而两直角三角形的水平直角边相等：$\gseg{EH}=\gseg{\Delta Z}$。但竖直直角边满足 $\gseg{AZ}>\gseg{BH}$，因此 $\gang{A\Delta Z}>\gang{BEH}$，即 $\gang{A\Delta\Gamma}>\gang{BE\Gamma}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop35}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -389,10 +353,6 @@
 又 $\gang{KHE}$ 与 $\gang{B\Theta Z}$ 均为直角，所以直角三角形 $\gtri{KEH}\sim\gtri{BZ\Theta}$\euclidref{VI.6}，从而 $\gang{KEH}=\gang{BZ\Theta}$。因为 $\gseg{AH}>\gseg{KH}$，所以 $\gang{AEH}>\gang{KEH}=\gang{BZ\Theta}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop36}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -434,10 +394,6 @@
 这两对边各自夹直角（$\gang{AE\Delta}=\gang{\Gamma BZ}=90^{\circ}$），由此显然可见 $\gang{A\Delta\Gamma}<\gang{\Gamma ZB}=\gang{\Gamma ZH}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop37}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -467,10 +423,6 @@
 根据本卷命题 35 与命题 36\apollref{V.35, V.36}，$\gang{A\Delta\Gamma}>\gang{BE\Gamma}$；两边同加 $\gang{\Delta EB}$，因为 $\gang{BE\Gamma}+\gang{\Delta EB}$ 等于两直角，所以 $\gang{A\Delta E}+\gang{\Delta EB}$ 大于两直角。由此可知，它们在主轴另一侧的同旁内角（各自的邻补角）之和必小于两直角；因此两条极小线段 $\gseg{A\Delta},\gseg{BE}$ 延长后必在主轴的另一侧彼此相交\euclidref{I.公设 5}。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop38}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -508,10 +460,6 @@
 但按反证假设 $\gseg{KZ}\le\gseg{KE}$，从而推得 $\gseg{K\Theta}\le\gseg{KH}$，这与 $\Gamma$ 较 $\mathrm{B}$ 更靠近顶点 $\mathrm{A}$（即 $\gseg{K\Theta}>\gseg{KH}$）的已知条件相矛盾。因此极大线段 $\gseg{BE},\gseg{\Gamma Z}$ 必相交\halleynote{Halley 1710（p.\,25）在此处排印误将 \emph{Maximæ} 错排为 \emph{Minimæ igitur $BE$, $\Gamma Z$ occurrunt invicem}，此处据题述与命题 40 引用径译为“极大线段”。}；又因为实际上 $\gseg{KE}<\gseg{KZ}$ 而 $\Gamma$ 在 $\mathrm{B}$ 上方，所以它们必在短轴与点 $\Gamma,\mathrm{B}$ 相同的那一侧彼此相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop39}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -541,10 +489,6 @@
 从 $\mathrm{H},\Theta$ 沿直线延长这两条极小线段，分别交短轴 $\gseg{\Delta BO}$（或其延长线）于点 $\mathrm{K},\Lambda$。因为 $\gseg{E\Theta}$ 是长轴上的极小线段，由本卷命题 23 的逆定理（结合命题 15 与命题 20\apollref{V.15, V.20, V.23}）可知 $\gseg{E\Lambda}$ 必是短轴上的极大线段；同理，$\gseg{ZK}$ 也是短轴上的极大线段。根据本卷命题 38\apollref{V.38}，$\gseg{E\Theta}$ 与 $\gseg{ZH}$ 延长后相交于长轴的另一侧（即 $\mathrm{O}$ 侧）；又根据本卷命题 39\apollref{V.39}，极大线段 $\gseg{E\Lambda}$ 与 $\gseg{ZK}$ 相交于短轴的同一侧（即 $\Gamma$ 侧）。因此，它们的交点必然同时位于 $\mathrm{O}$ 侧与 $\Gamma$ 侧，即落在两直线 $\gseg{\Gamma B},\gseg{BO}$ 所夹的直角象限 $\gang{\Gamma BO}$ 之内。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop40}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -572,10 +516,6 @@
 在椭圆中，曲线闭合，结论自明。如果截线 $\gseg{AB\Gamma}$ 为抛物线，其轴为 $\gseg{B\Delta}$，$\gseg{A\Delta}$ 为一条极小线段；因为截线是抛物线而直线 $\gseg{A\Delta}$ 截割其直径（主轴）$\gseg{B\Delta}$，所以根据卷 I 命题 27\apollref{I.27}，$\gseg{A\Delta}$ 延长后必与抛物线的另一翼 $\gseg{B\Gamma}$ 相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop41}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -611,10 +551,6 @@
 又根据本卷命题 37\apollref{V.37}，$\gang{BZ\Delta}>\gang{AE\Delta}$；串联两式得 $\gang{Z\Delta B}>\gang{AE\Delta}$。由对称性可知 $\gang{Z\Delta B}=\gang{B\Delta H}$，所以 $\gang{B\Delta H}>\gang{AE\Delta}$。由于 $\gang{AE\Delta}$ 与其邻补角之和等于两直角，因此 $\gang{E\Delta H}$ 与 $\gang{AE\Delta}$ 的邻补角之和必大于两直角；由此两直线 $\gseg{AE}$ 与 $\gseg{\Delta H}$ 向 $\mathrm{E},\mathrm{H}$ 方向延长后永不相交。既然 $\gseg{AE}$ 不与渐近线 $\gseg{\Delta H}$ 相交，根据卷 II 命题 8\apollref{II.8}，它也必不与截线的另一侧 $\gseg{B\Gamma}$ 相交。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop42}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -670,8 +606,4 @@
 \end{itemize}
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop43}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

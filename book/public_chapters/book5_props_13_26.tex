@@ -38,10 +38,6 @@
 于是可在 $\gseg{B\Gamma}$ 内部截取 $\gseg{\Gamma\Delta}$ 等于直边的一半。我断言：在点 $\Delta$ 处向轴所作垂线必经过点 $\mathrm{A}$。否则，设该垂线交曲线于另一点 $\mathrm{E}$，连接 $\gseg{\Gamma E}$；那么根据本卷命题 8\apollref{V.8}，$\gseg{\Gamma E}$ 是从点 $\Gamma$ 引向截线的极小线段，这与 $\gseg{A\Gamma}$ 为极小线段（从而 $\gseg{A\Gamma}<\gseg{\Gamma E}$）相矛盾。因此，在点 $\Delta$ 处所作垂线必经过点 $\mathrm{A}$，从而 $\gseg{\Delta\Gamma}$ 等于直边的一半；又因为 $\gang{B\Delta A}$ 为直角，所以 $\gang{A\Gamma B}$ 必为锐角。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop13}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -73,10 +69,6 @@
 我断言：在点 $\mathrm{E}$ 处向 $\gseg{\Delta\Gamma}$ 所作垂线必经过点 $\mathrm{A}$。否则，设该垂线为 $\gseg{EZ}$（交曲线于 $\mathrm{Z}$），连接 $\gseg{\Gamma Z}$；那么由本卷命题 9\apollref{V.9}，$\gseg{\Gamma Z}$ 为从点 $\Gamma$ 引向截线的极小线段，这与 $\gseg{A\Gamma}$ 为极小线段的假设相矛盾。因此，在点 $\mathrm{E}$ 处所作垂线必经过点 $\mathrm{A}$，所以 $\gang{A\Gamma B}$ 为锐角，且从 $\mathrm{A}$ 所作垂线按 $\gseg{\Delta E}:\gseg{E\Gamma}=\text{横轴}:\text{直边}$ 分割 $\gseg{\Gamma\Delta}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop14}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -110,10 +102,6 @@
 我断言：在点 $\mathrm{K}$ 处向长轴所作垂线交截线于点 $\mathrm{Z}$。否则，设它交截线于另一点 $\Lambda$，连接 $\gseg{H\Lambda}$；那么根据本卷命题 10\apollref{V.10}，$\gseg{H\Lambda}$ 为从点 $\mathrm{H}$ 引向截线的极小线段，与 $\gseg{HZ}$ 为极小线段相矛盾。因此在 $\mathrm{K}$ 处所作垂线必交截线于 $\mathrm{Z}$，于是因为 $\gang{ZKH}$ 为直角且 $\mathrm{K}$ 位于 $\Gamma,\mathrm{H}$ 之间，$\gang{IHZ}$ 必为钝角，且从 $\mathrm{Z}$ 所作垂线 $\gseg{ZK}$ 满足 $\gseg{IK}:\gseg{KH}=\text{横轴}:\text{直边}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop15}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % =============================================================================
@@ -173,10 +161,6 @@
 综上所述，建在各截段 $\gseg{\Gamma\Theta}<\gseg{\Gamma K}<\gseg{\Gamma\Delta}<\gseg{\Gamma\Lambda}<\gseg{\Gamma A}$ 上的相似矩形严格递增，因此 $\gseg{\Delta\Gamma}$ 是从点 $\Delta$ 引向截线一切直线中最长的一条，$\gseg{\Delta A}$ 是其中最短的一条；其余各线段中越靠近 $\gseg{\Gamma\Delta}$ 的长于越远离它的；并且 $\gsq{\Gamma\Delta}$ 超出任意其他线段平方的差等于建在对应截段上的上述相似矩形。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop16}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -212,10 +196,6 @@
 由此得 $\gseg{A\Gamma}>\gseg{AE}>\gseg{A\Lambda}>\gseg{AB}$。因此，$\gseg{A\Gamma}$ 是从点 $\mathrm{A}$ 引向截线各直线中最长的一条，越靠近它的长于越远离它的，且 $\gsq{A\Gamma}$ 超出任意其他线段平方的差都等于建在对应截段上的上述相似矩形。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop17}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -267,10 +247,6 @@
 \]
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop18}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -302,10 +278,6 @@
 同理，由 $\gseg{HZ}>\gseg{HE}$ 得 $\gang{ZEH}>\gang{EZH}$，进而更有 $\gang{ZE\Delta}>\gang{EZ\Delta}$，从而 $\gseg{\Delta Z}>\gseg{\Delta E}$。同理可证 $\gseg{\Delta E}>\gseg{\Delta B}$。因此，$\gseg{\Delta\Gamma}$ 是从点 $\Delta$ 引向截线各直线中最长的一条，且越靠近它的长于越远离它的。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop19}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -370,10 +342,6 @@
 综上所述，$\gseg{\Delta Z}$ 是从点 $\Delta$ 引向截线各直线中最长的一条，两侧越靠近它的长于越远离它的，且 $\gsq{\Delta Z}$ 超出任意其他线段平方的差等于建在点 $\mathrm{M}$ 与其纵坐标垂足之间截段上的上述相似矩形。无论椭圆短轴大于、等于还是小于其直边的一半——即无论点 $\Delta$ 落在椭圆内部（图（a））、恰好与对顶点 $\mathrm{A}$ 重合（图（b）），还是落在椭圆外部（图（c））——上述结论都成立，后两图的证明方法与第一图完全一致。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop20}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -405,10 +373,6 @@
 同理，由 $\gseg{\Delta Z}>\gseg{\Delta H}$ 得 $\gang{\Delta HZ}>\gang{\Delta ZH}$，进而更有 $\gang{ZHE}>\gang{EZH}$，从而 $\gseg{ZE}>\gseg{EH}$。同理可证 $\gseg{EH}>\gseg{E\Gamma}$。因此，$\gseg{EB}$ 是从点 $\mathrm{E}$ 引向截线同一侧各直线中最长的一条，且越靠近 $\gseg{EB}$ 的长于越远离它的。如果原极大线段经过顶点 $\mathrm{A}$ 或短轴 $\gseg{A\Gamma}$ 延长线上的任意一点，证明完全相同。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop21}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -444,10 +408,6 @@
 我断言：在点 $\mathrm{K}$ 处向短轴 $\gseg{A\Gamma}$ 所作垂线必经过点 $\mathrm{H}$。否则，设该垂线交曲线于另一点 $\Theta$，连接 $\gseg{\Theta Z}$；那么由本卷命题 20\apollref{V.20} 可知 $\gseg{\Theta Z}$ 为极大线段，与 $\gseg{ZH}$ 为极大线段的假设相矛盾。因此从 $\mathrm{H}$ 所作垂线必经过点 $\mathrm{K}$，满足 $\gseg{\Delta K}:\gseg{KZ}=\text{短轴}:\text{直边}$；又因为 $\gang{ZKH}$ 为直角，显然 $\gang{\Gamma ZH}$ 必为锐角。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop22}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % =============================================================================
@@ -497,10 +457,6 @@
 命题 23 以仅仅五行极其精妙的比例论证，打通了椭圆长轴（命题 10）与短轴（命题 20）两套极值理论的桥梁：椭圆上任意非顶点处的一条法线，同时在长轴上截得\textbf{极小线段}的起点 $\mathrm{Z}$、在短轴上截得\textbf{极大线段}的起点 $\mathrm{K}$！在微分几何中，这对应于圆锥曲线的曲率中心（位于渐屈线上）恰好夹在长轴交点 $\mathrm{Z}$ 与短轴交点 $\mathrm{K}$ 之间：以 $\mathrm{Z}$ 为圆心的内切圆曲率大于椭圆（因此 $\gseg{ZE}$ 为全局极小），而以 $\mathrm{K}$ 为圆心的外包圆曲率小于椭圆（因此 $\gseg{KE}$ 为全局极大）！
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop23}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -530,10 +486,6 @@
 否则，设能引出两条不同的极小线段 $\gseg{A\Gamma}$ 与 $\gseg{A\Delta}$，并从点 $\mathrm{A}$ 向轴 $\gseg{B\Gamma}$ 作垂线 $\gseg{AE}$。那么根据本卷命题 13\apollref{V.13}，$\gseg{E\Delta}$ 等于直边的一半，同时 $\gseg{E\Gamma}$ 也等于同一条直边的一半——于是 $\gseg{E\Delta}=\gseg{E\Gamma}$，荒谬。因此，从轴向点 $\mathrm{A}$ 不可能引出多于一条极小线段。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop24}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -578,10 +530,6 @@
 由此推得 $\gseg{ZE}=\gseg{Z\Delta}$，这是不可能的。因此，从轴向同一点 $\mathrm{A}$ 不能引出两条极小线段。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop25}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -611,8 +559,4 @@
 否则，设能引出两条极大线段 $\gseg{B\Delta}$ 与 $\gseg{BE}$，并从点 $\mathrm{B}$ 向短轴作垂线 $\gseg{BZ}$。根据本卷命题 22\apollref{V.22}，因为 $\gseg{BE}$ 为向短轴所引的极大线段，有 $\gseg{ZH}:\gseg{ZE}=\text{短轴}:\text{直边}$；同时因为 $\gseg{B\Delta}$ 也是极大线段，也必有 $\gseg{ZH}:\gseg{Z\Delta}=\text{短轴}:\text{直边}$——由此推得 $\gseg{ZE}=\gseg{Z\Delta}$，荒谬。\halleynote{Halley 1710（p.\,21）此处印作“\emph{per 21\textsuperscript{am} hujus}”（命题 21），这也是阿拉伯抄本引标差一号的笔误；短轴极大线段逆定理实为命题 22，此处予以订正。}因此，从点 $\mathrm{B}$ 向短轴不可能引出多于一条极大线段。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop26}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}

@@ -70,10 +70,6 @@
 从而 $\gseg{H\Theta}<\gseg{\tau\xi}$，即 $\gseg{\tau\xi}$ 大于直边的一半。因此从点 $\Upsilon$ 所作的极小线段截出的轴段小于 $\gseg{\Delta\tau}$，而且 $\gseg{\Upsilon\tau}$ 不是极小线段。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop44}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -165,10 +161,6 @@
 阿波罗尼奥斯在命题 45 第一步所构造的矩形 $\gseg{N\Pi\xi O}$ 及其两条延长边 $\gseg{\Pi X},\gseg{OP}$，\textbf{分毫不差地给出了这条被称为“阿波罗尼奥斯双曲线（Hyperbola of Apollonius）”的辅助等轴双曲线的中心 $\xi$、两条渐近线与常面积 $\text{矩形 }\gseg{N\Pi\xi O}$}。凡是满足 $\grect{B\Upsilon}{\Upsilon\xi}=\text{矩形 }\gseg{N\Pi\xi O}$ 的曲线点，恰好就是过 $\Theta$ 的法线的垂足；而当测试点落在该双曲线外侧（矩形偏小）或内侧（矩形偏大）时，该点处真正法线的轴截距便随之确定地大于或小于射线截距——这一套精妙的面积不等式，正是紧接着命题 51--52 推出圆锥曲线\textbf{渐屈线}的直接利器。
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop45}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -200,10 +192,6 @@
 反之，如果在 $\gseg{BH}$ 的另一侧（靠近短轴）引出射线 $\gseg{\Lambda MK}$，同理根据本卷命题 40\apollref{V.40}，$\gseg{\Lambda M}$ 不是极小线段，而且从点 $\Lambda$ 所作的真正极小线段因为必与 $\gseg{BH}$ 交于角 $\gang{HZK}$ 内部，所以必在 $\mathrm{M}$ 左侧与长轴相交，截出小于 $\gseg{\Delta M}$ 的长轴段。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop46}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -253,10 +241,6 @@
 综上，四条半椭圆极小线段绝不可能相交于同一点。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop47}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -284,10 +268,6 @@
 设椭圆 $\gseg{AB\Gamma}$ 的长轴为 $\gseg{A\Gamma}$、短轴为 $\gseg{B\Delta}$。如果可能，设引向同一象限的三条极大线段 $\gseg{E\Lambda},\gseg{ZK},\gseg{H\Theta}$ 共交于点 $\mathrm{M}$。根据本卷命题 23\apollref{V.23}，它们夹在曲线与长轴之间的三段 $\gseg{EN},\gseg{Z\Xi},\gseg{HX}$ 全都是引向同一半长轴的极小线段，并且共交于同一点 $\mathrm{M}$。但这与本卷命题 45 及命题 46\apollref{V.45, V.46} 相矛盾。因此，引向椭圆同一象限的三条极大线段不可能相交于同一点。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop48}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -317,10 +297,6 @@
 作纵坐标线 $\gseg{AH}$。因为 $\gseg{EB}\le\frac{1}{2}p$ 且点 $\mathrm{H}$ 在 $\mathrm{B},\mathrm{E}$ 之间，所以 $\gseg{EH}<\frac{1}{2}p$，更加有 $\gseg{\Theta H}<\frac{1}{2}p$。截取 $\gseg{H\Gamma}=\frac{1}{2}p$ 并连接 $\gseg{A\Gamma}$；由本卷命题 8\apollref{V.8} 可知 $\gseg{A\Gamma}$ 是极小线段，所以由命题 24\apollref{V.24} 可知 $\gseg{A\Theta}$ 不是极小线段，而且真正的极小线段 $\gseg{A\Gamma}$ 截出大于 $\gseg{BE}$（更加大于 $\gseg{B\Theta}$）的轴段。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop49}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -361,10 +337,6 @@
 因此，在轴上取点 $\Theta$ 使 $\gseg{H\Gamma}:\gseg{H\Theta}=\text{横直径}:\text{直边}$，必然有 $\gseg{H\Theta}>\gseg{HE}>\gseg{HZ}$。根据本卷命题 9 与命题 10\apollref{V.9, V.10}，连线 $\gseg{A\Theta}$ 是极小线段，所以由命题 25\apollref{V.25} 可知 $\gseg{AZ}$ 不是极小线段，而且真正的极小线段 $\gseg{A\Theta}$ 截出大于 $\gseg{BZ}$ 的轴段。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop50}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % =============================================================================
@@ -452,10 +424,6 @@
 \end{center}
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop51}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -580,10 +548,6 @@
 \end{center}
 \end{modernnote}
 
-\leanref{Apollonius.Book5.Prop52}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -613,10 +577,6 @@
 作垂线 $\gseg{KH}\perp\gseg{B\Gamma}$ 与 $\gseg{KZ}\perp\gseg{AE}$。因为点 $\mathrm{Z}$ 位于 $\mathrm{A},\mathrm{E}$ 之间，有 $\gseg{\Delta Z}:\gseg{ZE}>\gseg{\Delta A}:\gseg{AE}\ge\text{横直径}:\text{直边}$。但由相似三角形可知 $\gseg{\Delta Z}:\gseg{ZE}=\gseg{EH}:\gseg{H\Theta}$，所以 $\gseg{EH}:\gseg{H\Theta}>\text{横直径}:\text{直边}$。在轴上取点 $\Lambda$ 使 $\gseg{EH}:\gseg{H\Lambda}=\text{横直径}:\text{直边}$，则 $\gseg{H\Lambda}>\gseg{H\Theta}$。根据本卷命题 10\apollref{V.10}，$\gseg{K\Lambda}$ 是极小线段，所以由命题 25\apollref{V.25} 可知 $\gseg{K\Theta}$ 不是极小线段，而且从 $\mathrm{K}$ 所作的真正极小线段比 $\gseg{K\Delta}$ 更靠近中心 $\mathrm{E}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop53}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
 
 % -----------------------------------------------------------------------------
@@ -652,8 +612,4 @@
 又因为 $\gseg{\Theta\Lambda}$ 与过中心的极小线段 $\gseg{AE}$ 延长交于短轴上的点 $\Delta$，所以根据本卷命题 46\apollref{V.46}，从点 $\Delta$ 向同一象限不可能再引出第二条被长轴截出极小线段的直线；并且，凡是比 $\gseg{\Delta\Theta}$ 更远离顶点 $\mathrm{B}$ 的射线，其端点处的真正极小线段比该射线更靠近顶点 $\mathrm{B}$；凡是比 $\gseg{\Delta\Theta}$ 更靠近顶点 $\mathrm{B}$ 的射线，其端点处的真正极小线段比该射线更远离顶点 $\mathrm{B}$。
 \end{apollproof}
 
-\leanref{Apollonius.Book5.Prop54}
-\begin{formalcomment}
-待第三阶段 Lean 4 验证回填。
-\end{formalcomment}
 \end{apollprop}
