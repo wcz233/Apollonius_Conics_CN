@@ -25,6 +25,14 @@
 - `book/figures/`：全书 41 组自主编写 TikZ 矢量几何图源码
 - `book/public_chapters/`：卷首凡例与卷 I–VIII 全部公有章节源码
 
+## 英文字母点标版
+
+[阅读补丁版 PDF](Apollonius_Conics_PublicDomain_LatinLabels.pdf)　·　[生成脚本](latin_labels.py)
+
+正文、比例式与图中的几何标记按卷首表转写。大写 Γ、Ζ、Η、Θ 分别作 C、F、G、H，小写同序。卷二、卷三的补充字母 ϙ、ϡ、ϛ 分别作 j、z、s。保留坐标变量、函数和校勘所引的原文。
+
+在本书仓库根目录运行 `python latin_labels.py`，使用 XeLaTeX 生成独立的补丁版。原稿和原版 PDF 保持不变。`--check` 可单独检查改写，`--source 新目录` 可导出排版用的 TeX 文件。
+
 ## 本地编译
 
 进入 `book/` 目录执行两轮 XeLaTeX 编译：

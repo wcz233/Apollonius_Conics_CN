@@ -22,3 +22,7 @@
 !/book/macros/*.tex
 !/book/figures/*.tex
 !/book/public_chapters/*.tex
+
+# 独立的英文字母点标版
+!/latin_labels.py
+!/Apollonius_Conics_PublicDomain_LatinLabels.pdf
