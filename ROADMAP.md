@@ -35,9 +35,9 @@
 
 ## 文件与编排
 
-正文在 `book/public_chapters/`，图在 `book/figures/`。沿用 `\apollid` 和既有引文编号。Heiberg、Halley、Borelli 的编号有出入就分列。不得用后人重排的题序改变证明次序。私人研究笔记与公开稿分开。底本文件可查[来源清单](语料来源与SHA256.json)。
+正文在 `book/public_chapters/`，图在 `book/figures/`。沿用 `\apollid` 和既有引文编号。Heiberg、Halley、Borelli 的编号有出入就分列。不得用后人重排的题序改变证明次序。私人研究笔记与公开稿分开。核对底本文件时，可查编者本地的来源清单 `语料来源与SHA256.json`。
 
-[本地底本目录](references/README.md) · [排版入口](book/main_public_domain.tex)
+重排现有译稿可直接使用[排版入口](book/main_public_domain.tex)。校译用的底本目录 `references/README.md` 由编者在本地保存，未收入公开仓库。
 
 ## 卷篇与底本索引
 
